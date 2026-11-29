@@ -1,10 +1,14 @@
 import { describe, it, expect, beforeEach } from 'vitest';
-import { answerTiles, distractorTiles, isSentence, setKnownWords } from '../src/ui/items/tiles.js';
+import { answerTiles, distractorTiles, isSentence, setKnownWords, tileAnswer } from '../src/ui/items/tiles.js';
 
 describe('woordtegels', () => {
   beforeEach(() => setKnownWords(['jag', 'mötet', 'det'], ['Anna']));
   it('maakt tegels van het eerste antwoord, zonder leestekens', () => {
     expect(answerTiles(['Mötet hölls {i går|igår} klockan tre.'])).toEqual(['mötet', 'hölls', 'i', 'går', 'klockan', 'tre']);
+  });
+  it('toont het goede antwoord zonder optionele stukken, zoals de tegels het leggen', () => {
+    expect(tileAnswer(['Vi har väntat [i ]två timmar.', 'Vi väntade [i ]två timmar.'])).toBe('Vi har väntat två timmar.');
+    expect(tileAnswer(['Jag är trött.'])).toBe('Jag är trött.');
   });
   it('houdt namen met een hoofdletter', () => {
     expect(answerTiles(['Anna sa att hon var trött.'])[0]).toBe('Anna');

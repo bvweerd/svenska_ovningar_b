@@ -39,6 +39,16 @@ const words = (s) => s.split(/\s+/).map(strip).filter(Boolean);
  * Anders kun je een optioneel stuk half leggen („så” zonder „mycket”) en is je zin fout.
  */
 export function answerTiles(answers) {
+  const ws = words(tileAnswer(answers));
+  if (ws.length) ws[0] = lowerFirst(ws[0]);
+  return ws;
+}
+
+/**
+ * Het goede antwoord zoals je het met de tegels legt: het eerste antwoord zonder de optionele stukken [..].
+ * Dit toont het tegelveld na een fout, zodat je geen woord te zien krijgt dat er als tegel niet was.
+ */
+export function tileAnswer(answers) {
   const first = String([].concat(answers ?? [])[0] ?? '');
   let depth = 0;
   let core = '';
@@ -48,9 +58,7 @@ export function answerTiles(answers) {
     else if (!depth) core += c;
   }
   core = core.replace(/\s+([,.!?])/g, '$1').replace(/\s+/g, ' ').trim();
-  const ws = words(displayAnswer(core && words(core).length ? [core] : answers));
-  if (ws.length) ws[0] = lowerFirst(ws[0]);
-  return ws;
+  return displayAnswer(core && words(core).length ? [core] : answers);
 }
 
 /**
@@ -374,7 +382,8 @@ function tileImpl(spec, opts) {
     kind: 'tiles',
     el: board.el,
     value: () => [start, ...board.tokens()].filter(Boolean).join(' '),
-    reveal: board.reveal,
+    // Toont de app het eerste goede antwoord, dan zonder optionele stukken: precies de tegels die er lagen.
+    reveal: (text) => board.reveal(text === displayAnswer(spec.answers) ? tileAnswer(spec.answers) : text),
     mark: board.mark,
     lock: board.lock,
     focus: board.focus,
