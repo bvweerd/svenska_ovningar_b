@@ -12,6 +12,7 @@ import * as cando from '../core/progress/cando.js';
 import * as extras from '../core/progress/extras.js';
 import { mergeStates } from '../core/progress/merge.js';
 import * as placement from '../core/progress/placement.js';
+import { course, practiceEntries } from './content.js';
 
 export const KEY = `${STORAGE_PREFIX}:progress:v2`;
 export const progressStore = createStore({ storage, key: KEY, oldKey: `${STORAGE_PREFIX}:progress:v1` });
@@ -20,12 +21,16 @@ const update = (fn, reason) => progressStore.update(fn, reason);
 
 export { hashItem, mergeStates };
 export const { answerHash, parseProgress } = schema;
-export const { INTERVALS, DAILY_GOAL, today, nextSrs, pickReview } = srs;
+export const { INTERVALS, DAILY_GOAL, FIRST_BOX, today, nextSrs, pickReview } = srs;
 export const { CANDO_BOX, CANDO_SHARE, canDoItems } = cando;
 
 // ---------- Vragen en rondes ----------
 /** @param opts { outside: true } als de vraag buiten de oefening zelf gemaakt is (toets, mix, herhaling). */
-export const recordItem = (ch, ex, idx, status, opts) => void update((s) => rec.recordItem(s, ch, ex, idx, status, opts));
+// In de herhaling: is alles wat klaarstond gedaan, dan is het dagdoel ook gehaald (zie withGoalDay).
+export const recordItem = (ch, ex, idx, status, opts) => void update((s) => {
+  const next = rec.recordItem(s, ch, ex, idx, status, opts);
+  return opts?.review ? srs.withGoalDay(next, opts.now, srs.dueItems(next, practiceEntries()).length) : next;
+});
 export const runState = (ch, ex) => rec.runState(load(), ch, ex);
 export const pickRound = (ch, ex, size, rand) => rec.pickRound(load(), ch, ex, size, rand);
 export const roundProgress = (ch, ex) => rec.roundProgress(load(), ch, ex);
@@ -59,6 +64,8 @@ export const knownEntries = (entries, minBox) => srs.knownEntries(load(), entrie
 export const reviewedToday = () => srs.reviewedToday(load());
 /** Hoeveel herhaalvragen er vandaag nog op het dagdoel staan (hooguit DAILY_GOAL). */
 export const reviewLeft = (dueCount) => srs.reviewLeft(load(), dueCount);
+/** Het dagdoel van vandaag: wat al herhaald is plus wat nog klaarstaat, hooguit DAILY_GOAL. */
+export const todayGoal = (dueCount) => srs.todayGoal(load(), dueCount);
 
 // ---------- Kan-doen ----------
 export const canDoStatus = (ch) => cando.canDoStatus(load(), ch);
@@ -111,6 +118,13 @@ export function migrateToIds(chapters) {
   return out.moved;
 }
 
+/** Herhaalkaarten van vóór de ruimere intervallen omzetten en spreiden (srs.migrateSrs). → true als er iets veranderde. */
+export function migrateSrs(chapters = course) {
+  const out = srs.migrateSrs(load(), chapters);
+  if (out.changed) progressStore.set(out.state);
+  return out.changed;
+}
+
 export const exportProgress = () => JSON.stringify(load(), null, 2);
 /** Kopie van de hele voortgang (voor synchronisatie). */
 export const progressSnapshot = () => JSON.parse(JSON.stringify(load()));
@@ -121,7 +135,8 @@ export const progressSnapshot = () => JSON.parse(JSON.stringify(load()));
  */
 export function mergeProgress(input, reason = 'sync') {
   const local = load();
-  const merged = mergeStates(local, parseProgress(input));
+  // Kaarten van een oudere versie (ander apparaat, oude export) meteen omzetten.
+  const merged = srs.migrateSrs(mergeStates(local, parseProgress(input)), course).state;
   const changed = JSON.stringify(merged) !== JSON.stringify(local);
   if (changed) progressStore.set(merged, reason);
   return changed;

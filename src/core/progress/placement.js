@@ -4,10 +4,10 @@
 // - Een onderwerp met minstens MIN_PER_TOPIC vragen in de toets, allemaal goed: de oefeningen over dat
 //   onderwerp tellen als afgerond („overgeslagen”, placed: 1). Ze blijven gewoon te maken.
 // - Kan-doen-vinkjes komen niet vanzelf: daarvoor moet nog steeds CANDO_SHARE van alle vragen beheerst zijn.
-import { answerHash, exKey, itemKey } from './schema.js';
-import { INTERVALS, today, withDay } from './srs.js';
+import { answerHash, exKey, itemKey, srsKey, srsRecord } from './schema.js';
+import { FIRST_BOX, INTERVALS, today, withDay } from './srs.js';
 
-export const PLACED_BOX = 3;
+export const PLACED_BOX = FIRST_BOX + 1;
 export const PLACEMENT_SIZE = 15;
 const MIN_PER_TOPIC = 2;
 
@@ -32,7 +32,9 @@ export function applyPlacement(state, ch, results, now = Date.now()) {
     const key = itemKey(ch.chapter, ex, idx);
     const h = answerHash(item);
     items[key] = { s: 'good', at: now, h, x: 1 };
-    srs[key] = { box: Math.max(srs[key]?.h === h ? srs[key].box : 0, PLACED_BOX), due: today(INTERVALS[PLACED_BOX], now), h };
+    const prev = srsRecord({ srs }, ch.chapter, ex, idx);
+    if (prev?.box > PLACED_BOX) continue;
+    srs[srsKey(ch.chapter, ex, idx)] = { box: PLACED_BOX, due: today(INTERVALS[PLACED_BOX], now), at: now, ...(ex.generated ? {} : { h }) };
   }
   const passed = [...perTopic].filter(([, p]) => p.total >= MIN_PER_TOPIC && p.good === p.total).map(([t]) => t);
   const set = new Set(passed);

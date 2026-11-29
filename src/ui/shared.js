@@ -223,7 +223,7 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
       const n = left ? left.count() : null;
       if (n === 0) {
         back.className = 'btn primary';
-        return [...heading, h('p', {}, left.done), after?.() ?? null, h('div', { class: 'actions' }, back)];
+        return [...heading, h('p', {}, typeof left.done === 'function' ? left.done() : left.done), after?.() ?? null, h('div', { class: 'actions' }, back)];
       }
       return [
         ...heading,

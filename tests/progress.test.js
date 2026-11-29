@@ -92,11 +92,23 @@ describe('voortgang', () => {
     expect(store.has(`${STORAGE_PREFIX}:progress:v1`)).toBe(false);
   });
 
-  it('herhaling: goed in één keer → doos hoger, fout → morgen terug', () => {
-    expect(P.nextSrs(null, 'good')).toEqual({ box: 2, due: P.today(2) });
-    expect(P.nextSrs({ box: 3 }, 'good')).toEqual({ box: 4, due: P.today(7) });
-    expect(P.nextSrs({ box: 5 }, 'wrong')).toEqual({ box: 1, due: P.today(1) });
-    expect(P.nextSrs({ box: 7 }, 'good').box).toBe(7);
+  it('herhaling: goed → doos hoger, fout → twee dozen terug, vroeg goed → niets', () => {
+    const DAY = 86400000;
+    const now = Date.now();
+    const ago = (d) => now - d * DAY;
+    expect(P.nextSrs(null, 'good', now)).toEqual({ box: 3, due: P.today(10), at: now });
+    expect(P.nextSrs(null, 'wrong', now)).toEqual({ box: 1, due: P.today(1), at: now });
+    expect(P.nextSrs({ box: 3, due: P.today(0), at: ago(10) }, 'good', now)).toEqual({ box: 4, due: P.today(25), at: now });
+    expect(P.nextSrs({ box: 5, due: P.today(0), at: ago(60) }, 'wrong', now)).toEqual({ box: 3, due: P.today(10), at: now });
+    expect(P.nextSrs({ box: 2, due: P.today(0), at: ago(4) }, 'revealed', now).box).toBe(1);
+    expect(P.nextSrs({ box: 7, due: P.today(0), at: ago(365) }, 'good', now).box).toBe(7);
+    // Nog niet aan de beurt: goed verandert niets.
+    const early = { box: 3, due: P.today(5), at: ago(5) };
+    expect(P.nextSrs(early, 'good', now)).toBe(early);
+    // Veel langer onthouden dan de wachttijd: meteen verder (40 dagen ≥ 25 → doos 4, dus nu doos 5).
+    expect(P.nextSrs({ box: 3, due: P.today(-30), at: ago(40) }, 'good', now).box).toBe(5);
+    // Oude kaart zonder at: de wachttijd van de doos telt als verstreken tijd.
+    expect(P.nextSrs({ box: 3, due: P.today(0) }, 'good', now).box).toBe(4);
     expect(P.nextSrs({ box: 2, due: 'x' }, 'free')).toEqual({ box: 2, due: 'x' });
   });
 
@@ -106,8 +118,8 @@ describe('voortgang', () => {
     const entries = [0, 1].map((idx) => ({ chapter, ex, idx, item: ex.items[idx] }));
     expect(P.dueItems(entries)).toEqual([]);
     expect(P.dueItems(entries, P.today(1)).map((e) => e.idx)).toEqual([1]);
-    expect(P.dueItems(entries, P.today(2)).map((e) => e.idx)).toEqual([1, 0]);
-    expect(P.srsStats(entries).slice(1, 3)).toEqual([1, 1]);
+    expect(P.dueItems(entries, P.today(10)).map((e) => e.idx)).toEqual([1, 0]);
+    expect(P.srsStats(entries).slice(1, 4)).toEqual([1, 0, 1]);
   });
 
   it('telt dagen op rij', () => {
@@ -277,8 +289,12 @@ describe('kan-doen-uitspraken', () => {
   const items = Array.from({ length: 5 }, (_, i) => ({ id: `k${i}`, type: 'gap', text: `${i} ___`, gaps: [{ answers: [`a${i}`] }] }));
   const oef = { id: 'kd', topic: 'presens', items: [...items, { id: 'vrij', type: 'free', prompt: 'schrijf' }] };
   const ch = { chapter: 7, exercises: [oef], canDo: [{ text: 'Ik kan het', topics: ['presens'] }] };
-  const goodTimes = (n, upTo = items.length) => {
-    for (let r = 0; r < n; r++) for (let i = 0; i < upTo; i++) P.recordItem(7, oef, i, 'good');
+  // Ronde r op de dag dat de vragen weer aan de beurt zijn (0, 10, 35 dagen: de wachttijden van doos 3 en 4).
+  const DAY = 86400000;
+  const start = Date.now();
+  const at = [0, 10, 35, 95];
+  const goodTimes = (n, upTo = items.length, from = 0) => {
+    for (let r = from; r < from + n; r++) for (let i = 0; i < upTo; i++) P.recordItem(7, oef, i, 'good', { now: start + at[r] * DAY });
   };
 
   it('telt alleen nakijkbare vragen over de onderwerpen', () => {
@@ -287,25 +303,27 @@ describe('kan-doen-uitspraken', () => {
     expect(P.canDoStatus(ch)[0]).toMatchObject({ seen: 1, known: 0 });
   });
 
-  it('behaald pas als 80% van de vragen in doos 3 of hoger staat', () => {
-    goodTimes(1); // de eerste keer goed: doos 2
+  it('behaald pas als 80% van de vragen in doos 4 of hoger staat', () => {
+    goodTimes(1); // de eerste keer goed: doos 3
     expect(P.canDoStatus(ch)[0].done).toBe(false);
-    goodTimes(1, 3); // 3 van 5 in doos 3: 60%
+    for (let i = 0; i < items.length; i++) P.recordItem(7, oef, i, 'good', { now: start + 2 * 3600000 }); // zelfde dag nog eens: telt niet
+    expect(P.canDoStatus(ch)[0]).toMatchObject({ known: 0, done: false });
+    goodTimes(1, 3, 1); // 3 van 5 in doos 4: 60%
     expect(P.canDoStatus(ch)[0]).toMatchObject({ known: 3, done: false });
-    goodTimes(1, 4); // vraag 4 nu ook in doos 3: 4 van 5 = 80%
+    goodTimes(1, 4, 1); // vraag 4 nu ook in doos 4: 4 van 5 = 80%
     expect(P.canDoStatus(ch)[0]).toMatchObject({ known: 4, done: true });
   });
 
   it('een fout zet een vraag terug', () => {
-    goodTimes(3);
-    P.recordItem(7, oef, 0, 'wrong');
-    P.recordItem(7, oef, 1, 'revealed');
+    goodTimes(2);
+    P.recordItem(7, oef, 0, 'wrong', { now: start + 36 * DAY });
+    P.recordItem(7, oef, 1, 'revealed', { now: start + 36 * DAY });
     expect(P.canDoStatus(ch)[0]).toMatchObject({ known: 3, done: false });
   });
 
   it('newCanDo meldt een behaalde uitspraak één keer', () => {
     expect(P.newCanDo(ch)).toEqual([]);
-    goodTimes(3);
+    goodTimes(2);
     expect(P.newCanDo(ch)).toEqual([{ nr: 1, text: 'Ik kan het' }]);
     expect(P.newCanDo(ch)).toEqual([]);
   });
@@ -423,8 +441,14 @@ describe('dagdoel herhaling (afgeleid uit de antwoorden)', () => {
     s = R.recordItem(s, 1, exr, 1, 'good', { outside: true, now }); // mix, geen herhaling
     expect(S.reviewedToday(s, now)).toBe(1);
     expect(S.reviewedToday(s, now + 2 * 86400000)).toBe(0);
-    expect(S.reviewLeft(s, 50, now)).toBe(S.DAILY_GOAL - 1);
+    expect(S.reviewLeft(s, 100, now)).toBe(S.DAILY_GOAL - 1);
     expect(S.reviewLeft(s, 3, now)).toBe(3);
+    expect(S.todayGoal(s, 3, now)).toBe(4);
+    expect(S.todayGoal(s, 100, now)).toBe(S.DAILY_GOAL);
+    // Dagdoel: DAILY_GOAL vragen, of alles wat klaarstond.
+    expect(S.withGoalDay(s, now, 5).goalDays).toEqual([]);
+    expect(S.withGoalDay(s, now, 0).goalDays).toEqual([S.today(0, now)]);
+    expect(S.withGoalDay(empty(), now, 0).goalDays).toEqual([]);
   });
 });
 
@@ -480,5 +504,102 @@ describe('instaptoets', () => {
     expect(out.state.ex['4/b']).toBeUndefined();
     expect(out.state.srs['4/b/b0'].box).toBe(PLACED_BOX);
     expect(out.state.srs['4/b/b1']).toBeUndefined();
+  });
+});
+
+describe('herhaalkaarten: één per woord, omzetten en spreiden', async () => {
+  const S = await import('../src/core/progress/srs.js');
+  const R = await import('../src/core/progress/record.js');
+  const M = await import('../src/core/progress/merge.js');
+  const { empty, srsKey, answerHash } = await import('../src/core/progress/schema.js');
+  const DAY = 86400000;
+  const w = (id) => ({ id, type: 'translate', prompt: id, answers: [id] });
+  const nlsv = { id: 'woorden-nl-sv', generated: true, items: [w('hus'), w('bil')] };
+  const zin = { id: 'woorden-in-zin', generated: true, items: [w('hus'), w('bil')] };
+  const gram = { id: 'gram', items: [w('a'), w('b'), w('c')] };
+  const chapter = { chapter: 3, available: true, exercises: [nlsv, zin, gram] };
+  const entries = chapter.exercises.flatMap((ex) => ex.items.map((item, idx) => ({ chapter, ex, idx, item })));
+
+  it('de vragen over één woord delen één kaart', () => {
+    expect(srsKey(3, nlsv, 0)).toBe('3/woord/hus');
+    expect(srsKey(3, zin, 0)).toBe('3/woord/hus');
+    expect(srsKey(3, gram, 0)).toBe('3/gram/a');
+    const now = Date.now();
+    let s = R.recordItem(empty(), 3, nlsv, 0, 'good', { now });
+    s = R.recordItem(s, 3, zin, 0, 'good', { now }); // zelfde dag: telt niet dubbel
+    expect(s.srs['3/woord/hus']).toEqual({ box: 3, due: S.today(10, now), at: now });
+    s = R.recordItem(s, 3, zin, 0, 'wrong', { now: now + 1000 }); // de zin lukt niet: terug
+    expect(s.srs['3/woord/hus'].box).toBe(1);
+    // Op de dag zelf één herhaalvraag per woord: de vorm die het langst niet gemaakt is.
+    const due = S.dueItems(s, entries, S.today(1, now));
+    expect(due.map((e) => `${e.ex.id}/${e.item.id}`)).toEqual(['woorden-nl-sv/hus']);
+  });
+
+  it('laagste doos eerst', () => {
+    const s = { ...empty(), srs: {
+      '3/gram/a': { box: 4, due: '2020-01-01', at: 1, h: answerHash(gram.items[0]) },
+      '3/gram/b': { box: 1, due: '2020-02-01', at: 1, h: answerHash(gram.items[1]) },
+    } };
+    expect(S.dueItems(s, entries).map((e) => e.item.id)).toEqual(['b', 'a']);
+  });
+
+  it('zet oude kaarten om: doos één op, woorden samen, wat al voorbij is gespreid', () => {
+    const now = Date.now();
+    const h = (ex, i) => answerHash(ex.items[i]);
+    const old = { ...empty(),
+      items: {
+        '3/woorden-nl-sv/hus': { s: 'good', at: now - 50 * DAY, h: h(nlsv, 0) },
+        '3/woorden-in-zin/hus': { s: 'good', at: now - 2 * DAY, h: h(zin, 0) },
+        '3/gram/a': { s: 'good', at: now - 1 * DAY, h: h(gram, 0) },
+        '3/gram/b': { s: 'wrong', at: now - 30 * DAY, h: h(gram, 1) },
+      },
+      srs: {
+        '3/woorden-nl-sv/hus': { box: 5, due: '2020-01-01', h: h(nlsv, 0) },
+        '3/woorden-in-zin/hus': { box: 2, due: '2020-01-01', h: h(zin, 0) },
+        '3/gram/a': { box: 3, due: '2020-01-01', h: h(gram, 0) },
+        '3/gram/b': { box: 1, due: '2020-01-01', h: h(gram, 1) },
+        '9/weg/x': { box: 2, due: '2020-01-01', h: 'oud' },
+      } };
+    const { state, changed } = S.migrateSrs(old, [chapter], now);
+    expect(changed).toBe(true);
+    // Woord: de laatst gemaakte vraag telt (doos 2 → 3, twee dagen geleden: over acht dagen terug).
+    expect(state.srs['3/woord/hus']).toEqual({ box: 3, at: now - 2 * DAY, due: S.today(8, now) });
+    expect(state.srs['3/woorden-nl-sv/hus']).toBeUndefined();
+    expect(state.srs['3/woorden-in-zin/hus']).toBeUndefined();
+    // Doos 3 → 4, gisteren gemaakt: over 24 dagen.
+    expect(state.srs['3/gram/a']).toMatchObject({ box: 4, due: S.today(24, now) });
+    // Al voorbij: vandaag (gespreid, SPREAD per dag).
+    expect(state.srs['3/gram/b']).toMatchObject({ box: 1, due: S.today(0, now) });
+    expect(state.srs['9/weg/x'].at).toBe(now);
+    // Nog eens omzetten verandert niets.
+    expect(S.migrateSrs(state, [chapter], now)).toEqual({ state, changed: false });
+  });
+
+  it('spreidt een grote achterstand over de komende dagen', () => {
+    const now = Date.now();
+    const many = { id: 'veel', items: Array.from({ length: 2 * S.SPREAD + 5 }, (_, i) => w(`v${i}`)) };
+    const ch = { chapter: 4, exercises: [many] };
+    const srs = Object.fromEntries(many.items.map((it, i) => [`4/veel/${it.id}`, { box: 1, due: '2020-01-01', h: answerHash(it) }]));
+    const items = Object.fromEntries(many.items.map((it) => [`4/veel/${it.id}`, { s: 'wrong', at: now - 9 * DAY, h: answerHash(it) }]));
+    const { state } = S.migrateSrs({ ...empty(), items, srs }, [ch], now);
+    const per = {};
+    for (const r of Object.values(state.srs)) per[r.due] = (per[r.due] ?? 0) + 1;
+    expect(per).toEqual({ [S.today(0, now)]: S.SPREAD, [S.today(1, now)]: S.SPREAD, [S.today(2, now)]: 5 });
+  });
+
+  it('samenvoegen: een nieuwe kaart gaat voor een oude, twee nieuwe: de laatste', () => {
+    const a = { ...empty(), srs: { '3/woord/hus': { box: 4, due: 'x', at: 200 }, '3/gram/a': { box: 4, due: 'x', at: 5, h: 'h' } } };
+    const b = { ...empty(), srs: { '3/woord/hus': { box: 1, due: 'y', at: 300 }, '3/gram/a': { box: 2, due: 'y', h: 'h' } } };
+    expect(M.mergeStates(a, b).srs['3/woord/hus'].at).toBe(300);
+    expect(M.mergeStates(b, a).srs['3/woord/hus'].at).toBe(300);
+    expect(M.mergeStates(a, b).srs['3/gram/a'].box).toBe(4);
+    expect(M.mergeStates(b, a).srs['3/gram/a'].box).toBe(4);
+  });
+
+  it('instaptoets: een woord krijgt een woordkaart', async () => {
+    const { applyPlacement, PLACED_BOX } = await import('../src/core/progress/placement.js');
+    const { state } = applyPlacement(empty(), chapter, [{ ex: zin, idx: 1, ok: true }]);
+    expect(state.srs['3/woord/bil'].box).toBe(PLACED_BOX);
+    expect(state.srs['3/woord/bil'].h).toBeUndefined();
   });
 });

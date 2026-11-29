@@ -39,14 +39,19 @@ Naast de oefeningen per hoofdstuk zijn er onder **Oefenen**: dagelijkse herhalin
 intervallen (Leitner-dozen), een werkwoordtrainer (`content/verbs.yaml`), toetsen per
 hoofdstuk, flitskaarten (kies de goede betekenis; de app kijkt na) en snelle rondes van 60 seconden. Alle voortgang staat in de browser.
 
-**Dagelijkse herhaling**: een dagdoel van 20 vragen (`DAILY_GOAL`), om en om uit verschillende onderwerpen
-(`pickReview`); wie meer wil, gaat door met „extra herhaling”. Een vraag die de eerste keer in één keer goed
-is, start in doos 2 (over twee dagen terug). **Jouw statistieken** (`#/statistieken`) laten de dozen, de
+**Dagelijkse herhaling** (`src/core/progress/srs.js`): het dagdoel is wat vandaag klaarstaat, hooguit 60 vragen
+(`DAILY_GOAL`), om en om uit verschillende onderwerpen (`pickReview`), laagste doos eerst; wie meer wil, gaat door
+met „extra herhaling”. Wachttijden per doos: 1, 4, 10, 25, 60, 150, 365 dagen (`INTERVALS`). De eerste keer in
+één keer goed: doos 3 (over tien dagen). Fout of bekeken: twee dozen terug (`LAPSE`). Goed terwijl een vraag nog
+niet aan de beurt was: geen verandering. Wie iets veel langer onthield dan de wachttijd, gaat meteen verder.
+De vragen die de woordenlijst over één woord maakt, delen één herhaalkaart (`srsKey`: `<hoofdstuk>/woord/<woord>`);
+in de herhaling komt de vorm die het langst niet gemaakt is. Oudere voortgang wordt omgezet en een achterstand
+gespreid over de komende dagen (`migrateSrs`, `SPREAD` per dag). **Jouw statistieken** (`#/statistieken`) laten de dozen, de
 voortgang per hoofdstuk en de lastigste onderwerpen zien.
 
 **Prestaties** (`#/prestaties`, `src/core/rewards/badges.js`): badges die de app zelf uitreikt op basis van
 wat hij nakijkt: afgeronde oefeningen en hoofdstukken (ook alle hoofdstukken van de site), kan-doen-doelen,
-vragen in doos 4+, hoofdstukken met ≥ 90% van de vragen in doos 4+ (`CHAPTER_MASTERY`), toetsen ≥ 80%,
+vragen in doos 5+ (`MASTERED_BOX`), hoofdstukken met ≥ 90% van de vragen in doos 5+ (`CHAPTER_MASTERY`), toetsen ≥ 80%,
 oefendagen en dagen met het dagdoel van de herhaling gehaald (`goalDays`; in totaal, niet op rij), dictee,
 de snelle rondes (samen en per spel) en per strand: makkelijke teksten, luisteroefeningen, „Wat zeg je?”,
 schrijfopdrachten en doeltaken. Een oefening die de plaatsingstoets heeft overgeslagen, telt voor een strand
@@ -86,7 +91,7 @@ Op de pagina Voortgang (`#/voortgang`) kan de gebruiker de voortgang exporteren,
 de statistieken en prestaties staan daar ook. Instellingen (stem, thema, invoer, å/ä/ö, vanzelf doorgaan,
 anoniem meetellen) staan op `#/instellingen`. **Importeren voegt samen**
 (`mergeStates` in `src/core/progress/merge.js`): per vraag telt de laatste poging (met de Leitner-doos die daarbij
-hoort), per oefening, toets en spel de nieuwste ronde met de hoogste beste score, bij flitskaarten en dictee
+hoort; bij een woordkaart de nieuwste), per oefening, toets en spel de nieuwste ronde met de hoogste beste score, bij flitskaarten en dictee
 het nieuwste oordeel (tijdstippen in `t`), oefendagen van allebei; instellingen van het apparaat blijven staan.
 
 **Synchroniseren** (`src/platform/sync.js`, opt-in) gebruikt dezelfde samenvoeging. Een synccode van 16 tekens
@@ -256,16 +261,16 @@ nagekeken vragen.
 (`translate`, meestal meer goede antwoorden en foutregels). Geen `text`. Vanaf H1 minstens 4 vragen per
 hoofdstuk; op de A-site vóór „Zoek de fout”, op de B-site in `praktiskt`.
 
-**Vlot herhalen en instaptoets.** „Vlot herhalen” (bij de snelle rondes) vraagt alleen wat al in doos 2 of
+**Vlot herhalen en instaptoets.** „Vlot herhalen” (bij de snelle rondes) vraagt alleen wat al in doos 3 of
 hoger staat, met eenvoudige keuzevragen: tempo zonder nieuwe stof. De instaptoets (`#/k/<hoofdstuk>/instap`,
-15 vragen over het hoofdstuk) zet goed beantwoorde vragen in doos 3 en markeert oefeningen als „✓ instap”
+15 vragen over het hoofdstuk) zet goed beantwoorde vragen in doos 4 en markeert oefeningen als „✓ instap”
 als alle vragen over hun onderwerp goed waren (`src/core/progress/placement.js`).
 
 ### Kan-doen-uitspraken
 
 Elk hoofdstuk heeft bovenaan 2 tot 4 uitspraken (`canDo`), elk met de onderwerpen (`topics`) waar
 hij op rust: `{ text: "Ik kan …", topics: [presens, v2] }`. De leerling beoordeelt niets zelf: de app
-vinkt een uitspraak af als 80% van de vragen over die onderwerpen in doos 3 of hoger van de dagelijkse
+vinkt een uitspraak af als 80% van de vragen over die onderwerpen in doos 4 of hoger van de dagelijkse
 herhaling staat (de eerste keer in één keer goed en daarna nog eens in de herhaling). `npm test` controleert dat de topics
 bestaan en dat er minstens 5 vragen over zijn.
 

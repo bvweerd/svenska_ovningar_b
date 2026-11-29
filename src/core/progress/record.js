@@ -2,7 +2,7 @@
 // die iets verandert, krijgt de toestand en geeft een nieuwe terug.
 import { isGradable } from '../items/index.js';
 import { shuffle } from '../content/build.js';
-import { answerHash, exKey, itemId, itemKey, itemRecord, gradable } from './schema.js';
+import { answerHash, exKey, itemId, itemKey, itemRecord, gradable, srsKey, srsRecord } from './schema.js';
 import { nextSrs, withDay, withGoalDay } from './srs.js';
 
 /**
@@ -15,12 +15,13 @@ export function recordItem(state, ch, ex, idx, status, { outside = false, review
   const key = itemKey(ch, ex, idx);
   const h = answerHash(ex.items[idx]);
   const srs = state.srs ?? {};
-  const prev = srs[key]?.h === h ? srs[key] : null;
+  const card = srsKey(ch, ex, idx);
+  const prev = srsRecord(state, ch, ex, idx);
   const next = nextSrs(prev, status, now);
   const out = {
     ...state,
     items: { ...state.items, [key]: { s: status, at: now, h, ...(outside ? { x: 1 } : {}), ...(review ? { r: 1 } : {}), ...((status === 'wrong' || status === 'revealed') && share > 0 ? { p: Math.round(share * 100) / 100 } : {}) } },
-    srs: next ? { ...srs, [key]: { ...next, h } } : srs,
+    srs: next && next !== prev ? { ...srs, [card]: ex.generated ? next : { ...next, h } } : srs,
     days: withDay(state.days, now),
   };
   return review ? withGoalDay(out, now) : out;

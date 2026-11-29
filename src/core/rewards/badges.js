@@ -8,7 +8,7 @@
 // De id's staan vast, net als vraag-id's: verander ze niet.
 import { canDoStatus } from '../progress/cando.js';
 import { chapterDone } from '../progress/record.js';
-import { srsStats } from '../progress/srs.js';
+import { srsStats, FIRST_BOX } from '../progress/srs.js';
 import { practiceEntries } from '../content/entries.js';
 import { plural } from '../text.js';
 
@@ -35,14 +35,16 @@ const doneOf = (kind) => (s, course) => exercisesOf(course, kind)
   .filter(([ch, ex]) => { const r = s.ex?.[`${ch.chapter}/${ex.id}`]; return r?.completedAt && !r.placed; }).length;
 const totalOf = (kind) => memoByCourse((course) => exercisesOf(course, kind).length);
 
-/** Deel van de vragen van een hoofdstuk dat in doos 4 of hoger moet staan om het hoofdstuk te beheersen. */
+/** Beheerst voor de badges: de eerste keer goed en daarna nog twee keer in de herhaling. */
+export const MASTERED_BOX = FIRST_BOX + 2;
+/** Deel van de vragen van een hoofdstuk dat in doos MASTERED_BOX of hoger moet staan om het hoofdstuk te beheersen. */
 export const CHAPTER_MASTERY = 0.9;
 const count = {
   exercises: (s) => Object.values(s.ex ?? {}).filter((r) => r.completedAt).length,
   goals: (s, course) => open(course).reduce((n, ch) => n + canDoStatus(s, ch).filter((x) => x.done).length, 0),
   chapters: (s, course) => open(course).filter((ch) => chapterDone(s, ch)).length,
   // Zelfde telling als de dozen op de pagina Statistieken (alleen actuele vragen).
-  mastered: (s, course) => srsStats(s, practiceEntries(course)).reduce((n, v, box) => n + (box >= 4 ? v : 0), 0),
+  mastered: (s, course) => srsStats(s, practiceEntries(course)).reduce((n, v, box) => n + (box >= MASTERED_BOX ? v : 0), 0),
   tests80: (s) => Object.values(s.tests ?? {}).filter((t) => t.best >= 0.8).length,
   tests100: (s) => Object.values(s.tests ?? {}).filter((t) => t.best >= 1).length,
   days: (s) => (s.days ?? []).length,
@@ -54,7 +56,7 @@ const count = {
     const entries = practiceEntries([ch]);
     if (!entries.length) return false;
     const boxes = srsStats(s, entries);
-    return boxes.reduce((n, v, box) => n + (box >= 4 ? v : 0), 0) >= CHAPTER_MASTERY * entries.length;
+    return boxes.reduce((n, v, box) => n + (box >= MASTERED_BOX ? v : 0), 0) >= CHAPTER_MASTERY * entries.length;
   }).length,
   lezen: doneOf('lezen'),
   luisteren: doneOf('luisteren'),
@@ -90,7 +92,7 @@ export const BADGES = [
   ...tiered('hoofdstuk', count.chapters, [[1, 'Hoofdstuk af'], [3, 'Drie op rij'], [6, 'Halverwege de berg'], [12, 'Bijna alles']],
     (n) => `Maak ${plural(n, 'hoofdstuk', 'hoofdstukken')} helemaal af.`),
   ...tiered('beheerst', count.mastered, [[50, 'Het blijft hangen'], [250, 'Stevig geheugen'], [1000, 'Olifantengeheugen']],
-    (n) => `Krijg ${n} vragen in doos 4 of hoger: de eerste keer en daarna nog twee keer in de herhaling in één keer goed.`),
+    (n) => `Krijg ${n} vragen in doos ${MASTERED_BOX} of hoger: de eerste keer en daarna nog twee keer in de herhaling in één keer goed.`),
   ...tiered('toets', count.tests80, [[1, 'Geslaagd'], [5, 'Toetsbestendig']],
     (n) => (n === 1 ? 'Haal 80% of meer in een hoofdstuktoets.' : `Haal 80% of meer in ${n} hoofdstuktoetsen.`)),
   ...tiered('foutloos', count.tests100, [[1, 'Foutloos']], () => 'Maak een hoofdstuktoets helemaal foutloos.'),
@@ -115,7 +117,7 @@ export const BADGES = [
   ...tiered('dagdoel', count.goalDays, [[5, 'Dagelijkse kost'], [25, 'Vaste prik'], [75, 'Huismerk']],
     (n) => `Haal het dagdoel van de dagelijkse herhaling op ${n} dagen (hoeven niet achter elkaar).`),
   ...tiered('hoofdstukbeheerst', count.masteredChapters, [[1, 'Kent het van buiten'], [3, 'Drie in de pocket']],
-    (n) => `Krijg in ${plural(n, 'hoofdstuk', 'hoofdstukken')} minstens 9 van de 10 vragen in doos 4 of hoger.`, openChapters),
+    (n) => `Krijg in ${plural(n, 'hoofdstuk', 'hoofdstukken')} minstens 9 van de 10 vragen in doos ${MASTERED_BOX} of hoger.`, openChapters),
 
   // Vlot: per snelle ronde.
   ...tiered('vlot', count.gameBest('vlot'), [[25, 'Vlot'], [40, 'Bliksemsnel']],

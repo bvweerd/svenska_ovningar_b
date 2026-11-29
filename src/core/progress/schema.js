@@ -4,7 +4,8 @@
 //   v: 2,
 //   items: { "<hoofdstuk>/<oefening>/<vraag-id>": { s: 'good'|'wrong'|'revealed'|'free', at, h, x? } },
 //   ex:    { "<hoofdstuk>/<oefening>": { best, score, total, completedAt?, runStart?, pick?, at? } },
-//   srs:   { "<vraagsleutel>": { box, due, h } }      (Leitner-dozen, zie srs.js)
+//   srs:   { "<kaartsleutel>": { box, due, at, h? } }  (Leitner-dozen, zie srs.js en srsKey; een woord van de
+//          woordenlijst is één kaart zonder h; at ontbreekt bij kaarten van vóór de ruimere intervallen)
 //   last:  { href, title, at },
 //   days:  ['JJJJ-MM-DD', …]                          (oefendagen, voor de reeks)
 //   goalDays: ['JJJJ-MM-DD', …]                       (dagen waarop het dagdoel van de herhaling gehaald is)
@@ -47,6 +48,19 @@ export function answerHash(item) {
 export const exKey = (ch, exId) => `${ch}/${exId}`;
 export const itemId = (ex, idx) => ex.items[idx]?.id ?? idx;
 export const itemKey = (ch, ex, idx) => `${ch}/${ex.id}/${itemId(ex, idx)}`;
+/**
+ * Sleutel van de herhaalkaart (Leitner-doos) van een vraag. De vragen die de woordenlijst maakt (betekenis,
+ * vertaling, en/ett, vormen, in een zin) horen bij één woord en delen één kaart: "<hoofdstuk>/woord/<Zweeds woord>".
+ * Andere vragen hebben elk hun eigen kaart (de vraagsleutel).
+ */
+export const srsKey = (ch, ex, idx) => (ex.generated ? `${ch}/woord/${itemId(ex, idx)}` : itemKey(ch, ex, idx));
+
+/** De herhaalkaart van een vraag, of null. Bij een gewone vraag alleen als het goede antwoord nog hetzelfde is. */
+export function srsRecord(state, ch, ex, idx) {
+  const r = state.srs?.[srsKey(ch, ex, idx)];
+  return r && (ex.generated || r.h === answerHash(ex.items[idx])) ? r : null;
+}
+
 export const gradable = (ex) => ex.items.map((it, idx) => ({ it, idx })).filter(({ it }) => isGradable(it));
 
 /** Status van één vraag, of null als die (nog) niet of in een oudere versie gemaakt is. */

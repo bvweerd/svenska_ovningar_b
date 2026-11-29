@@ -20,10 +20,10 @@ const plain = (s) => String(s ?? '').replace(/\*\*|\*/g, '');
 
 /**
  * Vloeiendheid (Nation): stof die je al kent, zo snel mogelijk begrijpen. Alleen keuzevragen die al in
- * doos 2 of hoger staan; niets nieuws, en de ronde telt niet mee voor de dozen.
+ * minstens de doos van „eerste keer goed” staan; niets nieuws, en de ronde telt niet mee voor de dozen.
  */
 function knownChoices() {
-  return knownEntries(practiceEntries(), 2).map(({ item }) => {
+  return knownEntries(practiceEntries()).map(({ item }) => {
     if (item.type === 'mc' && item.prompt && item.options.length <= 4) {
       return { prompt: plain(item.prompt), options: item.options.map(plain), answer: item.answer, solution: `${plain(item.prompt)} → ${plain(item.options[item.answer])}` };
     }

@@ -1,9 +1,17 @@
 // Herhaling met intervallen (Leitner-dozen), oefendagen en de reeks. Puur.
-import { answerHash, itemKey } from './schema.js';
+import { itemKey, itemRecord, srsKey, srsRecord } from './schema.js';
 
-/** Aantal dagen tot de volgende herhaling, per doos. */
-export const INTERVALS = [0, 1, 2, 4, 7, 14, 30, 60];
+/**
+ * Aantal dagen tot de volgende herhaling, per doos. Ruim gespreid: wie iets na tien dagen nog weet, hoeft
+ * het niet na twee dagen al te herhalen. Doos 0 wordt niet gebruikt.
+ */
+export const INTERVALS = [0, 1, 4, 10, 25, 60, 150, 365];
 const MAX_BOX = INTERVALS.length - 1;
+/** De allereerste keer in één keer goed: meteen deze doos (over tien dagen terug). */
+export const FIRST_BOX = 3;
+/** Zoveel dozen gaat een vraag terug bij een fout (niet helemaal naar het begin: er is al iets blijven hangen). */
+export const LAPSE = 2;
+const DAY = 86400000;
 
 /** Lokale datum als 'JJJJ-MM-DD'. */
 export function today(offsetDays = 0, now = Date.now()) {
@@ -12,15 +20,31 @@ export function today(offsetDays = 0, now = Date.now()) {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
+/** De hoogste doos waarvan de wachttijd binnen `days` dagen past (minstens 1). */
+function boxFor(days) {
+  let box = 1;
+  while (box < MAX_BOX && INTERVALS[box + 1] <= days) box++;
+  return box;
+}
+const card = (box, now) => ({ box, due: today(INTERVALS[box], now), at: now });
+
 /**
- * Volgende stand van een vraag: in één keer goed → doos hoger; anders terug naar doos 1 (morgen).
- * De allereerste keer in één keer goed: meteen doos 2 (over twee dagen). Wie de stof al kent, krijgt zo
- * minder herhaling; een fout zet de vraag altijd terug naar doos 1.
+ * Volgende stand van een herhaalkaart (een vraag, of bij de woordenlijst een woord).
+ * - Eerste keer: in één keer goed → doos FIRST_BOX, anders doos 1 (morgen).
+ * - Fout of antwoord bekeken → LAPSE dozen terug (minstens doos 1).
+ * - Goed terwijl de kaart nog niet aan de beurt was (zelfde dag nog eens, oefening overgedaan) → niets:
+ *   vroeg ophalen levert voor het onthouden weinig op.
+ * - Goed op of na de dag → een doos hoger; wie hem veel langer onthouden heeft dan de wachttijd, gaat
+ *   meteen verder (de doos na de tijd die echt verstreken is).
+ * at: wanneer de kaart voor het laatst bijgewerkt is (voor die verstreken tijd en voor samenvoegen).
  */
 export function nextSrs(prev, status, now = Date.now()) {
   if (status === 'free') return prev ?? null;
-  const box = status === 'good' ? Math.min((prev?.box ?? 1) + 1, MAX_BOX) : 1;
-  return { box, due: today(INTERVALS[box], now) };
+  if (!prev) return card(status === 'good' ? FIRST_BOX : 1, now);
+  if (status !== 'good') return card(Math.max(1, prev.box - LAPSE), now);
+  if (prev.due > today(0, now)) return prev;
+  const elapsed = prev.at ? Math.floor((now - prev.at) / DAY) : INTERVALS[prev.box];
+  return card(Math.min(MAX_BOX, Math.max(prev.box, boxFor(elapsed)) + 1), now);
 }
 
 /** Vandaag als oefendag erbij (de laatste 400 dagen). */
@@ -31,30 +55,34 @@ export function withDay(days, now = Date.now()) {
 }
 
 /**
- * Vragen die vandaag (of eerder) herhaald moeten worden.
+ * Herhaalkaarten die vandaag (of eerder) aan de beurt zijn: per kaart één vraag. Bij een woord is dat de
+ * vraag over dat woord die je het langst niet gemaakt hebt, zodat de vorm afwisselt.
+ * Volgorde: laagste doos eerst (die vergeet je het snelst), dan de oudste.
  * @param entries [{ chapter, ex, idx, item }]
  */
 export function dueItems(state, entries, date = today()) {
-  const srs = state.srs ?? {};
-  const out = [];
+  const cards = new Map();
+  const lastAt = (e) => itemRecord(state, e.chapter.chapter, e.ex, e.idx)?.at ?? 0;
   for (const e of entries) {
-    const rec = srs[itemKey(e.chapter.chapter, e.ex, e.idx)];
-    if (rec && rec.h === answerHash(e.item) && rec.due <= date) out.push({ ...e, rec });
+    const rec = srsRecord(state, e.chapter.chapter, e.ex, e.idx);
+    if (!rec || rec.due > date) continue;
+    const key = srsKey(e.chapter.chapter, e.ex, e.idx);
+    const prev = cards.get(key);
+    if (!prev || lastAt(e) < lastAt(prev)) cards.set(key, { ...e, rec });
   }
-  return out.sort((a, b) => (a.rec.due < b.rec.due ? -1 : a.rec.due > b.rec.due ? 1 : a.rec.box - b.rec.box));
+  return [...cards.values()].sort((a, b) => a.rec.box - b.rec.box || (a.rec.due < b.rec.due ? -1 : a.rec.due > b.rec.due ? 1 : 0));
 }
 
 /** Vragen die je al kent: in doos minBox of hoger (actueel antwoord). */
-export function knownEntries(state, entries, minBox = 2) {
-  const srs = state.srs ?? {};
-  return entries.filter((e) => {
-    const r = srs[itemKey(e.chapter.chapter, e.ex, e.idx)];
-    return r && r.h === answerHash(e.item) && r.box >= minBox;
-  });
+export function knownEntries(state, entries, minBox = FIRST_BOX) {
+  return entries.filter((e) => (srsRecord(state, e.chapter.chapter, e.ex, e.idx)?.box ?? 0) >= minBox);
 }
 
-/** Zoveel herhaalvragen per dag is het doel; wie wil, doet er meer. */
-export const DAILY_GOAL = 20;
+/**
+ * Het dagdoel: alles wat vandaag klaarstaat, maar hooguit zoveel vragen. Wie wil, doet er meer.
+ * (Met de ruime intervallen staan er bij dagelijks oefenen meestal minder klaar.)
+ */
+export const DAILY_GOAL = 60;
 
 /**
  * Herhaalvragen die vandaag gemaakt zijn: afgeleid uit de antwoorden zelf (r: 1, zie recordItem). Zo is
@@ -70,16 +98,20 @@ export function reviewedToday(state, now = Date.now()) {
 
 /**
  * Zet vandaag bij de dagen met het dagdoel gehaald (goalDays, voor de prestaties), zodra er vandaag
- * DAILY_GOAL herhaalvragen gemaakt zijn. Ongewijzigde toestand als dat al zo is of nog niet gehaald.
+ * DAILY_GOAL herhaalvragen gemaakt zijn, of alles wat klaarstond (dueLeft: wat er nu nog klaarstaat).
+ * Ongewijzigde toestand als dat al zo is of nog niet gehaald.
  */
-export function withGoalDay(state, now = Date.now()) {
+export function withGoalDay(state, now = Date.now(), dueLeft = Infinity) {
   const t = today(0, now);
   const list = state.goalDays ?? [];
-  if (list.includes(t) || reviewedToday(state, now) < DAILY_GOAL) return state;
+  const n = reviewedToday(state, now);
+  if (list.includes(t) || !n || (n < DAILY_GOAL && dueLeft > 0)) return state;
   return { ...state, goalDays: [...list, t].slice(-400) };
 }
 
 /** Hoeveel herhaalvragen er vandaag nog op het dagdoel staan (hooguit wat er klaarstaat). */
+export const todayGoal = (state, dueCount, now = Date.now()) => Math.min(DAILY_GOAL, reviewedToday(state, now) + dueCount);
+
 export const reviewLeft = (state, dueCount, now = Date.now()) => Math.max(0, Math.min(dueCount, DAILY_GOAL - reviewedToday(state, now)));
 
 /**
@@ -104,11 +136,10 @@ export function pickReview(due, n, topicOf) {
 
 /** Hoeveel vragen zitten in welke doos (alleen bekende, actuele vragen). */
 export function srsStats(state, entries) {
-  const srs = state.srs ?? {};
   const boxes = Array(INTERVALS.length).fill(0);
   for (const e of entries) {
-    const r = srs[itemKey(e.chapter.chapter, e.ex, e.idx)];
-    if (r && r.h === answerHash(e.item)) boxes[r.box]++;
+    const r = srsRecord(state, e.chapter.chapter, e.ex, e.idx);
+    if (r) boxes[r.box]++;
   }
   return boxes;
 }
@@ -123,4 +154,48 @@ export function streak(state, now = Date.now()) {
     offset--;
   }
   return { days: n, today: days.has(today(0, now)) };
+}
+
+/**
+ * Zet herhaalkaarten van vóór de ruimere intervallen (zonder at) om. Kan altijd opnieuw draaien: een
+ * kaart met at is al omgezet. Ook na samenvoegen met een oudere voortgang (import, ander apparaat).
+ * - Doos: de oude eerste-keer-goed-doos was 2, de nieuwe is FIRST_BOX; doos 2 en hoger schuiven één op.
+ * - Woordenlijst: de losse vragen over één woord worden één kaart; de laatst gemaakte vraag telt.
+ * - Wanneer: laatst gemaakt + de nieuwe wachttijd. Wat dan al voorbij is, wordt gespreid over de
+ *   komende dagen (SPREAD per dag, laagste doos eerst), zodat er geen berg tegelijk klaarstaat.
+ * → { state, changed }
+ */
+export const SPREAD = 20;
+export function migrateSrs(state, chapters, now = Date.now()) {
+  const old = state.srs ?? {};
+  if (!Object.values(old).some((r) => !r.at)) return { state, changed: false };
+  const srs = { ...old };
+  const fresh = new Map();
+  for (const ch of chapters) {
+    for (const ex of ch.exercises ?? []) {
+      ex.items.forEach((item, idx) => {
+        const key = itemKey(ch.chapter, ex, idx);
+        const r = old[key];
+        if (!r || r.at) return;
+        const at = state.items?.[key]?.at ?? now;
+        const box = Math.min(MAX_BOX, r.box >= 2 ? r.box + 1 : Math.max(1, r.box));
+        const target = srsKey(ch.chapter, ex, idx);
+        if (target !== key) delete srs[key];
+        if ((srs[target]?.at ?? -1) >= at || (fresh.get(target)?.at ?? -1) >= at) return;
+        fresh.set(target, { box, at, ...(ex.generated ? {} : { h: r.h }) });
+      });
+    }
+  }
+  // Kaarten die niet meer bij de inhoud horen, blijven zoals ze zijn (maar met at, zodat dit niet steeds opnieuw loopt).
+  for (const [k, r] of Object.entries(srs)) if (!r.at && !fresh.has(k)) srs[k] = { ...r, at: now };
+  const t = today(0, now);
+  const late = [];
+  for (const [k, c] of fresh) {
+    const due = today(INTERVALS[c.box], c.at);
+    if (due > t) srs[k] = { ...c, due };
+    else late.push([k, c]);
+  }
+  late.sort(([, a], [, b]) => a.box - b.box || a.at - b.at);
+  late.forEach(([k, c], i) => { srs[k] = { ...c, due: today(Math.floor(i / SPREAD), now) }; });
+  return { state: { ...state, srs }, changed: true };
 }

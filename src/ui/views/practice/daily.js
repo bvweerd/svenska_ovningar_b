@@ -1,5 +1,6 @@
-// Dagelijkse herhaling: een dagdoel van DAILY_GOAL vragen, met afwisseling tussen onderwerpen.
-// Wie het dagdoel heeft gehaald en meer wil, kan doorgaan.
+// Dagelijkse herhaling: het dagdoel is wat vandaag klaarstaat (hooguit DAILY_GOAL vragen), met afwisseling
+// tussen onderwerpen. Wie het dagdoel heeft gehaald en meer wil, kan doorgaan. Hoeveel er in totaal
+// klaarstaat, tonen we niet: dat is geen schuld, de rest schuift door.
 import { h } from '../../dom.js';
 import { practiceEntries } from '../../../app/content.js';
 import { crumbs, practiceView } from '../../shared.js';
@@ -13,10 +14,10 @@ function boxesBlock(entries) {
   const boxes = srsStats(entries);
   const total = boxes.reduce((a, b) => a + b, 0);
   if (!total) return null;
-  const when = (box) => (INTERVALS[box] === 1 ? 'morgen' : `over ${INTERVALS[box]} dagen`);
+  const when = (box) => (INTERVALS[box] === 1 ? 'morgen' : INTERVALS[box] >= 60 ? `na ${Math.round(INTERVALS[box] / 30)} maanden` : `over ${INTERVALS[box]} dagen`);
   return h('section', { class: 'block' },
     h('h2', {}, 'Hoe goed ken je de stof?'),
-    h('p', { class: 'muted' }, 'Elke vraag zit in een doos. Heb je hem in één keer goed, dan gaat hij een doos hoger en komt hij later pas terug. Fout? Dan komt hij morgen weer.'),
+    h('p', { class: 'muted' }, 'Elke vraag zit in een doos; de vragen over één woord delen een doos. Heb je hem in één keer goed, dan gaat hij een doos hoger en komt hij later pas terug. Fout? Dan gaat hij twee dozen terug.'),
     h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 || !n ? null : h('li', {},
       h('span', { class: 'box-label' }, `Doos ${box}`),
       h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / total) * 100)}%` })),
@@ -39,11 +40,11 @@ export function viewDaily({ query } = {}) {
         h('p', { class: 'instruction' }, !total
           ? 'Hier komen de vragen terug die je in de oefeningen hebt gemaakt. Maak eerst een paar oefeningen.'
           : due.length
-            ? `Je dagdoel van ${DAILY_GOAL} vragen is gehaald. Knap!`
+            ? 'Je dagdoel is gehaald. Knap!'
             : 'Voor vandaag ben je klaar! Morgen staan er weer vragen voor je klaar.'),
         due.length && total
           ? h('div', { class: 'actions' },
-              h('a', { class: 'btn ghost', href: '#/oefenen/herhaling?meer' }, `Toch nog meer doen (${plural(due.length, 'vraag', 'vragen')} klaar)`))
+              h('a', { class: 'btn ghost', href: '#/oefenen/herhaling?meer' }, 'Toch nog meer doen'))
           : null),
       boxesBlock(entries) ?? h('a', { class: 'btn primary', href: '#/' }, 'Naar de hoofdstukken'),
       h('p', { class: 'exercise-foot' }, h('a', { class: 'btn ghost', href: '#/oefenen' }, '← Terug naar Oefenen')),
@@ -53,7 +54,7 @@ export function viewDaily({ query } = {}) {
   return practiceView(null, {
     title: 'Dagelijkse herhaling',
     instruction: extra
-      ? `Extra herhaling: je dagdoel is al gehaald. Er ${due.length === 1 ? 'staat' : 'staan'} nog ${plural(due.length, 'vraag', 'vragen')} klaar.`
+      ? 'Extra herhaling: je dagdoel is al gehaald. De vragen die het eerst weer weg zouden zakken, komen eerst.'
       : `Voor vandaag: ${plural(goalLeft, 'vraag', 'vragen')}. Heb je een vraag in één keer goed, dan komt hij pas later terug.`,
     entries: pickReview(due, size, topicOf),
     again: `#/oefenen/herhaling?${extra ? 'meer&' : ''}${Date.now()}`,
@@ -62,12 +63,12 @@ export function viewDaily({ query } = {}) {
     backTo: { href: '#/oefenen', label: 'Terug naar Oefenen' },
     left: {
       count: () => (extra ? dueItems(practiceEntries()).length : reviewLeft(dueItems(practiceEntries()).length)),
-      more: (n) => (extra ? `Er ${n === 1 ? 'staat' : 'staan'} vandaag nog ${plural(n, 'vraag', 'vragen')} klaar.` : `Nog ${plural(n, 'vraag', 'vragen')} op je dagdoel van vandaag.`),
-      done: extra
+      more: (n) => (extra ? 'Er staan nog meer vragen klaar.' : `Nog ${plural(n, 'vraag', 'vragen')} op je dagdoel van vandaag.`),
+      done: () => (extra
         ? 'Je hebt alle herhaalvragen van vandaag gehad. Wat je fout had of bekeek, komt morgen terug.'
         : dueItems(practiceEntries()).length
           ? `Dagdoel gehaald: ${DAILY_GOAL} vragen herhaald. Er staan nog extra vragen klaar als je wilt; wat je fout had, komt morgen terug.`
-          : 'Je hebt alle herhaalvragen van vandaag gehad. Wat je fout had of bekeek, komt morgen terug.',
+          : 'Dagdoel gehaald: je hebt alle herhaalvragen van vandaag gehad. Wat je fout had of bekeek, komt morgen terug.'),
     },
     after: () => (!extra && dueItems(practiceEntries()).length
       ? h('p', {}, h('a', { href: '#/oefenen/herhaling?meer' }, 'Zin in meer? Ga door met extra herhaling.'))

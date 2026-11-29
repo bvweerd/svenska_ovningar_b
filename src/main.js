@@ -2,7 +2,7 @@
 import './styles.css';
 import { course } from './app/content.js';
 import {
-  getPref, setPref, migrateToIds, progressSnapshot, mergeProgress, progressStore,
+  getPref, setPref, migrateToIds, migrateSrs, progressSnapshot, mergeProgress, progressStore,
 } from './app/progress.js';
 import { bindProgress, initSync } from './platform/sync.js';
 import { usePrefs } from './platform/speech.js';
@@ -31,6 +31,7 @@ bindProgress(progressSnapshot, mergeProgress);
 setKnownWords(...knownWords(course));
 // Oude voortgang (opgeslagen op de plek van een vraag) eenmalig omzetten naar vraag-id's.
 migrateToIds(course);
+migrateSrs(course);
 const updateMenu = createMenu(course);
 initAnalytics();
 initPwa({ onUpdate: showUpdate });

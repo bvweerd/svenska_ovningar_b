@@ -20,7 +20,7 @@ const exTime = (r) => r?.at ?? Math.max(r?.completedAt ?? 0, r?.runStart ?? 0);
 
 /**
  * Voegt twee voortgangen samen zonder iets kwijt te raken. a is dit apparaat, b de andere kant.
- * - Per vraag telt de laatst gemaakte poging; de Leitner-doos hoort bij die poging.
+ * - Per vraag telt de laatst gemaakte poging; de Leitner-doos hoort bij die poging (een woordkaart: de nieuwste).
  * - Per oefening, toets en spel: de nieuwste ronde, met de hoogste beste score van beide.
  * - Flitskaarten en dictee: het nieuwste oordeel. Oefendagen en dagen met het dagdoel: allebei.
  * - Instellingen (stem, invoer, enz.) horen bij het apparaat: die van a blijven staan, b vult alleen aan.
@@ -30,10 +30,12 @@ export function mergeStates(a, b, now = Date.now()) {
   a = { ...empty(), ...a };
   b = { ...empty(), ...b };
   const items = mergeMap(a.items, b.items, (x, y) => newest(x, y, atOf));
+  // Een kaart met at (ruimere intervallen) gaat voor een oude zonder; twee met at: de nieuwste.
   const srs = mergeMap(a.srs, b.srs, (x, y, k) => {
     if (items[k] === b.items[k] && items[k] !== a.items[k]) return y;
     if (items[k] === a.items[k] && items[k] !== b.items[k]) return x;
-    return newest(x, y, () => 0);
+    if (!!x.at !== !!y.at) return x.at ? x : y;
+    return newest(x, y, (r) => r.at ?? 0);
   });
   const best = (x, y, time) => ({ ...newest(x, y, time), best: Math.max(x?.best ?? 0, y?.best ?? 0) });
   const t = mergeMap(a.t, b.t, (x, y) => Math.max(x ?? 0, y ?? 0));

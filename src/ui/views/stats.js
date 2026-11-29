@@ -3,7 +3,7 @@ import { h } from '../dom.js';
 import { course, practiceEntries } from '../../app/content.js';
 import { crumbs, progressBar, splitTheme, findTopic, plural } from '../shared.js';
 import {
-  chapterProgress, canDoStatus, getTest, srsStats, weakItems, streak, CANDO_BOX, DAILY_GOAL, reviewedToday,
+  chapterProgress, canDoStatus, getTest, srsStats, weakItems, streak, CANDO_BOX, reviewedToday, todayGoal, dueItems,
   progressStore,
 } from '../../app/progress.js';
 import { badgeSummary } from './badges.js';
@@ -11,12 +11,12 @@ import { badgeSummary } from './badges.js';
 const BOX_TEXT = [
   null,
   'Net fout gegaan of nog onzeker: komt morgen terug.',
-  'Eén keer goed: komt over twee dagen terug.',
-  'Twee keer goed: beheerst, komt over vier dagen terug.',
-  'Zit erin: komt pas na een week terug.',
-  'Stevig: twee weken.',
-  'Heel stevig: een maand.',
-  'Lange termijn: twee maanden.',
+  'Na een fout weer goed: komt over vier dagen terug.',
+  'Eén keer goed: komt over tien dagen terug.',
+  'Twee keer goed: beheerst, komt na ruim drie weken terug.',
+  'Zit erin: twee maanden.',
+  'Stevig: vijf maanden.',
+  'Lange termijn: een jaar.',
 ];
 
 export function viewStats() {
@@ -59,13 +59,13 @@ export function viewStats() {
             tile(`${Math.round((firstTry / graded.length) * 100)}%`, 'in één keer goed (laatste poging)'),
             tile(String((state.days ?? []).length), plural((state.days ?? []).length, 'oefendag', 'oefendagen').replace(/^\d+ /, '')),
             tile(s.days ? `${s.days}` : '0', 'dagen op rij'),
-            tile(`${reviewedToday()}/${DAILY_GOAL}`, 'herhaald vandaag'),
+            tile(`${reviewedToday()}/${todayGoal(dueItems(entries).length)}`, 'herhaald vandaag'),
             tile(`${badges.earned}/${badges.total}`, 'prestaties')),
 
           inBoxes
             ? h('section', { class: 'block' },
                 h('h2', {}, 'Je geheugen in dozen'),
-                h('p', { class: 'muted' }, `Elke vraag die je gemaakt hebt, zit in een doos. In één keer goed: een doos hoger, en hij komt later terug. Fout: terug naar doos 1. Vanaf doos ${CANDO_BOX} telt een vraag mee voor de kan-doen-doelen.`),
+                h('p', { class: 'muted' }, `Elke vraag die je gemaakt hebt, zit in een doos; de vragen over één woord uit de woordenlijst delen een doos. In één keer goed: een doos hoger, en hij komt later terug. Fout: twee dozen terug. Vanaf doos ${CANDO_BOX} telt een vraag mee voor de kan-doen-doelen.`),
                 h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 ? null : h('li', {},
                   h('span', { class: 'box-label' }, `Doos ${box}`),
                   h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / inBoxes) * 100)}%` })),

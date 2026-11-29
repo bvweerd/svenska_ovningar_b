@@ -95,12 +95,12 @@ describe('prestaties', () => {
     expect(badgeOverview(all, two).find((b) => b.id === 'hoofdstuk-alle')).toMatchObject({ earned: false, done: 1, goal: 2 });
   });
 
-  it('hoofdstuk beheerst: minstens 90% van de vragen in doos 4 of hoger', () => {
+  it('hoofdstuk beheerst: minstens 90% van de vragen in doos 5 of hoger', () => {
     const srs = (n) => {
       const out = {};
       let k = 0;
       for (const ex of chapter.exercises.filter((e) => !e.text)) {
-        for (const it of ex.items.filter((i) => i.type === 'mc')) if (k++ < n) out[`1/${ex.id}/${it.id}`] = { box: 4, due: '2099-01-01', h: answerHash(it) };
+        for (const it of ex.items.filter((i) => i.type === 'mc')) if (k++ < n) out[`1/${ex.id}/${it.id}`] = { box: 5, due: '2099-01-01', at: 1, h: answerHash(it) };
       }
       return out;
     };

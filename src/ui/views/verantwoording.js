@@ -52,7 +52,7 @@ function content(d) {
     h('p', {}, 'Elke oefening en elke functie moet in deze lijn passen. Wat te meten is, controleert de site bij elke wijziging automatisch; de rest wordt nagekeken in een taalreview en een code-review.'),
     h('ol', { class: 'vw-principles' },
       principle('Vier soorten oefenen in balans', 'Naast vorm oefenen ook lezen en luisteren voor de betekenis, zelf iets zeggen of schrijven, en vlot worden (snelle rondes).', '#strands'),
-      principle('Ophalen en spreiden', 'Elke nagekeken vraag komt terug in de dagelijkse herhaling, steeds later als je hem goed hebt (2, 4, 7, 14 … dagen).', null),
+      principle('Ophalen en spreiden', 'Elke nagekeken vraag komt terug in de dagelijkse herhaling, steeds later als je hem goed hebt (10, 25, 60 … dagen). De vragen over één woord delen één plek in de herhaling, en wat je vlak na het oefenen nog eens goed doet, telt niet dubbel: zo blijft de herhaling bij te houden.', null),
       principle('Feedback in lagen', 'Eerst een tip over je fout, dan de regel met een link naar de uitleg, pas daarna het antwoord.', '#feedback'),
       principle('De app kijkt na', 'Je hoeft jezelf nergens te beoordelen. Wat de app niet kan nakijken, is oefenen zonder oordeel.', null),
       principle('Van vorm naar gebruik', 'Per onderwerp eerst herkennen en maken, dan kiezen en mengen, en tot slot gebruiken in een tekst, situatie of schrijfopdracht.', '#strands'),
