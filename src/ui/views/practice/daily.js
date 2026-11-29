@@ -14,11 +14,16 @@ function boxesBlock(entries) {
   const boxes = srsStats(entries);
   const total = boxes.reduce((a, b) => a + b, 0);
   if (!total) return null;
-  const when = (box) => (INTERVALS[box] === 1 ? 'morgen' : INTERVALS[box] >= 60 ? `na ${Math.round(INTERVALS[box] / 30)} maanden` : `over ${INTERVALS[box]} dagen`);
+  const when = (box) => {
+  const d = INTERVALS[box];
+  if (d === 1) return 'morgen';
+  if (d >= 365) return 'na een jaar';
+  return d >= 60 ? `na ${Math.round(d / 30)} maanden` : `over ${d} dagen`;
+};
   return h('section', { class: 'block' },
     h('h2', {}, 'Hoe goed ken je de stof?'),
     h('p', { class: 'muted' }, 'Elke vraag zit in een doos; de vragen over één woord delen een doos. Heb je hem in één keer goed, dan gaat hij een doos hoger en komt hij later pas terug. Fout? Dan gaat hij twee dozen terug.'),
-    h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 || !n ? null : h('li', {},
+    h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 ? null : h('li', {},
       h('span', { class: 'box-label' }, `Doos ${box}`),
       h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / total) * 100)}%` })),
       h('span', { class: 'box-n' }, `${n} · terug ${when(box)}`))))));
