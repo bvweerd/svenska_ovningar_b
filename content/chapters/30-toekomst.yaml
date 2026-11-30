@@ -461,14 +461,14 @@ vocab:
   - { sv: "äldreomsorg", nl: "ouderenzorg", ex: "Behovet av personal inom **äldreomsorgen** ökar snabbt.", exNl: "De behoefte aan personeel in de ouderenzorg groeit snel." }
   - { sv: "ett krav", nl: "een eis", def: "kravet", pl: "krav", plDef: "kraven", ex: "**Kraven** på digital kompetens ökar i nästan alla yrken.", exNl: "De eisen op het gebied van digitale vaardigheden nemen in bijna alle beroepen toe." }
   - { sv: "en självklarhet", nl: "een vanzelfsprekendheid", def: "självklarheten", pl: "självklarheter", plDef: "självklarheterna", ex: "Att jobba hemifrån är i dag en **självklarhet** för många.", exNl: "Thuiswerken is tegenwoordig voor velen een vanzelfsprekendheid." }
-  - { sv: "att förvänta sig", nl: "verwachten", ex: "Jag hade inte **förväntat mig** så många svar.", exNl: "Ik had niet zoveel antwoorden verwacht." }
+  - { sv: "att förvänta sig", nl: "verwachten", ex: "Jag hade inte **{förväntat mig|väntat mig}** så många svar.", exNl: "Ik had niet zoveel antwoorden verwacht." }
   - { sv: "att beräkna", nl: "berekenen", ex: "Kostnaden **beräknas** till två miljarder kronor.", exNl: "De kosten worden berekend op twee miljard kronen." }
   - { sv: "att anpassa sig", nl: "zich aanpassen", ex: "Vi måste **anpassa oss** till ett varmare klimat.", exNl: "We moeten ons aanpassen aan een warmer klimaat." }
-  - { sv: "att föreställa sig", nl: "zich voorstellen", ex: "Kan du **föreställa dig** ett liv utan internet?", exNl: "Kun jij je een leven zonder internet voorstellen?" }
+  - { sv: "att föreställa sig", nl: "zich voorstellen", ex: "Kan du **{föreställa dig|tänka dig}** ett liv utan internet?", exNl: "Kun jij je een leven zonder internet voorstellen?" }
   - { sv: "att skapa", nl: "creëren, scheppen", ex: "Den nya tekniken kommer att **skapa** många nya jobb.", exNl: "De nieuwe technologie zal veel nieuwe banen creëren." }
   - { sv: "att misslyckas", nl: "mislukken", ex: "Projektet **misslyckades** på grund av för lite pengar.", exNl: "Het project mislukte door te weinig geld." }
   - { sv: "att värdera", nl: "waarderen", ex: "Vilka egenskaper kommer arbetsgivare att **värdera** högst?", exNl: "Welke eigenschappen zullen werkgevers het hoogst waarderen?" }
-  - { sv: "sannolikt", nl: "waarschijnlijk", ex: "Priserna kommer **sannolikt** att stiga ännu mer.", exNl: "De prijzen zullen waarschijnlijk nog meer stijgen." }
+  - { sv: "sannolikt", nl: "waarschijnlijk", ex: "Priserna kommer **{sannolikt|troligen|förmodligen|antagligen}** att stiga ännu mer.", exNl: "De prijzen zullen waarschijnlijk nog meer stijgen." }
   - { sv: "förhoppningsvis", nl: "hopelijk", ex: "**Förhoppningsvis** har vi löst problemet till dess.", exNl: "Hopelijk hebben we het probleem tegen die tijd opgelost." }
   - { sv: "ärligt talat", nl: "eerlijk gezegd", ex: "**Ärligt talat** vet jag inte vad jag vill bli.", exNl: "Eerlijk gezegd weet ik niet wat ik wil worden." }
   - { sv: "en utmaning", nl: "een uitdaging", def: "utmaningen", pl: "utmaningar", plDef: "utmaningarna", ex: "Klimatet är vår tids största **utmaning**.", exNl: "Het klimaat is de grootste uitdaging van onze tijd." }
@@ -480,7 +480,7 @@ vocab:
   - { sv: "en medellivslängd", nl: "de gemiddelde levensverwachting", def: "medellivslängden", mass: true, ex: "**Medellivslängden** i Sverige har ökat kraftigt under de senaste hundra åren.", exNl: "De gemiddelde levensverwachting in Zweden is de afgelopen honderd jaar sterk gestegen." }
   - { sv: "en pensionär", nl: "een gepensioneerde", def: "pensionären", pl: "pensionärer", plDef: "pensionärerna", ex: "Antalet **pensionärer** kommer att öka kraftigt.", exNl: "Het aantal gepensioneerden zal sterk toenemen." }
   - { sv: "ett mål", nl: "een doel", def: "målet", pl: "mål", plDef: "målen", ex: "Mitt **mål** är att jobba som sjuksköterska om fem år.", exNl: "Mijn doel is om over vijf jaar als verpleegkundige te werken." }
-  - { sv: "en ovisshet", nl: "de onzekerheid", def: "ovissheten", mass: true, ex: "**Ovissheten** om framtiden gör många unga oroliga.", exNl: "De onzekerheid over de toekomst maakt veel jongeren ongerust." }
+  - { sv: "en ovisshet", nl: "de onzekerheid", def: "ovissheten", mass: true, ex: "**{Ovissheten|Osäkerheten}** om framtiden gör många unga oroliga.", exNl: "De onzekerheid over de toekomst maakt veel jongeren ongerust." }
   - { sv: "en innovation", nl: "een innovatie", def: "innovationen", pl: "innovationer", plDef: "innovationerna", ex: "Sverige är känt för sina många **innovationer**.", exNl: "Zweden staat bekend om zijn vele innovaties." }
   - { sv: "en uppfinning", nl: "een uitvinding", def: "uppfinningen", pl: "uppfinningar", plDef: "uppfinningarna", ex: "Det moderna trepunktsbältet är en känd svensk **uppfinning**.", exNl: "De moderne driepuntsgordel is een bekende Zweedse uitvinding." }
   - { sv: "en livsstil", nl: "een levensstijl", def: "livsstilen", pl: "livsstilar", plDef: "livsstilarna", ex: "Vi måste ändra vår **livsstil** för klimatets skull.", exNl: "We moeten onze levensstijl veranderen omwille van het klimaat." }
@@ -495,15 +495,15 @@ vocab:
   - { sv: "att utvecklas", nl: "zich ontwikkelen", ex: "Tekniken **utvecklas** snabbare än någonsin.", exNl: "De technologie ontwikkelt zich sneller dan ooit." }
   - { sv: "att sträva efter", nl: "streven naar", ex: "Vi **strävar efter** ett mer hållbart samhälle.", exNl: "We streven naar een duurzamere samenleving." }
   - { sv: "att förverkliga", nl: "verwezenlijken, waarmaken", ex: "Hon vill **förverkliga** sin dröm om att bli läkare.", exNl: "Ze wil haar droom om arts te worden waarmaken." }
-  - { sv: "att ta tillvara", nl: "benutten, gebruikmaken van", ex: "Vi måste **ta tillvara** de äldres erfarenhet.", exNl: "We moeten de ervaring van ouderen benutten." }
+  - { sv: "att ta tillvara", nl: "benutten, gebruikmaken van", ex: "Vi måste **{ta tillvara|ta vara på}** de äldres erfarenhet.", exNl: "We moeten de ervaring van ouderen benutten." }
   - { sv: "att stå inför", nl: "staan voor (een uitdaging, een keuze)", ex: "Vi **står inför** stora utmaningar de närmaste åren.", exNl: "We staan de komende jaren voor grote uitdagingen." }
   - { sv: "osäker", nl: "onzeker", ex: "Framtiden känns **osäker** för många unga.", exNl: "De toekomst voelt voor veel jongeren onzeker." }
   - { sv: "oundviklig", nl: "onvermijdelijk", ex: "Vissa förändringar i samhället är **oundvikliga**.", exNl: "Sommige veranderingen in de samenleving zijn onvermijdelijk." }
   - { sv: "framtida", nl: "toekomstig", ex: "Vi måste tänka på **framtida** generationer.", exNl: "We moeten aan toekomstige generaties denken." }
   - { sv: "långsiktig", nl: "voor de lange termijn, langetermijn-", ex: "Vi behöver en **långsiktig** plan för energiförsörjningen.", exNl: "We hebben een plan voor de lange termijn nodig voor de energievoorziening." }
   - { sv: "på sikt", nl: "op termijn", ex: "**På sikt** kommer investeringen att löna sig.", exNl: "Op termijn zal de investering de moeite lonen." }
-  - { sv: "allt fler", nl: "steeds meer (in aantal)", ex: "**Allt fler** jobbar hemifrån flera dagar i veckan.", exNl: "Steeds meer mensen werken een paar dagen per week thuis." }
-  - { sv: "inom kort", nl: "binnenkort, binnen afzienbare tijd", ex: "Ett beslut i frågan väntas **inom kort**, enligt regeringen.", exNl: "Volgens de regering wordt binnenkort een besluit in deze kwestie verwacht." }
+  - { sv: "allt fler", nl: "steeds meer (in aantal)", ex: "**{Allt fler|Fler och fler}** jobbar hemifrån flera dagar i veckan.", exNl: "Steeds meer mensen werken een paar dagen per week thuis." }
+  - { sv: "inom kort", nl: "binnenkort, binnen afzienbare tijd", ex: "Ett beslut i frågan väntas **{inom kort|snart}**, enligt regeringen.", exNl: "Volgens de regering wordt binnenkort een besluit in deze kwestie verwacht." }
   - { sv: "i längden", nl: "op den duur", ex: "**I längden** fungerar det inte att jobba så mycket.", exNl: "Op den duur werkt het niet om zoveel te werken." }
   - { sv: "förr eller senare", nl: "vroeg of laat", ex: "**Förr eller senare** måste vi fatta ett beslut.", exNl: "Vroeg of laat moeten we een besluit nemen." }
   - { sv: "hittills", nl: "tot nu toe", ex: "**Hittills** har allt gått enligt planen.", exNl: "Tot nu toe is alles volgens plan verlopen." }

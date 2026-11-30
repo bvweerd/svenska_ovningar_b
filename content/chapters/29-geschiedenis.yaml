@@ -516,8 +516,8 @@ sections:
           - { id: qxnh, type: mc, topic: idiom, prompt: "Je collega zegt: *Det är ingen ko på isen, vi har tid på oss till fredag.* Wat bedoelt ze?", options: ["Er is geen haast.", "Er is een groot probleem.", "Het is glad buiten."], answer: 0, tip: "Det är ingen ko på isen = er is geen haast, het komt wel goed." }
 
 vocab:
-  - { sv: "ett skepp", nl: "een schip", def: "skeppet", pl: "skepp", plDef: "skeppen", ex: "Tusentals människor kom för att se det nya **skeppet** segla.", exNl: "Duizenden mensen kwamen kijken hoe het nieuwe schip uitvoer." }
-  - { sv: "ett krigsskepp", nl: "een oorlogsschip", def: "krigsskeppet", pl: "krigsskepp", plDef: "krigsskeppen", ex: "Kungen beställde ett nytt **krigsskepp** till flottan.", exNl: "De koning bestelde een nieuw oorlogsschip voor de vloot." }
+  - { sv: "ett skepp", nl: "een schip", def: "skeppet", pl: "skepp", plDef: "skeppen", ex: "Tusentals människor kom för att se det nya **{skeppet|fartyget}** segla.", exNl: "Duizenden mensen kwamen kijken hoe het nieuwe schip uitvoer." }
+  - { sv: "ett krigsskepp", nl: "een oorlogsschip", def: "krigsskeppet", pl: "krigsskepp", plDef: "krigsskeppen", ex: "Kungen beställde ett nytt **{krigsskepp|krigsfartyg}** till flottan.", exNl: "De koning bestelde een nieuw oorlogsschip voor de vloot." }
   - { sv: "ett vrak", nl: "een wrak", def: "vraket", pl: "vrak", plDef: "vraken", ex: "Dykarna hittade **vraket** på trettio meters djup.", exNl: "De duikers vonden het wrak op dertig meter diepte." }
   - { sv: "ett krig", nl: "een oorlog", def: "kriget", pl: "krig", plDef: "krigen", ex: "Sverige har inte varit i **krig** sedan 1814.", exNl: "Zweden is sinds 1814 niet in oorlog geweest." }
   - { sv: "en kung", nl: "een koning", def: "kungen", pl: "kungar", plDef: "kungarna", ex: "**Kungen** ville visa hela Europa hur mäktig han var.", exNl: "De koning wilde heel Europa laten zien hoe machtig hij was." }
@@ -530,7 +530,7 @@ vocab:
   - { sv: "en vindby", nl: "een windvlaag", def: "vindbyn", pl: "vindbyar", plDef: "vindbyarna", ex: "En kraftig **vindby** fick skeppet att kränga.", exNl: "Een krachtige windvlaag deed het schip slagzij maken." }
   - { sv: "att sjunka", nl: "zinken", ex: "Skeppet **sjönk** på sin första resa år 1628.", exNl: "Het schip zonk tijdens zijn eerste reis in 1628." }
   - { sv: "att bärga", nl: "bergen", ex: "Vasa **bärgades** först år 1961, efter 333 år under vatten.", exNl: "De Vasa werd pas in 1961 geborgen, na 333 jaar onder water." }
-  - { sv: "att omkomma", nl: "omkomen", ex: "Omkring trettio personer **omkom** i olyckan.", exNl: "Ongeveer dertig mensen kwamen om bij het ongeluk." }
+  - { sv: "att omkomma", nl: "omkomen", ex: "Omkring trettio personer **{omkom|dog}** i olyckan.", exNl: "Ongeveer dertig mensen kwamen om bij het ongeluk." }
   - { sv: "att våga", nl: "durven", ex: "Ingen **vågade** säga till kungen att skeppet var instabilt.", exNl: "Niemand durfde de koning te zeggen dat het schip instabiel was." }
   - { sv: "att bevara", nl: "bewaren, conserveren", ex: "Tack vare det kalla vattnet är skeppet väl **bevarat**.", exNl: "Dankzij het koude water is het schip goed bewaard gebleven." }
   - { sv: "att befinna sig", nl: "zich bevinden", ex: "Vraket **befann sig** mitt i Stockholms hamn.", exNl: "Het wrak bevond zich midden in de haven van Stockholm." }
@@ -552,32 +552,32 @@ vocab:
   - { sv: "ett fynd", nl: "een vondst", def: "fyndet", pl: "fynd", plDef: "fynden", ex: "**Fynden** från vraket visas i dag på museet.", exNl: "De vondsten uit het wrak worden nu in het museum getoond." }
   - { sv: "en arkeolog", nl: "een archeoloog", def: "arkeologen", pl: "arkeologer", plDef: "arkeologerna", ex: "**Arkeologerna** har undersökt varje del av skeppet.", exNl: "De archeologen hebben elk deel van het schip onderzocht." }
   - { sv: "att erövra", nl: "veroveren", ex: "Gustav II Adolf **erövrade** stora områden i Tyskland.", exNl: "Gustaaf II Adolf veroverde grote gebieden in Duitsland." }
-  - { sv: "att härska", nl: "heersen", ex: "Kungen **härskade** över ett stort rike runt Östersjön.", exNl: "De koning heerste over een groot rijk rond de Oostzee." }
+  - { sv: "att härska", nl: "heersen", ex: "Kungen **{härskade|regerade}** över ett stort rike runt Östersjön.", exNl: "De koning heerste over een groot rijk rond de Oostzee." }
   - { sv: "att kröna", nl: "kronen", ex: "Gustav Vasa **kröntes** till kung år 1528.", exNl: "Gustav Vasa werd in 1528 tot koning gekroond." }
   - { sv: "att grunda", nl: "stichten, oprichten", ex: "Enligt traditionen **grundades** Stockholm i mitten av 1200-talet.", exNl: "Volgens de overlevering werd Stockholm halverwege de 13e eeuw gesticht." }
-  - { sv: "att utvandra", nl: "emigreren", ex: "Över en miljon svenskar **utvandrade** till Amerika.", exNl: "Meer dan een miljoen Zweden emigreerden naar Amerika." }
-  - { sv: "att gräva fram", nl: "opgraven", ex: "Arkeologerna **grävde fram** en gammal vikingagrav.", exNl: "De archeologen groeven een oud vikinggraf op." }
+  - { sv: "att utvandra", nl: "emigreren", ex: "Över en miljon svenskar **{utvandrade|emigrerade}** till Amerika.", exNl: "Meer dan een miljoen Zweden emigreerden naar Amerika." }
+  - { sv: "att gräva fram", nl: "opgraven", ex: "Arkeologerna **{grävde fram|grävde upp}** en gammal vikingagrav.", exNl: "De archeologen groeven een oud vikinggraf op." }
   - { sv: "att få reda på", nl: "te weten komen", ex: "Det dröjde länge innan man **fick reda på** sanningen.", exNl: "Het duurde lang voordat men de waarheid te weten kwam." }
   - { sv: "att kantra", nl: "kapseizen, omslaan", ex: "Skeppet **kantrade** och sjönk på bara några minuter.", exNl: "Het schip kapseisde en zonk in slechts een paar minuten." }
   - { sv: "att pågå", nl: "duren, aan de gang zijn", ex: "Trettioåriga kriget **pågick** mellan 1618 och 1648.", exNl: "De Dertigjarige Oorlog duurde van 1618 tot 1648." }
   - { sv: "att avskaffa", nl: "afschaffen", ex: "Dödsstraffet **avskaffades** i fredstid i Sverige år 1921.", exNl: "De doodstraf werd in Zweden in 1921 in vredestijd afgeschaft." }
   - { sv: "att ta över", nl: "overnemen", ex: "Hans dotter **tog över** makten efter hans död.", exNl: "Zijn dochter nam na zijn dood de macht over." }
-  - { sv: "att föra krig", nl: "oorlog voeren", ex: "Sverige **förde krig** mot Danmark många gånger.", exNl: "Zweden voerde vaak oorlog tegen Denemarken." }
+  - { sv: "att föra krig", nl: "oorlog voeren", ex: "Sverige **{förde krig|krigade}** mot Danmark många gånger.", exNl: "Zweden voerde vaak oorlog tegen Denemarken." }
   - { sv: "att lägga grunden till", nl: "de basis leggen voor", ex: "Reformen **{lade|la} grunden till** dagens svenska skola.", exNl: "De hervorming legde de basis voor de huidige Zweedse school." }
   - { sv: "historisk", nl: "historisch", ex: "Det var en **historisk** dag för hela landet.", exNl: "Het was een historische dag voor het hele land." }
   - { sv: "medeltida", nl: "middeleeuws", ex: "Visby har en välbevarad **medeltida** stadsmur.", exNl: "Visby heeft een goed bewaarde middeleeuwse stadsmuur." }
   - { sv: "mäktig", nl: "machtig", ex: "Gustav II Adolf var en av Europas **mäktigaste** kungar.", exNl: "Gustaaf II Adolf was een van de machtigste koningen van Europa." }
   - { sv: "ödesdiger", nl: "noodlottig", ex: "Kungens beslut visade sig vara **ödesdigert**.", exNl: "Het besluit van de koning bleek noodlottig te zijn." }
   - { sv: "instabil", nl: "instabiel", ex: "Skeppet var för smalt och därför **instabilt**.", exNl: "Het schip was te smal en daardoor instabiel." }
-  - { sv: "tidigare", nl: "vroeger, eerder", ex: "**Tidigare** bodde de flesta svenskar på landet.", exNl: "Vroeger woonden de meeste Zweden op het platteland." }
+  - { sv: "tidigare", nl: "vroeger, eerder", ex: "**{Tidigare|Förr|Förr i tiden}** bodde de flesta svenskar på landet.", exNl: "Vroeger woonden de meeste Zweden op het platteland." }
   - { sv: "så småningom", nl: "langzamerhand, uiteindelijk", ex: "**Så småningom** glömde man bort var vraket låg.", exNl: "Langzamerhand vergat men waar het wrak lag." }
   - { sv: "under tiden", nl: "intussen", ex: "**Under tiden** fortsatte kriget nere i Tyskland.", exNl: "Intussen ging de oorlog in Duitsland verder." }
-  - { sv: "därefter", nl: "daarna", ex: "**Därefter** låg skeppet på botten i 333 år.", exNl: "Daarna lag het schip 333 jaar op de bodem." }
+  - { sv: "därefter", nl: "daarna", ex: "**{Därefter|Sedan|Efter det}** låg skeppet på botten i 333 år.", exNl: "Daarna lag het schip 333 jaar op de bodem." }
   - { sv: "på sin tid", nl: "destijds, in die tijd", ex: "Vasa var **på sin tid** ett av världens största skepp.", exNl: "De Vasa was destijds een van de grootste schepen ter wereld." }
   - { sv: "före Kristus", nl: "voor Christus", ex: "Rom grundades enligt legenden 753 år **före Kristus**.", exNl: "Rome werd volgens de legende in 753 voor Christus gesticht." }
   - { sv: "nämligen", nl: "namelijk", ex: "Skeppet kantrade. Det var **nämligen** alldeles för tungt upptill.", exNl: "Het schip kapseisde. Het was namelijk veel te zwaar aan de bovenkant." }
   - { sv: "att förändras", nl: "veranderen (vanzelf)", ex: "Staden har **förändrats** mycket.", exNl: "De stad is erg veranderd." }
-  - { sv: "berömd", nl: "beroemd", ex: "Vasa är ett **berömt** skepp.", exNl: "De Vasa is een beroemd schip." }
+  - { sv: "berömd", nl: "beroemd", ex: "Vasa är ett **{berömt|känt}** skepp.", exNl: "De Vasa is een beroemd schip." }
   - { sv: "en revolution", nl: "een revolutie", def: "revolutionen", pl: "revolutioner", plDef: "revolutionerna", ex: "Den industriella **revolutionen** förändrade allt.", exNl: "De industriële revolutie veranderde alles." }
   - { sv: "en invandring", nl: "de immigratie", def: "invandringen", mass: true, ex: "**Invandringen** till Sverige ökade efter kriget.", exNl: "De immigratie naar Zweden nam na de oorlog toe." }
   - { sv: "att besegra", nl: "verslaan", ex: "Kungen **besegrade** fienden.", exNl: "De koning versloeg de vijand." }

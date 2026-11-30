@@ -511,7 +511,7 @@ vocab:
   - { sv: "en företagare", nl: "een ondernemer", def: "företagaren", pl: "företagare", plDef: "företagarna", ex: "Som **företagare** måste man ofta jobba på helgerna.", exNl: "Als ondernemer moet je vaak in het weekend werken." }
   - { sv: "vården", nl: "de zorg(sector)", ex: "Det saknas personal inom **vården**.", exNl: "Er is een tekort aan personeel in de zorg." }
   - { sv: "en lön", nl: "een salaris, een loon", def: "lönen", pl: "löner", plDef: "lönerna", ex: "Hon fick högre **lön** när hon bytte jobb.", exNl: "Ze kreeg een hoger salaris toen ze van baan veranderde." }
-  - { sv: "att anse", nl: "vinden, menen", ex: "Jag **anser** att alla borde få samma chans.", exNl: "Ik vind dat iedereen dezelfde kans zou moeten krijgen." }
+  - { sv: "att anse", nl: "vinden, menen", ex: "Jag **{anser|tycker}** att alla borde få samma chans.", exNl: "Ik vind dat iedereen dezelfde kans zou moeten krijgen." }
   - { sv: "att hålla med", nl: "het eens zijn", ex: "Jag **håller med** dig om att skatten är för hög.", exNl: "Ik ben het met je eens dat de belasting te hoog is." }
   - { sv: "att införa", nl: "invoeren", ex: "Regeringen vill **införa** en ny lag om arbetstid.", exNl: "De regering wil een nieuwe wet over de werktijd invoeren." }
   - { sv: "att tjäna på", nl: "baat hebben bij", ex: "Både företagen och de anställda kan **tjäna på** kortare arbetsdagar.", exNl: "Zowel de bedrijven als de werknemers kunnen baat hebben bij kortere werkdagen." }
@@ -561,7 +561,7 @@ vocab:
   - { sv: "jämlik", nl: "gelijk (met gelijke rechten en kansen)", ex: "Sverige anses vara ett ganska **jämlikt** land.", exNl: "Zweden geldt als een vrij gelijk land." }
   - { sv: "en lösning", nl: "een oplossing", def: "lösningen", pl: "lösningar", plDef: "lösningarna", ex: "Vi måste hitta en **lösning** tillsammans.", exNl: "We moeten samen een oplossing vinden." }
   - { sv: "en åsiktsfrihet", nl: "vrijheid van mening", def: "åsiktsfriheten", mass: true, ex: "**Åsiktsfriheten** skyddas i grundlagen.", exNl: "De vrijheid van mening wordt beschermd door de grondwet." }
-  - { sv: "en ungdom", nl: "een jongere; de jeugd", def: "ungdomen", pl: "ungdomar", plDef: "ungdomarna", ex: "Många **ungdomar** har svårt att hitta bostad.", exNl: "Veel jongeren hebben moeite een woning te vinden." }
+  - { sv: "en ungdom", nl: "een jongere; de jeugd", def: "ungdomen", pl: "ungdomar", plDef: "ungdomarna", ex: "Många **{ungdomar|unga}** har svårt att hitta bostad.", exNl: "Veel jongeren hebben moeite een woning te vinden." }
   - { sv: "att förändra", nl: "veranderen", ex: "Lagen kommer att **förändra** mycket.", exNl: "De wet zal veel veranderen." }
   - { sv: "orättvis", nl: "oneerlijk", ex: "Många tycker att systemet är **orättvist**.", exNl: "Veel mensen vinden het systeem oneerlijk." }
   - { sv: "en makt", nl: "macht", def: "makten", mass: true, ex: "Vem har egentligen **makten**?", exNl: "Wie heeft eigenlijk de macht?" }

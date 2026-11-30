@@ -528,10 +528,10 @@ vocab:
   - { sv: "ett kvartal", nl: "een kwartaal", def: "kvartalet", pl: "kvartal", plDef: "kvartalen", ex: "Vinsten ökade under årets tredje **kvartal**.", exNl: "De winst steeg in het derde kwartaal van het jaar." }
   - { sv: "en tillväxt", nl: "de groei", def: "tillväxten", mass: true, ex: "Regeringen räknar med en svag **tillväxt** nästa år.", exNl: "De regering rekent volgend jaar op een zwakke groei." }
   - { sv: "en procentenhet", nl: "een procentpunt", def: "procentenheten", pl: "procentenheter", plDef: "procentenheterna", ex: "Räntan höjdes med en halv **procentenhet**.", exNl: "De rente werd met een half procentpunt verhoogd." }
-  - { sv: "ett diagram", nl: "een grafiek", def: "diagrammet", pl: "diagram", plDef: "diagrammen", ex: "**Diagrammet** visar hur försäljningen har utvecklats sedan 2019.", exNl: "De grafiek laat zien hoe de verkoop zich sinds 2019 heeft ontwikkeld." }
-  - { sv: "att öka", nl: "toenemen, stijgen", ex: "Antalet anställda har **ökat** med tjugo procent.", exNl: "Het aantal werknemers is met twintig procent toegenomen." }
-  - { sv: "att minska", nl: "afnemen, dalen", ex: "Sjukfrånvaron **minskade** kraftigt efter förändringen.", exNl: "Het ziekteverzuim nam na de verandering sterk af." }
-  - { sv: "att uppge", nl: "verklaren, opgeven", ex: "Många chefer **uppger** att samarbetet har blivit sämre.", exNl: "Veel leidinggevenden verklaren dat de samenwerking slechter is geworden." }
+  - { sv: "ett diagram", nl: "een grafiek", def: "diagrammet", pl: "diagram", plDef: "diagrammen", ex: "**{Diagrammet|Grafen}** visar hur försäljningen har utvecklats sedan 2019.", exNl: "De grafiek laat zien hoe de verkoop zich sinds 2019 heeft ontwikkeld." }
+  - { sv: "att öka", nl: "toenemen, stijgen", ex: "Antalet anställda har **{ökat|stigit}** med tjugo procent.", exNl: "Het aantal werknemers is met twintig procent toegenomen." }
+  - { sv: "att minska", nl: "afnemen, dalen", ex: "Sjukfrånvaron **{minskade|sjönk}** kraftigt efter förändringen.", exNl: "Het ziekteverzuim nam na de verandering sterk af." }
+  - { sv: "att uppge", nl: "verklaren, opgeven", ex: "Många chefer **{uppger|säger}** att samarbetet har blivit sämre.", exNl: "Veel leidinggevenden verklaren dat de samenwerking slechter is geworden." }
   - { sv: "att försvåra", nl: "bemoeilijken", ex: "Hemarbetet har **försvårat** introduktionen av nyanställda.", exNl: "Het thuiswerken heeft het inwerken van nieuwe medewerkers bemoeilijkt." }
   - { sv: "kraftigt", nl: "sterk", ex: "Elpriserna steg **kraftigt** under vintern.", exNl: "De elektriciteitsprijzen stegen in de winter sterk." }
   - { sv: "gradvis", nl: "geleidelijk", ex: "Andelen hemarbetare minskade **gradvis** efter pandemin.", exNl: "Het aandeel thuiswerkers nam na de pandemie geleidelijk af." }
@@ -546,7 +546,7 @@ vocab:
   - { sv: "en inflation", nl: "de inflatie", def: "inflationen", mass: true, ex: "Hög **inflation** gör att pengarna blir mindre värda.", exNl: "Door hoge inflatie wordt geld minder waard." }
   - { sv: "en ränta", nl: "een rente", def: "räntan", pl: "räntor", ex: "Riksbanken har höjt **räntan** tre gånger i år.", exNl: "De Riksbank heeft de rente dit jaar drie keer verhoogd." }
   - { sv: "ett lån", nl: "een lening", def: "lånet", pl: "lån", ex: "Många hushåll har stora **lån** på sina bostäder.", exNl: "Veel huishoudens hebben grote leningen op hun woning." }
-  - { sv: "en lågkonjunktur", nl: "een recessie, een laagconjunctuur", def: "lågkonjunkturen", pl: "lågkonjunkturer", ex: "Under en **lågkonjunktur** brukar arbetslösheten öka.", exNl: "Tijdens een recessie neemt de werkloosheid meestal toe." }
+  - { sv: "en lågkonjunktur", nl: "een recessie, een laagconjunctuur", def: "lågkonjunkturen", pl: "lågkonjunkturer", ex: "Under en **{lågkonjunktur|recession}** brukar arbetslösheten öka.", exNl: "Tijdens een recessie neemt de werkloosheid meestal toe." }
   - { sv: "en arbetslöshet", nl: "de werkloosheid", def: "arbetslösheten", mass: true, ex: "**Arbetslösheten** bland unga ligger på drygt tjugo procent.", exNl: "De werkloosheid onder jongeren ligt op iets meer dan twintig procent." }
   - { sv: "en marknad", nl: "een markt", def: "marknaden", pl: "marknader", ex: "Företaget vill växa på den europeiska **marknaden**.", exNl: "Het bedrijf wil groeien op de Europese markt." }
   - { sv: "en konkurrens", nl: "de concurrentie", def: "konkurrensen", mass: true, ex: "**Konkurrensen** från utländska nätbutiker är hård.", exNl: "De concurrentie van buitenlandse webwinkels is hard." }
@@ -554,7 +554,7 @@ vocab:
   - { sv: "ett underskott", nl: "een tekort (in de begroting)", def: "underskottet", pl: "underskott", ex: "Kommunen har ett **underskott** på femtio miljoner kronor.", exNl: "De gemeente heeft een tekort van vijftig miljoen kronen." }
   - { sv: "ett antal", nl: "een aantal", def: "antalet", pl: "antal", ex: "**Antalet** kunder ökade med tio procent i fjol.", exNl: "Het aantal klanten steeg vorig jaar met tien procent." }
   - { sv: "en siffra", nl: "een cijfer (getal)", def: "siffran", pl: "siffror", ex: "De senaste **siffrorna** visar att tillväxten har avtagit.", exNl: "De laatste cijfers laten zien dat de groei is afgenomen." }
-  - { sv: "att stiga", nl: "stijgen, omhooggaan", ex: "Bostadspriserna **steg** med fem procent förra året.", exNl: "De huizenprijzen stegen vorig jaar met vijf procent." }
+  - { sv: "att stiga", nl: "stijgen, omhooggaan", ex: "Bostadspriserna **{steg|ökade}** med fem procent förra året.", exNl: "De huizenprijzen stegen vorig jaar met vijf procent." }
   - { sv: "att rasa", nl: "kelderen, instorten", ex: "Under krisen **rasade** aktiekurserna.", exNl: "Tijdens de crisis kelderden de aandelenkoersen." }
   - { sv: "att ligga still", nl: "stabiel blijven, stilstaan", ex: "Försäljningen har **legat still** under hela året.", exNl: "De verkoop is het hele jaar stabiel gebleven." }
   - { sv: "att nå en topp", nl: "een piek bereiken", ex: "Hemarbetet **nådde en topp** år 2021.", exNl: "Het thuiswerken bereikte in 2021 een piek." }
@@ -562,19 +562,19 @@ vocab:
   - { sv: "att halveras", nl: "halveren (de helft worden)", ex: "Bolagets vinst **halverades** under krisåret.", exNl: "De winst van het bedrijf halveerde in het crisisjaar." }
   - { sv: "att uppgå till", nl: "bedragen", ex: "Kostnaderna **uppgick till** fem miljoner kronor.", exNl: "De kosten bedroegen vijf miljoen kronen." }
   - { sv: "att räkna med", nl: "rekenen op, verwachten", ex: "Ledningen **räknar med** en fortsatt ökning.", exNl: "De directie rekent op een aanhoudende stijging." }
-  - { sv: "att skära ner på", nl: "bezuinigen op", ex: "Många familjer **skär ner på** restaurangbesök.", exNl: "Veel gezinnen bezuinigen op restaurantbezoeken." }
+  - { sv: "att skära ner på", nl: "bezuinigen op", ex: "Många familjer **{skär ner på|skär ned på|drar ner på|drar ned på}** restaurangbesök.", exNl: "Veel gezinnen bezuinigen op restaurantbezoeken." }
   - { sv: "att leda till", nl: "leiden tot", ex: "Höjda räntor kan **leda till** lägre bostadspriser.", exNl: "Hogere rentes kunnen tot lagere huizenprijzen leiden." }
   - { sv: "att gå i konkurs", nl: "failliet gaan", ex: "Restaurangen **gick i konkurs** efter bara ett år.", exNl: "Het restaurant ging na slechts een jaar failliet." }
-  - { sv: "att lägga ner", nl: "opheffen, sluiten (een bedrijf of afdeling)", ex: "Företaget **lägger ner** två butiker i vår.", exNl: "Het bedrijf heft dit voorjaar twee winkels op." }
+  - { sv: "att lägga ner", nl: "opheffen, sluiten (een bedrijf of afdeling)", ex: "Företaget **{lägger ner|lägger ned|stänger}** två butiker i vår.", exNl: "Het bedrijf heft dit voorjaar twee winkels op." }
   - { sv: "stadigt", nl: "gestaag", ex: "Försäljningen har ökat **stadigt** de senaste åren.", exNl: "De verkoop is de afgelopen jaren gestaag gestegen." }
-  - { sv: "främst", nl: "voornamelijk, vooral", ex: "Ökningen beror **främst** på e-handeln.", exNl: "De stijging komt voornamelijk door de online handel." }
+  - { sv: "främst", nl: "voornamelijk, vooral", ex: "Ökningen beror **{främst|huvudsakligen|framför allt}** på e-handeln.", exNl: "De stijging komt voornamelijk door de online handel." }
   - { sv: "i stort sett", nl: "grotendeels, in grote lijnen", ex: "Prognosen för förra året stämde **i stort sett**.", exNl: "De prognose voor vorig jaar klopte grotendeels." }
   - { sv: "oförändrad", nl: "onveranderd", ex: "Räntan lämnas **oförändrad** på två procent.", exNl: "De rente blijft onveranderd op twee procent." }
   - { sv: "jämfört med", nl: "vergeleken met", ex: "Försäljningen ökade med åtta procent **jämfört med** i fjol.", exNl: "De verkoop steeg met acht procent vergeleken met vorig jaar." }
   - { sv: "lönsam", nl: "winstgevend, rendabel", ex: "Den nya tjänsten har ännu inte blivit **lönsam**.", exNl: "De nieuwe dienst is nog niet winstgevend geworden." }
-  - { sv: "bestående", nl: "blijvend", ex: "Hemarbetet verkar vara en **bestående** förändring.", exNl: "Het thuiswerken lijkt een blijvende verandering te zijn." }
+  - { sv: "bestående", nl: "blijvend", ex: "Hemarbetet verkar vara en **{bestående|permanent}** förändring.", exNl: "Het thuiswerken lijkt een blijvende verandering te zijn." }
   - { sv: "samtidigt", nl: "tegelijkertijd", ex: "Försäljningen ökade, men **samtidigt** steg kostnaderna.", exNl: "De verkoop steeg, maar tegelijkertijd stegen de kosten." }
-  - { sv: "omkring", nl: "ongeveer, rond", alt: ["cirka", "ungefär"], ex: "Andelen ligger i dag på **omkring** femtio procent.", exNl: "Het aandeel ligt vandaag op ongeveer vijftig procent." }
+  - { sv: "omkring", nl: "ongeveer, rond", alt: ["cirka", "ungefär"], ex: "Andelen ligger i dag på **{omkring|ungefär|cirka|runt}** femtio procent.", exNl: "Het aandeel ligt vandaag op ongeveer vijftig procent." }
   - { sv: "en ekonomi", nl: "een economie", def: "ekonomin", pl: "ekonomier", plDef: "ekonomierna", ex: "Sveriges **ekonomi** växer långsamt.", exNl: "De Zweedse economie groeit langzaam." }
   - { sv: "en budget", nl: "een budget, begroting", def: "budgeten", pl: "budgetar", plDef: "budgetarna", ex: "Vi har en stram **budget** i år.", exNl: "We hebben dit jaar een krappe begroting." }
   - { sv: "en rapport", nl: "een rapport", def: "rapporten", pl: "rapporter", plDef: "rapporterna", ex: "Enligt **rapporten** minskade vinsten.", exNl: "Volgens het rapport daalde de winst." }

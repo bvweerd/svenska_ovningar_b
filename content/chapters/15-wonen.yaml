@@ -493,7 +493,7 @@ vocab:
   - { sv: "en källare", nl: "een kelder", def: "källaren", pl: "källare", plDef: "källarna", ex: "På vintern står cyklarna i **källaren**.", exNl: "In de winter staan de fietsen in de kelder." }
   - { sv: "ett trapphus", nl: "een trappenhuis", def: "trapphuset", pl: "trapphus", plDef: "trapphusen", ex: "Det luktar rök i **trapphuset** igen.", exNl: "Het ruikt weer naar rook in het trappenhuis." }
   - { sv: "en granne", nl: "een buurman, een buurvrouw", def: "grannen", pl: "grannar", plDef: "grannarna", ex: "Våra **grannar** har fest varje lördag.", exNl: "Onze buren geven elke zaterdag een feest." }
-  - { sv: "ett kvarter", nl: "een buurt, een blok", def: "kvarteret", pl: "kvarter", plDef: "kvarteren", ex: "Det finns tre pizzerior i vårt **kvarter**.", exNl: "Er zijn drie pizzeria's in onze buurt." }
+  - { sv: "ett kvarter", nl: "een buurt, een blok", def: "kvarteret", pl: "kvarter", plDef: "kvarteren", ex: "Det finns tre pizzerior i vårt **{kvarter|område}**.", exNl: "Er zijn drie pizzeria's in onze buurt." }
   - { sv: "ett element", nl: "een radiator", def: "elementet", pl: "element", plDef: "elementen", ex: "**Elementet** i sovrummet har slutat fungera.", exNl: "De radiator in de slaapkamer doet het niet meer." }
   - { sv: "en kran", nl: "een kraan", def: "kranen", pl: "kranar", plDef: "kranarna", ex: "Det droppar från **kranen** i köket hela natten.", exNl: "De kraan in de keuken druppelt de hele nacht." }
   - { sv: "en felanmälan", nl: "een storingsmelding", pl: "felanmälningar", plDef: "felanmälningarna", ex: "Jag ringer för att göra en **felanmälan**.", exNl: "Ik bel om een storingsmelding te doen." }
@@ -501,7 +501,7 @@ vocab:
   - { sv: "att stänga av", nl: "uitzetten", ex: "Glöm inte att **stänga av** spisen innan du går.", exNl: "Vergeet niet het fornuis uit te zetten voordat je weggaat." }
   - { sv: "att sätta på", nl: "aanzetten", ex: "Kan du **sätta på** tvättmaskinen när du kommer hem?", exNl: "Kun je de wasmachine aanzetten als je thuiskomt?" }
   - { sv: "att gå sönder", nl: "kapotgaan", ex: "Diskmaskinen **gick sönder** i går kväll.", exNl: "De vaatwasser ging gisteravond kapot." }
-  - { sv: "att laga", nl: "repareren", ex: "Hyresvärden kommer i morgon för att **laga** kranen.", exNl: "De verhuurder komt morgen om de kraan te repareren." }
+  - { sv: "att laga", nl: "repareren", ex: "Hyresvärden kommer i morgon för att **{laga|reparera}** kranen.", exNl: "De verhuurder komt morgen om de kraan te repareren." }
   - { sv: "att hälsa på", nl: "op bezoek gaan", ex: "Min mamma ska **hälsa på** oss i helgen.", exNl: "Mijn moeder komt dit weekend bij ons op bezoek." }
   - { sv: "att känna igen", nl: "herkennen", ex: "Jag **kände igen** henne direkt i trapphuset.", exNl: "Ik herkende haar meteen in het trappenhuis." }
   - { sv: "en bostad", nl: "een woning", def: "bostaden", pl: "bostäder", ex: "Det är svårt att hitta en **bostad** i Stockholm.", exNl: "Het is moeilijk om in Stockholm een woning te vinden." }
@@ -509,7 +509,7 @@ vocab:
   - { sv: "ett andrahandskontrakt", nl: "een onderhuurcontract", def: "andrahandskontraktet", pl: "andrahandskontrakt", ex: "Jag har bara ett **andrahandskontrakt** på ett år.", exNl: "Ik heb maar een onderhuurcontract voor een jaar." }
   - { sv: "en bostadskö", nl: "een wachtlijst voor huurwoningen", def: "bostadskön", pl: "bostadsköer", ex: "Hon har stått i **bostadskön** i åtta år.", exNl: "Ze staat al acht jaar op de wachtlijst voor een huurwoning." }
   - { sv: "en deposition", nl: "een borg, een waarborgsom", def: "depositionen", pl: "depositioner", ex: "Vi betalade tre månadshyror i **deposition**.", exNl: "We betaalden drie maanden huur als borg." }
-  - { sv: "ett oväsen", nl: "lawaai, herrie", def: "oväsendet", mass: true, ex: "Jag kunde inte sova för allt **oväsen** från gatan.", exNl: "Ik kon niet slapen van al het lawaai op straat." }
+  - { sv: "ett oväsen", nl: "lawaai, herrie", def: "oväsendet", mass: true, ex: "Jag kunde inte sova för allt **{oväsen|buller|oljud}** från gatan.", exNl: "Ik kon niet slapen van al het lawaai op straat." }
   - { sv: "ett förråd", nl: "een berging, een opslagruimte", def: "förrådet", pl: "förråd", ex: "Varje lägenhet har ett eget **förråd** på vinden.", exNl: "Elk appartement heeft een eigen berging op zolder." }
   - { sv: "ett soprum", nl: "een afvalruimte", def: "soprummet", pl: "soprum", ex: "Soporna slänger man i **soprummet** på gården.", exNl: "Het afval gooi je weg in de afvalruimte op de binnenplaats." }
   - { sv: "ett avlopp", nl: "een afvoer, een riool", def: "avloppet", pl: "avlopp", ex: "Det är stopp i **avloppet** i duschen.", exNl: "De afvoer in de douche is verstopt." }
@@ -521,16 +521,16 @@ vocab:
   - { sv: "att flytta ut", nl: "uit een woning vertrekken, eruit verhuizen", ex: "Vi måste **flytta ut** senast i slutet av juni.", exNl: "We moeten uiterlijk eind juni uit de woning vertrekken." }
   - { sv: "att hyra ut", nl: "verhuren", ex: "De **hyr ut** sin lägenhet medan de bor utomlands.", exNl: "Ze verhuren hun appartement terwijl ze in het buitenland wonen." }
   - { sv: "att hyra i andra hand", nl: "onderhuren", ex: "Det är vanligt att **hyra i andra hand** i Stockholm.", exNl: "In Stockholm is het gebruikelijk om onder te huren." }
-  - { sv: "att byta ut", nl: "vervangen", ex: "Hyresvärden ska **byta ut** alla fönster i huset.", exNl: "De verhuurder gaat alle ramen in het huis vervangen." }
+  - { sv: "att byta ut", nl: "vervangen", ex: "Hyresvärden ska **{byta ut|byta}** alla fönster i huset.", exNl: "De verhuurder gaat alle ramen in het huis vervangen." }
   - { sv: "att skruva upp", nl: "hoger zetten, harder zetten (verwarming, muziek)", ex: "Jag har försökt **skruva upp** elementet, men inget händer.", exNl: "Ik heb geprobeerd de radiator hoger te zetten, maar er gebeurt niets." }
-  - { sv: "att skruva ner", nl: "zachter zetten, lager zetten (muziek, verwarming)", ex: "Kan ni **skruva ner** musiken lite? Barnen sover.", exNl: "Kunnen jullie de muziek wat zachter zetten? De kinderen slapen." }
+  - { sv: "att skruva ner", nl: "zachter zetten, lager zetten (muziek, verwarming)", ex: "Kan ni **{skruva ner|skruva ned|sänka}** musiken lite? Barnen sover.", exNl: "Kunnen jullie de muziek wat zachter zetten? De kinderen slapen." }
   - { sv: "att sätta upp", nl: "ophangen (een briefje, een bord)", ex: "Någon har **satt upp** en lapp i tvättstugan.", exNl: "Iemand heeft een briefje opgehangen in de wasruimte." }
   - { sv: "att ta ut", nl: "eruit halen", ex: "Glöm inte att **ta ut** tvätten ur maskinen.", exNl: "Vergeet niet de was uit de machine te halen." }
   - { sv: "att plocka upp efter sig", nl: "je eigen rommel opruimen", ex: "Alla måste **plocka upp efter sig** i tvättstugan.", exNl: "Iedereen moet in de wasruimte zijn eigen rommel opruimen." }
   - { sv: "att stå ut med", nl: "verdragen, uithouden", ex: "Jag kan inte **stå ut med** oväsendet längre.", exNl: "Ik kan het lawaai niet langer verdragen." }
   - { sv: "att klaga på", nl: "klagen over", ex: "Grannen **klagade på** att vi spelade musik för högt.", exNl: "De buurman klaagde erover dat we te hard muziek speelden." }
   - { sv: "att packa upp", nl: "uitpakken", ex: "Vi har inte hunnit **packa upp** alla kartonger än.", exNl: "We zijn nog niet toegekomen aan het uitpakken van alle dozen." }
-  - { sv: "att låsa upp", nl: "openmaken (met een sleutel)", ex: "Fastighetsskötaren **låste upp** dörren åt mig.", exNl: "De huismeester maakte de deur voor me open." }
+  - { sv: "att låsa upp", nl: "openmaken (met een sleutel)", ex: "Fastighetsskötaren **{låste upp|öppnade}** dörren åt mig.", exNl: "De huismeester maakte de deur voor me open." }
   - { sv: "att ringa på", nl: "aanbellen", ex: "Någon **ringde på** dörren mitt i natten.", exNl: "Iemand belde midden in de nacht aan." }
   - { sv: "att störa", nl: "storen", ex: "Förlåt att jag **stör**, men har du en minut?", exNl: "Sorry dat ik stoor, maar heb je even?" }
   - { sv: "vars", nl: "wiens, waarvan, van wie", ex: "En granne **vars** tid egentligen var slut hade inte tagit ut sin tvätt.", exNl: "Een buurman wiens tijd eigenlijk om was, had zijn was niet uit de machine gehaald." }
@@ -544,7 +544,7 @@ vocab:
   - { sv: "egentligen", nl: "eigenlijk", ex: "Hennes tid var **egentligen** slut, men hon tvättade ändå.", exNl: "Haar tijd was eigenlijk om, maar ze waste toch." }
   - { sv: "inklusive", nl: "inclusief", ex: "Hyran är 8 000 kronor i månaden **inklusive** värme.", exNl: "De huur is 8000 kronen per maand, inclusief verwarming." }
   - { sv: "på bottenvåningen", nl: "op de begane grond", ex: "Vi bor **på bottenvåningen**, så vi behöver ingen hiss.", exNl: "We wonen op de begane grond, dus we hebben geen lift nodig." }
-  - { sv: "trasig", nl: "kapot", ex: "Dörren till tvättstugan är **trasig** igen.", exNl: "De deur van de wasruimte is weer kapot." }
+  - { sv: "trasig", nl: "kapot", ex: "Dörren till tvättstugan är **{trasig|sönder}** igen.", exNl: "De deur van de wasruimte is weer kapot." }
   - { sv: "en grannsämja", nl: "goede verstandhouding met de buren", def: "grannsämjan", mass: true, ex: "God **grannsämja** är viktig i ett hyreshus.", exNl: "Een goede verstandhouding met de buren is belangrijk in een huurflat." }
   - { sv: "en ytterdörr", nl: "een voordeur", def: "ytterdörren", pl: "ytterdörrar", plDef: "ytterdörrarna", ex: "Glöm inte att låsa **ytterdörren**.", exNl: "Vergeet niet de voordeur op slot te doen." }
   - { sv: "en värme", nl: "de verwarming, warmte", def: "värmen", mass: true, ex: "**Värmen** fungerar inte i badrummet.", exNl: "De verwarming werkt niet in de badkamer." }

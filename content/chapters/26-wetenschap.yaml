@@ -497,18 +497,18 @@ vocab:
   - { sv: "en slutsats", nl: "een conclusie", def: "slutsatsen", pl: "slutsatser", plDef: "slutsatserna", ex: "Rapportens viktigaste **slutsats** är att fler studier behövs.", exNl: "De belangrijkste conclusie van het rapport is dat er meer studies nodig zijn." }
   - { sv: "ett resultat", nl: "een resultaat", def: "resultatet", pl: "resultat", plDef: "resultaten", ex: "**Resultaten** var överraskande även för forskarna själva.", exNl: "De resultaten waren zelfs voor de onderzoekers zelf verrassend." }
   - { sv: "en metod", nl: "een methode", def: "metoden", pl: "metoder", plDef: "metoderna", ex: "Forskarna använde en ny **metod** för att mäta stress.", exNl: "De onderzoekers gebruikten een nieuwe methode om stress te meten." }
-  - { sv: "ett syfte", nl: "een doel", def: "syftet", pl: "syften", plDef: "syftena", ex: "**Syftet** med studien var att undersöka sömnens betydelse.", exNl: "Het doel van de studie was het belang van slaap te onderzoeken." }
+  - { sv: "ett syfte", nl: "een doel", def: "syftet", pl: "syften", plDef: "syftena", ex: "**{Syftet|Målet}** med studien var att undersöka sömnens betydelse.", exNl: "Het doel van de studie was het belang van slaap te onderzoeken." }
   - { sv: "en förklaring", nl: "een verklaring", def: "förklaringen", pl: "förklaringar", plDef: "förklaringarna", ex: "Det finns flera möjliga **förklaringar** till resultatet.", exNl: "Er zijn meerdere mogelijke verklaringen voor het resultaat." }
   - { sv: "en begränsning", nl: "een beperking", def: "begränsningen", pl: "begränsningar", plDef: "begränsningarna", ex: "En **begränsning** med studien är att den var ganska liten.", exNl: "Een beperking van de studie is dat ze vrij klein was." }
   - { sv: "ett minne", nl: "een geheugen, een herinnering", def: "minnet", pl: "minnen", plDef: "minnena", ex: "Med åldern blir **minnet** ofta sämre.", exNl: "Met de leeftijd wordt het geheugen vaak slechter." }
   - { sv: "en hjärna", nl: "een brein, de hersenen", def: "hjärnan", pl: "hjärnor", plDef: "hjärnorna", ex: "**Hjärnan** behöver sömn för att fungera bra.", exNl: "Het brein heeft slaap nodig om goed te functioneren." }
   - { sv: "att undersöka", nl: "onderzoeken", ex: "Forskarna **undersökte** hur ljus påverkar sömnen.", exNl: "De onderzoekers onderzochten hoe licht de slaap beïnvloedt." }
   - { sv: "att påverka", nl: "beïnvloeden", ex: "Stress kan **påverka** både kroppen och hjärnan.", exNl: "Stress kan zowel het lichaam als de hersenen beïnvloeden." }
-  - { sv: "att tyda på", nl: "erop wijzen", ex: "Resultaten **tyder på** att korta pauser förbättrar koncentrationen.", exNl: "De resultaten wijzen erop dat korte pauzes de concentratie verbeteren." }
+  - { sv: "att tyda på", nl: "erop wijzen", ex: "Resultaten **{tyder på|pekar på}** att korta pauser förbättrar koncentrationen.", exNl: "De resultaten wijzen erop dat korte pauzes de concentratie verbeteren." }
   - { sv: "att publicera", nl: "publiceren", ex: "Resultaten kommer att **publiceras** i höst.", exNl: "De resultaten worden dit najaar gepubliceerd." }
   - { sv: "avgörande", nl: "beslissend", ex: "Sömnen spelar en **avgörande** roll för inlärningen.", exNl: "Slaap speelt een beslissende rol bij het leren." }
-  - { sv: "sannolikt", nl: "waarschijnlijk", ex: "Effekten beror **sannolikt** på bättre sömn.", exNl: "Het effect komt waarschijnlijk door betere slaap." }
-  - { sv: "i genomsnitt", nl: "gemiddeld", ex: "Deltagarna sov **i genomsnitt** sju timmar per natt.", exNl: "De deelnemers sliepen gemiddeld zeven uur per nacht." }
+  - { sv: "sannolikt", nl: "waarschijnlijk", ex: "Effekten beror **{sannolikt|troligen|förmodligen|antagligen}** på bättre sömn.", exNl: "Het effect komt waarschijnlijk door betere slaap." }
+  - { sv: "i genomsnitt", nl: "gemiddeld", ex: "Deltagarna sov **{i genomsnitt|i snitt}** sju timmar per natt.", exNl: "De deelnemers sliepen gemiddeld zeven uur per nacht." }
   - { sv: "dock", nl: "echter", ex: "Studien är **dock** för liten för att ge säkra svar.", exNl: "De studie is echter te klein om zekere antwoorden te geven." }
   - { sv: "en hypotes", nl: "een hypothese", def: "hypotesen", pl: "hypoteser", ex: "Forskarnas **hypotes** var att sömn förbättrar minnet.", exNl: "De hypothese van de onderzoekers was dat slaap het geheugen verbetert." }
   - { sv: "en teori", nl: "een theorie", def: "teorin", pl: "teorier", ex: "Det finns flera **teorier** om varför vi drömmer.", exNl: "Er zijn verschillende theorieën over waarom we dromen." }
@@ -535,16 +535,16 @@ vocab:
   - { sv: "att bekräfta", nl: "bevestigen", ex: "Den nya studien **bekräftar** tidigare resultat.", exNl: "De nieuwe studie bevestigt eerdere resultaten." }
   - { sv: "att spela roll", nl: "uitmaken, ertoe doen", ex: "Hur mycket man sover verkar **spela roll** för minnet.", exNl: "Hoeveel je slaapt, lijkt uit te maken voor het geheugen." }
   - { sv: "att utgå från", nl: "uitgaan van", ex: "Forskarna **utgick från** att alla deltagare sov lika mycket.", exNl: "De onderzoekers gingen ervan uit dat alle deelnemers evenveel sliepen." }
-  - { sv: "att betona", nl: "benadrukken", ex: "Forskarna **betonar** att studien är ganska liten.", exNl: "De onderzoekers benadrukken dat de studie vrij klein is." }
-  - { sv: "att genomföra", nl: "uitvoeren, doorvoeren", ex: "Studien **genomfördes** vid tre svenska universitet.", exNl: "De studie werd aan drie Zweedse universiteiten uitgevoerd." }
+  - { sv: "att betona", nl: "benadrukken", ex: "Forskarna **{betonar|understryker}** att studien är ganska liten.", exNl: "De onderzoekers benadrukken dat de studie vrij klein is." }
+  - { sv: "att genomföra", nl: "uitvoeren, doorvoeren", ex: "Studien **{genomfördes|gjordes}** vid tre svenska universitet.", exNl: "De studie werd aan drie Zweedse universiteiten uitgevoerd." }
   - { sv: "att forska", nl: "onderzoek doen", ex: "Hon **forskar** om hur barn lär sig språk.", exNl: "Zij doet onderzoek naar hoe kinderen talen leren." }
-  - { sv: "att ingå i", nl: "deel uitmaken van", ex: "Fyrtio personer **ingick i** studien.", exNl: "Veertig personen maakten deel uit van de studie." }
+  - { sv: "att ingå i", nl: "deel uitmaken van", ex: "Fyrtio personer **{ingick i|deltog i}** studien.", exNl: "Veertig personen maakten deel uit van de studie." }
   - { sv: "vetenskaplig", nl: "wetenschappelijk", ex: "Artikeln publicerades i en **vetenskaplig** tidskrift.", exNl: "Het artikel werd in een wetenschappelijk tijdschrift gepubliceerd." }
-  - { sv: "tillförlitlig", nl: "betrouwbaar", ex: "Resultaten är inte särskilt **tillförlitliga**.", exNl: "De resultaten zijn niet bijzonder betrouwbaar." }
+  - { sv: "tillförlitlig", nl: "betrouwbaar", ex: "Resultaten är inte särskilt **{tillförlitliga|pålitliga}**.", exNl: "De resultaten zijn niet bijzonder betrouwbaar." }
   - { sv: "liknande", nl: "vergelijkbaar, soortgelijk", ex: "Andra studier har visat **liknande** resultat.", exNl: "Andere studies hebben vergelijkbare resultaten laten zien." }
   - { sv: "nyligen", nl: "onlangs, recent", ex: "En **nyligen** genomförd studie visar att promenader minskar stress.", exNl: "Een onlangs uitgevoerde studie laat zien dat wandelen stress vermindert." }
-  - { sv: "huruvida", nl: "of (formeel)", ex: "Det är oklart **huruvida** effekten är bestående.", exNl: "Het is onduidelijk of het effect blijvend is." }
-  - { sv: "följaktligen", nl: "bijgevolg, dientengevolge", ex: "Urvalet var litet. **Följaktligen** är resultaten osäkra.", exNl: "De steekproef was klein. Bijgevolg zijn de resultaten onzeker." }
+  - { sv: "huruvida", nl: "of (formeel)", ex: "Det är oklart **{huruvida|om}** effekten är bestående.", exNl: "Het is onduidelijk of het effect blijvend is." }
+  - { sv: "följaktligen", nl: "bijgevolg, dientengevolge", ex: "Urvalet var litet. **{Följaktligen|Därför}** är resultaten osäkra.", exNl: "De steekproef was klein. Bijgevolg zijn de resultaten onzeker." }
   - { sv: "i själva verket", nl: "in werkelijkheid, eigenlijk", ex: "Man trodde att metoden fungerade, men **i själva verket** hade den ingen effekt.", exNl: "Men dacht dat de methode werkte, maar in werkelijkheid had ze geen effect." }
   - { sv: "det verkar som att", nl: "het lijkt erop dat", alt: ["det verkar som om"], ex: "**{Det verkar som att|Det verkar som om}** promenader i naturen minskar stress.", exNl: "Het lijkt erop dat wandelingen in de natuur stress verminderen." }
   - { sv: "därmed", nl: "daarmee, daardoor", ex: "Studien var liten och **därmed** inte så tillförlitlig.", exNl: "De studie was klein en daarmee niet zo betrouwbaar." }
@@ -556,4 +556,4 @@ vocab:
   - { sv: "ett laboratorium", nl: "een laboratorium", def: "laboratoriet", pl: "laboratorier", plDef: "laboratorierna", ex: "Proverna analyseras i ett **laboratorium**.", exNl: "De monsters worden in een laboratorium geanalyseerd." }
   - { sv: "att upptäcka", nl: "ontdekken", ex: "De **upptäckte** något oväntat.", exNl: "Ze ontdekten iets onverwachts." }
   - { sv: "att tolka", nl: "interpreteren", ex: "Hur ska man **tolka** resultaten?", exNl: "Hoe moet je de resultaten interpreteren?" }
-  - { sv: "exakt", nl: "precies, exact", ex: "Vi vet inte **exakt** varför.", exNl: "We weten niet precies waarom." }
+  - { sv: "exakt", nl: "precies, exact", ex: "Vi vet inte **{exakt|precis}** varför.", exNl: "We weten niet precies waarom." }
