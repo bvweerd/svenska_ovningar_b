@@ -127,6 +127,8 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           // De vaste vraag-id (spaties → -), zodat tellingen bij een vraag blijven als de volgorde verandert.
           const qid = String(ref.ex.items[ref.idx]?.id ?? ref.idx + 1).replace(/\s+/g, '-');
           trackEvent(`vraag/${ref.ch}/${ref.ex.id}/${qid}/${STATUS_LABEL[status]}`, `H${ref.ch} · ${ref.ex.title} · ${itemSummary(item)}`);
+          // Herhaling apart: hoe goed onthoud je wat in doos N zat? (woord of andere vraag)
+          if (ref.review && ref.box) trackEvent(`herhaling/${ref.ex.generated ? 'woord' : 'overig'}/doos-${ref.box}/${STATUS_LABEL[status]}`, `Herhaling · doos ${ref.box}`);
         }
         onItem?.(items[i], r);
         done++;
@@ -207,11 +209,11 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
       h('header', { class: 'page-head' }, h('h1', {}, title), h('p', { class: 'instruction' }, empty)),
       back);
   }
-  const items = entries.map(({ item, ex, idx, chapter }) => {
+  const items = entries.map(({ item, ex, idx, chapter, rec }) => {
     const owner = chapter ?? ch;
     return {
       item,
-      ref: { ch: owner.chapter, ex, idx, outside: true, review },
+      ref: { ch: owner.chapter, ex, idx, outside: true, review, ...(review && rec ? { box: rec.box } : {}) },
       label: `${ch ? '' : `${owner.title} · `}${ex.instruction.replace(/\*\*|\*/g, '')}`,
       ctx: { topic: ex.topic, fixedOrder: !!ex.fixedOrder, findTopic: (t) => findTopic(t, owner) },
     };

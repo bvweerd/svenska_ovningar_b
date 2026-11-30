@@ -56,7 +56,8 @@ export function withDay(days, now = Date.now()) {
 
 /**
  * Herhaalkaarten die vandaag (of eerder) aan de beurt zijn: per kaart één vraag. Bij een woord is dat de
- * vraag over dat woord die je het langst niet gemaakt hebt, zodat de vorm afwisselt.
+ * vraag over dat woord die je het langst niet gemaakt hebt, zodat de vorm afwisselt; een vraag waarin je
+ * het woord alleen herkent (ex.receptive, bijna altijd goed) alleen als er niets anders is.
  * Volgorde: laagste doos eerst (die vergeet je het snelst), dan de oudste.
  * @param entries [{ chapter, ex, idx, item }]
  */
@@ -68,7 +69,8 @@ export function dueItems(state, entries, date = today()) {
     if (!rec || rec.due > date) continue;
     const key = srsKey(e.chapter.chapter, e.ex, e.idx);
     const prev = cards.get(key);
-    if (!prev || lastAt(e) < lastAt(prev)) cards.set(key, { ...e, rec });
+    const better = !prev || (!!prev.ex.receptive !== !!e.ex.receptive ? prev.ex.receptive : lastAt(e) < lastAt(prev));
+    if (better) cards.set(key, { ...e, rec });
   }
   return [...cards.values()].sort((a, b) => a.rec.box - b.rec.box || (a.rec.due < b.rec.due ? -1 : a.rec.due > b.rec.due ? 1 : 0));
 }

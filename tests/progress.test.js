@@ -535,6 +535,18 @@ describe('herhaalkaarten: één per woord, omzetten en spreiden', async () => {
     expect(due.map((e) => `${e.ex.id}/${e.item.id}`)).toEqual(['woorden-nl-sv/hus']);
   });
 
+  it('herhaling: alleen herkennen (receptive) pas als er niets anders is', () => {
+    const svnl = { id: 'woorden-sv-nl', generated: true, receptive: true, items: [w('hus'), w('bil')] };
+    const ch = { chapter: 3, available: true, exercises: [svnl, nlsv] };
+    const all = ch.exercises.flatMap((ex) => ex.items.map((item, idx) => ({ chapter: ch, ex, idx, item })));
+    const now = Date.now();
+    let s = R.recordItem(empty(), 3, nlsv, 0, 'wrong', { now: now - 2 * DAY }); // NL→SV laatst gemaakt…
+    s = R.recordItem(s, 3, svnl, 0, 'good', { now: now - 3 * DAY }); // …herkennen langer geleden
+    expect(S.dueItems(s, all).map((e) => e.ex.id)).toEqual(['woorden-nl-sv']);
+    // Is er alleen de herkenvraag, dan die.
+    expect(S.dueItems(s, all.filter((e) => e.ex === svnl)).map((e) => e.ex.id)).toEqual(['woorden-sv-nl']);
+  });
+
   it('laagste doos eerst', () => {
     const s = { ...empty(), srs: {
       '3/gram/a': { box: 4, due: '2020-01-01', at: 1, h: answerHash(gram.items[0]) },

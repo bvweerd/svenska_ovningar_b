@@ -77,6 +77,8 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
     instruction: 'Kies de juiste Nederlandse vertaling.',
     topic: 'woordenschat',
     generated: true,
+    // Alleen herkennen: in de herhaling komt een vorm waarin je het woord zelf maakt (srs.dueItems).
+    receptive: true,
     shuffle: true,
     roundSize: VOCAB_ROUND,
     items: vocab.map((v) => {

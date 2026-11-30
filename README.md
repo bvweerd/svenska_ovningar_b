@@ -45,7 +45,7 @@ met „extra herhaling”. Wachttijden per doos: 1, 4, 10, 25, 60, 150, 365 dage
 één keer goed: doos 3 (over tien dagen). Fout of bekeken: twee dozen terug (`LAPSE`). Goed terwijl een vraag nog
 niet aan de beurt was: geen verandering. Wie iets veel langer onthield dan de wachttijd, gaat meteen verder.
 De vragen die de woordenlijst over één woord maakt, delen één herhaalkaart (`srsKey`: `<hoofdstuk>/woord/<woord>`);
-in de herhaling komt de vorm die het langst niet gemaakt is. Oudere voortgang wordt omgezet en een achterstand
+in de herhaling komt de vorm die het langst niet gemaakt is, en de meerkeuzevraag „Wat betekent het?” (`receptive`) alleen als er niets anders is. Oudere voortgang wordt omgezet en een achterstand
 gespreid over de komende dagen (`migrateSrs`, `SPREAD` per dag). **Jouw statistieken** (`#/statistieken`) laten de dozen, de
 voortgang per hoofdstuk en de lastigste onderwerpen zien.
 
@@ -114,6 +114,7 @@ Wat er geteld wordt:
 |---|---|
 | `/k/1/o/presens-invullen` enz. | paginabezoek |
 | `vraag/<hoofdstuk>/<oefening>/<vraag-id>/goed\|fout\|bekeken` | per vraag (vaste id uit de YAML; bij woordenschat het Zweedse woord met - in plaats van spaties): in één keer goed, goed na fouten, of antwoord bekeken |
+| `herhaling/woord\|overig/doos-<n>/goed\|fout\|bekeken` | per vraag in de dagelijkse herhaling, met de doos vóór het antwoord: laat zien of de wachttijden passen (`npm run stats`) |
 | `oefening/<hoofdstuk>/<oefening>/klaar/<score>` | oefening afgerond, score in groepen (0-39, 40-59, 60-79, 80-100) |
 | `werkwoord/<tijd>/<werkwoord>/goed\|fout\|bekeken` | werkwoordtrainer |
 | `toets/<hoofdstuk>/klaar/<score>` en `spel/<naam>/klaar` | toetsen en snelle rondes |

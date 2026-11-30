@@ -66,7 +66,7 @@ const prefix = PATH_PREFIX.replace(/^\//, '');
 const own = (p) => {
   const q = p.replace(/^\//, '');
   if (prefix) return q.startsWith(`${prefix}/`) ? q.slice(prefix.length + 1) : null;
-  return /^(vraag|oefening|werkwoord|toets|spel|luisteren|melding|nieuw)\//.test(q) ? q : null;
+  return /^(vraag|oefening|werkwoord|toets|spel|luisteren|melding|nieuw|herhaling)\//.test(q) ? q : null;
 };
 
 const hits = (await allHits()).filter((h) => h.event).map((h) => ({ path: own(h.path), count: h.count })).filter((h) => h.path);
@@ -110,6 +110,17 @@ if (fresh.length) {
 }
 table('Moeilijkste oefeningen', perEx, () => '');
 table('Moeilijkste vragen', perQ, (k) => questions.get(k));
+
+// Herhaling: per soort en doos (vóór het antwoord) hoeveel er nog goed ging. Zo is te zien of de wachttijden passen.
+const perBox = new Map();
+for (const { path: p, count } of hits) {
+  const m = p.match(/^herhaling\/(woord|overig)\/doos-(\d+)\/(goed|fout|bekeken)$/);
+  if (m) add(perBox, `${m[1]} doos ${m[2]}`, m[3], count);
+}
+if (perBox.size) {
+  console.log('\nHerhaling: in één keer goed per doos (vóór het antwoord):');
+  for (const [k, r] of [...perBox].sort(([a], [b]) => a.localeCompare(b, 'nl', { numeric: true }))) console.log(`  ${pct(r.goed / total(r))} goed  ${String(total(r)).padStart(4)}×  ${k}`);
+}
 
 const voice = hits.filter((h) => h.path.startsWith('luisteren/status/'));
 if (voice.length) {
