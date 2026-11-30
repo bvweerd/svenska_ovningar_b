@@ -587,6 +587,19 @@ describe('herhaalkaarten: één per woord, omzetten en spreiden', async () => {
     expect(per).toEqual({ [S.today(0, now)]: S.SPREAD, [S.today(1, now)]: S.SPREAD, [S.today(2, now)]: 5 });
   });
 
+  it('spreidt ook wat in dezelfde week geleerd is (geen piek over tien dagen)', () => {
+    const now = Date.now();
+    const many = { id: 'week', items: Array.from({ length: 3 * S.SPREAD }, (_, i) => w(`p${i}`)) };
+    const ch = { chapter: 5, exercises: [many] };
+    const items = Object.fromEntries(many.items.map((it) => [`5/week/${it.id}`, { s: 'good', at: now - DAY, h: answerHash(it) }]));
+    const srs = Object.fromEntries(many.items.map((it) => [`5/week/${it.id}`, { box: 2, due: '2099-01-01', h: answerHash(it) }]));
+    const { state } = S.migrateSrs({ ...empty(), items, srs }, [ch], now);
+    const per = {};
+    for (const r of Object.values(state.srs)) per[r.due] = (per[r.due] ?? 0) + 1;
+    // Doos 2 → 3: gisteren geleerd, dus over 9 dagen; daarna SPREAD per dag.
+    expect(per).toEqual({ [S.today(9, now)]: S.SPREAD, [S.today(10, now)]: S.SPREAD, [S.today(11, now)]: S.SPREAD });
+  });
+
   it('samenvoegen: een nieuwe kaart gaat voor een oude, twee nieuwe: de laatste', () => {
     const a = { ...empty(), srs: { '3/woord/hus': { box: 4, due: 'x', at: 200 }, '3/gram/a': { box: 4, due: 'x', at: 5, h: 'h' } } };
     const b = { ...empty(), srs: { '3/woord/hus': { box: 1, due: 'y', at: 300 }, '3/gram/a': { box: 2, due: 'y', h: 'h' } } };

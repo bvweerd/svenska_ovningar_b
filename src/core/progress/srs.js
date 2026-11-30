@@ -161,8 +161,8 @@ export function streak(state, now = Date.now()) {
  * kaart met at is al omgezet. Ook na samenvoegen met een oudere voortgang (import, ander apparaat).
  * - Doos: de oude eerste-keer-goed-doos was 2, de nieuwe is FIRST_BOX; doos 2 en hoger schuiven één op.
  * - Woordenlijst: de losse vragen over één woord worden één kaart; de laatst gemaakte vraag telt.
- * - Wanneer: laatst gemaakt + de nieuwe wachttijd. Wat dan al voorbij is, wordt gespreid over de
- *   komende dagen (SPREAD per dag, laagste doos eerst), zodat er geen berg tegelijk klaarstaat.
+ * - Wanneer: laatst gemaakt + de nieuwe wachttijd (al voorbij: vandaag), maar hooguit SPREAD omgezette
+ *   kaarten per dag; de rest schuift door (laagste doos eerst), zodat er geen berg tegelijk klaarstaat.
  * → { state, changed }
  */
 export const SPREAD = 20;
@@ -188,14 +188,19 @@ export function migrateSrs(state, chapters, now = Date.now()) {
   }
   // Kaarten die niet meer bij de inhoud horen, blijven zoals ze zijn (maar met at, zodat dit niet steeds opnieuw loopt).
   for (const [k, r] of Object.entries(srs)) if (!r.at && !fresh.has(k)) srs[k] = { ...r, at: now };
-  const t = today(0, now);
-  const late = [];
-  for (const [k, c] of fresh) {
-    const due = today(INTERVALS[c.box], c.at);
-    if (due > t) srs[k] = { ...c, due };
-    else late.push([k, c]);
+  // Gelijkmatig verdelen: elke kaart op zijn eigen dag (of vandaag als die al voorbij is), maar hooguit
+  // SPREAD omgezette kaarten per dag; wat niet past, schuift een dag door. Zo komt niet alles wat in
+  // dezelfde week geleerd is, op dezelfde dag terug.
+  const dayOf = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
+  const base = dayOf(today(0, now));
+  const list = [...fresh].map(([k, c]) => [k, c, Math.max(0, Math.round((dayOf(today(INTERVALS[c.box], c.at)) - base) / DAY))]);
+  list.sort((a, b) => a[2] - b[2] || a[1].box - b[1].box || a[1].at - b[1].at);
+  const perDay = [];
+  for (const [k, c, want] of list) {
+    let d = want;
+    while ((perDay[d] ?? 0) >= SPREAD) d++;
+    perDay[d] = (perDay[d] ?? 0) + 1;
+    srs[k] = { ...c, due: today(d, now) };
   }
-  late.sort(([, a], [, b]) => a.box - b.box || a.at - b.at);
-  late.forEach(([k, c], i) => { srs[k] = { ...c, due: today(Math.floor(i / SPREAD), now) }; });
   return { state: { ...state, srs }, changed: true };
 }
