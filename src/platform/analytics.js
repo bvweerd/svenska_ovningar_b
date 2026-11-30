@@ -71,8 +71,14 @@ export function trackFirstVisit(alreadyUsed, now = new Date()) {
 }
 
 /** Korte omschrijving van een vraag voor in het dashboard. */
+// Tabel: de eerste kolom („prata, köpa, …”), anders zou er alleen „table” staan (issue #39).
+const tableSummary = (item) => {
+  const firsts = item.rows?.map((row) => row[0]).filter((c) => typeof c === 'string');
+  return firsts?.length ? firsts.join(', ') : undefined;
+};
+
 export function itemSummary(item) {
-  const raw = item.prompt ?? item.text ?? item.statement ?? item.sentence ?? item.time ?? item.steps?.[0]?.prompt ?? item.steps?.[0]?.text ?? item.type;
+  const raw = item.prompt ?? item.text ?? item.statement ?? item.sentence ?? item.time ?? item.steps?.[0]?.prompt ?? item.steps?.[0]?.text ?? tableSummary(item) ?? item.type;
   const s = String(raw).replace(/\*\*|\*|___/g, '…').replace(/\s+/g, ' ').trim();
   return s.length > 70 ? `${s.slice(0, 67)}…` : s;
 }
