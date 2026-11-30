@@ -512,17 +512,17 @@ vocab:
   - { sv: "att behärska", nl: "beheersen", ex: "Hon **behärskar** fyra språk, bland annat finska och arabiska.", exNl: "Ze beheerst vier talen, waaronder Fins en Arabisch." }
   - { sv: "att uttala", nl: "uitspreken", ex: "Hur **uttalar** man det här ordet?", exNl: "Hoe spreek je dit woord uit?" }
   - { sv: "att meddela", nl: "mededelen", ex: "Vi **meddelar** dig så snart beslutet är fattat.", exNl: "We delen het je mee zodra het besluit genomen is." }
-  - { sv: "att erhålla", nl: "ontvangen (formeel)", ex: "Du **erhåller** svar inom fem arbetsdagar.", exNl: "U ontvangt binnen vijf werkdagen antwoord." }
+  - { sv: "att erhålla", nl: "ontvangen (formeel)", ex: "Du **{erhåller|får}** svar inom fem arbetsdagar.", exNl: "U ontvangt binnen vijf werkdagen antwoord." }
   - { sv: "att återkomma", nl: "erop terugkomen", ex: "Vi **återkommer** med mer information senare.", exNl: "We komen later terug met meer informatie." }
   - { sv: "oavsett", nl: "ongeacht", ex: "**Oavsett** var man kommer ifrån är svenska ett gemensamt språk.", exNl: "Ongeacht waar je vandaan komt, is Zweeds een gemeenschappelijke taal." }
   - { sv: "likadant", nl: "hetzelfde, op dezelfde manier", ex: "Det ordet uttalas nästan **likadant** på norska.", exNl: "Dat woord wordt in het Noors bijna hetzelfde uitgesproken." }
   - { sv: "dock", nl: "echter", ex: "Ansökan kom in i tid. Den var **dock** inte komplett.", exNl: "De aanvraag kwam op tijd binnen. Hij was echter niet volledig." }
-  - { sv: "således", nl: "dus (formeel)", ex: "Beslutet gäller **således** från och med i dag.", exNl: "Het besluit geldt dus vanaf vandaag." }
+  - { sv: "således", nl: "dus (formeel)", ex: "Beslutet gäller **{således|alltså}** från och med i dag.", exNl: "Het besluit geldt dus vanaf vandaag." }
   - { sv: "vänligen", nl: "gelieve (formeel verzoek)", ex: "**Vänligen** svara på detta mejl senast på fredag.", exNl: "Gelieve uiterlijk vrijdag op deze mail te antwoorden." }
-  - { sv: "en brytning", nl: "een accent (buitenlands)", def: "brytningen", pl: "brytningar", plDef: "brytningarna", ex: "Hon talar svenska med lätt holländsk **brytning**.", exNl: "Ze spreekt Zweeds met een licht Nederlands accent." }
+  - { sv: "en brytning", nl: "een accent (buitenlands)", def: "brytningen", pl: "brytningar", plDef: "brytningarna", ex: "Hon talar svenska med lätt holländsk **{brytning|accent}**.", exNl: "Ze spreekt Zweeds met een licht Nederlands accent." }
   - { sv: "en slang", nl: "slang (straattaal)", def: "slangen", mass: true, ex: "Tonåringar använder mycket **slang** när de chattar.", exNl: "Tieners gebruiken veel slang als ze chatten." }
   - { sv: "ett lånord", nl: "een leenwoord", def: "lånordet", pl: "lånord", plDef: "lånorden", ex: "Svenskan har många **lånord** från engelskan.", exNl: "Het Zweeds heeft veel leenwoorden uit het Engels." }
-  - { sv: "ett talesätt", nl: "een gezegde", def: "talesättet", pl: "talesätt", plDef: "talesätten", ex: "Det finns ett gammalt **talesätt**: borta bra men hemma bäst.", exNl: "Er is een oud gezegde: oost west, thuis best." }
+  - { sv: "ett talesätt", nl: "een gezegde", def: "talesättet", pl: "talesätt", plDef: "talesätten", ex: "Det finns ett gammalt **{talesätt|ordspråk}**: borta bra men hemma bäst.", exNl: "Er is een oud gezegde: oost west, thuis best." }
   - { sv: "ett ordspråk", nl: "een spreekwoord", def: "ordspråket", pl: "ordspråk", plDef: "ordspråken", ex: "Kan du något bra svenskt **ordspråk** om väder?", exNl: "Ken jij een goed Zweeds spreekwoord over het weer?" }
   - { sv: "ett ordförråd", nl: "een woordenschat", def: "ordförrådet", pl: "ordförråd", plDef: "ordförråden", ex: "Genom att läsa mycket får du ett större **ordförråd**.", exNl: "Door veel te lezen krijg je een grotere woordenschat." }
   - { sv: "en grammatik", nl: "een grammatica", def: "grammatiken", pl: "grammatiker", plDef: "grammatikerna", ex: "Svensk **grammatik** är inte så svår som många tror.", exNl: "Zweedse grammatica is niet zo moeilijk als velen denken." }
@@ -546,8 +546,8 @@ vocab:
   - { sv: "att lägga märke till", nl: "opmerken", ex: "Jag **{lade|la} märke till** att hon pratade med brytning.", exNl: "Ik merkte op dat ze met een accent sprak." }
   - { sv: "att fräscha upp", nl: "opfrissen", ex: "Jag måste **fräscha upp** min franska innan resan.", exNl: "Ik moet mijn Frans opfrissen voor de reis." }
   - { sv: "att rätta", nl: "corrigeren, verbeteren", ex: "Kan du **rätta** mig när jag säger fel?", exNl: "Kun je me verbeteren als ik iets verkeerd zeg?" }
-  - { sv: "att påbörja", nl: "beginnen (formeel)", ex: "Vi **påbörjar** renoveringen av huset nästa vecka.", exNl: "We beginnen volgende week met de renovatie van het huis." }
-  - { sv: "att bistå", nl: "bijstaan, helpen (formeel)", ex: "Vår personal **bistår** er gärna under besöket.", exNl: "Ons personeel staat u graag bij tijdens uw bezoek." }
+  - { sv: "att påbörja", nl: "beginnen (formeel)", ex: "Vi **{påbörjar|börjar}** renoveringen av huset nästa vecka.", exNl: "We beginnen volgende week met de renovatie van het huis." }
+  - { sv: "att bistå", nl: "bijstaan, helpen (formeel)", ex: "Vår personal **{bistår|hjälper}** er gärna under besöket.", exNl: "Ons personeel staat u graag bij tijdens uw bezoek." }
   - { sv: "att ha is i magen", nl: "kalm blijven", ex: "Nu gäller det att **ha is i magen** och inte stressa.", exNl: "Nu komt het erop aan kalm te blijven en niet te stressen." }
   - { sv: "att kasta yxan i sjön", nl: "de handdoek in de ring gooien", ex: "Det är för tidigt att **kasta yxan i sjön**.", exNl: "Het is te vroeg om de handdoek in de ring te gooien." }
   - { sv: "att ana ugglor i mossen", nl: "onraad ruiken", ex: "Hon började **ana ugglor i mossen** när han slutade svara.", exNl: "Ze begon onraad te ruiken toen hij niet meer antwoordde." }
@@ -557,15 +557,15 @@ vocab:
   - { sv: "formell", nl: "formeel", ex: "Ett mejl till en myndighet ska vara ganska **formellt**.", exNl: "Een mail aan een instantie moet vrij formeel zijn." }
   - { sv: "informell", nl: "informeel", ex: "Med vänner skriver vi på ett mer **informellt** sätt.", exNl: "Met vrienden schrijven we op een informelere manier." }
   - { sv: "artig", nl: "beleefd", ex: "Svenskar är **artiga** men ganska direkta.", exNl: "Zweden zijn beleefd maar vrij direct." }
-  - { sv: "otydlig", nl: "onduidelijk", ex: "Instruktionerna var **otydliga**, så jag ringde och frågade.", exNl: "De instructies waren onduidelijk, dus ik belde om het te vragen." }
-  - { sv: "bokstavligen", nl: "letterlijk", ex: "Uttrycket 'ingen ko på isen' ska man inte ta **bokstavligen**.", exNl: "De uitdrukking 'ingen ko på isen' moet je niet letterlijk nemen." }
+  - { sv: "otydlig", nl: "onduidelijk", ex: "Instruktionerna var **{otydliga|oklara}**, så jag ringde och frågade.", exNl: "De instructies waren onduidelijk, dus ik belde om het te vragen." }
+  - { sv: "bokstavligen", nl: "letterlijk", ex: "Uttrycket 'ingen ko på isen' ska man inte ta **{bokstavligen|bokstavligt}**.", exNl: "De uitdrukking 'ingen ko på isen' moet je niet letterlijk nemen." }
   - { sv: "typ", nl: "zo'n beetje, ongeveer (spreektaal)", ex: "Vi ses **typ** vid sju, okej?", exNl: "We zien elkaar zo'n beetje om zeven uur, oké?" }
   - { sv: "hur som helst", nl: "hoe dan ook", ex: "**Hur som helst** måste vi bestämma oss i dag.", exNl: "Hoe dan ook moeten we vandaag een beslissing nemen." }
   - { sv: "en mening", nl: "een zin; mening", def: "meningen", pl: "meningar", plDef: "meningarna", ex: "Skriv korta **meningar**.", exNl: "Schrijf korte zinnen." }
-  - { sv: "en accent", nl: "een accent", def: "accenten", pl: "accenter", plDef: "accenterna", ex: "Han pratar svenska med lätt **accent**.", exNl: "Hij spreekt Zweeds met een licht accent." }
+  - { sv: "en accent", nl: "een accent", def: "accenten", pl: "accenter", plDef: "accenterna", ex: "Han pratar svenska med lätt **{accent|brytning}**.", exNl: "Hij spreekt Zweeds met een licht accent." }
   - { sv: "en ton", nl: "een toon", def: "tonen", pl: "toner", plDef: "tonerna", ex: "**Tonen** i mejlet var lite för hård.", exNl: "De toon in de mail was wat te hard." }
   - { sv: "en kommunikation", nl: "communicatie", def: "kommunikationen", mass: true, ex: "Bra **kommunikation** är viktig på jobbet.", exNl: "Goede communicatie is belangrijk op het werk." }
-  - { sv: "svårbegriplig", nl: "moeilijk te begrijpen", ex: "Brevet från myndigheten var **svårbegripligt**.", exNl: "De brief van de instantie was moeilijk te begrijpen." }
+  - { sv: "svårbegriplig", nl: "moeilijk te begrijpen", ex: "Brevet från myndigheten var **{svårbegripligt|svårförståeligt}**.", exNl: "De brief van de instantie was moeilijk te begrijpen." }
   - { sv: "en tolk", nl: "een tolk", def: "tolken", pl: "tolkar", plDef: "tolkarna", ex: "Vid läkarbesöket fick han en **tolk**.", exNl: "Bij het doktersbezoek kreeg hij een tolk." }
   - { sv: "ett teckenspråk", nl: "een gebarentaal", def: "teckenspråket", pl: "teckenspråk", plDef: "teckenspråken", ex: "Svenskt **teckenspråk** är ett eget språk.", exNl: "Zweedse gebarentaal is een eigen taal." }
   - { sv: "att kommunicera", nl: "communiceren", ex: "Vi **kommunicerar** mest via mejl.", exNl: "We communiceren vooral via de mail." }

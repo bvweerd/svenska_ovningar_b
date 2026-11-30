@@ -479,7 +479,7 @@ vocab:
   - { sv: "att undra", nl: "zich afvragen", ex: "Jag **undrar** vem som skrev artikeln.", exNl: "Ik vraag me af wie het artikel schreef." }
   - { sv: "att sprida", nl: "verspreiden", ex: "Falska nyheter **sprids** snabbt på nätet.", exNl: "Nepnieuws wordt snel verspreid op internet." }
   - { sv: "enligt", nl: "volgens", ex: "**Enligt** polisen var älgen ung.", exNl: "Volgens de politie was de eland jong." }
-  - { sv: "troligen", nl: "waarschijnlijk", ex: "Tåget blir **troligen** en timme försenat.", exNl: "De trein heeft waarschijnlijk een uur vertraging." }
+  - { sv: "troligen", nl: "waarschijnlijk", ex: "Tåget blir **{troligen|troligtvis|förmodligen|antagligen}** en timme försenat.", exNl: "De trein heeft waarschijnlijk een uur vertraging." }
   - { sv: "en ledare", nl: "een hoofdredactioneel commentaar, een leider", def: "ledaren", pl: "ledare", ex: "I dagens **ledare** kritiserar tidningen regeringen.", exNl: "In het hoofdredactioneel commentaar van vandaag bekritiseert de krant de regering." }
   - { sv: "ett reportage", nl: "een reportage", def: "reportaget", pl: "reportage", ex: "Hon gjorde ett **reportage** om livet i en liten by i Norrland.", exNl: "Ze maakte een reportage over het leven in een klein dorp in Norrland." }
   - { sv: "en presstalesperson", nl: "een woordvoerder", def: "presstalespersonen", pl: "presstalespersoner", alt: ["en talesperson"], ex: "Enligt polisens **{presstalesperson|talesperson}** skadades ingen.", exNl: "Volgens de woordvoerder van de politie raakte niemand gewond." }
@@ -505,7 +505,7 @@ vocab:
   - { sv: "att avslöja", nl: "onthullen, ontmaskeren", ex: "Tidningen **avslöjade** att politikern hade ljugit.", exNl: "De krant onthulde dat de politicus had gelogen." }
   - { sv: "att förneka", nl: "ontkennen", ex: "Ministern **förnekar** att hon visste om saken.", exNl: "De minister ontkent dat ze van de zaak wist." }
   - { sv: "att granska", nl: "kritisch onderzoeken, doorlichten", ex: "Journalister ska **granska** dem som har makt.", exNl: "Journalisten moeten de mensen met macht kritisch onderzoeken." }
-  - { sv: "att lägga ut", nl: "online zetten, posten", ex: "Hon **{lade ut|la ut}** en bild på älgen på Instagram.", exNl: "Ze zette een foto van de eland op Instagram." }
+  - { sv: "att lägga ut", nl: "online zetten, posten", ex: "Hon **{lade ut|la ut|lade upp|la upp}** en bild på älgen på Instagram.", exNl: "Ze zette een foto van de eland op Instagram." }
   - { sv: "att faktagranska", nl: "factchecken", ex: "Redaktionen **faktagranskar** alla uppgifter innan de publiceras.", exNl: "De redactie factcheckt alle gegevens voordat ze gepubliceerd worden." }
   - { sv: "att stämma", nl: "kloppen (juist zijn)", ex: "Det som stod i artikeln **stämde** inte.", exNl: "Wat er in het artikel stond, klopte niet." }
   - { sv: "att hålla koll på", nl: "in de gaten houden, bijhouden", ex: "Jag försöker **hålla koll på** vad som händer i världen.", exNl: "Ik probeer in de gaten te houden wat er in de wereld gebeurt." }

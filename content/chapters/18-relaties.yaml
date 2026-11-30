@@ -467,7 +467,7 @@ sections:
 vocab:
   - { sv: "en sambo", nl: "een samenwonende partner", def: "sambon", pl: "sambor", plDef: "samborna", ex: "Jag och min **sambo** har bott tillsammans i fem år.", exNl: "Mijn samenwonende partner en ik wonen al vijf jaar samen." }
   - { sv: "en särbo", nl: "een LAT-partner", def: "särbon", pl: "särbor", plDef: "särborna", ex: "De är **särbor** och bor i var sin lägenhet.", exNl: "Ze zijn LAT-partners en wonen elk in een eigen appartement." }
-  - { sv: "ett förhållande", nl: "een relatie", def: "förhållandet", pl: "förhållanden", plDef: "förhållandena", ex: "Deras **förhållande** höll i tio år.", exNl: "Hun relatie hield tien jaar stand." }
+  - { sv: "ett förhållande", nl: "een relatie", def: "förhållandet", pl: "förhållanden", plDef: "förhållandena", ex: "Deras **{förhållande|relation}** höll i tio år.", exNl: "Hun relatie hield tien jaar stand." }
   - { sv: "en vänskap", nl: "een vriendschap", def: "vänskapen", pl: "vänskaper", plDef: "vänskaperna", ex: "Vår **vänskap** började redan i förskolan.", exNl: "Onze vriendschap begon al op de kleuterschool." }
   - { sv: "ett råd", nl: "een advies, een raad", def: "rådet", pl: "råd", plDef: "råden", ex: "Tack för alla goda **råd**!", exNl: "Bedankt voor alle goede adviezen!" }
   - { sv: "ett beslut", nl: "een besluit", def: "beslutet", pl: "beslut", plDef: "besluten", ex: "Det var ett svårt **beslut** att flytta isär.", exNl: "Het was een moeilijk besluit om uit elkaar te gaan wonen." }
@@ -476,7 +476,7 @@ vocab:
   - { sv: "en svärmor", nl: "een schoonmoeder", def: ["svärmodern", "svärmorn"], pl: "svärmödrar", plDef: "svärmödrarna", ex: "Min **svärmor** ringer varje söndag.", exNl: "Mijn schoonmoeder belt elke zondag." }
   - { sv: "att gifta sig", nl: "trouwen", ex: "De **gifte sig** i en liten kyrka på Gotland.", exNl: "Ze trouwden in een kerkje op Gotland." }
   - { sv: "att skilja sig", nl: "scheiden", ex: "Hennes föräldrar **skilde sig** när hon var tio år.", exNl: "Haar ouders scheidden toen ze tien was." }
-  - { sv: "att gräla", nl: "ruziemaken", ex: "Vi **grälar** ofta om vem som ska diska.", exNl: "We maken vaak ruzie over wie moet afwassen." }
+  - { sv: "att gräla", nl: "ruziemaken", ex: "Vi **{grälar|bråkar}** ofta om vem som ska diska.", exNl: "We maken vaak ruzie over wie moet afwassen." }
   - { sv: "att göra slut", nl: "het uitmaken", ex: "Hon **gjorde slut** med sin pojkvän i går.", exNl: "Ze heeft het gisteren uitgemaakt met haar vriend." }
   - { sv: "att längta", nl: "verlangen", ex: "Jag **längtar** efter dig varje dag.", exNl: "Ik verlang elke dag naar je." }
   - { sv: "att önska", nl: "wensen", ex: "Jag **önskar** att jag hade mer tid.", exNl: "Ik wou dat ik meer tijd had." }
@@ -486,13 +486,13 @@ vocab:
   - { sv: "kluven", nl: "verscheurd, in tweestrijd", ex: "Jag är **kluven** inför flytten till Luleå.", exNl: "Ik ben verscheurd over de verhuizing naar Luleå." }
   - { sv: "förlovad", nl: "verloofd", ex: "Lisa och Ahmed är **förlovade** sedan i julas.", exNl: "Lisa en Ahmed zijn sinds afgelopen kerst verloofd." }
   - { sv: "ett äktenskap", nl: "een huwelijk", def: "äktenskapet", pl: "äktenskap", ex: "Deras **äktenskap** varade i över femtio år.", exNl: "Hun huwelijk duurde meer dan vijftig jaar." }
-  - { sv: "en make", nl: "een echtgenoot", def: "maken", pl: "makar", ex: "Hon presenterade sin **make** för alla gäster.", exNl: "Ze stelde haar echtgenoot voor aan alle gasten." }
+  - { sv: "en make", nl: "een echtgenoot", def: "maken", pl: "makar", ex: "Hon presenterade sin **{make|man}** för alla gäster.", exNl: "Ze stelde haar echtgenoot voor aan alle gasten." }
   - { sv: "en maka", nl: "een echtgenote", def: "makan", pl: "makor", alt: ["en fru"], ex: "Han firade bröllopsdagen med sin **{maka|fru}**.", exNl: "Hij vierde de trouwdag met zijn echtgenote." }
   - { sv: "en svärfar", nl: "een schoonvader", def: ["svärfadern", "svärfarn"], pl: "svärfäder", ex: "Min **svärfar** hjälpte oss att renovera köket.", exNl: "Mijn schoonvader hielp ons de keuken op te knappen." }
   - { sv: "ett ex", nl: "een ex", def: "exet", pl: "ex", ex: "Hon har fortfarande kontakt med sitt **ex**.", exNl: "Ze heeft nog steeds contact met haar ex." }
   - { sv: "en förälskelse", nl: "een verliefdheid", def: "förälskelsen", pl: "förälskelser", ex: "Det var bara en kort **förälskelse** under sommarlovet.", exNl: "Het was maar een korte verliefdheid in de zomervakantie." }
   - { sv: "en kärlek", nl: "een liefde", def: "kärleken", pl: "kärlekar", ex: "Hon träffade sitt livs **kärlek** på en tågresa.", exNl: "Ze ontmoette de liefde van haar leven tijdens een treinreis." }
-  - { sv: "ett gräl", nl: "een ruzie", def: "grälet", pl: "gräl", ex: "Efter **grälet** pratade de inte med varandra på två dagar.", exNl: "Na de ruzie spraken ze twee dagen niet met elkaar." }
+  - { sv: "ett gräl", nl: "een ruzie", def: "grälet", pl: "gräl", ex: "Efter **{grälet|bråket}** pratade de inte med varandra på två dagar.", exNl: "Na de ruzie spraken ze twee dagen niet met elkaar." }
   - { sv: "en konflikt", nl: "een conflict", def: "konflikten", pl: "konflikter", ex: "Det är viktigt att lösa **konflikter** innan de växer.", exNl: "Het is belangrijk conflicten op te lossen voordat ze groter worden." }
   - { sv: "ett förtroende", nl: "het vertrouwen", def: "förtroendet", mass: true, ex: "Jag har stort **förtroende** för henne.", exNl: "Ik heb veel vertrouwen in haar." }
   - { sv: "en skilsmässa", nl: "een echtscheiding", def: "skilsmässan", pl: "skilsmässor", ex: "Efter **skilsmässan** bodde barnen varannan vecka hos varje förälder.", exNl: "Na de scheiding woonden de kinderen om de week bij elke ouder." }
@@ -502,7 +502,7 @@ vocab:
   - { sv: "en svägerska", nl: "een schoonzus", def: "svägerskan", pl: "svägerskor", ex: "Jag kommer bra överens med mina **svägerskor**.", exNl: "Ik kan goed opschieten met mijn schoonzussen." }
   - { sv: "en styvpappa", nl: "een stiefvader", def: "styvpappan", pl: "styvpappor", alt: ["en bonuspappa", "en styvfar"], ex: "Hennes **{styvpappa|bonuspappa|styvfar}** har varit som en riktig pappa för henne.", exNl: "Haar stiefvader is als een echte vader voor haar geweest." }
   - { sv: "en bekant", nl: "een kennis (persoon)", def: "bekanten", pl: "bekanta", ex: "Han är ingen vän, bara en **bekant** från jobbet.", exNl: "Hij is geen vriend, alleen een kennis van het werk." }
-  - { sv: "att bli ihop", nl: "verkering krijgen", ex: "Linnea och Omar **blev ihop** på gymnasiet.", exNl: "Linnea en Omar kregen verkering op de middelbare school." }
+  - { sv: "att bli ihop", nl: "verkering krijgen", ex: "Linnea och Omar **{blev ihop|blev tillsammans}** på gymnasiet.", exNl: "Linnea en Omar kregen verkering op de middelbare school." }
   - { sv: "att bli kär i", nl: "verliefd worden op", ex: "Han **blev kär i** henne redan första dagen.", exNl: "Hij werd al op de eerste dag verliefd op haar." }
   - { sv: "att flytta ihop", nl: "gaan samenwonen", ex: "Vi **flyttade ihop** efter ett år.", exNl: "Na een jaar gingen we samenwonen." }
   - { sv: "att gå isär", nl: "uit elkaar gaan", ex: "Efter tio år bestämde de sig för att **gå isär**.", exNl: "Na tien jaar besloten ze uit elkaar te gaan." }
@@ -530,7 +530,7 @@ vocab:
   - { sv: "en relation", nl: "een relatie", def: "relationen", pl: "relationer", plDef: "relationerna", ex: "De har en bra **relation** till sina grannar.", exNl: "Ze hebben een goede relatie met hun buren." }
   - { sv: "lycklig", nl: "gelukkig", ex: "De ser väldigt **lyckliga** ut tillsammans.", exNl: "Ze zien er samen heel gelukkig uit." }
   - { sv: "en partner", nl: "een partner", def: "partnern", pl: "partner", plDef: "partnerna", ex: "Kommer du med din **partner** till festen?", exNl: "Kom je met je partner naar het feest?" }
-  - { sv: "en släkting", nl: "een familielid", def: "släktingen", pl: "släktingar", plDef: "släktingarna", ex: "Vi har **släktingar** i Norge.", exNl: "We hebben familie in Noorwegen." }
+  - { sv: "en släkting", nl: "een familielid", def: "släktingen", pl: "släktingar", plDef: "släktingarna", ex: "Vi har **{släktingar|släkt}** i Norge.", exNl: "We hebben familie in Noorwegen." }
   - { sv: "en tonåring", nl: "een tiener", def: "tonåringen", pl: "tonåringar", plDef: "tonåringarna", ex: "Det är inte lätt att vara **tonåring**.", exNl: "Het is niet makkelijk om tiener te zijn." }
   - { sv: "att lova", nl: "beloven", ex: "Jag **lovar** att ringa i morgon.", exNl: "Ik beloof dat ik morgen bel." }
   - { sv: "att uppfostra", nl: "opvoeden", ex: "De **uppfostrade** sina barn på landet.", exNl: "Ze voedden hun kinderen op het platteland op." }
