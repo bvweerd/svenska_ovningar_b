@@ -121,7 +121,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       }
       const answers = [v.sv, ...(art && v.mass ? [bare(v.sv)] : []), ...(art && nlDefinite ? defs : []), ...(v.alt ?? [])];
       const notes = [];
-      if (art && v.mass) notes.push(`„${bare(v.sv)}” gebruik je vaak zonder en/ett.`);
+      if (art && v.mass) notes.push(`„${bare(v.sv)}” gebruik je meestal zonder en/ett.`);
       if (art && (v.mass || nlDefinite)) notes.push(`Het is een ${art}-woord: ${[v.sv, ...list(v.def)].join(', ')}.`);
       if (v.note) notes.push(v.note);
       if (notes.length) return { id: v.sv, type: 'translate', prompt: v.nl, answers, feedback, explain: notes.join(' ') };

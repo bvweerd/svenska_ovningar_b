@@ -309,7 +309,7 @@ sections:
 
       - id: passiv-presens
         title: Lijdende vorm – presens
-        instruction: Vul de lijdende vorm in de **presens** (tegenwoordige tijd) in.
+        instruction: Vul de lijdende vorm in het **presens** (tegenwoordige tijd) in.
         topic: passiv-s
         shuffle: true
         items:
@@ -324,7 +324,7 @@ sections:
 
       - id: passiv-preteritum
         title: Lijdende vorm – verleden tijd
-        instruction: Vul de lijdende vorm in de **preteritum** (verleden tijd) in.
+        instruction: Vul de lijdende vorm in het **preteritum** (onvoltooid verleden tijd) in.
         topic: passiv-s
         shuffle: true
         items:
