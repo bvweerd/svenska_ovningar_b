@@ -137,8 +137,8 @@ code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; 
 .item.is-revealed { border-color: color-mix(in srgb, var(--yellow) 60%, var(--line)); }
 .item-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
 .item-no { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.85rem; }
-.item-label { font-size: 0.85rem; color: var(--muted); }
-/* De vraag zelf (Nederlandse zin, situatie of vraag) valt op; de opdracht erboven (.item-label) is klein en grijs. */
+.item-label { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.35; }
+/* De vraag zelf (Nederlandse zin, situatie of vraag) valt het meest op; de opdracht erboven (.item-label) is gewone tekst. */
 .prompt { margin: 6px 0 10px; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
 .prompt strong { color: var(--accent); }
 .hint { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
@@ -240,10 +240,6 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
   h1 { font-size: 1.55rem; }
   .hero h1 { font-size: 1.9rem; }
   .item { padding: 14px; }
-  /* Opdracht boven een vraag (gemengde rondes): één regel, tik voor de hele tekst. */
-  .item-head { align-items: center; }
-  .item-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
-  .item-label.open { white-space: normal; }
   .clock-item { grid-template-columns: 1fr; justify-items: start; }
   .match-row { grid-template-columns: 1fr; gap: 4px; }
   .score { top: 57px; }

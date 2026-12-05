@@ -57,12 +57,13 @@ export function exampleGap(ex) {
 }
 
 /**
- * Woord-entry in content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl? }
+ * Woord-entry in content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, note? }
  *   def  bepaalde vorm enkelvoud (bilen; of een lijst als beide goed zijn), pl  meervoud (bilar; of een lijst als beide goed zijn),
  *   plDef  bepaalde vorm meervoud (bilarna; alleen voor de tip bij die veelgemaakte fout),
  *   mass  true als het woord meestal zonder lidwoord wordt gebruikt (ha feber, fira jul);
  *         dan is het woord zonder en/ett ook goed, met een uitleg over het geslacht,
- *   ex   Zweedse voorbeeldzin met het woord **vet**, exNl  de Nederlandse vertaling daarvan.
+ *   ex   Zweedse voorbeeldzin met het woord **vet**, exNl  de Nederlandse vertaling daarvan,
+ *   note  extra uitleg na de vertaalvraag (bijvoorbeeld een betekenis die je niet moet verwarren).
  * @param nounTopic    onderwerp voor de en/ett-oefening: "substantiv" als de cursus daar een
  *                     uitlegkaart voor heeft (A1–A2), anders "woordenschat". Zo ook pluralTopic.
  */
@@ -85,7 +86,9 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       const pool = shuffle(vocab.filter((o) => o.nl !== v.nl), rand);
       const same = pool.filter((o) => kind(o) === kind(v));
       const others = [...same, ...pool.filter((o) => kind(o) !== kind(v))].slice(0, 3).map((o) => o.nl);
-      return { id: v.sv, type: 'mc', prompt: v.sv, say: v.sv, options: [v.nl, ...others], answer: 0 };
+      // Meestal zonder lidwoord (ha tur, fira jul): dan ook zo tonen; „en tur” is iets anders (een ritje).
+      const shown = v.mass && article(v.sv) ? bare(v.sv) : v.sv;
+      return { id: v.sv, type: 'mc', prompt: shown, say: shown, options: [v.nl, ...others], answer: 0 };
     }),
   });
 
@@ -120,6 +123,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       const notes = [];
       if (art && v.mass) notes.push(`„${bare(v.sv)}” gebruik je vaak zonder en/ett.`);
       if (art && (v.mass || nlDefinite)) notes.push(`Het is een ${art}-woord: ${[v.sv, ...list(v.def)].join(', ')}.`);
+      if (v.note) notes.push(v.note);
       if (notes.length) return { id: v.sv, type: 'translate', prompt: v.nl, answers, feedback, explain: notes.join(' ') };
       return { id: v.sv, type: 'translate', prompt: v.nl, answers, feedback };
     }),
