@@ -56,7 +56,10 @@ export function viewChapter(ch) {
       const done = s.exercises.filter((ex) => getResult(ch.chapter, ex.id)?.completedAt).length;
       const open = next ? s.exercises.includes(next) : i === 0;
       // Alles afgerond maar nog vragen open (nieuw, gewijzigd, of woorden die nog niet aan de beurt waren): geen vinkje.
-      const left = done === s.exercises.length ? s.exercises.reduce((n, ex) => n + openItems(ch.chapter, ex).length, 0) : 0;
+      // Na de instaptoets overgeslagen oefeningen tellen als gedaan, ook hun nog niet gemaakte vragen.
+      const left = done === s.exercises.length
+        ? s.exercises.reduce((n, ex) => n + (getResult(ch.chapter, ex.id)?.placed ? 0 : openItems(ch.chapter, ex).length), 0)
+        : 0;
       return foldSection(s.title, open,
         done === s.exercises.length
           ? (left ? `${plural(done, 'oefening', 'oefeningen')} afgerond · ${plural(left, 'vraag', 'vragen')} open` : `✓ ${plural(done, 'oefening', 'oefeningen')} afgerond`)

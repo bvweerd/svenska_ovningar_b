@@ -144,9 +144,11 @@ export function completeRun(state, ch, ex, now = Date.now()) {
     const records = all.map(({ idx }) => itemRecord(state, ch, ex, idx));
     const complete = records.every(Boolean);
     const whole = all.length ? records.reduce((n, r) => n + points(r), 0) / all.length : 1;
-    const { pick: _round, runStart: _start, ...rest } = prev;
+    // Na de instaptoets overgeslagen en nu zelf afgemaakt: telt voortaan als je eigen resultaat.
+    const { pick: _round, runStart: _start, placed, ...rest } = prev;
     rec = {
       ...rest,
+      ...(placed && !complete ? { placed } : {}),
       score,
       total,
       best: complete ? Math.max(prev.best ?? 0, whole) : prev.best ?? 0,
@@ -159,17 +161,21 @@ export function completeRun(state, ch, ex, now = Date.now()) {
 
 export const getResult = (state, ch, exId) => state.ex[exKey(ch, exId)] ?? null;
 
-/** Voortgang van een hoofdstuk: afgeronde oefeningen en beantwoorde vragen. */
+/**
+ * Voortgang van een hoofdstuk: afgeronde oefeningen en beantwoorde vragen. De vragen van een oefening
+ * die na de instaptoets is overgeslagen, tellen als gedaan.
+ */
 export function chapterProgress(state, chapter) {
   const exercises = chapter.exercises ?? [];
   let itemsDone = 0;
   let itemsTotal = 0;
   let completed = 0;
   for (const ex of exercises) {
-    if (state.ex[exKey(chapter.chapter, ex.id)]?.completedAt) completed++;
+    const res = state.ex[exKey(chapter.chapter, ex.id)];
+    if (res?.completedAt) completed++;
     ex.items.forEach((_, idx) => {
       itemsTotal++;
-      if (itemRecord(state, chapter.chapter, ex, idx)) itemsDone++;
+      if (res?.placed || itemRecord(state, chapter.chapter, ex, idx)) itemsDone++;
     });
   }
   return { completed, exercises: exercises.length, itemsDone, itemsTotal };
