@@ -127,8 +127,9 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           // De vaste vraag-id (spaties → -), zodat tellingen bij een vraag blijven als de volgorde verandert.
           const qid = String(ref.ex.items[ref.idx]?.id ?? ref.idx + 1).replace(/\s+/g, '-');
           trackEvent(`vraag/${ref.ch}/${ref.ex.id}/${qid}/${STATUS_LABEL[status]}`, `H${ref.ch} · ${ref.ex.title} · ${itemSummary(item)}`);
-          // Herhaling apart: hoe goed onthoud je wat in doos N zat? (woord of andere vraag)
-          if (ref.review && ref.box) trackEvent(`herhaling/${ref.ex.generated ? 'woord' : 'overig'}/doos-${ref.box}/${STATUS_LABEL[status]}`, `Herhaling · doos ${ref.box}`);
+          // Herhaling apart: hoe goed onthoud je wat in doos N zat? (woord of andere vraag). Met de vraag in het pad:
+          // GoatCounter telt een pad één keer per bezoek, en een vraag komt hooguit één keer per dag in de herhaling.
+          if (ref.review && ref.box) trackEvent(`herhaling/${ref.ex.generated ? 'woord' : 'overig'}/doos-${ref.box}/${STATUS_LABEL[status]}/${ref.ch}/${ref.ex.id}/${qid}`, `Herhaling · doos ${ref.box}`);
         }
         onItem?.(items[i], r);
         done++;

@@ -114,7 +114,8 @@ table('Moeilijkste vragen', perQ, (k) => questions.get(k));
 // Herhaling: per soort en doos (vóór het antwoord) hoeveel er nog goed ging. Zo is te zien of de wachttijden passen.
 const perBox = new Map();
 for (const { path: p, count } of hits) {
-  const m = p.match(/^herhaling\/(woord|overig)\/doos-(\d+)\/(goed|fout|bekeken)$/);
+  // Oud pad zonder vraag (tot december 2026) telde per bezoek, niet per antwoord: overslaan.
+  const m = p.match(/^herhaling\/(woord|overig)\/doos-(\d+)\/(goed|fout|bekeken)\/.+$/);
   if (m) add(perBox, `${m[1]} doos ${m[2]}`, m[3], count);
 }
 if (perBox.size) {
