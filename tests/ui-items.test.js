@@ -168,19 +168,17 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
           else if (item.type !== 'free' && !c.done[0].firstTry) bad.push(`${ex.id} ${item.id}: goed antwoord niet in één keer goed`);
           c.el.remove();
 
-          // Drie keer fout, dan „Toon antwoord”.
+          // Eén keer fout, dan al „Toon antwoord”.
           if (!['translate', 'transform', 'gap'].includes(item.type)) continue;
           c = card(item);
           preferTyping(c.el);
           // Alleen vragen waar je typt (een gat met keuzelijst heeft geen tekstveld).
           if (!c.el.querySelector('input[type="text"], textarea')) { c.el.remove(); continue; }
-          for (let i = 0; i < 3; i++) {
-            c.el.querySelectorAll('input[type="text"]:not(:disabled), textarea:not(:disabled)').forEach((inp) => type(inp, 'xyz qqq'));
-            c.btn('Controleer')?.click();
-          }
+          c.el.querySelectorAll('input[type="text"]:not(:disabled), textarea:not(:disabled)').forEach((inp) => type(inp, 'xyz qqq'));
+          c.btn('Controleer')?.click();
           if (!c.feedback().classList.contains('bad') || !c.feedback().textContent.trim()) bad.push(`${ex.id} ${item.id}: geen foutmelding met tekst`);
           const reveal = c.btn('Toon antwoord');
-          if (!reveal) bad.push(`${ex.id} ${item.id}: na drie pogingen geen „Toon antwoord”`);
+          if (!reveal) bad.push(`${ex.id} ${item.id}: na een fout geen „Toon antwoord”`);
           reveal?.click();
           if (!c.done[0]?.revealed) bad.push(`${ex.id} ${item.id}: antwoord tonen rondt niet af`);
           c.el.remove();

@@ -668,9 +668,9 @@ vocab:
   - { sv: "en ersättning", nl: "een vergoeding", def: "ersättningen", pl: "ersättningar", plDef: "ersättningarna", ex: "Vid stor försening har man rätt till **ersättning**.", exNl: "Bij een grote vertraging heb je recht op een vergoeding." }
   - { sv: "ett tält", nl: "een tent", def: "tältet", pl: "tält", plDef: "tälten", ex: "Vi satte upp **tältet** vid en sjö.", exNl: "We zetten de tent op bij een meer." }
   - { sv: "en resenär", nl: "een reiziger", def: "resenären", pl: "resenärer", plDef: "resenärerna", ex: "Tågbolaget bad **resenärerna** om ursäkt.", exNl: "De spoorwegmaatschappij bood de reizigers excuses aan." }
-  - { sv: "att stiga på", nl: "instappen", ex: "Vi **steg på** tåget i Stockholm.", exNl: "We stapten in Stockholm in de trein." }
-  - { sv: "att stiga av", nl: "uitstappen", ex: "Vi **steg av** vid fel hållplats.", exNl: "We stapten bij de verkeerde halte uit." }
-  - { sv: "att komma fram", nl: "aankomen", ex: "Vi **kom fram** till Abisko fem timmar för sent.", exNl: "We kwamen vijf uur te laat in Abisko aan." }
+  - { sv: "att stiga på", nl: "instappen", ex: "Vi **{steg på|klev på}** tåget i Stockholm.", exNl: "We stapten in Stockholm in de trein." }
+  - { sv: "att stiga av", nl: "uitstappen", ex: "Vi **{steg av|klev av}** vid fel hållplats.", exNl: "We stapten bij de verkeerde halte uit." }
+  - { sv: "att komma fram", nl: "aankomen", ex: "Vi **{kom fram|anlände}** till Abisko fem timmar för sent.", exNl: "We kwamen vijf uur te laat in Abisko aan." }
   - { sv: "att hinna med", nl: "halen (op tijd)", ex: "Vi sprang och **hann med** bussen i sista stund.", exNl: "We renden en haalden de bus op het nippertje." }
   - { sv: "att boka om", nl: "omboeken", ex: "Kan jag **boka om** min biljett till i morgon?", exNl: "Kan ik mijn kaartje omboeken naar morgen?" }
   - { sv: "därför", nl: "daarom", ex: "Tåget var försenat. **Därför** missade vi bussen.", exNl: "De trein had vertraging. Daarom misten we de bus." }
@@ -693,16 +693,16 @@ vocab:
   - { sv: "en reseförsäkring", nl: "een reisverzekering", def: "reseförsäkringen", pl: "reseförsäkringar", ex: "Har du tecknat en **reseförsäkring**?", exNl: "Heb je een reisverzekering afgesloten?" }
   - { sv: "en sevärdhet", nl: "een bezienswaardigheid", def: "sevärdheten", pl: "sevärdheter", ex: "Vasamuseet är en av Stockholms största **sevärdheter**.", exNl: "Het Vasamuseum is een van de grootste bezienswaardigheden van Stockholm." }
   - { sv: "ett boende", nl: "een accommodatie, een verblijf", def: "boendet", pl: "boenden", ex: "Vi hittade ett billigt **boende** nära stationen.", exNl: "We vonden een goedkope accommodatie vlak bij het station." }
-  - { sv: "att åka iväg", nl: "vertrekken, weggaan", ex: "Vi **åker iväg** tidigt i morgon.", exNl: "We vertrekken morgen vroeg." }
-  - { sv: "att köra om", nl: "inhalen (in het verkeer)", ex: "Lastbilen **körde om** oss i en kurva.", exNl: "De vrachtwagen haalde ons in een bocht in." }
-  - { sv: "att packa ner", nl: "inpakken", ex: "Vi **packade ner** tält, sovsäckar och mat för en vecka.", exNl: "We pakten een tent, slaapzakken en eten voor een week in." }
+  - { sv: "att åka iväg", nl: "vertrekken, weggaan", ex: "Vi **{åker iväg|åker i väg|åker}** tidigt i morgon.", exNl: "We vertrekken morgen vroeg." }
+  - { sv: "att köra om", nl: "inhalen (in het verkeer)", ex: "Lastbilen **{körde om|körde förbi}** oss i en kurva.", exNl: "De vrachtwagen haalde ons in een bocht in." }
+  - { sv: "att packa ner", nl: "inpakken", ex: "Vi **{packade ner|packade ned|packade}** tält, sovsäckar och mat för en vecka.", exNl: "We pakten een tent, slaapzakken en eten voor een week in." }
   - { sv: "att checka in", nl: "inchecken", ex: "Man kan **checka in** på hotellet från klockan tre.", exNl: "Je kunt vanaf drie uur inchecken in het hotel." }
   - { sv: "att checka ut", nl: "uitchecken", ex: "Vi måste **checka ut** före klockan elva.", exNl: "We moeten vóór elf uur uitchecken." }
-  - { sv: "att köa", nl: "in de rij staan", ex: "Vi fick **köa** i en timme vid säkerhetskontrollen.", exNl: "We moesten een uur in de rij staan bij de veiligheidscontrole." }
-  - { sv: "att ta med sig", nl: "meenemen", ex: "Glöm inte att **ta med dig** passet!", exNl: "Vergeet niet je paspoort mee te nemen!" }
+  - { sv: "att köa", nl: "in de rij staan", ex: "Vi fick **{köa|stå i kö}** i en timme vid säkerhetskontrollen.", exNl: "We moesten een uur in de rij staan bij de veiligheidscontrole." }
+  - { sv: "att ta med sig", nl: "meenemen", ex: "Glöm inte att **{ta med dig|ta med}** passet!", exNl: "Vergeet niet je paspoort mee te nemen!" }
   - { sv: "att ta sig", nl: "ergens komen, zich verplaatsen", ex: "Det är svårt att **ta sig** runt på ön utan bil.", exNl: "Het is moeilijk om je zonder auto op het eiland te verplaatsen." }
-  - { sv: "att hämta upp", nl: "ophalen (met de auto)", ex: "Min bror **hämtade upp** oss på flygplatsen.", exNl: "Mijn broer haalde ons op van het vliegveld." }
-  - { sv: "att gå ombord", nl: "aan boord gaan", ex: "Passagerarna kan **gå ombord** från klockan sju.", exNl: "De passagiers kunnen vanaf zeven uur aan boord gaan." }
+  - { sv: "att hämta upp", nl: "ophalen (met de auto)", ex: "Min bror **{hämtade upp|hämtade}** oss på flygplatsen.", exNl: "Mijn broer haalde ons op van het vliegveld." }
+  - { sv: "att gå ombord", nl: "aan boord gaan", ex: "Passagerarna kan **{gå ombord|stiga ombord}** från klockan sju.", exNl: "De passagiers kunnen vanaf zeven uur aan boord gaan." }
   - { sv: "att övernatta", nl: "overnachten", ex: "Vi **övernattade** på ett vandrarhem i Kiruna.", exNl: "We overnachtten in een jeugdherberg in Kiruna." }
   - { sv: "att utforska", nl: "verkennen, ontdekken", ex: "Vi hyrde cyklar för att **utforska** ön.", exNl: "We huurden fietsen om het eiland te verkennen." }
   - { sv: "att resa runt", nl: "rondreizen", ex: "Hon vill **resa runt** i Asien i ett halvår.", exNl: "Ze wil een half jaar door Azië rondreizen." }

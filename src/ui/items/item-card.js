@@ -56,7 +56,7 @@ export function itemCard(item, ctx, number, onDone, label) {
   const card = h('article', { class: `item type-${item.type}` },
     h('div', { class: 'item-head' },
       h('span', { class: 'item-no' }, String(number)),
-      // Op een telefoon één regel (met …); tik erop voor de hele opdracht. De vraag zelf zegt meestal genoeg.
+      // De opdracht (gemengde rondes). Op een telefoon hooguit twee regels; tik voor de hele tekst.
       label ? h('span', { class: 'item-label', title: label, onclick: (e) => e.currentTarget.classList.toggle('open') }, label) : null,
       reportButton(item, ctx.ref, number, () => card)),
     r.el, hintBox, actions, feedback,
@@ -158,13 +158,14 @@ export function itemCard(item, ctx, number, onDone, label) {
     const tip = h('p', { html: inline(res.tip ?? GENERIC_WRONG) });
     // Wat nu? Voor wie net begint is niet vanzelf duidelijk dat je zelf verbetert.
     const next = h('p', { class: 'next-step' }, selfChecking(item) && !card.querySelector('input[type="text"]:not(:disabled)')
-      ? 'Kies opnieuw.'
-      : attempts >= 3 ? 'Verbeter je antwoord, of kijk naar het goede antwoord.' : 'Verbeter je antwoord en kijk opnieuw na.');
+      ? 'Kies opnieuw, of bekijk het goede antwoord.'
+      : 'Verbeter je antwoord en kijk opnieuw na, of bekijk het goede antwoord.');
     // Eerste fout met een eigen tip: alleen die tip. Zonder eigen tip meteen de regel erbij,
     // anders leert de leerling niets van de eerste poging.
     if (attempts === 1 && res.tip) show('bad', tip, next);
     else show('bad', tip, rule(), next);
-    if (attempts >= 3) revealBtn.hidden = false;
+    // Na de eerste fout mag je het goede antwoord bekijken; opnieuw proberen kan ook.
+    revealBtn.hidden = false;
   };
 
   checkBtn.addEventListener('click', check);

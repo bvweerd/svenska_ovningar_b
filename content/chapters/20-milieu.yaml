@@ -499,15 +499,15 @@ vocab:
   - { sv: "en burk", nl: "een blik, een pot", def: "burken", pl: "burkar", plDef: "burkarna", ex: "Tomma **burkar** lämnar man tillbaka i butiken.", exNl: "Lege blikjes breng je terug naar de winkel." }
   - { sv: "en flaska", nl: "een fles", def: "flaskan", pl: "flaskor", plDef: "flaskorna", ex: "Hon tog med sig en **flaska** vatten på promenaden.", exNl: "Ze nam een fles water mee op de wandeling." }
   - { sv: "ett batteri", nl: "een batterij", def: "batteriet", pl: "batterier", plDef: "batterierna", ex: "Gamla **batterier** får man inte slänga bland soporna.", exNl: "Oude batterijen mag je niet bij het afval gooien." }
-  - { sv: "en loppis", nl: "een rommelmarkt", def: "loppisen", pl: "loppisar", plDef: "loppisarna", ex: "Jag köpte soffan på en **loppis** för 300 kronor.", exNl: "Ik kocht de bank voor 300 kronen op een rommelmarkt." }
+  - { sv: "en loppis", nl: "een rommelmarkt", def: "loppisen", pl: "loppisar", plDef: "loppisarna", ex: "Jag köpte soffan på en **{loppis|loppmarknad}** för 300 kronor.", exNl: "Ik kocht de bank voor 300 kronen op een rommelmarkt." }
   - { sv: "ett utsläpp", nl: "een emissie, uitstoot", def: "utsläppet", pl: "utsläpp", plDef: "utsläppen", ex: "Vi måste minska **{utsläppen|utsläppet}** av koldioxid.", exNl: "We moeten de uitstoot van CO2 verminderen." }
   - { sv: "ett kärl", nl: "een container, een bak", def: "kärlet", pl: "kärl", plDef: "kärlen", ex: "Matavfallet lägger man i det bruna **kärlet**.", exNl: "Etensresten gooi je in de bruine bak." }
   - { sv: "ett hushåll", nl: "een huishouden", def: "hushållet", pl: "hushåll", plDef: "hushållen", ex: "Varje **hushåll** får en ny soptunna.", exNl: "Elk huishouden krijgt een nieuwe vuilnisbak." }
   - { sv: "en kommun", nl: "een gemeente", def: "kommunen", pl: "kommuner", plDef: "kommunerna", ex: "**Kommunen** hämtar soporna varannan vecka.", exNl: "De gemeente haalt het afval om de week op." }
   - { sv: "sopor", nl: "afval, vuilnis", ex: "Vem bär ut **soporna** i kväll?", exNl: "Wie brengt vanavond het afval naar buiten?" }
   - { sv: "pant", nl: "statiegeld", ex: "Man får tillbaka **panten** när man lämnar in flaskan.", exNl: "Je krijgt het statiegeld terug als je de fles inlevert." }
-  - { sv: "att sortera", nl: "sorteren, scheiden", ex: "Svenskarna är noga med att **sortera** sina sopor.", exNl: "Zweden nemen het nauw met het scheiden van hun afval." }
-  - { sv: "att slänga", nl: "weggooien", ex: "Man ska inte **slänga** glas bland de vanliga soporna.", exNl: "Je moet glas niet bij het gewone afval gooien." }
+  - { sv: "att sortera", nl: "sorteren, scheiden", ex: "Svenskarna är noga med att **{sortera|källsortera}** sina sopor.", exNl: "Zweden nemen het nauw met het scheiden van hun afval." }
+  - { sv: "att slänga", nl: "weggooien", ex: "Man ska inte **{slänga|kasta}** glas bland de vanliga soporna.", exNl: "Je moet glas niet bij het gewone afval gooien." }
   - { sv: "att vänja sig", nl: "wennen", ex: "Det var konstigt i början, men man **vänjer sig**.", exNl: "In het begin was het vreemd, maar je went eraan." }
   - { sv: "att spara", nl: "besparen, sparen", ex: "Vi försöker **spara** energi genom att sänka värmen.", exNl: "We proberen energie te besparen door de verwarming lager te zetten." }
   - { sv: "hållbar", nl: "duurzaam", ex: "Vi vill bygga ett **hållbart** samhälle.", exNl: "We willen een duurzame samenleving opbouwen." }
@@ -536,10 +536,10 @@ vocab:
   - { sv: "att släppa ut", nl: "uitstoten, lozen", ex: "Fabriken **släppte ut** kemikalier i ån.", exNl: "De fabriek loosde chemicaliën in de rivier." }
   - { sv: "att förorena", nl: "vervuilen", ex: "Plast **förorenar** haven.", exNl: "Plastic vervuilt de zeeën." }
   - { sv: "att slösa", nl: "verspillen", ex: "Man ska inte **slösa** med vatten.", exNl: "Je moet geen water verspillen." }
-  - { sv: "att dra ner på", nl: "minderen met, verminderen", ex: "Vi har **dragit ner på** köttet hemma.", exNl: "We hebben thuis geminderd met vlees." }
+  - { sv: "att dra ner på", nl: "minderen met, verminderen", ex: "Vi har **{dragit ner på|dragit ned på}** köttet hemma.", exNl: "We hebben thuis geminderd met vlees." }
   - { sv: "att skydda", nl: "beschermen", ex: "Vi måste **skydda** skogarna och djuren.", exNl: "We moeten de bossen en de dieren beschermen." }
   - { sv: "att ta ansvar för", nl: "verantwoordelijkheid nemen voor", ex: "Alla måste **ta ansvar för** miljön.", exNl: "Iedereen moet verantwoordelijkheid nemen voor het milieu." }
-  - { sv: "att släcka", nl: "uitdoen (licht), blussen", ex: "**Släck** lampan när du går ut ur rummet.", exNl: "Doe het licht uit als je de kamer uit gaat." }
+  - { sv: "att släcka", nl: "uitdoen (licht), blussen", ex: "**{Släck|Stäng av}** lampan när du går ut ur rummet.", exNl: "Doe het licht uit als je de kamer uit gaat." }
   - { sv: "att gå över till", nl: "overstappen op", ex: "Många företag **går över till** förnybar energi.", exNl: "Veel bedrijven stappen over op hernieuwbare energie." }
   - { sv: "att ta vara på", nl: "benutten, zuinig omgaan met", ex: "Mormor lärde mig att **ta vara på** all mat.", exNl: "Oma leerde me al het eten goed te benutten." }
   - { sv: "att återanvända", nl: "hergebruiken", ex: "Vi **återanvänder** glasburkar till sylt.", exNl: "We hergebruiken glazen potten voor jam." }
@@ -553,7 +553,7 @@ vocab:
   - { sv: "vad som helst", nl: "wat dan ook, van alles", ex: "På loppisen kan man hitta **vad som helst**.", exNl: "Op de rommelmarkt kun je van alles vinden." }
   - { sv: "någonstans", nl: "ergens", ex: "Finns det en återvinningsstation **någonstans** här i närheten?", exNl: "Is er hier ergens in de buurt een inzamelpunt?" }
   - { sv: "ingenstans", nl: "nergens", ex: "Det fanns **ingenstans** att lämna batterierna.", exNl: "Er was nergens een plek om de batterijen in te leveren." }
-  - { sv: "allt mer", nl: "steeds meer", ex: "Svenskar köper **allt mer** begagnat.", exNl: "Zweden kopen steeds meer tweedehands." }
+  - { sv: "allt mer", nl: "steeds meer", ex: "Svenskar köper **{allt mer|alltmer|mer och mer}** begagnat.", exNl: "Zweden kopen steeds meer tweedehands." }
   - { sv: "inte ens", nl: "niet eens", ex: "Han sorterar **inte ens** glaset.", exNl: "Hij scheidt niet eens het glas." }
   - { sv: "en luft", nl: "de lucht", def: "luften", mass: true, ex: "**Luften** i staden är smutsig.", exNl: "De lucht in de stad is vies." }
   - { sv: "en el", nl: "de elektriciteit, stroom", def: "elen", mass: true, ex: "**Elen** har blivit mycket dyrare.", exNl: "De stroom is veel duurder geworden." }

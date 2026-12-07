@@ -557,19 +557,19 @@ vocab:
   - { sv: "ett bageri", nl: "een bakkerij", def: "bageriet", pl: "bagerier", plDef: "bagerierna", ex: "Det luktar nybakat bröd från **bageriet** på hörnet.", exNl: "Het ruikt naar versgebakken brood van de bakkerij op de hoek." }
   - { sv: "en semla", nl: "een semla (vastenavondbroodje)", def: "semlan", pl: "semlor", plDef: "semlorna", ex: "Hur många **semlor** har du ätit i år?", exNl: "Hoeveel semla's heb je dit jaar gegeten?" }
   - { sv: "en våffla", nl: "een wafel", def: "våfflan", pl: "våfflor", plDef: "våfflorna", ex: "På våffeldagen äter många svenskar **våfflor** med sylt och grädde.", exNl: "Op wafeldag eten veel Zweden wafels met jam en slagroom." }
-  - { sv: "en brasa", nl: "een vreugdevuur, een haardvuur", def: "brasan", pl: "brasor", plDef: "brasorna", ex: "Vi satt vid **brasan** och grillade korv.", exNl: "We zaten bij het vuur worstjes te roosteren." }
+  - { sv: "en brasa", nl: "een vreugdevuur, een haardvuur", def: "brasan", pl: "brasor", plDef: "brasorna", ex: "Vi satt vid **{brasan|elden}** och grillade korv.", exNl: "We zaten bij het vuur worstjes te roosteren." }
   - { sv: "en kör", nl: "een koor", def: "kören", pl: "körer", plDef: "körerna", ex: "En **kör** sjöng vårsånger vid brasan.", exNl: "Een koor zong lenteliederen bij het vreugdevuur." }
-  - { sv: "en sed", nl: "een gewoonte, een gebruik", def: "seden", pl: "seder", plDef: "sederna", ex: "Det är en gammal **sed** att dricka glögg i december.", exNl: "Het is een oud gebruik om in december glögg te drinken." }
+  - { sv: "en sed", nl: "een gewoonte, een gebruik", def: "seden", pl: "seder", plDef: "sederna", ex: "Det är en gammal **{sed|tradition}** att dricka glögg i december.", exNl: "Het is een oud gebruik om in december glögg te drinken." }
   - { sv: "ett skämt", nl: "een grap", def: "skämtet", pl: "skämt", plDef: "skämten", ex: "Först trodde jag att kanelbullens dag var ett **skämt**.", exNl: "Eerst dacht ik dat de dag van het kaneelbroodje een grap was." }
   - { sv: "en årstid", nl: "een seizoen", def: "årstiden", pl: "årstider", plDef: "årstiderna", ex: "Vilken **årstid** tycker du bäst om?", exNl: "Welk seizoen vind je het leukst?" }
   - { sv: "att fira", nl: "vieren", ex: "Hur **firar** ni jul i Nederländerna?", exNl: "Hoe vieren jullie kerst in Nederland?" }
   - { sv: "att baka", nl: "bakken", ex: "Förra året **bakade** jag lussekatter själv.", exNl: "Vorig jaar bakte ik zelf saffraanbroodjes." }
   - { sv: "att tända", nl: "aansteken", ex: "I advent **tänder** vi ett ljus i fönstret.", exNl: "In de advent steken we een kaars aan in het raam." }
   - { sv: "att dyka upp", nl: "opduiken, verschijnen", ex: "Semlorna **dyker upp** i bagerierna redan i januari.", exNl: "De semla's duiken al in januari op in de bakkerijen." }
-  - { sv: "att höra talas om", nl: "horen over", ex: "Jag hade aldrig **hört talas om** våffeldagen.", exNl: "Ik had nog nooit over wafeldag gehoord." }
+  - { sv: "att höra talas om", nl: "horen over", ex: "Jag hade aldrig **{hört talas om|hört om}** våffeldagen.", exNl: "Ik had nog nooit over wafeldag gehoord." }
   - { sv: "förra", nl: "vorig(e)", ex: "**Förra** sommaren firade vi midsommar på Gotland.", exNl: "Vorige zomer vierden we midzomer op Gotland." }
   - { sv: "nästa", nl: "volgend(e)", ex: "**Nästa** år ska jag baka lussekatter till Lucia.", exNl: "Volgend jaar ga ik saffraanbroodjes bakken voor Lucia." }
-  - { sv: "i fjol", nl: "vorig jaar", ex: "Vi var i Dalarna på midsommar **i fjol**.", exNl: "Vorig jaar waren we met midzomer in Dalarna." }
+  - { sv: "i fjol", nl: "vorig jaar", ex: "Vi var i Dalarna på midsommar **{i fjol|förra året}**.", exNl: "Vorig jaar waren we met midzomer in Dalarna." }
   - { sv: "en midsommar", nl: "midzomer (het midzomerfeest)", def: "midsommaren", mass: true, ex: "Vi firar **midsommar** hos mina svärföräldrar i Dalarna.", exNl: "We vieren midzomer bij mijn schoonouders in Dalarna." }
   - { sv: "en midsommarstång", nl: "een midzomerpaal (meiboom)", def: "midsommarstången", pl: "midsommarstänger", ex: "Barnen hjälpte till att klä **midsommarstången** med blommor.", exNl: "De kinderen hielpen de midzomerpaal met bloemen te versieren." }
   - { sv: "en fettisdag", nl: "een vastenavond (dinsdag voor de vasten)", def: "fettisdagen", pl: "fettisdagar", ex: "På **fettisdagen** äter många svenskar semlor.", exNl: "Op vastenavond eten veel Zweden semla's." }
@@ -595,12 +595,12 @@ vocab:
   - { sv: "att sjunga in", nl: "inzingen (de lente)", ex: "Kören samlas vid brasan för att **sjunga in** våren.", exNl: "Het koor komt bij het vuur samen om de lente in te zingen." }
   - { sv: "att bjuda in", nl: "uitnodigen", ex: "Vi har **bjudit in** grannarna till kräftskiva.", exNl: "We hebben de buren uitgenodigd voor een rivierkreeftenfeest." }
   - { sv: "att göra i ordning", nl: "klaarmaken, in orde maken", ex: "Hela familjen hjälps åt att **göra i ordning** julbordet.", exNl: "De hele familie helpt mee om het kerstbuffet klaar te maken." }
-  - { sv: "att härstamma från", nl: "stammen uit, afstammen van", ex: "Många av våra jultraditioner **härstammar från** Tyskland.", exNl: "Veel van onze kersttradities stammen uit Duitsland." }
+  - { sv: "att härstamma från", nl: "stammen uit, afstammen van", ex: "Många av våra jultraditioner **{härstammar från|kommer från}** Tyskland.", exNl: "Veel van onze kersttradities stammen uit Duitsland." }
   - { sv: "att äga rum", nl: "plaatsvinden", ex: "Luciatåget **äger rum** i kyrkan klockan sju.", exNl: "De luciaoptocht vindt om zeven uur in de kerk plaats." }
   - { sv: "att samlas", nl: "samenkomen, zich verzamelen", ex: "Hela släkten **samlas** hos oss på julafton.", exNl: "De hele familie komt op kerstavond bij ons samen." }
   - { sv: "att hylla", nl: "eren, hulde brengen", ex: "På fars dag **hyllar** man alla pappor.", exNl: "Op vaderdag eert men alle vaders." }
   - { sv: "att kallas", nl: "genoemd worden, heten", ex: "Dagen före midsommardagen **kallas** midsommarafton.", exNl: "De dag vóór midzomerdag wordt midsommarafton genoemd." }
-  - { sv: "ursprungligen", nl: "oorspronkelijk", ex: "Våffeldagen hette **ursprungligen** Vårfrudagen.", exNl: "Wafeldag heette oorspronkelijk Vårfrudagen." }
+  - { sv: "ursprungligen", nl: "oorspronkelijk", ex: "Våffeldagen hette **{ursprungligen|från början}** Vårfrudagen.", exNl: "Wafeldag heette oorspronkelijk Vårfrudagen." }
   - { sv: "kyrklig", nl: "kerkelijk", ex: "Våffeldagen var från början en **kyrklig** helgdag.", exNl: "Wafeldag was oorspronkelijk een kerkelijke feestdag." }
   - { sv: "religiös", nl: "religieus", ex: "Många firar jul utan att vara **religiösa**.", exNl: "Veel mensen vieren kerst zonder religieus te zijn." }
   - { sv: "hednisk", nl: "heidens", ex: "Midsommarfirandet har **hedniska** rötter.", exNl: "Het midzomerfeest heeft heidense wortels." }
@@ -612,9 +612,9 @@ vocab:
   - { sv: "Glad påsk!", nl: "Vrolijk Pasen!", ex: "**Glad påsk**, och tack för ägget!", exNl: "Vrolijk Pasen, en bedankt voor het ei!" }
   - { sv: "Valborg", nl: "Walpurgisnacht (30 april)", alt: ["valborgsmässoafton"], ex: "På **{Valborg|valborgsmässoafton}** tänder man stora brasor i hela landet.", exNl: "Op Walpurgisnacht steekt men in het hele land grote vuren aan." }
   - { sv: "en sång", nl: "een lied", def: "sången", pl: "sånger", plDef: "sångerna", ex: "Alla kan **sångerna** utantill.", exNl: "Iedereen kent de liedjes uit het hoofd." }
-  - { sv: "en ledighet", nl: "vrije tijd, verlof", def: "ledigheten", mass: true, ex: "Många tar **ledighet** från jobbet under julen.", exNl: "Met kerst hebben veel mensen vrij van hun werk." }
+  - { sv: "en ledighet", nl: "vrije tijd, verlof", def: "ledigheten", mass: true, ex: "Många tar **{ledighet|ledigt}** från jobbet under julen.", exNl: "Met kerst hebben veel mensen vrij van hun werk." }
   - { sv: "typisk", nl: "typisch", ex: "Sill är **typisk** midsommarmat.", exNl: "Haring is typisch midzomereten." }
   - { sv: "festlig", nl: "feestelijk", ex: "Det var en **festlig** kväll.", exNl: "Het was een feestelijke avond." }
   - { sv: "högtidlig", nl: "plechtig", ex: "Det var en **högtidlig** stund i kyrkan.", exNl: "Het was een plechtig moment in de kerk." }
   - { sv: "en ceremoni", nl: "een ceremonie", def: "ceremonin", pl: "ceremonier", plDef: "ceremonierna", ex: "**Ceremonin** började klockan två.", exNl: "De ceremonie begon om twee uur." }
-  - { sv: "en bjudning", nl: "een etentje, feestje (thuis)", def: "bjudningen", pl: "bjudningar", plDef: "bjudningarna", ex: "Vi ska på **bjudning** hos grannarna i kväll.", exNl: "We zijn vanavond op een feestje bij de buren." }
+  - { sv: "en bjudning", nl: "een etentje, feestje (thuis)", def: "bjudningen", pl: "bjudningar", plDef: "bjudningarna", ex: "Vi ska på **{bjudning|fest}** hos grannarna i kväll.", exNl: "We zijn vanavond op een feestje bij de buren." }

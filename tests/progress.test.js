@@ -505,6 +505,25 @@ describe('instaptoets', () => {
     expect(out.state.srs['4/b/b0'].box).toBe(PLACED_BOX);
     expect(out.state.srs['4/b/b1']).toBeUndefined();
   });
+
+  it('overgeslagen oefening: vragen tellen als gedaan; zelf afmaken maakt er je eigen resultaat van', async () => {
+    const { applyPlacement } = await import('../src/core/progress/placement.js');
+    const { empty } = await import('../src/core/progress/schema.js');
+    const R = await import('../src/core/progress/record.js');
+    const mk = (n) => Array.from({ length: n }, (_, i) => ({ id: `a${i}`, type: 'translate', prompt: 'x', answers: [`a${i}`] }));
+    const a = { id: 'a', topic: 'tA', items: mk(4) };
+    const ch = { chapter: 4, exercises: [a] };
+    let { state } = applyPlacement(empty(), ch, [{ ex: a, idx: 0, ok: true }, { ex: a, idx: 1, ok: true }], 1000);
+    expect(R.chapterProgress(state, ch)).toMatchObject({ itemsDone: 4, itemsTotal: 4, completed: 1 });
+    // Toch zelf doen: alleen de vragen die nog open waren.
+    ({ state } = R.prepareRun(state, 4, a, { now: 2000 }));
+    expect(R.runState(state, 4, a).total).toBe(2);
+    state = R.recordItem(state, 4, a, 2, 'good', { now: 2100 });
+    state = R.recordItem(state, 4, a, 3, 'good', { now: 2200 });
+    ({ state } = R.completeRun(state, 4, a, 2300));
+    expect(state.ex['4/a'].placed).toBeUndefined();
+    expect(state.ex['4/a']).toMatchObject({ completedAt: 2300, best: 1 });
+  });
 });
 
 describe('herhaalkaarten: één per woord, omzetten en spreiden', async () => {

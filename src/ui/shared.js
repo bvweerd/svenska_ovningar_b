@@ -69,15 +69,26 @@ export function scoreMessage(good, total) {
   return 'Dit is nog lastig. Lees de uitleg nog eens en doe de oefening daarna opnieuw.';
 }
 
-/** Lijstje met de goede antwoorden van de vragen die niet in één keer goed waren. */
+/**
+ * Lijstje met de vragen die niet in één keer goed waren. Een vraag met meer vakjes of stappen waarvan een
+ * deel meteen goed was (share), staat apart onder „Bijna goed”, met dat deel erbij: één fout vakje in een
+ * tabel is iets anders dan een vraag die helemaal fout ging (issue #39).
+ * @param missed  [{ item, share? }]
+ */
 export function missedList(missed) {
   if (!missed?.length) return null;
+  const line = ({ item, share }) => {
+    const say = spokenText(item);
+    return h('li', {}, h('span', { lang: say ? 'sv' : null }, say ?? itemSummary(item)),
+      share > 0 ? h('span', { class: 'muted' }, ` (${Math.round(share * 100)}% goed)`) : null);
+  };
+  const partial = missed.filter((m) => m.share > 0);
+  const wrong = missed.filter((m) => !(m.share > 0));
   return h('div', { class: 'missed' },
-    h('h3', {}, missed.length === 1 ? 'Deze ging nog niet meteen goed' : 'Deze gingen nog niet meteen goed'),
-    h('ul', {}, missed.slice(0, 8).map((item) => {
-      const say = spokenText(item);
-      return h('li', { lang: say ? 'sv' : null }, say ?? itemSummary(item));
-    })));
+    wrong.length ? h('h3', {}, wrong.length === 1 ? 'Deze ging nog niet meteen goed' : 'Deze gingen nog niet meteen goed') : null,
+    wrong.length ? h('ul', {}, wrong.slice(0, 8).map(line)) : null,
+    partial.length ? h('h3', {}, 'Bijna goed') : null,
+    partial.length ? h('ul', {}, partial.slice(0, 8).map(line)) : null);
 }
 
 export const statusOf = (r) => (r.neutral ? 'free' : r.revealed ? 'revealed' : r.firstTry ? 'good' : 'wrong');
@@ -135,7 +146,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
         done++;
         finished++;
         if (r.firstTry && !r.neutral) good++;
-        else if (!r.neutral) missed.push(item);
+        else if (!r.neutral) missed.push({ item, share: r.share });
         updateScore();
         hideLastSkip();
         // Vanzelf door naar de volgende vraag. Op een telefoon iets later (net genoeg om „Goed!” te
