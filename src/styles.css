@@ -240,6 +240,9 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
   h1 { font-size: 1.55rem; }
   .hero h1 { font-size: 1.9rem; }
   .item { padding: 14px; }
+  /* Opdracht boven een vraag: hooguit twee regels; tik voor de hele tekst. */
+  .item-label { font-size: 0.9rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; cursor: pointer; }
+  .item-label.open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
   .clock-item { grid-template-columns: 1fr; justify-items: start; }
   .match-row { grid-template-columns: 1fr; gap: 4px; }
   .score { top: 57px; }
@@ -433,6 +436,8 @@ details.howto ol { margin: 8px 0 4px; }
 .slot:disabled::before { background: transparent; }
 .chips.line .chip { margin: 0; }
 .chip, .option, .btn, .slot, .line-btn, .game-option, .match-slot { touch-action: manipulation; }
+/* Sleepbare tegels: vasthouden mag geen tekst selecteren of een menu openen (vooral op een telefoon). */
+.draggable, .drag-ghost { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (pointer: coarse) {
   .chips { min-height: 64px; }
   .chip, .match-slot { min-height: 44px; }

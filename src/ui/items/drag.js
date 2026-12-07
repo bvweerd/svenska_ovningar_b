@@ -15,6 +15,10 @@ const MOVE_PX = 6;
  * @param opts.disabled()     true: niet slepen
  */
 export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, disabled = () => false }) {
+  // Vasthouden op een telefoon selecteert anders de tekst op de tegel of opent een menu (zie .draggable).
+  el.classList.add('draggable');
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.addEventListener('selectstart', (e) => e.preventDefault());
   el.addEventListener('pointerdown', (down) => {
     if (disabled() || down.button !== 0) return;
     const touch = down.pointerType === 'touch';
@@ -27,6 +31,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
     let dragged = false;
 
     const begin = () => {
+      window.getSelection?.()?.removeAllRanges();
       const r = el.getBoundingClientRect();
       ghost = h('span', { class: 'chip drag-ghost', 'aria-hidden': 'true' }, el.textContent);
       ghost.style.left = `${r.left}px`;
