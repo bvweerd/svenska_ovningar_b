@@ -70,16 +70,37 @@ export function scoreMessage(good, total) {
 }
 
 /**
+ * De vakjes van een tabel die bij de eerste poging fout waren, als „köpa, säga” (de eerste kolom van de
+ * rij). Heeft een rij meer vakjes, dan met de kolom erbij: „köpa (Preteritum)”. Zonder gegevens: null.
+ */
+export function wrongCells(item, fields) {
+  if (item.type !== 'table' || !fields?.length) return null;
+  const out = [];
+  let k = 0;
+  item.rows.forEach((row) => {
+    const inputs = row.map((cell, c) => (cell && typeof cell === 'object' ? c : -1)).filter((c) => c >= 0);
+    inputs.forEach((c) => {
+      if (fields[k++] !== false) return;
+      const label = String(row[0] ?? '');
+      out.push(inputs.length > 1 ? `${label} (${item.columns?.[c] ?? c + 1})` : label);
+    });
+  });
+  return out.length ? out.join(', ') : null;
+}
+
+/**
  * Lijstje met de vragen die niet in één keer goed waren. Een vraag met meer vakjes of stappen waarvan een
  * deel meteen goed was (share), staat apart onder „Bijna goed”, met dat deel erbij: één fout vakje in een
  * tabel is iets anders dan een vraag die helemaal fout ging (issue #39).
- * @param missed  [{ item, share? }]
+ * Bij een tabel staan alleen de vakjes die de eerste keer fout waren (issue #58).
+ * @param missed  [{ item, share?, fields? }]
  */
 export function missedList(missed) {
   if (!missed?.length) return null;
-  const line = ({ item, share }) => {
+  const line = ({ item, share, fields }) => {
     const say = spokenText(item);
-    return h('li', {}, h('span', { lang: say ? 'sv' : null }, say ?? itemSummary(item)),
+    const cells = wrongCells(item, fields);
+    return h('li', {}, h('span', { lang: say ? 'sv' : null }, say ?? cells ?? itemSummary(item)),
       share > 0 ? h('span', { class: 'muted' }, ` (${Math.round(share * 100)}% goed)`) : null);
   };
   const partial = missed.filter((m) => m.share > 0);
@@ -146,7 +167,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
         done++;
         finished++;
         if (r.firstTry && !r.neutral) good++;
-        else if (!r.neutral) missed.push({ item, share: r.share });
+        else if (!r.neutral) missed.push({ item, share: r.share, fields: r.fields });
         updateScore();
         hideLastSkip();
         // Vanzelf door naar de volgende vraag. Op een telefoon iets later (net genoeg om „Goed!” te

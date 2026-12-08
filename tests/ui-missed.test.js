@@ -19,6 +19,16 @@ describe('missedList', () => {
     const heads = [...el.querySelectorAll('h3')].map((x) => x.textContent);
     expect(heads).toEqual(['Deze ging nog niet meteen goed', 'Bijna goed']);
   });
+  it('noemt bij een tabel alleen de vakjes die fout waren (issue #58)', () => {
+    const one = { type: 'table', columns: ['Getal', 'Rangtelwoord'], rows: [['1', { answers: ['första'] }], ['6', { answers: ['sjätte'] }], ['12', { answers: ['tolfte'] }]] };
+    const el = missedList([{ item: one, share: 1 / 3, fields: [true, false, false] }]);
+    expect(el.querySelector('li').textContent).toBe('6, 12 (33% goed)');
+  });
+  it('noemt de kolom erbij als een rij meer vakjes heeft', () => {
+    const two = { type: 'table', columns: ['Infinitief', 'Presens', 'Preteritum'], rows: [['köpa', { answers: ['köper'] }, { answers: ['köpte'] }], ['säga', { answers: ['säger'] }, { answers: ['sa'] }]] };
+    const el = missedList([{ item: two, share: 0.75, fields: [true, false, true, true] }]);
+    expect(el.querySelector('li').textContent).toBe('köpa (Preteritum) (75% goed)');
+  });
   it('geeft niets zonder fouten', () => expect(missedList([])).toBeNull());
 });
 

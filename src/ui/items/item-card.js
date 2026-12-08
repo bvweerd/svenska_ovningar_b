@@ -11,7 +11,7 @@ const GENERIC_WRONG = 'Nog niet goed.';
 /**
  * @param item    de vraag
  * @param ctx     { topic, findTopic(topic) → {card, href}, ref?: { ch, ex, idx } (voor foutmeldingen) }
- * @param onDone  callback({ firstTry, revealed, neutral, typed, share, answered })
+ * @param onDone  callback({ firstTry, revealed, neutral, typed, share, fields, answered })
  */
 export function itemCard(item, ctx, number, onDone, label) {
   const topic = item.topic ?? ctx.topic;
@@ -67,6 +67,8 @@ export function itemCard(item, ctx, number, onDone, label) {
   // Vraag met meer vakjes (tabel, meer gaten): welk deel was bij de eerste poging goed? Telt naar rato
   // mee in de score van de oefening, zodat één fout in een tabel niet 0% geeft.
   let share;
+  // Welke vakjes waren bij die eerste poging goed (true) of fout? Het eindscherm noemt alleen de foute.
+  let firstFields;
   let finished = false;
   // Vraag in stappen: het antwoord van een stap bekeken, daarna verder. De vraag telt dan als bekeken.
   let stepRevealed = false;
@@ -91,7 +93,7 @@ export function itemCard(item, ctx, number, onDone, label) {
     // Het deel dat bij de eerste poging goed was, ook als je daarna het antwoord bekeek (zoals bij een
     // vraag in stappen): een tabel met twee foute vakjes is „bijna goed”, niet helemaal fout (issue #58).
     const part = r.share ? r.share() : share;
-    onDone({ firstTry: !hadError && !revealed, revealed, neutral, typed, share: part, answered });
+    onDone({ firstTry: !hadError && !revealed, revealed, neutral, typed, share: part, fields: r.share ? undefined : firstFields, answered });
   };
 
   // Vraag in stappen: de regel en de knop horen bij de stap die nu loopt.
@@ -145,7 +147,10 @@ export function itemCard(item, ctx, number, onDone, label) {
       return;
     }
 
-    if (attempts === 0 && !hadError) share = res.share;
+    if (attempts === 0 && !hadError) {
+      share = res.share;
+      firstFields = res.fields;
+    }
     attempts++;
     hadError = true;
     if (ctx.testMode) {
