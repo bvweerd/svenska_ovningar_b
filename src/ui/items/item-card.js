@@ -88,8 +88,9 @@ export function itemCard(item, ctx, number, onDone, label) {
     const say = spokenText(item);
     const btn = say ? speakButton(say, { label: 'Beluister de zin', className: 'after' }) : null;
     if (btn) feedback.append(h('p', { class: 'listen-after speech-extra' }, btn, h('span', { class: 'muted', lang: 'sv' }, say)));
-    // Vraag in stappen: het deel van de stappen dat in één keer goed was, ook als je een stap bekeek.
-    const part = r.share ? r.share() : revealed ? undefined : share;
+    // Het deel dat bij de eerste poging goed was, ook als je daarna het antwoord bekeek (zoals bij een
+    // vraag in stappen): een tabel met twee foute vakjes is „bijna goed”, niet helemaal fout (issue #58).
+    const part = r.share ? r.share() : share;
     onDone({ firstTry: !hadError && !revealed, revealed, neutral, typed, share: part, answered });
   };
 
