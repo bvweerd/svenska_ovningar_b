@@ -1,10 +1,30 @@
 // Slepen van woordtegels (aanvulling op tikken; tikken blijft gewoon werken).
 // Muis en pen: slepen begint zodra je beweegt. Touch: eerst even vasthouden (HOLD_MS), zodat een
-// veeg over de tegels de pagina nog steeds scrolt.
+// veeg over de tegels de pagina nog steeds scrolt. Een vinger of pen wiebelt: pas bij meer dan SLOP_PX
+// beweging is het slepen; een vastgehouden tik zonder slepen telt gewoon als tik.
 import { h } from '../dom.js';
 
 const HOLD_MS = 220;
 const MOVE_PX = 6;
+const SLOP_PX = 12;
+// Na een vastgehouden tik voeren we de klik zelf uit. Komt de browser er daarna toch nog mee, dan
+// negeren we die (anders raakt hij misschien een tegel die inmiddels onder de vinger is geschoven).
+const LATE_CLICK_MS = 350;
+
+function swallowNextClick() {
+  const block = (c) => {
+    if (!c.isTrusted) return;
+    c.stopImmediatePropagation();
+    c.preventDefault();
+    done();
+  };
+  const done = () => {
+    clearTimeout(timer);
+    document.removeEventListener('click', block, { capture: true });
+  };
+  const timer = setTimeout(done, LATE_CLICK_MS);
+  document.addEventListener('click', block, { capture: true });
+}
 
 /**
  * Maakt een element sleepbaar.
@@ -22,6 +42,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
   el.addEventListener('pointerdown', (down) => {
     if (disabled() || down.button !== 0) return;
     const touch = down.pointerType === 'touch';
+    const slop = down.pointerType === 'mouse' ? MOVE_PX : SLOP_PX;
     const start = { x: down.clientX, y: down.clientY };
     let ghost = null;
     let holdTimer = null;
@@ -42,7 +63,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
     // De invoegplek meten kost een layout: hooguit één keer per beeld.
     let frame = 0;
     const position = (e) => {
-      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > MOVE_PX) dragged = true;
+      if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > slop) dragged = true;
       ghost.style.transform = `translate(${e.clientX - start.x}px, ${e.clientY - start.y}px)`;
       const point = { x: e.clientX, y: e.clientY };
       cancelAnimationFrame(frame);
@@ -68,7 +89,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       if (ghost) setTimeout(onEnd, 0);
     };
     const move = (e) => {
-      const far = Math.hypot(e.clientX - start.x, e.clientY - start.y) > MOVE_PX;
+      const far = Math.hypot(e.clientX - start.x, e.clientY - start.y) > slop;
       if (!ghost) {
         if (!armed) {
           if (far) cleanup(); // touch: bewogen vóór het vasthouden → gewoon scrollen
@@ -80,8 +101,14 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       position(e);
     };
     const up = (e) => {
+      const heldTap = touch && ghost && !dragged;
       if (ghost && dragged) onDrop({ x: e.clientX, y: e.clientY });
       cleanup();
+      if (heldTap && inside(el, { x: e.clientX, y: e.clientY }, SLOP_PX)) {
+        // Lang vastgehouden zonder te slepen: na een long press stuurt de browser vaak geen klik meer.
+        swallowNextClick();
+        el.click();
+      }
     };
     const cancel = () => cleanup();
     if (touch) {
