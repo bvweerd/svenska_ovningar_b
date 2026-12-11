@@ -6,7 +6,7 @@ import { speechSupported } from '../../platform/speech.js';
 import { trackEvent, scoreBucket } from '../../platform/analytics.js';
 import { findTopic, crumbs, progressBar, exerciseRunner, scoreMessage, missedList } from '../shared.js';
 import { shuffle } from '../../core/content/build.js';
-import { completeRun, setLast, roundProgress, prepareRun } from '../../app/progress.js';
+import { completeRun, setLast, roundProgress, prepareRun, getResult } from '../../app/progress.js';
 import { claimCanDo, onwardFrom } from '../../app/course-progress.js';
 import { supportAsk } from '../components/support.js';
 
@@ -26,6 +26,12 @@ export function viewExercise(ch, ex, query) {
   // Lopende ronde (of een nieuwe): een deel van een lange woordenlijst, alleen nieuwe vragen, of alles.
   const { run, partial } = prepareRun(ch.chapter, ex, { restart });
   const resumed = run.done.size > 0;
+  // Al afgerond en nu weer helemaal vanaf het begin: zeg dat het resultaat bewaard is. Anders lijkt
+  // „0 van 8 beantwoord” alsof er niets is opgeslagen (issue #70).
+  const result = getResult(ch.chapter, ex.id);
+  const again = !partial && !resumed && result?.completedAt && run.total === ex.items.length
+    ? `Je hebt deze oefening al afgerond${result.total ? ` (beste score ${Math.round((result.best ?? 0) * 100)}%)` : ''}. Dat resultaat blijft bewaard; je doet hem nu opnieuw.`
+    : null;
   const goodBefore = [...run.done.values()].filter((s) => s === 'good').length;
 
   const remaining = ex.items.map((item, idx) => ({ item, idx })).filter(({ idx }) => run.inRound(idx) && !run.done.has(idx));
@@ -118,6 +124,7 @@ export function viewExercise(ch, ex, query) {
             ? roundIntro(run.total, roundProgress(ch.chapter, ex))
             : [`Je hebt deze oefening al afgerond. Hier ${run.total === 1 ? 'staat alleen de vraag die' : `staan alleen de ${run.total} vragen die`} nieuw ${run.total === 1 ? 'is' : 'zijn'} of sinds je oefende ${run.total === 1 ? 'is' : 'zijn'} verbeterd. `,
                h('a', { href: `${href}?opnieuw` }, 'Alles opnieuw')])
+        : again ? h('p', { class: 'muted' }, again)
         : null,
       topicCard ? h('p', { class: 'muted' }, 'Uitleg: ', h('a', { href: topicCard.href }, topicCard.card.title)) : null,
       ex.listen || ex.items.some((i) => i.type === 'listen') ? voiceNote() : null,
