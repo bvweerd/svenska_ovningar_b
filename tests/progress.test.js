@@ -112,6 +112,26 @@ describe('voortgang', () => {
     expect(P.nextSrs({ box: 2, due: 'x' }, 'free')).toEqual({ box: 2, due: 'x' });
   });
 
+  it('herhaling: een lange taak met één stap fout blijft in zijn doos, met twee stappen fout niet', () => {
+    const step = (a) => ({ type: 'gap', text: '___', gaps: [{ answers: [a] }] });
+    const taak = { id: 'taak', items: [{ type: 'steps', steps: ['a', 'b', 'c', 'd'].map(step) }] };
+    const kort = { id: 'kort', items: [{ type: 'steps', steps: ['a', 'b'].map(step) }] };
+    const ch = { chapter: 1, exercises: [taak, kort] };
+    const due = (e) => P.dueItems([{ chapter: ch, ex: e, idx: 0, item: e.items[0] }], P.today(9)).length;
+    P.recordItem(1, taak, 0, 'good'); // doos 3: over 10 dagen
+    P.recordItem(1, taak, 0, 'wrong', { share: 0.75 });
+    expect(due(taak)).toBe(0); // zelfde doos, wachttijd opnieuw
+    P.recordItem(1, taak, 0, 'revealed', { share: 0.75 });
+    expect(due(taak)).toBe(0);
+    P.recordItem(1, taak, 0, 'wrong', { share: 0.5 });
+    expect(due(taak)).toBe(1); // twee dozen terug: doos 1
+    // Korte taak (2 stappen): de gewone regel.
+    P.recordItem(1, kort, 0, 'good');
+    P.recordItem(1, kort, 0, 'wrong', { share: 0.5 });
+    expect(due(kort)).toBe(1);
+    expect(P.nextSrs({ box: 4, due: P.today(0) }, 'wrong', Date.now(), { slip: true }).box).toBe(4);
+  });
+
   it('herhaling: alleen vragen waarvan de datum verstreken is', () => {
     P.recordItem(1, ex, 0, 'good');
     P.recordItem(1, ex, 1, 'wrong');

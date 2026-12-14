@@ -606,7 +606,7 @@ vocab:
   - { sv: "i mån av plats", nl: "zolang er plaats is", ex: "Sena anmälningar tas emot **i mån av plats**.", exNl: "Late aanmeldingen worden aangenomen zolang er plaats is." }
   - { sv: "ett prov", nl: "een toets", def: "provet", pl: "prov", plDef: "proven", ex: "I morgon har vi ett **prov** i matte.", exNl: "Morgen hebben we een toets wiskunde." }
   - { sv: "en rektor", nl: "een schoolhoofd, rector", def: "rektorn", pl: "rektorer", plDef: "rektorerna", ex: "**Rektorn** pratade med alla föräldrar.", exNl: "Het schoolhoofd sprak met alle ouders." }
-  - { sv: "en förkunskap", nl: "voorkennis (meestal meervoud: förkunskaper)", def: "förkunskapen", pl: "förkunskaper", plDef: "förkunskaperna", ex: "Kursen kräver inga **förkunskaper**.", exNl: "De cursus vereist geen voorkennis." }
+  - { sv: "en förkunskap", nl: "voorkennis", note: "Meestal meervoud: förkunskaper.", def: "förkunskapen", pl: "förkunskaper", plDef: "förkunskaperna", ex: "Kursen kräver inga **förkunskaper**.", exNl: "De cursus vereist geen voorkennis." }
   - { sv: "en ansökningsperiod", nl: "een aanmeldperiode", def: "ansökningsperioden", pl: "ansökningsperioder", plDef: "ansökningsperioderna", ex: "**Ansökningsperioden** slutar den 15 april.", exNl: "De aanmeldperiode eindigt op 15 april." }
   - { sv: "att förbereda sig", nl: "zich voorbereiden", ex: "Hon **förbereder sig** inför tentan.", exNl: "Ze bereidt zich voor op het tentamen." }
   - { sv: "att diskutera", nl: "bespreken, discussiëren", ex: "Vi **diskuterade** texten i grupp.", exNl: "We bespraken de tekst in een groep." }

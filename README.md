@@ -42,7 +42,7 @@ hoofdstuk, flitskaarten (kies de goede betekenis; de app kijkt na) en snelle ron
 **Dagelijkse herhaling** (`src/core/progress/srs.js`): het dagdoel is wat vandaag klaarstaat, hooguit 60 vragen
 (`DAILY_GOAL`), om en om uit verschillende onderwerpen (`pickReview`), laagste doos eerst; wie meer wil, gaat door
 met „extra herhaling”. Wachttijden per doos: 1, 4, 10, 25, 60, 150, 365 dagen (`INTERVALS`). De eerste keer in
-één keer goed: doos 3 (over tien dagen). Fout of bekeken: twee dozen terug (`LAPSE`). Goed terwijl een vraag nog
+één keer goed: doos 3 (over tien dagen). Fout of bekeken: twee dozen terug (`LAPSE`); een lange taak (vanaf `SLIP_STEPS` stappen) met hooguit één stap fout blijft in zijn doos en wacht opnieuw. Goed terwijl een vraag nog
 niet aan de beurt was: geen verandering. Wie iets veel langer onthield dan de wachttijd, gaat meteen verder.
 De vragen die de woordenlijst over één woord maakt, delen één herhaalkaart (`srsKey`: `<hoofdstuk>/woord/<woord>`);
 in de herhaling komt de vorm die het langst niet gemaakt is, en de meerkeuzevraag „Wat betekent het?” (`receptive`) alleen als er niets anders is. Oudere voortgang wordt omgezet en een achterstand

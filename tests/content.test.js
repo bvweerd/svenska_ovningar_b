@@ -87,6 +87,20 @@ it('een woord in meer hoofdstukken heeft overal dezelfde vertaling en vormen', (
   }
 });
 
+it('de vertaling van een woord verklapt het Zweeds niet (dat hoort in note)', () => {
+  // De vertaling is de vraag bij „Hoe zeg je het in het Zweeds?” en de goede keuze bij „Wat betekent het?”.
+  const bare = (s) => s.toLowerCase().replace(/^(en|ett|att) /, '');
+  const leaks = [];
+  for (const ch of course) for (const v of ch.vocab ?? []) {
+    const nl = v.nl.toLowerCase();
+    const inParens = (nl.match(/\([^)]*\)/g) ?? []).join(' ');
+    const has = (text, w) => new RegExp(`(^|[^a-zåäöéü])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-zåäöéü])`).test(text);
+    // Een leenwoord (café, podcast) mag; Zweeds tussen haakjes, na = of met å/ä/ö (niet de trema in coöperatie) niet.
+    if (/=|[åä]|(^|[^aeiou])ö/.test(nl) || [v.sv, ...(v.alt ?? [])].some((a) => has(inParens, bare(a)))) leaks.push(`H${ch.chapter} ${v.sv}: ${v.nl}`);
+  }
+  expect(leaks).toEqual([]);
+});
+
 for (const ch of course) {
   describe(`hoofdstuk ${ch.chapter}`, () => {
     it('grammatica-id’s zijn uniek over de hele cursus', () => {

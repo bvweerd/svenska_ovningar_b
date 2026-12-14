@@ -39,6 +39,33 @@ grammar:
 
       Die test werkt alleen als *de/dem* los staat. Vóór een zelfstandig naamwoord is *de* een lidwoord of aanwijzend woord en schrijf je altijd **de**, ook als voorwerp: *Jag köpte **de** här skorna. Jag träffade **de** nya grannarna.*
 
+      ### Stopwoordjes in de spreektaal
+      In gesprekken hoor je veel kleine woordjes. Je hoeft ze niet te gebruiken, maar je moet ze herkennen:
+
+      | woordje | betekenis | voorbeeld |
+      |---|---|---|
+      | *liksom* | zeg maar | *Det var liksom lite konstigt.* |
+      | *typ* | ongeveer, of zo | *Vi kommer typ vid sju.* |
+      | *asså* | nou, dus; echt (van *alltså*) | *Asså, jag orkar inte.* |
+      | *ba* | zei (zo van), vóór een citaat (van *bara*) | *Och han ba: ”Nej!”* |
+      | *nämen!* | nee maar! | *Nämen, hej! Är du här?* |
+      | *jaha* | o, zo; aha | *Jaha, då förstår jag.* |
+      | *usch* | bah | *Usch, vad kallt det är!* |
+
+      ### Krachttermen
+      Zweedse vloeken gaan vooral over de duivel en de hel, niet over ziektes zoals in het Nederlands. Herken ze; zelf gebruiken komt van iemand die de taal leert al snel grof over.
+
+      | Zweeds | ongeveer | hoe grof? |
+      |---|---|---|
+      | *jösses, herregud* | jeetje, mijn god | mild |
+      | *sjutton också!, attans!* | verdikkie!, verdorie! | mild |
+      | *jäklar*, *jäkla* (*en jäkla tur*) | verdorie; verdraaid | informeel |
+      | *skit* (*skitbra, skitkallt*) | shit; vooraan: hartstikke | informeel |
+      | *fan* (*fan också!*) | verdomme | grof |
+      | *jävla* (*en jävla otur*) | verdomde, klote- | grof |
+      | *helvete* | hel; verdomme | grof |
+      | *Dra åt helvete!* | Rot op! | heel grof, beledigend |
+
   - id: idiom
     title: Zweedse uitdrukkingen
     summary: "*Det är ingen ko på isen* (geen haast), *glida in på en räkmacka* (zonder moeite succes hebben), *inte för allt smör i Småland* (voor geen goud), *ha is i magen* (kalm blijven), *kasta yxan i sjön* (de handdoek in de ring gooien)."
@@ -194,6 +221,49 @@ sections:
               - { text: "Kan du ringa mig i morgon?", cat: 1 }
               - { text: "Härmed bekräftar vi er bokning.", cat: 0 }
               - { text: "Ses sen!", cat: 2 }
+
+      - id: vardagssprak-koppelen
+        title: Stopwoordjes en uitroepen
+        instruction: Koppel het woordje aan de betekenis.
+        topic: register
+        items:
+          - id: vg3w
+            type: match
+            pairs:
+              - ["liksom", "zeg maar"]
+              - ["typ", "ongeveer, of zo"]
+              - ["nämen!", "nee maar!"]
+              - ["jaha", "o, zo"]
+              - ["usch", "bah"]
+              - ["ba", "zei (zo van)"]
+
+      - id: vardagssprak-begrijpen
+        title: Spreektaal begrijpen
+        instruction: Wat betekent het?
+        topic: register
+        shuffle: true
+        items:
+          - { id: 9asb, type: mc, prompt: "*Filmen var skitbra!*", options: ["De film was hartstikke goed.", "De film was heel slecht.", "De film was best aardig.", "De film was een beetje saai."], answer: 0, tip: "*skit-* vooraan versterkt: *skitbra* = hartstikke goed." }
+          - { id: cwsw, type: mc, prompt: "Hoe voelt iemand die zegt: *Fan också, jag missade bussen!*", options: ["geërgerd", "blij", "opgelucht", "verlegen"], answer: 0, tip: "*Fan också!* = verdomme! Een vloek uit ergernis." }
+          - { id: urue, type: mc, prompt: "*Och sen ba hon: ”Nu går jag hem.”*", options: ["En toen zei ze: „Nu ga ik naar huis.”", "En toen bleef ze alleen thuis.", "En toen vroeg ze of ze naar huis mocht.", "En toen bracht ze me naar huis."], answer: 0, tip: "*ba* (van *bara*) vóór een citaat betekent: zei (zo van)." }
+          - { id: nvgj, type: mc, prompt: "*Usch, vad det regnar!*", options: ["Bah, wat regent het!", "Gelukkig regent het!", "Regent het nog steeds?", "Het regent bijna niet."], answer: 0 }
+          - { id: mj36, type: mc, prompt: "Welke zin past in een mail aan een klant?", options: ["Tyvärr har leveransen blivit försenad.", "Fan, leveransen är sen.", "Asså, leveransen är typ sen.", "Sjutton också, leveransen är sen!"], answer: 0, tip: "Aan een klant schrijf je formeel, zonder stopwoordjes of krachttermen." }
+
+      - id: vardagssprak-sorteren
+        title: Mild of grof?
+        instruction: Is de uitroep mild of grof?
+        topic: register
+        items:
+          - id: zf5j
+            type: sort
+            categories: ["mild", "grof"]
+            items:
+              - { text: "Jösses!", cat: 0 }
+              - { text: "Attans!", cat: 0 }
+              - { text: "Sjutton också!", cat: 0 }
+              - { text: "Fan också!", cat: 1 }
+              - { text: "En jävla otur!", cat: 1 }
+              - { text: "Dra åt helvete!", cat: 1 }
 
       - id: de-dem
         title: De of dem?

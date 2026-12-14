@@ -526,7 +526,7 @@ vocab:
   - { sv: "en politiker", nl: "een politicus", def: "politikern", pl: "politiker", ex: "Många **politiker** lovar mer än de kan hålla.", exNl: "Veel politici beloven meer dan ze kunnen waarmaken." }
   - { sv: "ett val", nl: "een verkiezing, een keuze", def: "valet", pl: "val", ex: "I Sverige hålls **val** till riksdagen vart fjärde år.", exNl: "In Zweden worden er om de vier jaar verkiezingen voor het parlement gehouden." }
   - { sv: "en regering", nl: "een regering", def: "regeringen", pl: "regeringar", ex: "**Regeringen** har lagt fram ett nytt förslag.", exNl: "De regering heeft een nieuw voorstel ingediend." }
-  - { sv: "en riksdag", nl: "het Zweedse parlement (de Riksdag)", def: "riksdagen", pl: "riksdagar", ex: "**Riksdagen** har 349 ledamöter.", exNl: "Het Zweedse parlement heeft 349 leden." }
+  - { sv: "en riksdag", nl: "het Zweedse parlement", def: "riksdagen", pl: "riksdagar", ex: "**Riksdagen** har 349 ledamöter.", exNl: "Het Zweedse parlement heeft 349 leden." }
   - { sv: "ett parti", nl: "een partij (in de politiek)", def: "partiet", pl: "partier", ex: "Vilket **parti** tänker du rösta på?", exNl: "Op welke partij ga je stemmen?" }
   - { sv: "en jämställdhet", nl: "de gelijkwaardigheid van man en vrouw", def: "jämställdheten", mass: true, ex: "Sverige har kommit långt när det gäller **jämställdhet**.", exNl: "Zweden is ver gekomen wat betreft de gelijkwaardigheid van man en vrouw." }
   - { sv: "en enkät", nl: "een enquête, een vragenlijst", def: "enkäten", pl: "enkäter", ex: "Tusen personer svarade på **enkäten**.", exNl: "Duizend mensen beantwoordden de enquête." }

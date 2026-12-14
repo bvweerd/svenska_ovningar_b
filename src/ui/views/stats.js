@@ -65,7 +65,7 @@ export function viewStats() {
           inBoxes
             ? h('section', { class: 'block' },
                 h('h2', {}, 'Je geheugen in dozen'),
-                h('p', { class: 'muted' }, `Elke vraag die je gemaakt hebt, zit in een doos; de vragen over één woord uit de woordenlijst delen een doos. In één keer goed: een doos hoger, en hij komt later terug. Fout: twee dozen terug. Vanaf doos ${CANDO_BOX} telt een vraag mee voor de kan-doen-doelen.`),
+                h('p', { class: 'muted' }, `Elke vraag die je gemaakt hebt, zit in een doos; de vragen over één woord uit de woordenlijst delen een doos. In één keer goed: een doos hoger, en hij komt later terug. Fout: twee dozen terug (bij een lange taak met één stap fout blijft hij in zijn doos). Vanaf doos ${CANDO_BOX} telt een vraag mee voor de kan-doen-doelen.`),
                 h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 ? null : h('li', {},
                   h('span', { class: 'box-label' }, `Doos ${box}`),
                   h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / inBoxes) * 100)}%` })),

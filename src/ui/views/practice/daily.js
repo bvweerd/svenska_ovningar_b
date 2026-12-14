@@ -22,7 +22,7 @@ function boxesBlock(entries) {
 };
   return h('section', { class: 'block' },
     h('h2', {}, 'Hoe goed ken je de stof?'),
-    h('p', { class: 'muted' }, 'Elke vraag zit in een doos; de vragen over één woord delen een doos. Heb je hem in één keer goed, dan gaat hij een doos hoger en komt hij later pas terug. Fout? Dan gaat hij twee dozen terug.'),
+    h('p', { class: 'muted' }, 'Elke vraag zit in een doos; de vragen over één woord delen een doos. Heb je hem in één keer goed, dan gaat hij een doos hoger en komt hij later pas terug. Fout? Dan gaat hij twee dozen terug. Bij een lange taak met maar één stap fout blijft hij in zijn doos.'),
     h('ul', { class: 'boxes' }, boxes.map((n, box) => (box === 0 ? null : h('li', {},
       h('span', { class: 'box-label' }, `Doos ${box}`),
       h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / total) * 100)}%` })),

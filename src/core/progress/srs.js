@@ -11,6 +11,8 @@ const MAX_BOX = INTERVALS.length - 1;
 export const FIRST_BOX = 3;
 /** Zoveel dozen gaat een vraag terug bij een fout (niet helemaal naar het begin: er is al iets blijven hangen). */
 export const LAPSE = 2;
+/** Vanaf zoveel nagekeken stappen is een taak lang: één stap fout kost dan geen dozen (zie nextSrs). */
+export const SLIP_STEPS = 3;
 const DAY = 86400000;
 
 /** Lokale datum als 'JJJJ-MM-DD'. */
@@ -36,12 +38,14 @@ const card = (box, now) => ({ box, due: today(INTERVALS[box], now), at: now });
  *   vroeg ophalen levert voor het onthouden weinig op.
  * - Goed op of na de dag → een doos hoger; wie hem veel langer onthouden heeft dan de wachttijd, gaat
  *   meteen verder (de doos na de tijd die echt verstreken is).
+ * - slip: een lange taak met hooguit één stap fout (zie SLIP_STEPS) → zelfde doos, de wachttijd begint
+ *   opnieuw: anders moet je om één tikfout de hele taak morgen weer doen.
  * at: wanneer de kaart voor het laatst bijgewerkt is (voor die verstreken tijd en voor samenvoegen).
  */
-export function nextSrs(prev, status, now = Date.now()) {
+export function nextSrs(prev, status, now = Date.now(), { slip = false } = {}) {
   if (status === 'free') return prev ?? null;
   if (!prev) return card(status === 'good' ? FIRST_BOX : 1, now);
-  if (status !== 'good') return card(Math.max(1, prev.box - LAPSE), now);
+  if (status !== 'good') return card(slip ? prev.box : Math.max(1, prev.box - LAPSE), now);
   if (prev.due > today(0, now)) return prev;
   const elapsed = prev.at ? Math.floor((now - prev.at) / DAY) : INTERVALS[prev.box];
   return card(Math.min(MAX_BOX, Math.max(prev.box, boxFor(elapsed)) + 1), now);
