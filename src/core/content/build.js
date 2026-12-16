@@ -38,8 +38,8 @@ const words = (t) => normalize(t).split(/\s+/);
 const lettersHelp = (answer) => `Het woord ${firstLetters([answer])}.`;
 
 // Terugval als de site geen meervoudkaart met `hint` heeft (anders geldt die, zie vocabExercises).
-const PLURAL_HELP = 'Vuistregels: en-woord op -a → **-or**, veel en-woorden → **-ar**, klemtoon achteraan of een leenwoord → **-er**, '
-  + 'ett-woord op een klinker → **-n**, ett-woord op een medeklinker → **geen uitgang**. Sommige woorden veranderen van klinker.';
+const PLURAL_HELP = 'Vuistregels: en-woord op -a → **-or**, veel en-woorden → **-ar**, klemtoon op de laatste lettergreep (ook ett-woorden) of een leenwoord → **-er**, '
+  + 'ett-woord op een onbeklemtoonde klinker → **-n**, ett-woord op een medeklinker → **geen uitgang**. Sommige woorden veranderen van klinker.';
 
 /** Eerste betekenis zonder lidwoord en toelichting: "een klok, een horloge" → "klok". */
 // Een toelichting vast aan een woord valt weg zonder de woorden aan elkaar te plakken: "een (telefoon)gesprek" → "gesprek".
