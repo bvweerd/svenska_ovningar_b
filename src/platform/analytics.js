@@ -70,6 +70,18 @@ export function trackFirstVisit(alreadyUsed, now = new Date()) {
   return path;
 }
 
+/**
+ * Een event hooguit één keer per dag per browser (en per site: beide sites delen de opslag in de browser), voor tellingen
+ * „per leerling per dag” zonder id. Alleen als het onthouden lukt. Geeft het verstuurde pad of null.
+ */
+export function trackDaily(name, path, now = new Date()) {
+  const key = `svensk-ovningar:analytics-daily${PATH_PREFIX}:${name}`;
+  const day = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+  if (!active() || read(key) === day || !write(key, day)) return null;
+  trackEvent(path);
+  return path;
+}
+
 /** Korte omschrijving van een vraag voor in het dashboard. */
 // Tabel: de eerste kolom („prata, köpa, …”), anders zou er alleen „table” staan (issue #39).
 const tableSummary = (item) => {
