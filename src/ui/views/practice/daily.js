@@ -6,6 +6,10 @@ import { practiceEntries } from '../../../app/content.js';
 import { crumbs, practiceView } from '../../shared.js';
 import { dueItems, srsStats, INTERVALS, DAILY_GOAL, pickReview, reviewLeft } from '../../../app/progress.js';
 import { plural } from './common.js';
+import { trackDaily } from '../../../platform/analytics.js';
+
+/** Hoeveel er klaarstaat, in groepjes: is de herhaling per leerling bij te houden (dagdoel ≤ DAILY_GOAL)? */
+export const dueBucket = (n) => (n === 0 ? '0' : n <= 20 ? '1-20' : n <= DAILY_GOAL ? `21-${DAILY_GOAL}` : n <= 2 * DAILY_GOAL ? `${DAILY_GOAL + 1}-${2 * DAILY_GOAL}` : `meer-dan-${2 * DAILY_GOAL}`);
 
 const topicOf = (e) => e.item.topic ?? e.ex.topic ?? e.ex.id;
 const ROUND = 10;
@@ -33,6 +37,8 @@ export function viewDaily({ query } = {}) {
   document.title = 'Dagelijkse herhaling · Svenska övningar';
   const entries = practiceEntries();
   const due = dueItems(entries);
+  // Eén keer per dag per browser: hoeveel stond er klaar bij het eerste openen (anoniem, in groepjes).
+  trackDaily('herhaling', `herhaling/klaar-bij-openen/${dueBucket(due.length)}`);
   const extra = query?.has('meer');
   const goalLeft = reviewLeft(due.length);
   const trail = crumbs({ label: 'Start', href: '#/' }, { label: 'Oefenen', href: '#/oefenen' }, { label: 'Dagelijkse herhaling' });

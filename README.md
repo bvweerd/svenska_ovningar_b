@@ -115,6 +115,7 @@ Wat er geteld wordt:
 | `/k/1/o/presens-invullen` enz. | paginabezoek |
 | `vraag/<hoofdstuk>/<oefening>/<vraag-id>/goed\|fout\|bekeken` | per vraag (vaste id uit de YAML; bij woordenschat het Zweedse woord met - in plaats van spaties): in één keer goed, goed na fouten, of antwoord bekeken |
 | `herhaling/woord\|overig/doos-<n>/goed\|fout\|bekeken/<hoofdstuk>/<oefening>/<vraag-id>` | per vraag in de dagelijkse herhaling, met de doos vóór het antwoord: laat zien of de wachttijden passen (`npm run stats`). De vraag staat erin omdat GoatCounter een pad één keer per bezoek telt |
+| `herhaling/klaar-bij-openen/0\|1-20\|21-60\|61-120\|meer-dan-120` | één keer per dag per browser, bij het eerste openen van de dagelijkse herhaling: hoeveel er klaarstond (`trackDaily`). Laat zien of de herhaling per leerling bij te houden is |
 | `oefening/<hoofdstuk>/<oefening>/klaar/<score>` | oefening afgerond, score in groepen (0-39, 40-59, 60-79, 80-100) |
 | `werkwoord/<tijd>/<werkwoord>/goed\|fout\|bekeken` | werkwoordtrainer |
 | `toets/<hoofdstuk>/klaar/<score>` en `spel/<naam>/klaar` | toetsen en snelle rondes |

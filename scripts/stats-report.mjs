@@ -123,6 +123,16 @@ if (perBox.size) {
   for (const [k, r] of [...perBox].sort(([a], [b]) => a.localeCompare(b, 'nl', { numeric: true }))) console.log(`  ${pct(r.goed / total(r))} goed  ${String(total(r)).padStart(4)}×  ${k}`);
 }
 
+// Per browser per dag: hoeveel stond er klaar bij het eerste openen van de herhaling?
+const open = hits.filter((h) => /^herhaling\/klaar-bij-openen\//.test(h.path));
+if (open.length) {
+  const n = open.reduce((t, h) => t + h.count, 0);
+  console.log(`\nHerhaling geopend (browser-dagen: ${n}), zoveel stond er klaar:`);
+  for (const h of open.sort((a, b) => parseInt(a.path.split('/').pop().replace(/\D+/, ''), 10) - parseInt(b.path.split('/').pop().replace(/\D+/, ''), 10))) {
+    console.log(`  ${pct(h.count / n)}  ${String(h.count).padStart(4)}×  ${h.path.split('/').pop()}`);
+  }
+}
+
 const voice = hits.filter((h) => h.path.startsWith('luisteren/status/'));
 if (voice.length) {
   console.log('\nVoorlezen (status per apparaat):');
