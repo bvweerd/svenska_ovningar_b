@@ -16,7 +16,7 @@ const open = (course) => course.filter((c) => c.available);
 
 // Soorten oefeningen voor de badges per strand (lezen, luisteren, zeggen, schrijven, taak).
 const KINDS = {
-  lezen: (ex) => ex.kind === 'makkelijk',
+  lezen: (ex) => ex.kind === 'makkelijk' || ex.kind === 'verhaal',
   luisteren: (ex) => !!ex.listen,
   zeggen: (ex) => ex.kind === 'situatie',
   taak: (ex) => ex.kind === 'taak',

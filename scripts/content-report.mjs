@@ -173,7 +173,7 @@ export function analyse(chapters, before = []) {
         if (!knownWord(l, [known, seenHere])) unknown.add(l);
       }
       const miss = ts.filter((t) => unknown.has(t.toLowerCase())).length;
-      return { id: ex.id, easy: ex.kind === 'makkelijk', listen: !!ex.listen, words: total, known: total ? 1 - miss / total : 1, unknown: [...unknown] };
+      return { id: ex.id, easy: ex.kind === 'makkelijk' || ex.kind === 'verhaal', listen: !!ex.listen, words: total, known: total ? 1 - miss / total : 1, unknown: [...unknown] };
     });
 
     // Grammatica: vragen per kaart in dit hoofdstuk, en of de kaart later nog terugkomt (ook in herhalingen).

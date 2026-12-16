@@ -223,6 +223,15 @@ describe('opbouw van de hoofdstukken', () => {
       }
     });
 
+    it.runIf(ch.exercises.some((ex) => ex.kind === 'verhaal'))(`hoofdstuk ${ch.chapter}: een verhaal heeft de lengte van het niveau`, () => {
+      expect(line?.story, `${line?.level ?? 'dit niveau'} heeft geen verhalen (LINE.story)`).toBeDefined();
+      for (const ex of ch.exercises.filter((x) => x.kind === 'verhaal')) {
+        const n = words(ex.text);
+        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.story.join('–')}`).toBeGreaterThanOrEqual(line.story[0]);
+        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.story.join('–')}`).toBeLessThanOrEqual(line.story[1]);
+      }
+    });
+
     it.runIf(ch.chapter >= 1)(`hoofdstuk ${ch.chapter}: een „Wat zeg je?”-oefening om zelf te maken`, () => {
       const n = ch.exercises.filter((ex) => ex.kind === 'situatie').reduce((a, ex) => a + ex.items.length, 0);
       expect(n).toBeGreaterThanOrEqual(4);
