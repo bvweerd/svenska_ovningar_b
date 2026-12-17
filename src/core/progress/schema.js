@@ -9,6 +9,7 @@
 //   last:  { href, title, at },
 //   days:  ['JJJJ-MM-DD', …]                          (oefendagen, voor de reeks)
 //   goalDays: ['JJJJ-MM-DD', …]                       (dagen waarop het dagdoel van de herhaling gehaald is)
+//   boxDays: { 'JJJJ-MM-DD': [doos 1, …, doos 7] }   (stand van de dozen per dag, zie history.js)
 //   tests, games: { id: { best, last, at, perTopic? } }
 //   prefs: { … }                                      (instellingen en meldingen die al getoond zijn)
 //   cards: { "<hoofdstuk>/<sv|nl>/<Zweeds woord>": 'known'|'unknown' }   (flitskaarten, per richting)
@@ -32,7 +33,7 @@ import { answerPart, isGradable } from '../items/index.js';
 
 export const VERSION = 2;
 
-export const empty = () => ({ v: VERSION, items: {}, ex: {}, last: null, srs: {}, days: [], goalDays: [], tests: {}, games: {}, prefs: {}, cards: {}, dictee: {}, t: {}, badges: {} });
+export const empty = () => ({ v: VERSION, items: {}, ex: {}, last: null, srs: {}, days: [], goalDays: [], boxDays: {}, tests: {}, games: {}, prefs: {}, cards: {}, dictee: {}, t: {}, badges: {} });
 
 /** Vult ontbrekende onderdelen aan (oudere of gedeeltelijke voortgang). */
 export const normalize = (s) => ({ ...empty(), ...s });
@@ -116,7 +117,7 @@ export function parseProgress(input) {
   const optional = (x) => x === undefined || x === null || isObj(x);
   if (!isObj(data) || data.v !== VERSION || !isObj(data.items) || !isObj(data.ex)
     || !optional(data.srs) || !optional(data.tests) || !optional(data.games) || !optional(data.prefs)
-    || !optional(data.cards) || !optional(data.dictee) || !optional(data.t) || !optional(data.badges)
+    || !optional(data.cards) || !optional(data.dictee) || !optional(data.t) || !optional(data.badges) || !optional(data.boxDays)
     || (data.days !== undefined && !Array.isArray(data.days))
     || (data.goalDays !== undefined && !Array.isArray(data.goalDays))) {
     throw new Error('Dit is geen geldig voortgangsbestand.');

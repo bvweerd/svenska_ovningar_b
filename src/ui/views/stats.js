@@ -1,10 +1,10 @@
 // Jouw statistieken: hoe gaat het, vooral didactisch bekeken (dozen, beheersing, doelen, lastige onderwerpen).
-import { h } from '../dom.js';
+import { h, fill } from '../dom.js';
 import { course, practiceEntries } from '../../app/content.js';
 import { crumbs, progressBar, splitTheme, findTopic, plural } from '../shared.js';
 import {
   chapterProgress, canDoStatus, getTest, srsStats, weakItems, streak, CANDO_BOX, reviewedToday, todayGoal, dueItems,
-  progressStore,
+  progressStore, boxHistory,
 } from '../../app/progress.js';
 import { badgeSummary } from './badges.js';
 
@@ -18,6 +18,80 @@ const BOX_TEXT = [
   'Stevig: vijf maanden.',
   'Lange termijn: een jaar.',
 ];
+
+// De dozen in drie groepen, zodat de grafiek leesbaar blijft (de details staan in de tabel en bij een staaf).
+const GROUPS = [
+  { label: `Onzeker (doos 1–2)`, from: 1, to: 2, cls: 'g1' },
+  { label: 'Eén keer goed (doos 3)', from: 3, to: 3, cls: 'g2' },
+  { label: `Beheerst (doos ${CANDO_BOX}+)`, from: CANDO_BOX, to: 99, cls: 'g3' },
+];
+const UNITS = [
+  { unit: 'day', label: 'Dagen', n: 30 },
+  { unit: 'week', label: 'Weken', n: 26 },
+  { unit: 'month', label: 'Maanden', n: 12 },
+];
+const MONTHS = ['jan', 'feb', 'mrt', 'apr', 'mei', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
+const dayLabel = (s) => { const [, m, d] = s.split('-').map(Number); return `${d} ${MONTHS[m - 1]}`; };
+const periodLabel = (p, unit) => {
+  if (unit === 'day') return dayLabel(p.start);
+  if (unit === 'week') return `week van ${dayLabel(p.start)}`;
+  const [y, m] = p.start.split('-').map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+const shortLabel = (p, unit) => (unit === 'month' ? MONTHS[Number(p.start.split('-')[1]) - 1] : dayLabel(p.start));
+const groupSum = (counts, g) => counts.reduce((s, n, i) => s + (i + 1 >= g.from && i + 1 <= g.to ? n : 0), 0);
+
+/** Hoe de dozen zich ontwikkelen: gestapelde staven per dag, week of maand; tik een staaf voor de cijfers. */
+function boxChart(entries) {
+  const root = h('div', { class: 'box-history' });
+  let unitIdx = 0;
+  let sel = null;
+  const draw = () => {
+    const { unit, n } = UNITS[unitIdx];
+    const data = boxHistory(entries, unit, n);
+    if (sel === null || sel >= data.length) sel = data.length - 1;
+    const max = Math.max(1, ...data.map((p) => p.counts.reduce((s, x) => s + x, 0)));
+    const unitStep = 10 ** Math.floor(Math.log10(max));
+    const top = (Math.ceil((max / unitStep) * 2) / 2) * unitStep;
+    const p = data[sel];
+    const every = Math.ceil(data.length / 6);
+    fill(root,
+      h('h3', {}, 'Zo groeit je geheugen'),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Per' }, UNITS.map((u, i) => h('button', {
+        type: 'button', class: `btn small${i === unitIdx ? ' primary' : ' ghost'}`, 'aria-pressed': String(i === unitIdx),
+        onclick: () => { unitIdx = i; sel = null; draw(); },
+      }, u.label))),
+      h('ul', { class: 'bh-legend' }, GROUPS.map((g) => h('li', {}, h('span', { class: `bh-key ${g.cls}` }), g.label))),
+      data.length < 2
+        ? h('p', { class: 'muted small' }, 'De app houdt vanaf nu per dag bij hoe je dozen gevuld zijn. Kom over een paar dagen terug: dan zie je hier hoe het groeit.')
+        : null,
+      h('div', { class: 'bh-plot' },
+        h('div', { class: 'bh-axis muted small', 'aria-hidden': 'true' }, h('span', {}, String(top)), h('span', {}, String(Math.round(top / 2))), h('span', {}, '0')),
+        h('div', { class: 'bh-bars', style: `--n:${data.length}` }, data.map((d, i) => h('button', {
+          type: 'button', class: `bh-col${i === sel ? ' sel' : ''}`,
+          'aria-label': `${periodLabel(d, unit)}: ${GROUPS.map((g) => `${g.label} ${groupSum(d.counts, g)}`).join(', ')}`,
+          onclick: () => { sel = i; draw(); },
+        }, h('span', { class: 'bh-stack', style: `height:${(d.counts.reduce((s, x) => s + x, 0) / top) * 100}%` },
+          [...GROUPS].reverse().map((g) => {
+            const v = groupSum(d.counts, g);
+            return v ? h('span', { class: `bh-seg ${g.cls}`, style: `flex-grow:${v}` }) : null;
+          })),
+        h('span', { class: `bh-x muted${i === data.length - 1 ? ' last' : ''}${i === 0 ? ' first' : ''}` }, i % every === (data.length - 1) % every ? shortLabel(d, unit) : ''))))),
+      p ? h('p', { class: 'bh-detail small' },
+        h('strong', {}, `${periodLabel(p, unit)}${p.end === data[data.length - 1].end && sel === data.length - 1 ? ' (nu)' : ''}: `),
+        GROUPS.map((g) => `${groupSum(p.counts, g)} ${g.label.split(' (')[0].toLowerCase()}`).join(' · '),
+        h('br'),
+        h('span', { class: 'muted' }, p.counts.map((c, i) => `doos ${i + 1}: ${c}`).join(' · '))) : null,
+      data.length > 1
+        ? h('details', { class: 'bh-table' }, h('summary', {}, 'Als tabel'),
+            h('table', {},
+              h('thead', {}, h('tr', {}, h('th', {}, ''), p.counts.map((_, i) => h('th', {}, `Doos ${i + 1}`)))),
+              h('tbody', {}, [...data].reverse().map((d) => h('tr', {}, h('th', {}, periodLabel(d, unit)), d.counts.map((c) => h('td', {}, String(c))))))))
+        : null);
+  };
+  draw();
+  return root;
+}
 
 export function viewStats() {
   document.title = 'Jouw statistieken · Svenska övningar';
@@ -70,7 +144,8 @@ export function viewStats() {
                   h('span', { class: 'box-label' }, `Doos ${box}`),
                   h('span', { class: 'bar' }, h('span', { style: `width:${Math.round((n / inBoxes) * 100)}%` })),
                   h('span', { class: 'box-n' }, `${n}`),
-                  h('span', { class: 'box-text muted small' }, BOX_TEXT[box] ?? ''))))))
+                  h('span', { class: 'box-text muted small' }, BOX_TEXT[box] ?? ''))))),
+                boxChart(entries))
             : null,
 
           (() => {

@@ -1,5 +1,6 @@
 // Samenvoegen van twee voortgangen (import en synchronisatie). Puur.
 import { empty, VERSION } from './schema.js';
+import { mergeBoxDays } from './history.js';
 
 /** De nieuwste van twee records; bij gelijke tijd een vaste keuze, zodat beide kanten hetzelfde kiezen. */
 function newest(x, y, time) {
@@ -25,6 +26,7 @@ const exTime = (r) => r?.at ?? Math.max(r?.completedAt ?? 0, r?.runStart ?? 0);
  * - Flitskaarten en dictee: het nieuwste oordeel. Oefendagen en dagen met het dagdoel: allebei.
  * - Instellingen (stem, invoer, enz.) horen bij het apparaat: die van a blijven staan, b vult alleen aan.
  * - Badges: allebei, met het vroegste tijdstip.
+ * - Stand van de dozen per dag: per dag de stand met de meeste vragen.
  */
 export function mergeStates(a, b, now = Date.now()) {
   a = { ...empty(), ...a };
@@ -60,6 +62,7 @@ export function mergeStates(a, b, now = Date.now()) {
     last: a.last && b.last ? newest(a.last, b.last, (r) => (atOf(r) > now + 3600000 ? 0 : atOf(r))) : a.last ?? b.last ?? null,
     days: [...new Set([...(a.days ?? []), ...(b.days ?? [])])].sort().slice(-400),
     goalDays: [...new Set([...(a.goalDays ?? []), ...(b.goalDays ?? [])])].sort().slice(-400),
+    boxDays: mergeBoxDays(a.boxDays, b.boxDays),
     prefs,
     cards: mergeMap(a.cards, b.cards, byStamp('c/')),
     dictee: mergeMap(a.dictee, b.dictee, byStamp('d/')),

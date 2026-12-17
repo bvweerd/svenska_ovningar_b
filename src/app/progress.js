@@ -10,6 +10,7 @@ import * as srs from '../core/progress/srs.js';
 import * as rec from '../core/progress/record.js';
 import * as cando from '../core/progress/cando.js';
 import * as extras from '../core/progress/extras.js';
+import * as history from '../core/progress/history.js';
 import { mergeStates } from '../core/progress/merge.js';
 import * as placement from '../core/progress/placement.js';
 import { course, practiceEntries } from './content.js';
@@ -28,8 +29,9 @@ export const { CANDO_BOX, CANDO_SHARE, canDoItems } = cando;
 /** @param opts { outside: true } als de vraag buiten de oefening zelf gemaakt is (toets, mix, herhaling). */
 // In de herhaling: is alles wat klaarstond gedaan, dan is het dagdoel ook gehaald (zie withGoalDay).
 export const recordItem = (ch, ex, idx, status, opts) => void update((s) => {
-  const next = rec.recordItem(s, ch, ex, idx, status, opts);
-  return opts?.review ? srs.withGoalDay(next, opts.now, srs.dueItems(next, practiceEntries()).length) : next;
+  const entries = practiceEntries();
+  const next = history.withBoxDay(rec.recordItem(s, ch, ex, idx, status, opts), entries, opts?.now);
+  return opts?.review ? srs.withGoalDay(next, opts.now, srs.dueItems(next, entries).length) : next;
 });
 export const runState = (ch, ex) => rec.runState(load(), ch, ex);
 export const pickRound = (ch, ex, size, rand) => rec.pickRound(load(), ch, ex, size, rand);
@@ -58,6 +60,8 @@ export const hasProgress = () => rec.hasProgress(load());
 export const dueItems = (entries, date) => srs.dueItems(load(), entries, date);
 export const srsStats = (entries) => srs.srsStats(load(), entries);
 export const streak = () => srs.streak(load());
+/** Stand van de dozen per dag, week of maand (history.boxHistory), met de stand van nu voor vandaag. */
+export const boxHistory = (entries, unit, n) => history.boxHistory(load().boxDays, srs.srsStats(load(), entries).slice(1), unit, n);
 /** Vragen die je al kent (doos minBox of hoger). */
 export const knownEntries = (entries, minBox) => srs.knownEntries(load(), entries, minBox);
 /** Herhaalvragen die vandaag al gedaan zijn, en er één bij tellen. */
@@ -104,7 +108,7 @@ export const { PLACEMENT_SIZE } = placement;
 /** Uitslag van de instaptoets verwerken. → { passed: [topic], skipped: [ex] } */
 export function applyPlacement(ch, results) {
   const out = placement.applyPlacement(load(), ch, results);
-  progressStore.set(out.state);
+  progressStore.set(history.withBoxDay(out.state, practiceEntries()));
   return { passed: out.passed, skipped: out.skipped };
 }
 
@@ -136,7 +140,7 @@ export const progressSnapshot = () => JSON.parse(JSON.stringify(load()));
 export function mergeProgress(input, reason = 'sync') {
   const local = load();
   // Kaarten van een oudere versie (ander apparaat, oude export) meteen omzetten.
-  const merged = srs.migrateSrs(mergeStates(local, parseProgress(input)), course).state;
+  const merged = history.withBoxDay(srs.migrateSrs(mergeStates(local, parseProgress(input)), course).state, practiceEntries());
   const changed = JSON.stringify(merged) !== JSON.stringify(local);
   if (changed) progressStore.set(merged, reason);
   return changed;

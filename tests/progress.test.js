@@ -667,3 +667,47 @@ describe('herhaalkaarten: één per woord, omzetten en spreiden', async () => {
     expect(state.srs['3/woord/bil'].h).toBeUndefined();
   });
 });
+
+describe('geschiedenis van de dozen', async () => {
+  const H = await import('../src/core/progress/history.js');
+  const S = await import('../src/core/progress/srs.js');
+  const { empty } = await import('../src/core/progress/schema.js');
+  const { mergeStates } = await import('../src/core/progress/merge.js');
+  const ex2 = { id: 'g', generated: true, items: [{ id: 'hus', type: 'gap', text: '___', gaps: [{ answers: ['hus'] }] }, { id: 'bil', type: 'gap', text: '___', gaps: [{ answers: ['bil'] }] }] };
+  const ch = { chapter: 1, exercises: [ex2] };
+  const entries = ex2.items.map((item, idx) => ({ chapter: ch, ex: ex2, idx, item }));
+  const day = (y, m, d) => new Date(y, m - 1, d, 12).getTime();
+  const withCards = (cards) => ({ ...empty(), srs: Object.fromEntries(Object.entries(cards).map(([w, box]) => [`1/woord/${w}`, { box, due: '2099-01-01', at: 1 }])) });
+
+  it('bewaart de stand per dag, alleen als die verandert', () => {
+    let s = H.withBoxDay(empty(), entries, day(2026, 12, 1));
+    expect(s.boxDays).toEqual({});
+    s = H.withBoxDay({ ...s, srs: withCards({ hus: 3 }).srs }, entries, day(2026, 12, 1));
+    expect(s.boxDays).toEqual({ '2026-12-01': [0, 0, 1, 0, 0, 0, 0] });
+    expect(H.withBoxDay(s, entries, day(2026, 12, 3))).toBe(s);
+    s = H.withBoxDay({ ...s, srs: withCards({ hus: 4, bil: 1 }).srs }, entries, day(2026, 12, 3));
+    expect(Object.keys(s.boxDays)).toEqual(['2026-12-01', '2026-12-03']);
+  });
+
+  it('geeft de stand per dag, week en maand (zonder dag: die van ervoor)', () => {
+    const boxDays = { '2026-11-20': [1, 0, 0, 0, 0, 0, 0], '2026-12-08': [0, 1, 1, 0, 0, 0, 0] };
+    const now = day(2026, 12, 10);
+    const days = H.boxHistory(boxDays, [0, 0, 1, 1, 0, 0, 0], 'day', 30, now);
+    expect(days[0]).toMatchObject({ start: '2026-11-20', counts: [1, 0, 0, 0, 0, 0, 0] });
+    expect(days.find((d) => d.start === '2026-12-07').counts).toEqual([1, 0, 0, 0, 0, 0, 0]);
+    expect(days.at(-1)).toMatchObject({ start: '2026-12-10', counts: [0, 0, 1, 1, 0, 0, 0] });
+    const weeks = H.boxHistory(boxDays, null, 'week', 26, now);
+    expect(weeks.map((w) => w.start)).toEqual(['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07']);
+    expect(weeks.at(-1).counts).toEqual([0, 1, 1, 0, 0, 0, 0]);
+    const months = H.boxHistory(boxDays, null, 'month', 12, now);
+    expect(months.map((m) => [m.start, m.end])).toEqual([['2026-11-01', '2026-11-30'], ['2026-12-01', '2026-12-10']]);
+    expect(H.boxHistory({}, null, 'day', 30, now)).toEqual([]);
+  });
+
+  it('voegt samen: per dag de stand met de meeste vragen', () => {
+    const a = { ...empty(), boxDays: { '2026-12-01': [1, 0, 0, 0, 0, 0, 0] } };
+    const b = { ...empty(), boxDays: { '2026-12-01': [0, 2, 0, 0, 0, 0, 0], '2026-12-02': [0, 0, 3, 0, 0, 0, 0] } };
+    expect(mergeStates(a, b).boxDays).toEqual(b.boxDays);
+    expect(S.srsStats(withCards({ hus: 3 }), entries)[3]).toBe(1);
+  });
+});

@@ -46,8 +46,8 @@ met „extra herhaling”. Wachttijden per doos: 1, 4, 10, 25, 60, 150, 365 dage
 niet aan de beurt was: geen verandering. Wie iets veel langer onthield dan de wachttijd, gaat meteen verder.
 De vragen die de woordenlijst over één woord maakt, delen één herhaalkaart (`srsKey`: `<hoofdstuk>/woord/<woord>`);
 in de herhaling komt de vorm die het langst niet gemaakt is, en de meerkeuzevraag „Wat betekent het?” (`receptive`) alleen als er niets anders is. Oudere voortgang wordt omgezet en een achterstand
-gespreid over de komende dagen (`migrateSrs`, `SPREAD` per dag). **Jouw statistieken** (`#/statistieken`) laten de dozen, de
-voortgang per hoofdstuk en de lastigste onderwerpen zien.
+gespreid over de komende dagen (`migrateSrs`, `SPREAD` per dag). **Jouw statistieken** (`#/statistieken`) laten de dozen (en hoe die per dag,
+week en maand groeien: `boxDays`, `core/progress/history.js`), de voortgang per hoofdstuk en de lastigste onderwerpen zien.
 
 **Prestaties** (`#/prestaties`, `src/core/rewards/badges.js`): badges die de app zelf uitreikt op basis van
 wat hij nakijkt: afgeronde oefeningen en hoofdstukken (ook alle hoofdstukken van de site), kan-doen-doelen,
