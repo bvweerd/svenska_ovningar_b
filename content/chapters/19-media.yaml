@@ -69,11 +69,11 @@ sections:
         topic: woordenschat
         textTitle: Älg på villovägar i centrala Uppsala
         text: |
-          En älg orsakade stor uppståndelse i centrala Uppsala i tisdags morse. Älgen sågs först vid järnvägsstationen strax efter klockan sex. Sedan gick den lugnt genom stadsparken och vidare ner mot Fyrisån.
+          En älg orsakade stor uppståndelse i centrala Uppsala i tisdags morse. Älgen sågs först vid järnvägsstationen strax efter klockan sex, och sedan gick den lugnt genom stadsparken och vidare ner mot Fyrisån.
 
           – Jag trodde inte mina ögon, säger Karin Lund, som var på väg till jobbet. Den stod bara där och åt av buskarna utanför min port.
 
-          Polisen spärrade av flera gator, och trafiken stod still i nästan en timme. Ingen människa skadades.
+          Polisen spärrade av flera gator, och trafiken stod still i nästan en timme, men ingen människa skadades.
 
           Många som såg älgen filmade den med sina mobiler, och snart spreds filmerna i sociala medier. En av dem som filmade var Omar Hassan, som kör buss i Uppsala.
 
@@ -83,7 +83,7 @@ sections:
 
           Enligt Berg är det inte ovanligt att älgar kommer in i städer på våren, när de unga djuren lämnar sina mödrar. Polisen vill ändå påminna om att en älg kan bli farlig om den känner sig stressad. Man ska hålla avstånd och inte försöka ta bilder på nära håll. Den som ser en älg i staden kan ringa polisen på 114 14. Är någon i fara ska man ringa 112.
 
-          Senare samma dag sågs älgen i ett skogsområde norr om staden. Enligt polisen mådde den bra.
+          Senare samma dag sågs älgen i ett skogsområde norr om staden, och enligt polisen mådde den bra.
         items:
           - { id: dwrr, type: mc, prompt: "Var sågs älgen först?", options: ["vid järnvägsstationen", "i stadsparken", "vid Fyrisån", "i skogen"], answer: 0 }
           - { id: qcwm, type: truefalse, statement: "Älgen sågs på kvällen.", answer: false, correction: { answers: ["{Älgen|Den} sågs [på morgonen ]strax efter klockan sex[ på morgonen].", "{Älgen|Den} sågs på morgonen."] } }
