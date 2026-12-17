@@ -147,6 +147,32 @@ sections:
           - { id: 7qfe, type: truefalse, statement: "Den första tävlingen hölls 1922.", answer: true }
           - { id: jnq4, type: truefalse, statement: "Gustav Vasa var redan kung när han flydde.", answer: false }
 
+      - id: verhaal
+        title: "Verhaal: Skeppet Götheborg"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Skeppet Götheborg"
+        text: |
+          En söndag i maj gick Daan och Emma ner till hamnen för att titta på Götheborg, en kopia av ett gammalt skepp som ligger vid kajen när det inte är ute på resor. Emma hade läst om skeppet och berättade historien medan de gick längs vattnet i solen.
+
+          På 1700-talet var Göteborg en av de viktigaste hamnstäderna i Europa. Därifrån seglade stora skepp ända till Kina, där man köpte te, tyg och fint porslin som sedan såldes för mycket pengar i Europa. En resa tog ungefär ett och ett halvt år, och många av männen ombord kom aldrig tillbaka. Det var ett farligt men lönsamt arbete.
+
+          Det första skeppet Götheborg var i september 1745 på väg hem från sin tredje resa till Kina, fullt av te och porslin. Bara några hundra meter från hamnen, när folk redan stod på kajen och väntade på att få välkomna männen hem, gick skeppet på grund och sjönk. Ingen människa dog, men en del av lasten försvann i vattnet. Varför skeppet gick på grund i så lugnt väder har man aldrig riktigt kunnat förklara.
+
+          Under de följande åren tog man upp en del av lasten, men sedan glömdes skeppet bort. Först 1984, när några dykare hittade delar av skeppet på botten, blev folk intresserade igen. Forskare som undersökte platsen under flera år hittade tusentals bitar av porslin, och en del av dem kan man i dag se på museet i stan.
+
+          Det var under de åren som idén att bygga en kopia av skeppet föddes. Arbetet tog över tio år, och man använde så långt det var möjligt samma metoder och material som på 1700-talet. År 2005 seglade den nya Götheborg till Kina, precis som det första skeppet hade gjort, och hundratusentals människor kom för att titta på det i hamnarna längs vägen.
+
+          Daan och Emma gick ombord och fick se de små rummen där männen hade sovit och ätit. Daan, som var lång, slog huvudet i taket två gånger. Han förstod nu varför man sa att livet på havet inte hade varit lätt. Emma sa att de nederländska skeppen från samma tid inte hade varit större.
+
+          På vägen hem köpte de en burk te i butiken vid skeppet. – Det smakar kanske likadant som det te som låg i skeppet, sa Emma. Daan trodde inte riktigt på det, men det var en fin tanke, och på kvällen drack de teet på balkongen och tittade ut över hamnen, där Götheborg låg och väntade på nästa resa.
+        items:
+          - { id: vr6v, type: truefalse, statement: "Det ursprungliga skeppet sjönk nära Göteborgs hamn.", answer: true }
+          - { id: 62em, type: mc, prompt: "När hittade dykare rester av skeppet?", options: ["1745.", "1984.", "2005."], answer: 1 }
+          - { id: 9n6b, type: truefalse, statement: "Många människor omkom när skeppet sjönk.", answer: false }
+          - { id: xqmd, type: mc, prompt: "Vart seglade den nya Götheborg år 2005?", options: ["Till Kina.", "Till Nederländerna.", "Till Indien."], answer: 0 }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

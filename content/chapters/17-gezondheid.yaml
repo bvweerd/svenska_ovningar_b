@@ -146,6 +146,30 @@ sections:
           - { id: 2kd3, type: truefalse, statement: "Elif får träffa en läkare samma dag.", answer: false }
           - { id: vuhm, type: truefalse, statement: "Elif ska röra på sig.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Knät"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Knät"
+        text: |
+          På våren började Daan spela fotboll med några kollegor varje torsdag. Han hade inte spelat sedan han var tjugo, men han tyckte att det var roligt att röra på sig och lära känna nya människor. Den tredje torsdagen föll han när han sprang, och han fick ont i knät. Det gjorde så ont att han inte kunde gå själv.
+
+          Amir körde honom hem, och nästa morgon var knät svullet och gjorde ännu mer ont. Daan ringde till vårdcentralen och fick en tid samma eftermiddag. Läkaren, som hette doktor Berg, frågade hur det hade hänt och undersökte knät noga. Hon trodde inte att något var brutet, men hon skickade honom på röntgen.
+
+          Röntgen visade att inget var brutet. Men något inne i knät var skadat. – Det kommer att ta minst sex veckor innan knät är bra igen, sa doktor Berg. Du kommer att behöva gå med kryckor de första veckorna. Hon skrev också en remiss till en fysioterapeut och sa att han inte fick spela fotboll på ett tag.
+
+          Daan var orolig för jobbet, men Petra sa att han kunde jobba hemifrån tills han kunde gå ordentligt igen. Emma hjälpte honom med allt, från att handla mat till att ta på sig strumporna. Han var tacksam för hennes hjälp, men han var trött på att sitta hemma.
+
+          Fysioterapeuten hette Jonas. Han visade Daan några enkla saker som han kunde träna hemma varje dag. – Om du tränar varje dag kommer knät att bli starkare, sa Jonas. Men du måste lyssna på kroppen och inte göra för mycket på en gång.
+
+          Daan tränade varje morgon och kväll, och efter fem veckor kunde han gå utan kryckor. Han tänkte på fotbollen varje torsdag, men han ville inte skada sig igen. – Jag tänker börja springa i stället, sa han till Emma. Då kan jag själv välja hur fort jag springer. Emma trodde inte riktigt på det, men hon köpte ett par löparskor till honom på hans födelsedag.
+        items:
+          - { id: 8pfg, type: truefalse, statement: "Daans knä var brutet.", answer: false }
+          - { id: 4ay7, type: mc, prompt: "Hur lång tid tar det innan knät är bra igen?", options: ["Minst sex veckor.", "Två dagar.", "Ett år."], answer: 0 }
+          - { id: wgs3, type: truefalse, statement: "Daan fick jobba hemifrån.", answer: true }
+          - { id: 4cta, type: truefalse, statement: "Daan tänker börja spela fotboll igen direkt.", answer: false }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

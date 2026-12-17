@@ -157,6 +157,32 @@ sections:
           - { id: 9y58, type: truefalse, statement: "Fler betalar med kontanter nu.", answer: false }
           - { id: h8qm, type: truefalse, statement: "Det har blivit lättare att spara via mobilen.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Siffrorna"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Siffrorna"
+        text: |
+          Efter tre år på kundtjänsten fick Daan en ny uppgift. Petra bad honom att gå igenom alla samtal och mejl som hade kommit in under det senaste året. Företaget planerade stora förändringar och ville veta var de behövde mest personal i framtiden. Daan, som alltid hade tyckt om att arbeta med siffror, tackade genast ja och ägnade flera veckor åt att läsa och räkna.
+
+          Resultatet var tydligt. Antalet samtal hade minskat kraftigt, från ungefär 1 200 i månaden till knappt 800, medan antalet mejl och meddelanden i chatten hade ökat stadigt under hela året. Andelen ärenden som kom in via chatten hade stigit från 15 till 32 procent, alltså en ökning med 17 procentenheter. Samtidigt hade väntetiden i telefon blivit kortare, vilket kunderna var mycket nöjda med.
+
+          På ett möte med ledningen visade Daan vad han hade hittat med hjälp av några enkla diagram. Han förklarade att minskningen av antalet samtal troligen berodde på att fler kunder hellre skrev än ringde, särskilt de yngre. Han sa också att ökningen av ärenden i chatten inte hade lett till fler klagomål, utan till nöjdare kunder.
+
+          Ekonomichefen, en man som hette Lars, ville veta vad utvecklingen betydde för kostnaderna. Daan svarade att en övergång till mer skriftlig kontakt kunde spara pengar, eftersom en medarbetare kan svara i flera chattar samtidigt men bara i ett samtal åt gången. Samtidigt sa han att en för snabb minskning av öppettiderna i telefon kunde bli ett problem för äldre kunder, som ofta har svårare att använda chatten.
+
+          Efter mötet diskuterade ledningen förslagen i flera dagar. Beslutet blev att telefonen skulle finnas kvar, men med kortare öppettider, och att två medarbetare skulle få en utbildning för att arbeta med chatten. Daan fick ansvaret för utbildningen och en löneförhöjning på tre procent.
+
+          Utbildningen började en månad senare. Daan visade sina kollegor hur man skriver korta och tydliga svar, hur man är vänlig utan att bli för personlig och hur man avslutar ett ärende på ett bra sätt. Att stå framför en grupp och undervisa var roligare än han hade trott, och kollegorna var nöjda.
+
+          När han berättade allt för Emma i telefon en kväll, skrattade hon och sa att hon aldrig hade trott att han skulle bli en man som pratade om procentenheter och kostnader. Daan svarade att han inte heller hade trott det, men att han faktiskt tyckte att det var roligt. Siffror, sa han, berättar ofta mer om människor än man tror.
+        items:
+          - { id: zwa2, type: truefalse, statement: "Antalet samtal hade ökat under året.", answer: false }
+          - { id: t7qa, type: mc, prompt: "Hur mycket hade andelen chattärenden ökat?", options: ["Med sjutton procent.", "Med sjutton procentenheter.", "Med trettiotvå procentenheter."], answer: 1 }
+          - { id: b697, type: truefalse, statement: "Ledningen bestämde att telefonen skulle tas bort helt.", answer: false }
+          - { id: fzsc, type: truefalse, statement: "Daan fick ansvaret för utbildningen.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

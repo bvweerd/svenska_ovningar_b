@@ -136,6 +136,32 @@ sections:
           - { id: 6qay, type: truefalse, statement: "De som åt grönsaker varje dag blev oftare sjuka.", answer: false }
           - { id: s5ta, type: truefalse, statement: "De som åt grönsaker varje dag sov bättre.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Sömnstudien"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Sömnstudien"
+        text: |
+          Under hösten sov Daan dåligt. Han vaknade ofta mitt i natten och kunde sedan inte somna om på flera timmar, vilket gjorde honom trött och irriterad på jobbet. När han läste en annons om en studie på Sahlgrenska, där forskare sökte deltagare med sömnproblem, bestämde han sig för att anmäla sig.
+
+          Studien undersökte om en av forskarna utvecklad app kunde förbättra sömnen hos vuxna med lätta sömnproblem. De i studien deltagande personerna delades in i två grupper. Den ena gruppen använde appen varje kväll i åtta veckor, medan den andra gruppen bara fick några vanliga råd om sömn på papper. Daan kom med i gruppen som fick appen.
+
+          Appen hade korta övningar för att slappna av, men också ett schema för när man skulle gå och lägga sig och när man skulle stiga upp, även på helgerna. Dessutom skrev deltagarna varje morgon ner hur de hade sovit, och de bar ett armband som mätte hur mycket de rörde sig under natten. Den av armbandet samlade informationen skickades direkt till forskarna.
+
+          De första veckorna var jobbiga. Enligt schemat fick Daan inte gå och lägga sig förrän halv tolv, och han måste stiga upp klockan sex, hur han än hade sovit. Han var tröttare än någonsin och funderade på att sluta. Men efter ungefär en månad märkte han att han somnade snabbare och vaknade mer sällan.
+
+          När studien var slut, bjöds alla deltagare in till en presentation av de första resultaten. Forskaren som ledde studien, en kvinna som hette Maria Lund, förklarade att personerna i gruppen med appen i genomsnitt hade somnat tjugo minuter snabbare än personerna i den andra gruppen. Hon var dock noga med att säga att resultaten bara tydde på ett samband. Studien var liten, och fler och större studier behövdes innan man kunde säga något säkert.
+
+          Daan tyckte om att hon uttryckte sig så försiktigt. Han hade läst många artiklar på nätet där en enda liten studie beskrevs som en stor nyhet för hela världen. En av de andra deltagarna, en äldre man, frågade om han kunde köpa appen. Maria svarade att det inte gick ännu, eftersom den fortfarande testades.
+
+          Själv visste Daan bara att han sov bättre än på länge, och det räckte för honom. Appen fick han inte behålla, men han fortsatte ändå med schemat, och några månader senare sov han nästan alltid hela natten. Emma sa att han hade blivit en mycket trevligare person på morgnarna.
+        items:
+          - { id: thce, type: truefalse, statement: "Daan hamnade i kontrollgruppen.", answer: false }
+          - { id: hwvv, type: mc, prompt: "Vad mätte armbandet?", options: ["Puls.", "Rörelser under natten.", "Temperatur."], answer: 1 }
+          - { id: vq5m, type: truefalse, statement: "Forskningsledaren sa att studien bevisade att appen fungerar.", answer: false }
+          - { id: rh29, type: truefalse, statement: "Daan fick behålla appen efter studien.", answer: false }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

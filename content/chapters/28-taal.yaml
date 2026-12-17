@@ -170,6 +170,30 @@ sections:
           - { id: amje, type: truefalse, statement: "Ruben har samlat över hundra uttryck.", answer: true }
           - { id: 2sds, type: truefalse, statement: "Ruben tycker att idiom är tråkiga.", answer: false }
 
+      - id: verhaal
+        title: "Verhaal: Is i magen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Is i magen"
+        text: |
+          Ju längre Daan bodde i Sverige, desto mer förstod han att svenskan inte var ett enda språk utan flera. På jobbet skrev han korrekta mejl som började med ”Hej” och slutade med ”Med vänliga hälsningar”, och när han svarade kunder använde han ord som ”tyvärr”, ”vänligen” och ”ärendet”. Med kollegorna vid fikan var det helt annorlunda. Där sa man ”tja”, ”typ” och ”sjukt bra”, och ingen brydde sig om grammatiken.
+
+          Under det första året hade han ibland blandat ihop formell och informell svenska, vilket hade lett till en del roliga men också lite jobbiga situationer. En gång hade han avslutat ett mejl till en kund med ”Ses!”, och en annan gång hade han skrivit ”Vänligen inkom med svar” till Amir, som bara undrade om de skulle äta lunch tillsammans. Amir hade skrattat i flera dagar och sedan satt upp mejlet på kylskåpet i köket på jobbet.
+
+          Det svåraste var ändå de svenska uttrycken. Daan hade börjat skriva upp dem i ett litet häfte, och varje gång han hörde ett nytt uttryck skrev han ner det med en förklaring. Där fanns ”det är ingen ko på isen”, som betyder att det inte är bråttom, och ”ha is i magen”, som betyder att man ska vara lugn i en svår situation. Han tyckte om bilderna i uttrycken, även om han inte alltid förstod varför man sa så.
+
+          En dag hade företaget ett stort problem med datorerna, och telefonerna ringde hela tiden. Petra samlade alla medarbetare och sa att de måste ha is i magen. Daan, som ville visa att han hade förstått, sa att det inte fanns någon ko på isen. Det blev alldeles tyst i rummet, eftersom det var mycket bråttom. Sedan började alla skratta, och stämningen blev genast bättre.
+
+          På kvällen berättade han om det för Emma, som hade flyttat tillbaka till Göteborg efter tre år i Stockholm. Hon hade själv haft liknande problem på universitetet, där forskarna pratade en sorts svenska som ingen annan förstod. De kom fram till att man aldrig blir helt färdig med ett språk, men att man blir bättre på att höra vilken sorts svenska som passar i en viss situation.
+
+          – Du har i alla fall lärt dig en sak, sa Emma. Nu vet du vad ”ingen ko på isen” betyder. Daan svarade att han hade lärt sig det av egen erfarenhet, och att han tänkte skriva det med stora bokstäver i sitt häfte. Nästa dag hade någon satt upp en bild av en ko på is på hans skrivbord.
+        items:
+          - { id: mfgu, type: truefalse, statement: "Daan skrev ”Ses!” till en kund.", answer: true }
+          - { id: er38, type: mc, prompt: "Vad betyder ”det är ingen ko på isen”?", options: ["Att man måste skynda sig.", "Att det inte är bråttom.", "Att det är kallt ute."], answer: 1 }
+          - { id: 2jdy, type: truefalse, statement: "Det var inte bråttom när datorerna hade problem.", answer: false }
+          - { id: zp2x, type: truefalse, statement: "Emma hade flyttat tillbaka till Göteborg.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

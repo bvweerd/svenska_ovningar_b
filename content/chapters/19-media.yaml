@@ -146,6 +146,30 @@ sections:
           - { id: egnt, type: truefalse, statement: "Bengt ville inte bli intervjuad.", answer: false }
           - { id: 2p5w, type: truefalse, statement: "Artikeln kommer på lördag.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Daan i tidningen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Daan i tidningen"
+        text: |
+          I september, när Emma redan hade börjat sitt nya jobb i Stockholm, ringde en journalist från Göteborgs-Posten till Daans kontor. Hon hette Lina Ek och skrev en artikel om människor som hade flyttat till Göteborg från andra länder. Hon undrade om Daan ville bli intervjuad.
+
+          Daan var tveksam, men Petra tyckte att det var en bra idé. Lina kom till kontoret en tisdag och ställde många frågor. Hon frågade varför han hade valt Göteborg, vad som hade varit svårast och om han tänkte stanna i Sverige. Daan svarade så ärligt han kunde. Han berättade om kvällskursen, om knät och om hunden Sixten som hade blivit hans bästa vän i Majorna.
+
+          En vecka senare publicerades artikeln, både i tidningen och på nätet. Daan läste den på spårvagnen till jobbet. Där stod det att han trivdes bra i Sverige, men att han ibland saknade cykelvägarna i Utrecht. Lina hade också skrivit att han tyckte att svenskarna var vänliga men svåra att lära känna. Det hade Daan sagt, men han hade inte trott att det skulle stå i tidningen.
+
+          Under dagen fick han många meddelanden. Hans kollegor undrade vem som hade tagit det fina fotot, och Göran ringde och sa att han hade köpt tre exemplar av tidningen. Sara skrev att hon var stolt över honom. Emma ringde från Stockholm och frågade om han hade blivit kändis nu.
+
+          På kvällen läste Daan kommentarerna under artikeln på nätet. De flesta var positiva. En kvinna skrev att hon hade haft samma upplevelse när hon flyttade från Finland för trettio år sedan. En man frågade om Daan verkligen menade att svenskarna var kalla. Daan funderade länge på om han skulle svara. Till slut skrev han att han inte menade kalla, bara lite blyga, och att det oftast räckte med en fika för att bli vänner.
+
+          Nästa morgon på jobbet låg en kanelbulle på hans skrivbord. På en lapp stod det: ”Fika, så att vi blir vänner. /Amir”. Daan skrattade högt, och hela kundtjänsten skrattade med honom.
+        items:
+          - { id: 5ygw, type: truefalse, statement: "Journalisten intervjuade Daan på kontoret.", answer: true }
+          - { id: x9gh, type: mc, prompt: "Vad saknade Daan enligt artikeln?", options: ["Sin familj.", "Cykelvägarna i Utrecht.", "Holländsk mat."], answer: 1 }
+          - { id: uc98, type: truefalse, statement: "Göran köpte tre exemplar av tidningen.", answer: true }
+          - { id: z7uq, type: mc, prompt: "Vad svarade Daan till mannen i kommentarerna?", options: ["Att svenskarna är kalla.", "Att svenskarna är lite blyga.", "Att han inte ville svara."], answer: 1 }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

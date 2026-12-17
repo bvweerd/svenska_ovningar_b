@@ -135,6 +135,30 @@ sections:
           - { id: 3ukx, type: truefalse, statement: "Hugo får betalt.", answer: false }
           - { id: 8w7c, type: truefalse, statement: "Hugo tycker att fler unga borde hjälpa till.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Parkeringen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Parkeringen"
+        text: |
+          I mars kallade hyresgästföreningen i huset till ett extra möte. Hyresvärden ville göra om parkeringen bakom huset till en lekplats med gräsmatta, bänkar och en liten odling, men ville först veta vad de boende tyckte. Det fanns tolv parkeringsplatser där, men bara sex av dem användes regelbundet. Trots att förslaget verkade enkelt, kom nästan alla som bodde i huset till mötet.
+
+          Göran, som var ordförande, presenterade förslaget. Han menade att huset hade många barnfamiljer men ingen plats där barnen kunde leka säkert. Dessutom skulle en grön gård vara bättre för miljön och för alla som bodde där.
+
+          Sedan fick de boende säga vad de tyckte. En äldre kvinna, Birgitta, var emot förslaget. Hon hade svårt att gå och behövde bilen för att handla och åka till sjukhuset. – Även om jag förstår att barnen behöver en lekplats, kan jag inte parkera tre kvarter bort, sa hon. En annan granne höll med henne. Han tyckte att man inte skulle ta bort parkeringen innan man visste var bilarna skulle stå i stället.
+
+          Daan hade inte tänkt säga något, men han räckte upp handen. Han sa att han förstod båda sidor. Å ena sidan behövde barnen en säker plats att leka på. Å andra sidan var det orättvist om de som verkligen behövde bilen inte kunde parkera nära huset. Han föreslog att man skulle behålla tre platser för boende som behövde dem mest och göra resten av ytan till en gård.
+
+          Det blev tyst en stund. Sedan började flera prata samtidigt. Medan några tyckte att förslaget var bra, var andra rädda att det skulle bli bråk om vem som fick parkera. Göran föreslog att föreningen skulle be hyresvärden att ta fram regler för det, till exempel att platserna i första hand skulle gå till personer med läkarintyg.
+
+          Till slut röstade mötet. Trots att några fortfarande var tveksamma, röstade en stor majoritet ja till Daans förslag, och föreningen skulle nu berätta för hyresvärden om mötets beslut. Birgitta kom fram till honom efter mötet och tackade. – Det var klokt sagt, sa hon. Du borde sitta i styrelsen. Daan skrattade, men en månad senare blev han faktiskt invald.
+        items:
+          - { id: bfk4, type: truefalse, statement: "Alla tolv parkeringsplatser användes regelbundet.", answer: false }
+          - { id: p93g, type: mc, prompt: "Varför var Birgitta emot förslaget?", options: ["Hon tyckte inte om barn.", "Hon behövde bilen och hade svårt att gå.", "Hon ville ha en odling."], answer: 1 }
+          - { id: 3n5j, type: truefalse, statement: "Daan föreslog att man skulle behålla några parkeringsplatser.", answer: true }
+          - { id: 742s, type: truefalse, statement: "Mötet röstade nej till Daans förslag.", answer: false }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

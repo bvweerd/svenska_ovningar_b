@@ -147,6 +147,29 @@ sections:
           - { id: nstu, type: truefalse, statement: "Leo har inga kompisar än.", answer: false }
           - { id: s2hk, type: truefalse, statement: "Maten lagas i skolans kök.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Kvällskursen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Kvällskursen"
+        text: |
+          Efter några månader på kundtjänsten förstod Daan att han ofta letade efter ord när kunderna pratade snabbt. Petra tyckte att han var duktig, men hon frågade om han ville gå en kurs i svenska. Företaget betalade, och Daan blev antagen till en kvällskurs på Folkuniversitetet som började i september.
+
+          Kursen var två kvällar i veckan, från sex till åtta. Den första kvällen var klassrummet fullt av människor från hela världen. Där satt en läkare från Syrien, en ingenjör från Indien och en ung kvinna från Brasilien som hette Sara. Läraren hette Karin och hade undervisat i svenska i tjugo år.
+
+          Karin gav dem en bok och en lista med uppgifter. Varje vecka läste de en artikel, skrev en kort uppsats och pratade inför gruppen. Uppsatserna skickades via nätet och blev rättade av Karin inom en vecka. Daan tyckte att det var jobbigt att skriva, men han lärde sig mycket av de rättade uppsatserna.
+
+          I oktober var Karin sjuk, så det blev ingen lektion den veckan. Då gick Daan och Sara till ett kafé i stället och pratade svenska tillsammans. Sara ville börja plugga till sjuksköterska på högskolan, och hon behövde ett betyg i svenska. De pratade om sina jobb, sina familjer och om hur svårt det var att förstå göteborgska.
+
+          I december var det dags för provet. Det hade en skriftlig del och en muntlig del. Daan var trött efter en lång dag på jobbet, men han klarade allt. Två veckor senare fick han ett mejl: han hade blivit godkänd med ett bra betyg.
+
+          Petra blev glad när hon hörde det. – Kunderna hör redan att du pratar bättre, sa hon. Nu förstod Daan nästan allt i telefonen, och han behövde inte längre be kunderna att prata långsamt. Sara blev också godkänd, och hon blev antagen till sjuksköterskeprogrammet. De firade med kaffe och kanelbullar på samma kafé som i oktober.
+        items:
+          - { id: hqkb, type: truefalse, statement: "Daan betalade kursen själv.", answer: false }
+          - { id: g38a, type: mc, prompt: "Vad hände i oktober?", options: ["Daan var sjuk.", "Karin var sjuk.", "Kursen tog slut."], answer: 1 }
+          - { id: gswb, type: truefalse, statement: "Daan blev godkänd på slutprovet.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

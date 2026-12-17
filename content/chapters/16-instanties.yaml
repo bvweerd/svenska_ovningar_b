@@ -146,6 +146,30 @@ sections:
           - { id: fpjj, type: mc, prompt: "Vilken myndighet ringde Tom till?", options: ["Skatteverket.", "Transportstyrelsen.", "Försäkringskassan."], answer: 1 }
           - { id: 8cgs, type: truefalse, statement: "Tom bytte sitt körkort.", answer: false }
 
+      - id: verhaal
+        title: "Verhaal: Deklarationen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Deklarationen"
+        text: |
+          En dag i mars låg ett brev från Skatteverket i brevlådan. Daan öppnade det och blev lite orolig. Det var hans första deklaration i Sverige. I brevet stod det att han kunde lämna sin deklaration digitalt och att den måste vara inne senast den 2 maj. Den som inte lämnar den i tid måste betala en avgift.
+
+          Daan förstod inte alla ord i brevet. Vad var till exempel ”inkomma med kompletterande handlingar”? Han hoppades att han inte behövde fylla i några blanketter, men han var rädd att han måste skicka in en massa papper. Emma lyckades inte heller förstå allt, så de frågade sin granne Göran, som hade bott i Sverige hela sitt liv.
+
+          Göran skrattade när han läste brevet. Han förklarade att myndigheter ofta skriver så, men att det bara betyder att man ska skicka in fler papper om de ber om det. – Det är inte så svårt, sa han. I Sverige har Skatteverket redan nästan alla uppgifter. Du behöver bara kontrollera att allt stämmer.
+
+          Samma kväll loggade Daan in på Skatteverkets webbplats med sitt bank-id. Där fanns redan hans lön och den skatt som han hade betalat. Allt såg rätt ut. Göran hade berättat att man kan betala lite mindre skatt om man har en lång resa till jobbet, men Daan cyklade bara tjugo minuter, så det gällde inte honom.
+
+          Han läste allt två gånger och skrev sedan under digitalt. Det tog mindre än tio minuter. – Var det allt? frågade Emma. Hemma i Nederländerna hade det alltid tagit en hel helg, och hon mindes hur hennes pappa satt vid bordet i köket med högar med papper varje vår.
+
+          I april fick Daan besked från Skatteverket. Han hade betalat lite för mycket i skatt under året, så han fick tillbaka nästan 2 000 kronor. Några dagar senare kom pengarna in på hans bankkonto. Daan bjöd Emma och Göran på middag, och Göran sa att det kändes bra att hjälpa till. – Nästa år klarar du det själv, sa han. Daan trodde att Göran hade rätt.
+        items:
+          - { id: 7zw4, type: truefalse, statement: "Daan förstod hela brevet direkt.", answer: false }
+          - { id: tdsf, type: mc, prompt: "Vem hjälpte Daan och Emma att förstå brevet?", options: ["En handläggare.", "Grannen Göran.", "Emmas pappa."], answer: 1 }
+          - { id: nc7c, type: truefalse, statement: "Det tog Daan en hel helg att deklarera.", answer: false }
+          - { id: hbyp, type: truefalse, statement: "Daan fick tillbaka pengar från Skatteverket.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

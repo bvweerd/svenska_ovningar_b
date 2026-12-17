@@ -134,6 +134,31 @@ sections:
           - { id: 4gv8, type: truefalse, statement: "Familjen har inte sparat några pengar.", answer: false }
           - { id: gz26, type: truefalse, statement: "Rester äter de dagen efter.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Städdagen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Städdagen"
+        text: |
+          En lördag i oktober hade hyresgästföreningen i Daans hus städdag. Alla som bodde i huset var välkomna att hjälpa till med att städa gården, kratta löv och sortera skräp i källaren. Efteråt skulle det bjudas på korv och kaffe. Daan var hemma i Göteborg den helgen, så han gick ner klockan tio med ett par gamla handskar.
+
+          I källaren stod en hög med saker som ingen ville ha: en trasig cykel, två madrasser, gamla tidningar och en tv som inte fungerade. Ingen visste vem som ägde sakerna. – Man borde inte få ställa sina saker här, sa en granne. Det är ju inte en soptipp.
+
+          Göran, som var ordförande i föreningen, förklarade att man inte kan slänga allt i samma container. Papper ska till pappersinsamlingen, metall för sig och elektronik för sig. Daan hade aldrig sorterat så noga förut. I Utrecht hade han bara haft två soppåsar, en för plast och en för resten.
+
+          När de vuxna jobbade i källaren, plockade barnen i huset skräp på gården. De hittade plastpåsar, burkar och till och med en gammal sko. Ett av barnen frågade varför någon slänger en sko på gården. Ingen kunde svara på det.
+
+          Efter tre timmar var gården ren och källaren nästan tom. Göran tackade alla och tände grillen. När korven grillades, pratade grannarna om annat som de kunde göra för miljön. Någon föreslog att föreningen skulle köpa en lådcykel som alla kunde låna. En annan ville ha en liten odling på gården, där man kunde odla grönsaker och kryddor.
+
+          – Det är bra när man inte bara pratar, utan också gör något, sa Göran. Det gör en glad att se att folk bryr sig. Daan höll med. Han hade inte haft särskilt mycket kontakt med sina grannar förut, men nu kände han nästan alla i huset.
+
+          På kvällen ringde han till Emma och berättade om dagen. – Vi har inte haft någon städdag hemma hos oss på flera månader, sa Emma och skrattade.
+        items:
+          - { id: 3hfy, type: truefalse, statement: "Städdagen var på en söndag.", answer: false }
+          - { id: fc2d, type: mc, prompt: "Vad gjorde barnen?", options: ["De sorterade skräp i källaren.", "De plockade skräp på gården.", "De grillade korv."], answer: 1 }
+          - { id: nktb, type: truefalse, statement: "Någon ville ha en odling på gården.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

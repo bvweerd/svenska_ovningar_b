@@ -144,6 +144,30 @@ sections:
           - { id: ewsb, type: truefalse, statement: "Fredrik har sett många luciatåg.", answer: false }
           - { id: 3cs6, type: truefalse, statement: "Företaget bjöd på lussekatter.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Midsommar i Dalarna"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Midsommar i Dalarna"
+        text: |
+          Förra året firade Daan och Emma midsommar på ett kafé i Göteborg, men i år blev de bjudna till Saras familj i Dalarna. Saras man kom från en liten by vid Siljan, och hela släkten samlades där varje sommar. Daan och Emma tog tåget från Stockholm på torsdagen och kom fram sent på kvällen, när det fortfarande var ljust ute.
+
+          Midsommarafton började tidigt. Alla hjälptes åt att plocka blommor och björkris på ängen bakom huset. Sedan klädde de midsommarstången med löv och blommor. Det tog nästan hela förmiddagen, och Daan fick myggbett på båda armarna.
+
+          Vid lunchtid samlades alla på gården. På långbordet fanns sill, nypotatis, gräddfil, gräslök, knäckebröd och en stor jordgubbstårta. Saras svärfar höll ett kort tal och sedan sjöng alla en snapsvisa. Daan kunde inte texten, men han sjöng med så gott han kunde. Sillen var han inte så förtjust i, men det sa han inte.
+
+          På eftermiddagen restes midsommarstången, och alla dansade runt den. De hoppade som små grodor och sjöng om grodorna utan öron och svansar. Daan tyckte att det var den konstigaste dansen han någonsin hade sett, men han hade roligt. Barnen skrattade åt honom när han hoppade åt fel håll.
+
+          På kvällen satt de ute länge. Solen gick ner först efter tio, och det blev aldrig riktigt mörkt. Saras svärmor berättade att unga kvinnor förr plockade sju sorters blommor på midsommarnatten och lade dem under kudden. Då skulle de drömma om den man som de skulle gifta sig med. Emma ville genast prova, och Daan hjälpte henne att leta efter blommorna i det ljusa gräset.
+
+          Hela helgen var de ute i naturen. De badade i Siljan, som var kallare än de hade trott, och cyklade en bit längs sjön. På söndagen åkte de tillbaka till Stockholm med en burk hemgjord sylt i väskan. – Nästa år firar vi här igen, sa Emma på tåget. Daan nickade, men han tänkte öva på dansen innan dess.
+        items:
+          - { id: j278, type: truefalse, statement: "Daan och Emma firade midsommar i Dalarna förra året.", answer: false }
+          - { id: 9x6v, type: mc, prompt: "Vad gjorde de på förmiddagen?", options: ["De badade i Siljan.", "De plockade blommor och klädde stången.", "De åkte tåg."], answer: 1 }
+          - { id: c4s9, type: truefalse, statement: "Daan tyckte mycket om sillen.", answer: false }
+          - { id: 7qbw, type: truefalse, statement: "Det blev aldrig riktigt mörkt på kvällen.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

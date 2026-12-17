@@ -144,6 +144,32 @@ sections:
           - { id: gnp6, type: truefalse, statement: "Mattias har redan tackat ja.", answer: false }
           - { id: 238t, type: truefalse, statement: "En vän tycker att Mattias borde tacka nej.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Jobbet i Stockholm"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Jobbet i Stockholm"
+        text: |
+          En kväll i maj kom Emma hem med stora nyheter. Hon hade blivit erbjuden ett jobb på ett universitet i Stockholm. Det var en treårig tjänst som forskare, och lönen var mycket högre än i Göteborg. Problemet var att Daan trivdes på sitt jobb och att de just hade flyttat in i lägenheten i Majorna.
+
+          – Vad skulle du göra om du var jag? frågade Emma. Daan svarade inte direkt. Han visste att det var en stor chans för henne, men han ville inte flytta igen. – Om jag var du skulle jag tacka ja, sa han till slut. Men jag vet inte om jag skulle följa med.
+
+          De pratade länge den kvällen. Om Emma tog jobbet, skulle de kunna träffas på helgerna. Tåget mellan städerna tar bara tre timmar. Men de hade bott tillsammans i sex år, och ingen av dem tyckte om tanken på att bo ensam.
+
+          Nästa dag åt Daan lunch med Sara, som hade varit hans vän sedan kursen i svenska. Han berättade om problemet och frågade vad hon tyckte. – Du borde prata med Petra, sa Sara. Kanske kan du jobba hemifrån några dagar i veckan. Skulle det inte vara en bra lösning?
+
+          Daan hade inte tänkt på det. På eftermiddagen knackade han på Petras dörr och förklarade situationen. Petra lyssnade och sa sedan att han kunde jobba hemifrån tre dagar i veckan, om han var på kontoret i Göteborg de andra två. – Jag skulle hellre ha dig kvar på distans än förlora dig helt, sa hon.
+
+          På kvällen berättade Daan allt för Emma. Hon blev så glad att hon började gråta. – Jag önskar att allt i livet var så enkelt, sa hon och skrattade. Till slut bestämde de sig. Emma tackade ja till jobbet, och de hyrde en liten lägenhet i Stockholm. Lägenheten i Majorna behöll de tills vidare, så att Daan hade någonstans att sova när han jobbade i Göteborg.
+
+          Göran blev ledsen när han hörde nyheten, men Daan lovade att gå ut med Sixten varje gång han var i stan.
+        items:
+          - { id: 66nw, type: truefalse, statement: "Emma fick ett jobb i Stockholm.", answer: true }
+          - { id: c4jj, type: mc, prompt: "Vem gav Daan idén att jobba hemifrån?", options: ["Emma.", "Sara.", "Göran."], answer: 1 }
+          - { id: tg8g, type: truefalse, statement: "Petra ville att Daan skulle sluta.", answer: false }
+          - { id: 8ch8, type: truefalse, statement: "Daan och Emma behåller lägenheten i Majorna.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

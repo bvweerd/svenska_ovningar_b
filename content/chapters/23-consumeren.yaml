@@ -139,6 +139,31 @@ sections:
           - { id: fz8e, type: truefalse, statement: "Lisa köper också alla sina kläder second hand.", answer: false }
           - { id: 2t9q, type: truefalse, statement: "Lisa vill följa med nästa gång.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Den nya cykeln"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Den nya cykeln"
+        text: |
+          När Daan kom tillbaka till Göteborg efter resan till Abisko, bestämde han sig för att köpa en cykel. Han saknade att cykla, och dessutom var spårvagnarna ofta fulla på morgonen. Ju mer han tänkte på det, desto mer längtade han efter en egen cykel.
+
+          Först gick han till en stor butik i centrum som säljer cyklar. Där fanns hundratals cyklar, och en man i butiken visade honom en elcykel. Den var snabbare och bekvämare än alla andra cyklar i butiken, men den var också dyrast. Den kostade lika mycket som tre månadshyror. Daan tyckte att det var alldeles för dyrt.
+
+          Sedan tittade han på en vanlig cykel med sju växlar. Den var mycket billigare, men den var inte lika bekväm som elcykeln. Göteborg är en stad med många backar, och Daan var inte säker på att han orkade cykla uppför dem varje dag.
+
+          Göran gav honom ett tips. – Köp en begagnad cykel i stället, sa han. Det är både billigare och mer miljövänligt. På nätet fanns det många annonser. Daan hittade en begagnad elcykel som var tre år gammal och kostade hälften så mycket som en ny. Säljaren bodde i Mölndal, och Daan åkte dit samma kväll för att testa den.
+
+          Cykeln såg ut som ny, och batteriet höll fortfarande ganska länge. Säljaren, en ung man som hette Oskar, förklarade att han sålde den eftersom han skulle flytta till Malmö, där det nästan inte finns några backar. Daan testade cykeln på en lång backe, och det var inte alls jobbigt. Han betalade med Swish och cyklade hem samma kväll.
+
+          Efter en månad räknade Daan ut att han hade sparat nästan femhundra kronor på spårvagnsbiljetter. Han kom också snabbare till jobbet, och han var piggare när han kom fram. Ju oftare han cyklade, desto bättre mådde han.
+
+          Emma ville också ha en cykel när hon kom på besök. Daan visade henne annonserna på nätet, men hon ville helst ha en ny. – En ny cykel håller längre, sa hon. Daan var inte lika säker på det, men han sa ingenting. Han hade lärt sig att man inte alltid behöver ha rätt.
+        items:
+          - { id: xqzk, type: truefalse, statement: "Den nya elcykeln i affären var den billigaste cykeln.", answer: false }
+          - { id: u2uz, type: mc, prompt: "Vem gav Daan tipset att köpa en begagnad cykel?", options: ["Emma.", "Göran.", "Oskar."], answer: 1 }
+          - { id: 48qm, type: truefalse, statement: "Oskar sålde cykeln eftersom han skulle flytta.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

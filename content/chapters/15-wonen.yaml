@@ -146,6 +146,30 @@ sections:
           - { id: qpzg, type: mc, prompt: "Vart cyklar Marco varje morgon?", options: ["Till skogen.", "Till stationen.", "Till banken."], answer: 1 }
           - { id: xejf, type: truefalse, statement: "Lägenheten är billig.", answer: false }
 
+      - id: verhaal
+        title: "Verhaal: Hunden på tredje våningen"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Hunden på tredje våningen"
+        text: |
+          I februari flyttade Daan och Emma från en liten lägenhet i centrum till en större lägenhet i Majorna. Lägenheten låg på andra våningen i ett gammalt gult hus, och från fönstret i köket kunde de se ut över hamnen. Det var det område dit Emma alltid hade drömt om att flytta, och hyran var inte mycket högre än förut.
+
+          De första veckorna var allt bra. De packade upp sina saker, satte upp lampor och hängde upp tavlor på väggarna. Men en kväll i mars började en hund skälla i lägenheten ovanför. Den skällde i två timmar, och nästa kväll skällde den igen. Daan försökte sätta på musik, men det hjälpte inte.
+
+          Emma ville prata med grannen, men hon visste inte vilken granne det var. På dörren stod bara ett namn: Lindqvist. En lördag gick Daan upp en trappa och ringde på. En äldre man öppnade dörren, och bakom honom stod en stor, glad hund. Den hette Sixten.
+
+          Mannen hette Göran. Han förklarade att han jobbade kväll på ett sjukhus två gånger i veckan och att hunden inte tyckte om att vara ensam. Han hade inte vetat att den skällde så mycket. Han blev ledsen och sa förlåt flera gånger.
+
+          Daan kände igen problemet, eftersom hans föräldrar hade haft en hund som också skällde när den var ensam. Han sa att han gärna kunde gå ut med hunden de kvällar när Göran jobbade. Han jobbade ju själv hemifrån ibland, och han behövde komma ut och röra på sig.
+
+          Göran blev glad och tackade ja. Nu går Daan ut med Sixten två kvällar i veckan. De går ner till hamnen och tillbaka, och ibland följer Emma med. Hunden skäller inte längre, och Göran bjuder ofta på kaffe och kakor som han har bakat själv. Emma säger att de inte bara har fått en ny lägenhet, utan också en ny vän.
+        items:
+          - { id: 2rhb, type: truefalse, statement: "Daan och Emma bor på tredje våningen.", answer: false }
+          - { id: pqd3, type: mc, prompt: "Varför skällde hunden?", options: ["Den var sjuk.", "Den var ensam när Göran jobbade.", "Den ville gå ner till hamnen."], answer: 1 }
+          - { id: 3yda, type: truefalse, statement: "Göran visste att hunden skällde mycket.", answer: false }
+          - { id: c9d4, type: truefalse, statement: "Daan går ut med Sixten två kvällar i veckan.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

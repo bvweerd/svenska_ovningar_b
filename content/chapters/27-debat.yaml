@@ -138,6 +138,30 @@ sections:
           - { id: ft2y, type: truefalse, statement: "EU har bestämt att klockan inte ska ställas om längre.", answer: false }
           - { id: v4c6, type: truefalse, statement: "Klockan ställs fram på våren.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Bilarna i centrum"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Bilarna i centrum"
+        text: |
+          På våren föreslog kommunen att bilar inte längre skulle få köra i en stor del av Göteborgs centrum. Förslaget ledde till en lång debatt, och kommunen bjöd därför in till ett öppet möte på stadsbiblioteket. Daan, som nu satt i föreningens styrelse och dessutom cyklade till jobbet varje dag, bestämde sig för att gå dit och lyssna.
+
+          Salen var full. Först presenterade en politiker från kommunen förslaget. – Det är luften och säkerheten som är de viktigaste skälen, förklarade hon. För det första är luften i centrum alldeles för smutsig, och för det andra skadas varje år många människor som cyklar eller går i trafiken. Ett centrum utan bilar skulle dessutom göra staden trevligare både för dem som bor här och för turister.
+
+          Sedan fick de som var emot förslaget ordet. En man som hade en klädbutik i centrum menade att förslaget skulle bli en katastrof för affärerna. – Det är inte de som cyklar som handlar mest, sa han, utan familjer som kommer med bil från andra delar av stan. Om de inte kan parkera nära butikerna, kommer de att åka till de stora köpcentrumen utanför staden i stället. En äldre kvinna sa att det var människor som har svårt att gå som skulle få det svårast.
+
+          Debatten blev het. Några i salen applåderade, andra var tydligt emot. Till slut räckte Daan upp handen. Han sa att han visserligen förstod att affärerna var oroliga, men att det fanns andra städer som visade något annat, bland annat Utrecht. Där hade affärerna i centrum fått fler kunder sedan bilarna försvann, eftersom fler människor gick och cyklade förbi butikerna. Samtidigt var det viktigt att alla kunde ta sig till centrum. Därför föreslog han att vissa bilar fortfarande skulle få köra in, till exempel färdtjänstbilar, bilar som levererar varor och bilar med särskilt parkeringstillstånd.
+
+          Politikern tackade för förslaget och sa att kommunen hade tänkt i samma riktning. Mannen med butiken var inte helt övertygad, men han höll med om att förslaget blev bättre med de här undantagen.
+
+          Efter mötet kom en journalist fram till Daan. Det var Lina Ek, som hade intervjuat honom två år tidigare. – Det var du som pratade om Utrecht, sa hon och skrattade. Får jag skriva det du sa i tidningen? Daan tänkte efter en stund och sa sedan ja. Nästa dag stod hans ord i tidningen, och den här gången var han inte alls lika tveksam som förra gången. Emma läste artikeln på nätet i Stockholm och ringde för att säga att hon var stolt över honom.
+        items:
+          - { id: jx9d, type: truefalse, statement: "Mötet hölls i stadsbiblioteket.", answer: true }
+          - { id: 626b, type: mc, prompt: "Vad var mannen med klädbutiken orolig för?", options: ["Luftkvaliteten.", "Handeln i centrum.", "Cyklisternas säkerhet."], answer: 1 }
+          - { id: x6vq, type: truefalse, statement: "Daan föreslog undantag för bland annat bilar som levererar varor.", answer: true }
+          - { id: 3z75, type: truefalse, statement: "Mannen med klädbutiken blev helt övertygad.", answer: false }
+
       - id: opbouw-sorteren
         title: De opbouw van het betoog
         instruction: Welk deel van het betoog is deze zin?

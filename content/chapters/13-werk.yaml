@@ -172,6 +172,30 @@ sections:
           - { id: j2jr, type: mc, prompt: "Varför vill Sofia byta pass?", options: ["Hon är sjuk.", "Hennes syster fyller år.", "Hon ska resa bort."], answer: 1 }
           - { id: vs6q, type: truefalse, statement: "Erik vill gärna byta pass med Sofia.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Intervjun"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Intervjun"
+        text: |
+          Daan Visser hade bott i Göteborg i tre månader när han såg en annons på nätet. Ett företag som säljer möbler sökte en medarbetare till sin kundtjänst. Jobbet var att svara på frågor från kunder i telefon och via mejl. Erfarenhet av kundtjänst var meriterande, och svenska krävdes. Daan hade jobbat i en butik i Utrecht i fyra år, så han skickade en ansökan samma kväll.
+
+          Två veckor senare ringde en kvinna som hette Petra Holm. Hon var chef på kundtjänsten och ville träffa honom på en intervju. Daan blev glad, men han var också lite nervös. Han hade aldrig haft en intervju på svenska förut.
+
+          På intervjun satt Petra och en kollega som hette Amir. De frågade varför Daan hade flyttat till Sverige, och han berättade att hans flickvän hade fått ett jobb på universitetet. Sedan frågade Amir vad Daan gör när en kund är arg. Daan svarade att han först lyssnar lugnt och sedan försöker hitta en lösning som kunden kan vara nöjd med.
+
+          Petra berättade om jobbet. Kundtjänsten är öppen från åtta till fem, och alla samtal och mejl måste besvaras inom en dag. Nya medarbetare får en kurs under den första veckan, och sedan arbetar de tillsammans med en kollega som har jobbat länge på företaget. Lönen betalas den 25:e varje månad.
+
+          Efter intervjun skrev Daan ett kort mejl till Petra och tackade för samtalet. Han skrev att han tyckte att jobbet verkade intressant och att han gärna ville börja så snart som möjligt.
+
+          Det gick en vecka, och ingen ringde. Daan tittade på mobilen flera gånger varje dag. Sedan kom ett mejl från Petra. Hon skrev att han erbjöds tjänsten, med en provanställning på sex månader. Daan läste mejlet tre gånger innan han förstod att det var sant. På kvällen bjöd han sin flickvän Emma på middag på en restaurang vid kanalen.
+        items:
+          - { id: vx7y, type: truefalse, statement: "Daan hade jobbat i en butik i Nederländerna.", answer: true }
+          - { id: nbzh, type: mc, prompt: "Varför hade Daan flyttat till Sverige?", options: ["Han hade fått ett jobb i Göteborg.", "Hans flickvän hade fått ett jobb där.", "Han ville studera på universitetet."], answer: 1 }
+          - { id: 5qhm, type: truefalse, statement: "Alla mejl måste besvaras inom en timme.", answer: false }
+          - { id: mwzx, type: truefalse, statement: "Daan fick en provanställning.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

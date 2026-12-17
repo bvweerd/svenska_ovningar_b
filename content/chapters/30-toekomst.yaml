@@ -122,6 +122,32 @@ sections:
           - { id: 2e4j, type: truefalse, statement: "Lägenheterna kommer att bli större.", answer: false }
           - { id: kq6p, type: truefalse, statement: "Fler människor väntas bo i städerna.", answer: true }
 
+      - id: verhaal
+        title: "Verhaal: Fem år senare"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Fem år senare"
+        text: |
+          En kväll i augusti satt Daan och Emma på balkongen i Majorna och tittade ut över hamnen. Det var nästan exakt fem år sedan Daan hade skickat sin första ansökan till företaget, och de började prata om allt som hade hänt sedan dess och om vad som väntade dem i framtiden.
+
+          Mycket hade förändrats. Daan hade gått från kundtjänst till ett jobb som analytiker, där han ansvarade för statistik och utbildning. Emma hade avslutat sitt forskningsprojekt i Stockholm och fått en fast tjänst vid Göteborgs universitet. Sara arbetade som sjuksköterska på Sahlgrenska, och Göran, som nu var pensionär, gick fortfarande ut med Sixten varje morgon, även om båda hade blivit långsammare med åren.
+
+          Emma undrade hur deras liv skulle se ut om ytterligare fem år. – Då kommer vi att ha köpt en egen lägenhet, sa Daan, kanske till och med ett litet hus utanför stan med en trädgård. Bostadspriserna väntas visserligen stiga, men räntan beräknas sjunka något, och med två fasta inkomster borde det gå. Emma var mer försiktig. – Det lär bli svårt att hitta något i Majorna, sa hon, och jag vill inte flytta långt från havet.
+
+          De pratade också om språket. Daan funderade på att längre fram ansöka om svenskt medborgarskap, men det fanns många regler att läsa, och han hade inte bestämt sig än. Han märkte att han numera ofta drömde på svenska, och att han ibland sökte efter nederländska ord när han pratade med sin mamma i telefon.
+
+          Sedan kom de in på frågan om barn. De hade pratat om det förut, men aldrig så konkret. Emma sa att hon gärna ville ha barn inom de närmaste åren, och Daan höll med. – Barnet kommer att prata bättre svenska än vi innan det börjar skolan, sa Emma och skrattade. Daan sa att det säkert också skulle rätta deras grammatik.
+
+          Helgen efter bjöd de Göran, Sara och Amir på middag för att fira fem år i Sverige. Göran tog med Sixten, som somnade under bordet, och Amir höll ett kort tal om mannen som en gång hade skrivit ”Vänligen inkom med svar” i ett mejl om lunch. Alla skrattade, och Daan tänkte att han hade haft turen att hitta så goda vänner.
+
+          När det blev mörkt gick de in. Daan tänkte på den första kvällen i Göteborg, när han inte hade förstått ett ord av vad kassörskan i mataffären sa. I dag förstod han nästan allt, även göteborgska skämt. Han visste inte exakt vad framtiden skulle föra med sig, men han var säker på en sak: om fem år kommer han fortfarande att bo i Sverige, och han kommer fortfarande att ha is i magen, åtminstone för det mesta.
+        items:
+          - { id: 7cue, type: truefalse, statement: "Emma arbetar nu vid Göteborgs universitet.", answer: true }
+          - { id: 4frn, type: mc, prompt: "Vad funderar Daan på?", options: ["Ett nytt jobb.", "Svenskt medborgarskap.", "Att flytta till Stockholm."], answer: 1 }
+          - { id: yswr, type: truefalse, statement: "Emma vill gärna flytta långt från havet.", answer: false }
+          - { id: 9vw8, type: truefalse, statement: "Daan tror att han kommer att bo kvar i Sverige.", answer: true }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:

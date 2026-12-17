@@ -154,6 +154,32 @@ sections:
           - { id: e2d6, type: truefalse, statement: "De stannar i Berlin i fyra dagar.", answer: true }
           - { id: dnwd, type: truefalse, statement: "De bor på dyra hotell.", answer: false }
 
+      - id: verhaal
+        title: "Verhaal: Norrskenet"
+        instruction: Een langer verhaal over Daan, met woorden die je al kent. Lees het rustig door en beantwoord de vragen.
+        topic: woordenschat
+        kind: verhaal
+        textTitle: "Norrskenet"
+        text: |
+          I februari ville Daan och Emma se norrsken. De hade läst att Abisko, långt norr om polcirkeln, var ett av de bästa ställena i världen för det. Därför bokade de en resa med nattåget från Stockholm, som går hela vägen upp till Narvik i Norge. Dessutom bokade de tre nätter i en liten stuga nära fjället.
+
+          Tåget skulle gå klockan sex på kvällen. De kom till centralstationen i god tid, men på skärmen stod det att tåget var försenat på grund av snö på spåret. Efter en timme kom ett nytt meddelande: tåget var inställt. Emma blev besviken, men Daan gick direkt till informationen och frågade vad de kunde göra.
+
+          Kvinnan i informationen var vänlig. Hon förklarade att de kunde åka med ett annat tåg till Boden och byta där. De skulle ändå komma fram till Abisko samma dag som de hade planerat, bara några timmar senare. Biljetterna bokades om utan kostnad, och de fick dessutom en matkupong var.
+
+          De steg på tåget klockan nio. Det var fullt av människor som också skulle norrut, och stämningen var god ändå. Daan och Emma delade kupé med ett äldre par från Tyskland som hade rest till Lappland varje vinter i tjugo år. De berättade att det inte var säkert att man såg norrsken, eftersom det beror på väder och solens aktivitet.
+
+          I Boden hann de nästan inte med bytet, eftersom det första tåget var tjugo minuter sent. De sprang över perrongen med sina väskor och hoppade på i sista sekunden. Sedan åkte de i flera timmar genom en vit, tyst skog.
+
+          I Abisko var det trettio minusgrader. Första kvällen var himlen full av moln, och den andra kvällen snöade det. Emma började tro att resan hade varit förgäves. Men den tredje kvällen, när de gick ut för att titta en sista gång, började himlen plötsligt röra sig. Gröna ljus dansade över fjällen, och det höll på i nästan en timme.
+
+          Ingen av dem sa något. De stod bara där i kylan och tittade. – Det var värt varje försening, sa Emma till slut.
+        items:
+          - { id: cy63, type: truefalse, statement: "Nattåget som de hade bokat blev inställt.", answer: true }
+          - { id: pee4, type: mc, prompt: "Var bytte Daan och Emma tåg?", options: ["I Narvik.", "I Boden.", "I Kiruna."], answer: 1 }
+          - { id: qr6q, type: truefalse, statement: "De fick betala för de nya biljetterna.", answer: false }
+          - { id: 8kf5, type: mc, prompt: "När såg de norrskenet?", options: ["Första kvällen.", "Andra kvällen.", "Tredje kvällen."], answer: 2 }
+
   - id: ord
     title: Ord och fraser · woorden en uitdrukkingen
     exercises:
