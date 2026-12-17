@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: indirekt-tal-b1
     title: Indirecte rede met tijdsverschuiving
+    hint: "Na *sa att* gaat de tijd een stap terug (*är → var, har → hade, ska → skulle, kan → kunde*), en *inte* staat vóór het werkwoord."
     summary: "Na *sa att* schuift de tijd een stap terug: *är → var*, *har köpt → hade köpt*, *ska → skulle*, *kan → kunde*. Bijzinvolgorde: *Hon sa att hon **inte var** trött.*"
     body: |
       Vertel je na wat iemand gezegd heeft (*sa att, berättade att, skrev att*), dan schuift de tijd een stap terug, net als in het Nederlands:
@@ -32,6 +33,7 @@ grammar:
 
   - id: indirekt-fraga
     title: Indirecte vragen en vem som
+    hint: "Ja/nee-vraag → **om**; anders het vraagwoord. Daarna bijzinvolgorde: onderwerp, dan *inte*, dan het werkwoord. Is het vraagwoord het onderwerp: **vem som**, **vad som**."
     summary: "Ja/nee-vraag: **om**: *Hon frågade **om** jag ville komma.* Vraagwoord: *Jag undrar **varför** han **inte** kom.* Is het vraagwoord het onderwerp, dan **som**: *Jag vet inte **vem som** ringde.*"
     body: |
       Een vraag in een bijzin (na *fråga, undra, veta, berätta* …) heeft **bijzinvolgorde**: onderwerp – (inte) – werkwoord.

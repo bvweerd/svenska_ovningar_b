@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: ordbildning
     title: Woordvorming
+    hint: "Zelfstandig naamwoord van een werkwoord of bijvoeglijk naamwoord: **-ning/-ing**, **-het**, of **-are** (de persoon die het doet). Het tegendeel: **o-** ervoor."
     summary: "Met voor- en achtervoegsels maak je nieuwe woorden: *säker → säker**het***, *beställa → beställ**ning***, *sälja → sälj**are***, ***o**vanlig*, *socker**fri***, *miljö**vänlig***."
     body: |
       Als je deze vaste delen herkent, begrijp je veel woorden zonder woordenboek.
@@ -27,6 +28,7 @@ grammar:
 
   - id: jamforelse
     title: Vergelijken, gevorderd
+    hint: "Even … als: *lika* + bijvoeglijk naamwoord + een vergelijkingswoord (niet *än*). Hoe meer …, hoe …: twee vaste woordjes met de **vergrotende trap**. Steeds …: *allt* + vergrotende trap."
     summary: "*lika dyr **som***, *inte lika dyr som*, ***ju** mer man äter, **desto** tröttare blir man*, *allt dyrare* (steeds duurder), *så billigt **som** möjligt*, *mycket billigare*. Lange woorden: *mer praktisk, mest omtyckt*."
     body: |
       | constructie | betekenis | voorbeeld |

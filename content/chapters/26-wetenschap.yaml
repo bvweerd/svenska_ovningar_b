@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: particip-konstruktion
     title: Deelwoordconstructies
+    hint: "Lees de informatie vóór het zelfstandig naamwoord als een *som*-zin: *den **av forskarna utvecklade** metoden* = *metoden som forskarna utvecklade*."
     summary: "In formele teksten staat veel informatie **vóór** het zelfstandig naamwoord: *den **av forskarna utvecklade** metoden* = *metoden **som forskarna utvecklade***. *de **i studien deltagande** personerna* = *personerna **som deltog i studien***."
     body: |
       In wetenschappelijke en ambtelijke teksten wordt een *som*-zin vaak ingepakt in een **deelwoord vóór het zelfstandig naamwoord**. Het Nederlands kent dat ook: *de door de onderzoekers ontwikkelde methode*.
@@ -27,6 +28,7 @@ grammar:
 
   - id: nominalfras
     title: Lange naamwoordgroepen en voorzichtig formuleren
+    hint: "Zoek eerst de **kern** (het zelfstandig naamwoord); de rest zegt er iets over. Voorzichtig formuleren: *tyder på att, verkar, kan*."
     summary: "Zoek de **kern**: *en ny **studie** från Lunds universitet om sömnens betydelse för minnet*. Wetenschappers formuleren voorzichtig: *tyder på att, verkar, kan, det är möjligt att* in plaats van *bevisar att*."
     body: |
       ### De kern vinden

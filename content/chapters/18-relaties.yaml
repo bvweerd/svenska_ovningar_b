@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: villkor
     title: "Als … dan: skulle"
+    hint: "Echt mogelijk: **presens** in beide delen. Denkbeeldig: **verleden tijd** in de om-zin en *skulle* + infinitief in de hoofdzin. Over het verleden: **voltooid verleden tijd** in de om-zin en *skulle ha* + supinum."
     summary: "Werkelijke voorwaarde: *Om jag **har** tid **hjälper** jag dig.* Denkbeeldig: *Om jag **hade** tid **skulle** jag **hjälpa** dig.* Verleden: *Om jag **hade vetat** det **skulle** jag **ha kommit**.*"
     body: |
       ### Werkelijke voorwaarde
@@ -36,6 +37,7 @@ grammar:
 
   - id: rad-onskan
     title: Advies en wensen
+    hint: "Advies: *du **borde** + infinitief*. Beleefd vragen: ***skulle** du kunna …?* Een wens die (nu) niet uitkomt, na *jag önskar att*: **verleden tijd**."
     summary: "Advies: *Du **borde** …, Om jag var du **skulle** jag …, Du **kanske skulle** …* Beleefd vragen: ***Skulle** du kunna …?* Wens: *Jag **önskar** att jag **hade** mer tid.*"
     body: |
       ### Advies geven

@@ -9,6 +9,7 @@ canDo:
 grammar:
   - id: passiv-s
     title: De lijdende vorm met -s
+    hint: "Lijdende vorm: **-s** achter het werkwoord. Presens: haal de -r weg (bij -er-werkwoorden meestal -er), preteritum en supinum krijgen -s erbij. Wie het doet, komt na **av**."
     summary: "Werkwoord + **-s**: *Kaffe serveras klockan tio. Huset byggdes 1925. Mejlet har skickats.* Wie het doet, komt (als dat nodig is) na **av**."
     body: |
       Met de lijdende vorm (passief) staat de **handeling** centraal, niet wie het doet. In het Zweeds plak je meestal een **-s** aan het werkwoord. Dat zie je veel in vacatures, regels, nieuws en formele teksten.
@@ -40,6 +41,7 @@ grammar:
 
   - id: relativ-som
     title: Betrekkelijke bijzinnen met som
+    hint: "**som** = die/dat, voor en-woorden, ett-woorden en meervoud. In de *som*-zin staat *inte* (of *aldrig*) **vóór** het werkwoord."
     summary: "**som** = die/dat: *en kollega **som** kommer från Chile*. In de bijzin staat *inte* vóór het werkwoord: *ett jobb som **inte kräver** erfarenhet*. Is *som* lijdend voorwerp, dan mag het weg."
     body: |
       Met **som** voeg je informatie toe over een zelfstandig naamwoord. *Som* is hetzelfde voor en-woorden, ett-woorden en meervoud.

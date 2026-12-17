@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: nominalisering
     title: Nominalisatie
+    hint: "Van werkwoord naar zelfstandig naamwoord: vaak **-ning/-ing** (en-woord) of het werkwoord zonder uitgang (vaak ett-woord). Wat bij het werkwoord hoorde, komt erachter, meestal met **av**."
     summary: "In zakelijke teksten wordt een werkwoord vaak een zelfstandig naamwoord: *Priserna ökade kraftigt* → *en kraftig **ökning** av priserna*. Met **-ning/-ing** (en-woord) of zonder uitgang (vaak ett-woord): *besluta → ett **beslut***."
     body: |
       Op B2-niveau lees en schrijf je veel **nominale stijl**: wat in een gewone zin een werkwoord is, wordt een zelfstandig naamwoord. Dat maakt een tekst korter en formeler.
@@ -37,6 +38,7 @@ grammar:
 
   - id: trender
     title: Ontwikkelingen beschrijven
+    hint: "Omhoog of omlaag gaan, en hoe snel: kies het werkwoord en een bijwoord (*kraftigt, svagt, gradvis*). Een verschil tussen twee percentages heet **procentenheter**."
     summary: "*öka/stiga, minska/sjunka, ligga still, nå en topp*, met *kraftigt, svagt, gradvis, stadigt*. Let op: van 5 naar 7 procent is een stijging met **två procentenheter**, niet *två procent*."
     body: |
       | richting | werkwoord | zelfstandig naamwoord |

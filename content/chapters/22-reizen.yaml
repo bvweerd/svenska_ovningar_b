@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: partikelverb-2
     title: Partikelwerkwoorden op reis
+    hint: "Als deelwoord komt het partikel **vooraan** en wordt het één woord met het werkwoord; het deelwoord buigt mee met het woord waar het bij hoort, ook als onderwerp."
     summary: "*stiga på/av, komma fram, hinna med, åka iväg, ta med sig*. Als deelwoord komt het partikel **vooraan**: *ställa in → **in**ställd*, *boka om → **om**bokad*: *Tåget är **inställt**.*"
     body: |
       Nog meer werkwoorden met een beklemtoond partikel (zie hoofdstuk 15):
@@ -40,6 +41,7 @@ grammar:
 
   - id: sambandsord
     title: Verbindingswoorden
+    hint: "Na **och, men, för, eller** geen inversie. Staat **därför, dessutom, ändå, sedan** vooraan, dan komt het werkwoord direct erna (inversie)."
     summary: "**och, men, för, eller** verbinden zinnen zonder inversie; na **så** (= dus) mag allebei: *…, så vi missade bussen* of *…, så missade vi bussen*. Bijwoorden als **därför, dessutom, däremot, ändå, sedan** veroorzaken **inversie** vooraan: ***Därför** missade vi bussen.*"
     body: |
       Met verbindingswoorden maak je van losse zinnen een lopende tekst.

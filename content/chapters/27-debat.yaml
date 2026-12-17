@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: utbrytning
     title: "Nadruk: det är … som"
+    hint: "Nadruk: *det är/var* + het benadrukte deel + een bijzin. In die bijzin staat *inte* vóór het werkwoord."
     summary: "Met ***det är/var X som*** leg je nadruk op X: *Det är **mobilerna** som är problemet.* *Det var **i Göteborg** (som) vi träffades.* In het *som*-deel: bijzinvolgorde (*som **inte** vill*)."
     body: |
       Wil je één zinsdeel benadrukken, dan zet je het tussen **det är / det var** en **som**. In het Nederlands: *het is … die/dat*.
@@ -34,6 +35,7 @@ grammar:
 
   - id: argumentation
     title: Een betoog opbouwen
+    hint: "Opbouw: standpunt → argumenten (ten eerste, ten tweede) → tegenargument → weerlegging (weliswaar …, maar …) → conclusie."
     summary: "**Tes** (standpunt) → **argument** (*för det första, för det andra*) → **motargument** (*Kritiker menar att …*) → **bemötande** (*Visserligen …, men …*) → **slutsats** (*Därför anser jag att …*)."
     body: |
       Een Zweedse *debattartikel* of *insändare* heeft meestal deze opbouw:

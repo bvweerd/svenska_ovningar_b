@@ -32,6 +32,7 @@ grammar:
 
   - id: prep-verb
     title: Vaste voorzetsels
+    hint: "Het voorzetsel hoort vast bij het werkwoord of bijvoeglijk naamwoord en is vaak anders dan in het Nederlands. Leer ze per woord."
     summary: "Veel werkwoorden en bijvoeglijke naamwoorden hebben een vast voorzetsel: *tänka **på**, vänta **på**, tro **på**, lita **på**, bry sig **om**, rädd **för**, intresserad **av**, nöjd **med***."
     body: |
       Het voorzetsel moet je per woord leren. Vaak is het anders dan in het Nederlands:

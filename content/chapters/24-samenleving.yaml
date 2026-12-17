@@ -25,6 +25,7 @@ grammar:
 
   - id: subjunktioner-b1
     title: Trots att, även om, medan
+    hint: "*trots att* = hoewel, *även om* = ook al, *medan* = terwijl. Staat de bijzin vooraan, dan volgt in de hoofdzin eerst het **werkwoord**."
     summary: "*trots att* = hoewel (feit), *även om* = ook al, zelfs als, *medan* = terwijl, *innan* = voordat, *sedan* = sinds of nadat. Bijzin vooraan → **inversie**: *Trots att det regnade **gick vi** ut.* Met infinitief: *för att / utan att + infinitief*."
     body: |
       | voegwoord | betekenis | voorbeeld |

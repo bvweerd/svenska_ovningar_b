@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: partikelverb
     title: Werkwoorden met een partikel
+    hint: "Het partikel (*av, på, upp, igen* …) hoort bij het werkwoord en komt **vóór** het lijdend voorwerp, ook vóór *den/det*."
     summary: "Werkwoord + beklemtoond partikel met een eigen betekenis: *stänga **av*** (uitzetten), *känna **igen*** (herkennen). Het partikel komt **vóór** het lijdend voorwerp, ook vóór *den/det*: *Stäng **av** teven! Stäng **av** den!*"
     body: |
       Veel Zweedse werkwoorden krijgen een **partikel** (een klein woord als *av, på, upp, in, ut, igen*). Samen hebben ze vaak een andere betekenis, en de **klemtoon ligt op het partikel**:

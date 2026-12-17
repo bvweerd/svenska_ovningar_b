@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: bestamd-utan-artikel
     title: Bepaalde vorm zonder lidwoord
+    hint: "Na **förra, hela, halva, båda, själva** de **bepaalde** vorm zonder *den/det*; na **nästa, samma, följande** de **onbepaalde** vorm."
     summary: "Na **förra, hela, halva, båda, själva** komt de **bepaalde** vorm zonder *den/det*: *förra veckan, hela dagen*. Na **första** mag *den*, maar het hoeft niet: *(den) första gången*. Maar na **nästa, samma, följande** de **onbepaalde**: *nästa vecka, samma dag*."
     body: |
       In hoofdstuk 12 leerde je *den nya bilen*: lidwoord + bijvoeglijk naamwoord + bepaalde vorm. Na een paar woorden valt *den/det/de* weg, maar het zelfstandig naamwoord blijft **bepaald**:
@@ -36,6 +37,7 @@ grammar:
 
   - id: sammansattning
     title: Samenstellingen
+    hint: "Het **laatste deel** bepaalt de betekenis en of het een en- of ett-woord is. Soms komt er een **-s-** tussen of valt een **-a** weg."
     summary: "Het **laatste deel** bepaalt betekenis en en/ett: *en kanel + en bulle = en kanelbulle*, *en sol + ett sken = ett solsken*. Soms komt er een **-s-** tussen (*arbetsplats, tidningsartikel*) of valt een **-a** weg (*skolväska*)."
     body: |
       Zweeds plakt woorden aan elkaar, net als het Nederlands. Het **laatste deel** bepaalt de betekenis én het geslacht:

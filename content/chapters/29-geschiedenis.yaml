@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: bisats-adverb
     title: Lange bijzinnen
+    hint: "In een bijzin staan **alle** zinsbijwoorden (*inte, kanske, aldrig, längre*) **vóór** het vervoegde werkwoord; in een hoofdzin meestal erna."
     summary: "In een bijzin staan **alle** zinsbijwoorden vóór het werkwoord: *att han **kanske inte längre** ville segla*. In een hoofdzin staan ze ná het werkwoord: *Han ville **kanske inte längre** segla.* In geschreven Zweeds mag **hade** (en ook **har**) in een bijzin wegvallen: *när skeppet (hade) sjunkit*."
     body: |
       ### Meerdere bijwoorden
@@ -34,6 +35,7 @@ grammar:
 
   - id: fundament
     title: Wat zet je vooraan?
+    hint: "Vooraan: wat al bekend is, of een tijd of plaats; dan het werkwoord. Een nieuw, onbepaald onderwerp kondig je aan met **det**: *Det står en man …*"
     summary: "Vooraan staat wat al **bekend** is of de **tijd/plaats**; nieuwe informatie komt achteraan: *År 1961 bärgades skeppet.* Een nieuw, onbepaald onderwerp introduceer je met **det**: *Det står en man vid dörren. Det kom plötsligt en vindby.*"
     body: |
       Het eerste zinsdeel (*fundamentet*) mag bijna alles zijn, zolang het werkwoord op plaats 2 staat (V2). Welke keuze klinkt goed?

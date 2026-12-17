@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: deponens
     title: Werkwoorden die altijd op -s eindigen
+    hint: "Deze werkwoorden hebben in **elke** tijd een **-s**: presens, preteritum (meestal *-des/-ades*) en supinum (meestal *-ts/-ats*); een paar zijn sterk."
     summary: "Sommige werkwoorden hebben **altijd -s**, zonder lijdende betekenis: *hoppas, minnas, trivas, finnas, lyckas, kännas*. Vervoeging: *trivs – trivdes – har trivts*."
     body: |
       Deze werkwoorden zien eruit als een lijdende vorm, maar hebben een gewone, actieve betekenis. Er bestaat geen vorm zonder -s (of die betekent iets anders).
@@ -35,6 +36,7 @@ grammar:
 
   - id: myndighetssprak
     title: Taal van instanties
+    hint: "Instanties schrijven formeel: vaak een **lijdende vorm op -s** en vaste woorden als *ärende, beslut, senast, enligt*."
     summary: "Brieven van instanties zijn formeel: veel **lijdende vormen**, zelfstandige naamwoorden en vaste woorden als *ärende, handläggare, beslut, senast, inkomma, enligt*."
     body: |
       Zweedse overheidsinstanties schrijven steeds eenvoudiger (*klarspråk*), maar je komt nog veel formele woorden tegen:

@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: register
     title: Formeel, neutraal en informeel
+    hint: "Schrijf **de** als onderwerp en vóór een zelfstandig naamwoord, en **dem** als voorwerp en na een voorzetsel, ook al zeg je *dom*."
     summary: "Formeel: *erhålla, meddela, dock, vänligen*, lijdende vormen. Informeel: *tja, typ, sjukt kul, ses!* en spreektaalspelling (*dom, mej, nåt*). Schrijf **de** (onderwerp, = vi) en **dem** (voorwerp, = oss), ook al zeg je *dom*. Vóór een zelfstandig naamwoord altijd **de**: *de här skorna*."
     body: |
       | | formeel | neutraal | informeel |
@@ -68,6 +69,7 @@ grammar:
 
   - id: idiom
     title: Zweedse uitdrukkingen
+    hint: "Een uitdrukking vertaal je niet woord voor woord: het Zweeds gebruikt vaak een ander beeld dan het Nederlands."
     summary: "*Det är ingen ko på isen* (geen haast), *glida in på en räkmacka* (zonder moeite succes hebben), *inte för allt smör i Småland* (voor geen goud), *ha is i magen* (kalm blijven), *kasta yxan i sjön* (de handdoek in de ring gooien)."
     body: |
       | Zweeds | letterlijk | betekenis |

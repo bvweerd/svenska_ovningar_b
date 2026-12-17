@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: nagon-ingen
     title: Någon / ingen
+    hint: "Als **voorwerp** bij een hulpwerkwoord met supinum of infinitief, en in een bijzin: *inte* + het woord voor iemand/iets/enkele. Als onderwerp mag het woord voor geen gewoon."
     summary: "*någon/något/några* = (een) enig(e), iemand; *ingen/inget/inga* = geen. Bij een samengesteld werkwoord of in een bijzin gebruik je **inte någon**: *Jag har **inte** sett **någon**.* (niet ~~*har sett ingen*~~)"
     body: |
       | | en-woord | ett-woord | meervoud |

@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: passiv-bli
     title: De lijdende vorm met bli
+    hint: "**bli** in de goede tijd + het voltooid deelwoord, dat meebuigt met het onderwerp: en-woord **-d/-t/-en**, ett-woord **-t/-et**, meervoud **-(a)de/-da/-ta/-na**."
     summary: "**bli + voltooid deelwoord** dat meebuigt: *Han blev antagen. Huset blev sålt. Böckerna blev sålda.* Vaak bij een resultaat of een eenmalige gebeurtenis."
     body: |
       Naast de -s-vorm (hoofdstuk 13) heeft het Zweeds een lijdende vorm met **bli** (worden) + het **voltooid deelwoord**:
@@ -31,6 +32,7 @@ grammar:
 
   - id: particip
     title: Deelwoorden als bijvoeglijk naamwoord
+    hint: "Het deelwoord buigt als een bijvoeglijk naamwoord: en-woord **-d/-t/-en**, ett-woord **-t/-et**, meervoud en bepaald **-(a)de/-da/-ta/-na**. Iets wat bezig is: **-ande/-ende**."
     summary: "Voltooid deelwoord: *en målad vägg, ett målat hus, målade väggar, den målade väggen*. Sterk: *skriven, skrivet, skrivna*. Tegenwoordig deelwoord op **-ande/-ende**: *en spännande kurs*."
     body: |
       ### Voltooid deelwoord (perfekt particip)

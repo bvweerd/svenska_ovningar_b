@@ -8,6 +8,7 @@ canDo:
 grammar:
   - id: framtid-b2
     title: Verwachtingen en voltooide toekomst
+    hint: "Voltooid in de toekomst: het hulpwerkwoord van de voorspelling + *att ha* + supinum. Verwachting: een **-s-vorm** (*väntas, beräknas*) + infinitief."
     summary: "*Om tio år **kommer** vi **att ha flyttat**.* (voltooid toekomend) · *Det **lär** bli regn.* (zal wel) · *Priserna **väntas** stiga. Befolkningen **beräknas** öka.* (verwacht wordt dat)"
     body: |
       ### Voltooide toekomst
