@@ -4,7 +4,7 @@
 // Gebruik: GOATCOUNTER_TOKEN=<token met leesrechten> npm run stats [-- --min 5 --top 30 --start 2026-11-01]
 //   --min    alleen vragen met minstens zoveel pogingen (standaard 5)
 //   --top    zoveel regels per lijst (standaard 30)
-//   --start  alleen events vanaf deze datum (standaard: alles)
+//   --start  alleen events vanaf deze datum (standaard: 2026-11-01, vóór de eerste meting)
 // Een token maak je in GoatCounter onder Settings → API (rechten: statistieken lezen).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -37,17 +37,38 @@ async function get(url) {
   throw new Error('GoatCounter antwoordt niet');
 }
 
-/** Alle paden met hun aantallen (de API geeft ze per 100; exclude_paths slaat de vorige over). */
-async function allHits() {
+/**
+ * Alle paden met hun aantallen, opgeteld over tijdvakken. De API geeft per verzoek 100 paden; de volgende
+ * pagina sluit de vorige paden uit (exclude_paths). Bij duizenden paden wordt die URL te lang, dus vraagt dit
+ * per dag, en een dag met heel veel paden in twee helften. (De lijst /paths bladert niet betrouwbaar.)
+ */
+const MAX_EXCLUDE = 500;
+async function hitsIn(from, to) {
   const hits = [];
   for (;;) {
-    const params = new URLSearchParams({ limit: '100' });
-    if (START) params.set('start', `${START}T00:00:00Z`);
+    if (hits.length >= MAX_EXCLUDE && to - from > 7200000) {
+      const mid = from + Math.floor((to - from) / 7200000) * 3600000;
+      return [...await hitsIn(from, mid), ...await hitsIn(mid, to)];
+    }
+    const params = new URLSearchParams({ limit: '100', start: new Date(from).toISOString(), end: new Date(to).toISOString() });
     if (hits.length) params.set('exclude_paths', hits.map((h) => h.path_id).join(','));
     const data = await get(`${BASE}/stats/hits?${params}`);
     hits.push(...(data.hits ?? []));
     if (!data.more || !data.hits?.length) return hits;
   }
+}
+async function allHits() {
+  const DAY = 86400000;
+  const first = Date.parse(`${START || '2026-11-01'}T00:00:00Z`);
+  const total = new Map();
+  for (let t = first; t < Date.now(); t += DAY) {
+    for (const h of await hitsIn(t, t + DAY)) {
+      const row = total.get(h.path_id) ?? { ...h, count: 0 };
+      row.count += h.count;
+      total.set(h.path_id, row);
+    }
+  }
+  return [...total.values()];
 }
 
 // Vragen uit de inhoud, zodat het rapport de tekst laat zien en niet alleen een id.
