@@ -65,3 +65,21 @@ describe('hints verklappen het antwoord niet', () => {
     expect(ch.exercises[0].items.map((it) => it.help)).toEqual(['De klinker verandert.', undefined]);
   });
 });
+
+describe('woorden in een zin: vormen', () => {
+  const verbs = new Map([
+    ['göra', { inf: 'göra', kind: 'sterk', pres: 'gör', pret: 'gjorde', sup: 'gjort' }],
+    ['jobba', { inf: 'jobba', kind: 'ar', pres: 'jobbar', pret: 'jobbade', sup: 'jobbat' }],
+  ]);
+  it('zet de vormen op een rij (werkwoord en zelfstandig naamwoord)', async () => {
+    const { formsNote } = await import('../src/core/content/build.js');
+    expect(formsNote({ sv: 'att göra' }, verbs)).toBe('Vormen van „göra”: gör (nu) · gjorde (verleden tijd) · har gjort (voltooid).');
+    expect(formsNote({ sv: 'en kvart', def: 'kvarten', pl: 'kvartar' })).toBe('Vormen: en kvart · kvarten · kvartar.');
+    expect(formsNote({ sv: 'duktig' })).toBe(null);
+  });
+  it('geeft een tip bij een regelmatig gemaakte vorm, alleen buiten de -ar-groep', async () => {
+    const { formTips } = await import('../src/core/content/build.js');
+    expect(formTips({ sv: 'att göra' }, 'gjort', verbs)).toEqual([{ match: ['görat', 'gört', 'görit'], tip: '„göra” is onregelmatig: het supinum (na har) is „gjort”.' }]);
+    expect(formTips({ sv: 'att jobba' }, 'jobbade', verbs)).toEqual([]);
+  });
+});

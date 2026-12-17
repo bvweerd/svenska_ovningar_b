@@ -18,7 +18,8 @@ const root = path.resolve(import.meta.dirname, '..', 'content');
 const index = yaml.load(fs.readFileSync(path.join(root, 'index.yaml'), 'utf8'));
 const files = fs.readdirSync(path.join(root, 'chapters')).filter((f) => f.endsWith('.yaml'));
 const raw = files.map((f) => ({ file: f, data: yaml.load(fs.readFileSync(path.join(root, 'chapters', f), 'utf8')) }));
-const course = buildCourse(index, raw.map((r) => r.data)).filter((c) => c.available);
+const verbList = yaml.load(fs.readFileSync(path.join(root, 'verbs.yaml'), 'utf8')).verbs;
+const course = buildCourse(index, raw.map((r) => r.data), verbList).filter((c) => c.available);
 
 function textSpecs(item) {
   switch (item.type) {

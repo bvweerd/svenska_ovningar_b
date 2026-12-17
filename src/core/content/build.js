@@ -67,7 +67,7 @@ export function exampleGap(ex) {
  * @param nounTopic    onderwerp voor de en/ett-oefening: "substantiv" als de cursus daar een
  *                     uitlegkaart voor heeft (A1–A2), anders "woordenschat". Zo ook pluralTopic.
  */
-export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', pluralTopic = 'woordenschat', pluralFrom = 0, cardHints = new Map() } = {}) {
+export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', pluralTopic = 'woordenschat', pluralFrom = 0, cardHints = new Map(), verbs = new Map() } = {}) {
   if (!vocab?.length) return [];
   const rand = rng(chapterNo * 7919 + vocab.length);
   const exercises = [];
@@ -187,6 +187,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
           type: 'gap',
           text: `${v.sv} (${firstSense(v.nl)}) → meervoud: ___`,
           gaps: [{ answers: pl, feedback }],
+          explain: pluralNote(v),
         };
       }),
     });
@@ -209,7 +210,11 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
         const base = bare(v.sv);
         // Is het grondwoord zelf al goed (een woord dat niet verbuigt)? Dan geen tip over de vorm.
         const same = variants([gap.answer]).includes(normalize(base)) || /[()[\]{}|]/.test(base);
-        const feedback = same ? [] : [{ match: base, tip: `Goed woord! Maar in deze zin hoort een andere vorm van „${base}”.` }];
+        const feedback = [
+          ...formTips(v, gap.answer, verbs),
+          ...(same ? [] : [{ match: base, tip: `Goed woord! Maar in deze zin hoort een andere vorm van „${base}”.` }]),
+        ];
+        const forms = formsNote(v, verbs);
         return {
           id: v.sv,
           type: 'gap',
@@ -219,11 +224,85 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
           // zou het grondwoord het hele antwoord zijn: dan alleen de beginletters.
           help: same || variants([gap.answer]).some((a) => words(base).includes(a)) ? lettersHelp(gap.answer) : `Het woord is „${base}” (${firstSense(v.nl)}). Welke vorm hoort in deze zin?`,
           gaps: [{ answers: [gap.answer], ...(feedback.length ? { feedback } : {}) }],
+          ...(forms ? { explain: forms } : {}),
         };
       }),
     });
   }
   return exercises;
+}
+
+/** Uitleg na een meervoudsvraag: bij welke groep het meervoud hoort, met een bekend voorbeeld. */
+const PLURAL_GROUPS = [
+  ['-or', 'en flicka – flickor'], ['-ar', 'en bil – bilar'], ['-er', 'en stad – städer'],
+  ['-r', 'en bio – bior'], ['-n', 'ett äpple – äpplen'], ['geen uitgang', 'ett hus – hus'],
+];
+export function pluralNote(v) {
+  const base = bare(v.sv);
+  const pl = list(v.pl);
+  const group = (p) => {
+    if (p === base) return 'geen uitgang';
+    if (p === `${base}r`) return '-r';
+    if (p === `${base}n`) return '-n';
+    if (p.endsWith('or')) return '-or';
+    if (p.endsWith('ar')) return '-ar';
+    if (p.endsWith('er')) return '-er';
+    return null;
+  };
+  const groups = [...new Set(pl.map(group))];
+  const forms = `${v.sv} – ${pl.join(' / ')}${v.plDef ? ` (bepaald: ${list(v.plDef).join(' / ')})` : ''}`;
+  if (pl.length > 1) return `${forms}. Beide vormen zijn goed.`;
+  if (!groups[0]) return `${forms}. Een uitzondering: leer dit meervoud als woord.`;
+  const ex = PLURAL_GROUPS.find(([g]) => g === groups[0])[1];
+  return `${forms}. Meervoud ${groups[0] === 'geen uitgang' ? 'zonder uitgang' : `op ${groups[0]}`}, zoals ${ex}.`;
+}
+
+const oneOrMore = (x) => (Array.isArray(x) ? x : [x]);
+/** Een werkwoord uit de woordenlijst (att gifta sig, att komma fram) → { verb (uit verbs.yaml), rest }. */
+function verbOf(v, verbs) {
+  const m = /^att (\S+)(.*)$/.exec(v.sv);
+  const verb = m && verbs.get(m[1]);
+  return verb ? { verb, rest: m[2] } : null;
+}
+
+/**
+ * Uitleg na een woord in een zin: alle vormen op een rij, zodat je ziet welke vorm in de zin stond.
+ * Werkwoorden uit content/verbs.yaml; zelfstandige naamwoorden met hun bepaalde vorm en meervoud.
+ */
+export function formsNote(v, verbs = new Map()) {
+  const vo = verbOf(v, verbs);
+  if (vo) {
+    const { verb, rest } = vo;
+    const f = (x) => oneOrMore(x).map((w) => `${w}${rest}`).join(' / ');
+    return `Vormen van „${bare(v.sv)}”: ${f(verb.pres)} (nu) · ${f(verb.pret)} (verleden tijd) · har ${f(verb.sup)} (voltooid).`;
+  }
+  if (article(v.sv) && v.pl) {
+    return `Vormen: ${[v.sv, ...oneOrMore(v.def ?? []), ...oneOrMore(v.pl), ...oneOrMore(v.plDef ?? [])].join(' · ')}.`;
+  }
+  return null;
+}
+
+/**
+ * Tips voor een werkwoord dat niet bij de -ar-groep hoort: wie de verleden tijd of het supinum maakt alsof
+ * het regelmatig is (*gråtade*, *gjordat*), krijgt de goede vorm te zien. Alleen vormen die echt fout zijn.
+ */
+export function formTips(v, answer, verbs = new Map()) {
+  const vo = verbOf(v, verbs);
+  if (!vo || vo.verb.kind === 'ar') return [];
+  const { verb, rest } = vo;
+  const good = new Set(variants([answer]).map(normalize));
+  const inf = verb.inf;
+  const stem = inf.endsWith('a') ? inf.slice(0, -1) : inf;
+  const why = verb.kind === 'sterk' ? `„${inf}” is onregelmatig` : `„${inf}” hoort niet bij de -ar-groep`;
+  const tips = [];
+  const add = (forms, guesses, label) => {
+    if (!oneOrMore(forms).some((f) => good.has(normalize(`${f}${rest}`)))) return;
+    const wrong = [...new Set(guesses.map((g) => `${g}${rest}`))].filter((g) => !good.has(normalize(g)));
+    if (wrong.length) tips.push({ match: wrong, tip: `${why}: ${label} is „${oneOrMore(forms).join('” of „')}”.` });
+  };
+  add(verb.pret, [`${inf}de`, `${stem}de`, `${stem}te`, `${stem}ade`], 'de verleden tijd');
+  add(verb.sup, [`${inf}t`, `${stem}t`, `${stem}it`], 'het supinum (na har)');
+  return tips;
 }
 
 /**
@@ -266,13 +345,14 @@ export function buildChapter(raw, opts = {}) {
   return { ...raw, sections, exercises, grammar: raw.grammar ?? [] };
 }
 
-export function buildCourse(index, rawChapters) {
+export function buildCourse(index, rawChapters, verbList = []) {
+  const verbs = new Map(verbList.map((v) => [v.inf, v]));
   const hasCard = (id) => rawChapters.some((c) => c.grammar?.some((g) => g.id === id));
   const nounTopic = hasCard('substantiv') ? 'substantiv' : 'woordenschat';
   const pluralTopic = hasCard('plural') ? 'plural' : 'woordenschat';
   const pluralFrom = rawChapters.find((c) => c.grammar?.some((g) => g.id === 'plural'))?.chapter ?? 0;
   const cardHints = new Map(rawChapters.flatMap((c) => (c.grammar ?? []).filter((g) => g.hint).map((g) => [g.id, g.hint])));
-  const byNo = new Map(rawChapters.map((c) => [c.chapter, buildChapter(c, { nounTopic, pluralTopic, pluralFrom, cardHints })]));
+  const byNo = new Map(rawChapters.map((c) => [c.chapter, buildChapter(c, { nounTopic, pluralTopic, pluralFrom, cardHints, verbs })]));
   return index.chapters.map((meta) => ({
     ...meta,
     ...(byNo.get(meta.chapter) ?? {}),

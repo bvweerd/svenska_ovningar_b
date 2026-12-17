@@ -5,7 +5,7 @@ import { practiceEntries as entries } from '../core/content/entries.js';
 
 const files = import.meta.glob('../../content/chapters/*.yaml', { eager: true, import: 'default' });
 
-export const course = buildCourse(index, Object.values(files));
+export const course = buildCourse(index, Object.values(files), verbData.verbs);
 export const verbs = verbData.verbs;
 export const levels = index.levels ?? [];
 /** De hoofdstukken die open zijn (niet „binnenkort”). */
