@@ -849,3 +849,25 @@ details.vw-ch summary { cursor: pointer; font-weight: 600; }
 .bh-table tbody th { text-align: left; font-weight: normal; }
 .bh-x.last { left: auto; right: 0; transform: none; }
 .bh-x.first { left: 0; transform: none; }
+/* Per doos: een lijn per doos (vaste kleuren in volgorde, licht en donker apart gekozen) */
+.box-history { --l1: #257de0; --l2: #f47230; --l3: #00b894; --l4: #f2a600; --l5: #ee7fac; --l6: #008a17; --l7: #6a4ce2; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .box-history { --l1: #338ced; --l2: #e76624; --l3: #00a888; --l4: #d28e05; --l5: #e24d8b; --l6: #0aac23; --l7: #9887ef; }
+}
+:root[data-theme='dark'] .box-history { --l1: #338ced; --l2: #e76624; --l3: #00a888; --l4: #d28e05; --l5: #e24d8b; --l6: #0aac23; --l7: #9887ef; }
+.bh-plot.lines { grid-template-columns: auto 1fr 18px; }
+.bh-plot.lines .bh-bars { position: relative; }
+.bh-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.bh-lines polyline { stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.bh-lines .bh-sel { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
+.bh-plot.lines .bh-col.sel .bh-stack { outline: none; }
+.bh-ends { position: relative; height: 180px; font-size: 0.72rem; font-weight: 700; color: var(--text); }
+.bh-ends span { position: absolute; left: 2px; transform: translateY(-50%); line-height: 1; padding-left: 4px; border-left: 3px solid; }
+.bh-line-key { height: 3px; border-radius: 2px; }
+.bh-lines .l1 { stroke: var(--l1); } .bh-line-key.l1, .bh-ends .t1 { background: none; border-color: var(--l1); } .bh-line-key.l1 { background: var(--l1); }
+.bh-lines .l2 { stroke: var(--l2); } .bh-line-key.l2, .bh-ends .t2 { background: none; border-color: var(--l2); } .bh-line-key.l2 { background: var(--l2); }
+.bh-lines .l3 { stroke: var(--l3); } .bh-line-key.l3, .bh-ends .t3 { background: none; border-color: var(--l3); } .bh-line-key.l3 { background: var(--l3); }
+.bh-lines .l4 { stroke: var(--l4); } .bh-line-key.l4, .bh-ends .t4 { background: none; border-color: var(--l4); } .bh-line-key.l4 { background: var(--l4); }
+.bh-lines .l5 { stroke: var(--l5); } .bh-line-key.l5, .bh-ends .t5 { background: none; border-color: var(--l5); } .bh-line-key.l5 { background: var(--l5); }
+.bh-lines .l6 { stroke: var(--l6); } .bh-line-key.l6, .bh-ends .t6 { background: none; border-color: var(--l6); } .bh-line-key.l6 { background: var(--l6); }
+.bh-lines .l7 { stroke: var(--l7); } .bh-line-key.l7, .bh-ends .t7 { background: none; border-color: var(--l7); } .bh-line-key.l7 { background: var(--l7); }

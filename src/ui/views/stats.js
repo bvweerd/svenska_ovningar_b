@@ -41,16 +41,50 @@ const periodLabel = (p, unit) => {
 const shortLabel = (p, unit) => (unit === 'month' ? MONTHS[Number(p.start.split('-')[1]) - 1] : dayLabel(p.start));
 const groupSum = (counts, g) => counts.reduce((s, n, i) => s + (i + 1 >= g.from && i + 1 <= g.to ? n : 0), 0);
 
+const BOX_NUMS = [1, 2, 3, 4, 5, 6, 7];
+const SVG = 'http://www.w3.org/2000/svg';
+const svgEl = (tag, attrs) => {
+  const el = document.createElementNS(SVG, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  return el;
+};
+
+/** Eén lijn per doos (schaal 0–100, uitgerekt over de hele breedte; de lijndikte blijft gelijk). */
+function lineSvg(data, top, sel) {
+  const svg = svgEl('svg', { class: 'bh-lines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
+  const x = (i) => ((i + 0.5) / data.length) * 100;
+  svg.append(svgEl('line', { class: 'bh-sel', x1: x(sel), x2: x(sel), y1: 0, y2: 100, 'vector-effect': 'non-scaling-stroke' }));
+  BOX_NUMS.forEach((b, k) => {
+    const pts = data.map((d, i) => `${x(i)},${100 - (d.counts[k] / top) * 100}`);
+    if (pts.length === 1) pts.push(pts[0].replace(/^[^,]+/, (v) => String(Number(v) + 0.01)));
+    svg.append(svgEl('polyline', { class: `l${b}`, points: pts.join(' '), fill: 'none', 'vector-effect': 'non-scaling-stroke' }));
+  });
+  return svg;
+}
+
+/** Doosnummers rechts naast het eind van elke lijn, uit elkaar geschoven als ze overlappen. */
+function endLabels(counts, top) {
+  const H = 180;
+  const GAP = 12;
+  const pos = counts.map((c, k) => ({ b: k + 1, y: H - (c / top) * H })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < pos.length; i++) pos[i].y = Math.max(pos[i].y, pos[i - 1].y + GAP);
+  const over = pos[pos.length - 1].y - H;
+  if (over > 0) for (const p of pos) p.y -= over;
+  for (let i = pos.length - 2; i >= 0; i--) pos[i].y = Math.min(pos[i].y, pos[i + 1].y - GAP);
+  return h('div', { class: 'bh-ends', 'aria-hidden': 'true' }, pos.map((p) => h('span', { class: `t${p.b}`, style: `top:${p.y}px` }, String(p.b))));
+}
+
 /** Hoe de dozen zich ontwikkelen: gestapelde staven per dag, week of maand; tik een staaf voor de cijfers. */
 function boxChart(entries) {
   const root = h('div', { class: 'box-history' });
   let unitIdx = 0;
   let sel = null;
+  let perBox = false;
   const draw = () => {
     const { unit, n } = UNITS[unitIdx];
     const data = boxHistory(entries, unit, n);
     if (sel === null || sel >= data.length) sel = data.length - 1;
-    const max = Math.max(1, ...data.map((p) => p.counts.reduce((s, x) => s + x, 0)));
+    const max = Math.max(1, ...data.map((p) => (perBox ? Math.max(...p.counts) : p.counts.reduce((s, x) => s + x, 0))));
     const unitStep = 10 ** Math.floor(Math.log10(max));
     const top = (Math.ceil((max / unitStep) * 2) / 2) * unitStep;
     const p = data[sel];
@@ -61,22 +95,31 @@ function boxChart(entries) {
         type: 'button', class: `btn small${i === unitIdx ? ' primary' : ' ghost'}`, 'aria-pressed': String(i === unitIdx),
         onclick: () => { unitIdx = i; sel = null; draw(); },
       }, u.label))),
-      h('ul', { class: 'bh-legend' }, GROUPS.map((g) => h('li', {}, h('span', { class: `bh-key ${g.cls}` }), g.label))),
+      h('div', { class: 'seg', role: 'group', 'aria-label': 'Weergave' }, [['Groepen', false], ['Per doos', true]].map(([label, v]) => h('button', {
+        type: 'button', class: `btn small${perBox === v ? ' primary' : ' ghost'}`, 'aria-pressed': String(perBox === v),
+        onclick: () => { perBox = v; draw(); },
+      }, label))),
+      perBox
+        ? h('ul', { class: 'bh-legend' }, BOX_NUMS.map((b) => h('li', {}, h('span', { class: `bh-key bh-line-key l${b}` }), `Doos ${b}`)))
+        : h('ul', { class: 'bh-legend' }, GROUPS.map((g) => h('li', {}, h('span', { class: `bh-key ${g.cls}` }), g.label))),
       data.length < 2
         ? h('p', { class: 'muted small' }, 'De app houdt vanaf nu per dag bij hoe je dozen gevuld zijn. Kom over een paar dagen terug: dan zie je hier hoe het groeit.')
         : null,
-      h('div', { class: 'bh-plot' },
+      h('div', { class: `bh-plot${perBox ? ' lines' : ''}` },
         h('div', { class: 'bh-axis muted small', 'aria-hidden': 'true' }, h('span', {}, String(top)), h('span', {}, String(Math.round(top / 2))), h('span', {}, '0')),
-        h('div', { class: 'bh-bars', style: `--n:${data.length}` }, data.map((d, i) => h('button', {
+        h('div', { class: 'bh-bars', style: `--n:${data.length}` }, perBox ? lineSvg(data, top, sel) : null, data.map((d, i) => h('button', {
           type: 'button', class: `bh-col${i === sel ? ' sel' : ''}`,
-          'aria-label': `${periodLabel(d, unit)}: ${GROUPS.map((g) => `${g.label} ${groupSum(d.counts, g)}`).join(', ')}`,
+          'aria-label': perBox
+            ? `${periodLabel(d, unit)}: ${d.counts.map((c, k) => `doos ${k + 1}: ${c}`).join(', ')}`
+            : `${periodLabel(d, unit)}: ${GROUPS.map((g) => `${g.label} ${groupSum(d.counts, g)}`).join(', ')}`,
           onclick: () => { sel = i; draw(); },
-        }, h('span', { class: 'bh-stack', style: `height:${(d.counts.reduce((s, x) => s + x, 0) / top) * 100}%` },
+        }, perBox ? null : h('span', { class: 'bh-stack', style: `height:${(d.counts.reduce((s, x) => s + x, 0) / top) * 100}%` },
           [...GROUPS].reverse().map((g) => {
             const v = groupSum(d.counts, g);
             return v ? h('span', { class: `bh-seg ${g.cls}`, style: `flex-grow:${v}` }) : null;
           })),
-        h('span', { class: `bh-x muted${i === data.length - 1 ? ' last' : ''}${i === 0 ? ' first' : ''}` }, i % every === (data.length - 1) % every ? shortLabel(d, unit) : ''))))),
+        h('span', { class: `bh-x muted${i === data.length - 1 ? ' last' : ''}${i === 0 ? ' first' : ''}` }, i % every === (data.length - 1) % every ? shortLabel(d, unit) : '')))),
+        perBox && data.length ? endLabels(data[data.length - 1].counts, top) : null),
       p ? h('p', { class: 'bh-detail small' },
         h('strong', {}, `${periodLabel(p, unit)}${p.end === data[data.length - 1].end && sel === data.length - 1 ? ' (nu)' : ''}: `),
         GROUPS.map((g) => `${groupSum(p.counts, g)} ${g.label.split(' (')[0].toLowerCase()}`).join(' · '),
