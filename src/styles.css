@@ -744,8 +744,9 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .dialogue.swap .line-btn { cursor: grab; }
 .dialogue.swap .line-btn:disabled { cursor: default; }
 .drag-ghost { position: fixed; z-index: 70; pointer-events: none; margin: 0; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25); opacity: 0.95; }
-.chip.dragging { opacity: 0.35; }
+.chip.dragging, .line-btn.dragging { opacity: 0.35; }
 .chip.held { transform: scale(1.06); }
+.line-btn.held { transform: scale(1.02); }
 .chips.line .slot.drop::before { background: var(--accent); width: 4px; margin-left: -2px; }
 .chips.line.drop-out { outline: 2px dashed var(--bad); outline-offset: 2px; }
 

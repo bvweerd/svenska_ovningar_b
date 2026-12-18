@@ -39,9 +39,17 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
   el.classList.add('draggable');
   el.addEventListener('contextmenu', (e) => e.preventDefault());
   el.addEventListener('selectstart', (e) => e.preventDefault());
+  // Android Chrome beslist bij het neerzetten van de vinger of de browser het scrollen doet. Staat er dan
+  // geen niet-passieve touchmove-luisteraar op de tegel, dan scrolt hij (of ververst hij de pagina) en
+  // breekt hij het slepen af met pointercancel (issue #89). Daarom staat deze luisteraar er altijd.
+  let holding = false;
+  el.addEventListener('touchmove', (e) => { if (holding && e.cancelable) e.preventDefault(); }, { passive: false });
   el.addEventListener('pointerdown', (down) => {
     if (disabled() || down.button !== 0) return;
     const touch = down.pointerType === 'touch';
+    // Ook vóór het vasthouden: kleine bewegingen binnen SLOP_PX mogen nog geen scroll starten.
+    // Beweegt de vinger verder voordat de tegel vastzit, dan ruimt cleanup op en scrolt de pagina.
+    holding = touch;
     const slop = down.pointerType === 'mouse' ? MOVE_PX : SLOP_PX;
     const start = { x: down.clientX, y: down.clientY };
     let ghost = null;
@@ -72,6 +80,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
     // Tijdens slepen op touch: niet scrollen.
     const noScroll = (e) => { if (ghost) e.preventDefault(); };
     const cleanup = () => {
+      holding = false;
       clearTimeout(holdTimer);
       cancelAnimationFrame(frame);
       window.removeEventListener('pointermove', move);

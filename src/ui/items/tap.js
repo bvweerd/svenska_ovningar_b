@@ -153,7 +153,7 @@ export function dialogue(item) {
   draw();
   const el = h('div', {},
     prompt(item.prompt ?? 'Zet de dialoog in de goede volgorde.'),
-    h('p', { class: 'hint' }, 'Sleep een regel naar de goede plek. Of tik een regel aan en daarna een andere: die twee wisselen van plaats.'),
+    h('p', { class: 'hint' }, 'Houd een regel even vast en sleep hem naar de goede plek. Of tik een regel aan en daarna een andere: die twee wisselen van plaats.'),
     list);
   return {
     el,
