@@ -2,7 +2,7 @@
 // Anonieme telling van nieuwe browsers: één keer per browser, en nooit bij wie meten uitzette.
 import { describe, it, expect, beforeEach } from 'vitest';
 import './helpers/external-scripts.js';
-import { trackFirstVisit, trackDaily, setOptOut } from '../src/platform/analytics.js';
+import { trackFirstVisit, trackDaily, setOptOut, pagePath } from '../src/platform/analytics.js';
 import { dueBucket } from '../src/ui/views/practice/daily.js';
 
 const NOW = new Date('2026-11-26T12:00:00Z');
@@ -41,5 +41,13 @@ describe('trackDaily (herhaling: hoeveel klaar bij openen)', () => {
 
   it('groepjes', () => {
     expect([0, 1, 20, 21, 60, 61, 120, 121, 900].map(dueBucket)).toEqual(['0', '1-20', '1-20', '21-60', '21-60', '61-120', '61-120', 'meer-dan-120', 'meer-dan-120']);
+  });
+});
+
+describe('pagePath', () => {
+  it('stuurt nooit een koppelcode mee', () => {
+    expect(pagePath('/koppel/abcd-efgh-jkmn-pqrs')).toBe('/koppel');
+    expect(pagePath('/koppel')).toBe('/koppel');
+    expect(pagePath('/k/1/o/presens')).toBe('/k/1/o/presens');
   });
 });

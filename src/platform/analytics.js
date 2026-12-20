@@ -49,8 +49,11 @@ function push(data) {
 
 /** Paginabezoek. path zonder # en zonder query, bijvoorbeeld "/k/1/o/presens-invullen". */
 export function trackPage(path, title) {
-  push({ path: `${PATH_PREFIX}${path}`, title });
+  push({ path: `${PATH_PREFIX}${pagePath(path)}`, title });
 }
+
+/** Wat GoatCounter van een pad te zien krijgt: nooit een koppelcode (#/koppel/<code>). */
+export const pagePath = (path) => path.replace(/^\/koppel\/.*/, '/koppel');
 
 /** Event, bijvoorbeeld "vraag/1/presens-invullen/3/fout". */
 export function trackEvent(path, title) {

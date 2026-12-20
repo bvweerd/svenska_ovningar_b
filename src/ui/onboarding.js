@@ -4,6 +4,8 @@
 import { h, isTouch, fill } from './dom.js';
 import { getPref, setPref, hasProgress } from '../app/progress.js';
 import { isStandalone, isIos, canPromptInstall, promptInstall, watchInstall } from '../platform/pwa.js';
+import { syncConfigured } from '../platform/sync.js';
+import { passwordButton } from './views/sync.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 /** Na „Niet nu” komt het advies na zoveel dagen terug. */
@@ -54,9 +56,25 @@ function introCard(used) {
       h('li', {}, 'Langere antwoorden typ je, of je tikt woordtegels aan. Dat kies je zelf bij de vraag.'),
       h('li', {}, 'Je voortgang blijft op dit apparaat bewaard; je hebt geen account nodig.'),
     ),
+    comeBack(),
     h('p', {}, h('a', { href: '#/over' }, 'Meer uitleg in de handleiding →')),
   );
   return card;
+}
+
+/**
+ * Voor wie al eerder oefende en nu een lege app ziet (browsergegevens gewist, nieuw apparaat): zo krijg je je
+ * voortgang terug. Deze kaart staat er precies dan, want ook „Zo werkt het” weggeklikt is dan vergeten.
+ */
+function comeBack() {
+  const status = h('p', { class: 'muted', 'aria-live': 'polite' });
+  const pw = passwordButton(status);
+  return h('div', { class: 'come-back' },
+    h('p', {}, 'Al eerder geoefend? ',
+      syncConfigured() ? 'Koppel dit apparaat met je synccode, of importeer je voortgang, op de pagina ' : 'Importeer je voortgang op de pagina ',
+      h('a', { href: '#/voortgang' }, 'Voortgang'), '.'),
+    pw ? h('div', { class: 'actions' }, pw) : null,
+    status);
 }
 
 function installCard(used) {

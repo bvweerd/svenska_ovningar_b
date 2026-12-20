@@ -662,6 +662,11 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 /* Synchroniseren (pagina Voortgang) */
 .sync-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.02em; white-space: nowrap; }
 .sync .actions input.answer-input { flex: 1 1 12rem; min-width: 0; max-width: 16rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* Code als wachtwoord bewaren: naam en code in een formulier dat de wachtwoordbeheerder herkent. */
+.pw-save { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 8px 0 12px; }
+.pw-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: var(--muted); }
+.pw-field .answer-input { width: 15rem; max-width: 100%; color: var(--text); font-size: 1rem; }
+.come-back .actions { margin-top: 0; }
 .no-charbar .charbar { display: none !important; }
 .support-ask { margin-top: 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 .support-ask p { margin: 0 0 10px; }

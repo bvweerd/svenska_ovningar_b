@@ -101,6 +101,11 @@ apart. De site synchroniseert zuinig: bij openen, bij weggaan (alleen als er iet
 komen en bij terugkomen hooguit eens per 10 minuten; niet bij elke paginawissel. Het dagdoel van de herhaling
 wordt afgeleid uit de antwoorden (geen aparte teller). De opslag is de Worker met een D1-database; zie `worker/README.md`,
 „Synchronisatie”. Zonder `SYNC_URL` (repository-variabele) is synchroniseren verborgen.
+De code is als wachtwoord te bewaren (naam „Svenska övningar”), zodat hij het wissen van de sitegegevens
+overleeft: Chrome/Edge via `PasswordCredential` (opslaan na koppelen, terughalen met „Bewaarde code gebruiken”, ook
+in „Zo werkt het”), en voor elke beheerder (ook een autofilldienst op Android) via een formulier met een
+wachtwoordveld dat echt verstuurd wordt, naar een verborgen frame. GoatCounter krijgt bij een koppellink
+alleen `/koppel`.
 
 ## Statistieken (GoatCounter)
 
