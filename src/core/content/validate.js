@@ -10,7 +10,7 @@ function checkItem(item, where, errors, topics) {
   t.validate?.(item, err, (sub, label) => checkItem(sub, `${where} ${label}`, errors, topics));
 }
 
-/** Woordenlijst: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl? } (zie vocabExercises in build.js). */
+/** Woordenlijst: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, tips? } (zie vocabExercises in build.js). */
 function checkVocab(ch, errors) {
   const seen = new Set();
   (ch.vocab ?? []).forEach((v, i) => {

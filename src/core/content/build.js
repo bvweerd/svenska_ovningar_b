@@ -57,7 +57,8 @@ export function exampleGap(ex) {
 }
 
 /**
- * Woord-entry in content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, note? }
+ * Woord-entry in content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, note?, tips? }
+ * tips: extra foutregels ({ match, tip }) voor de invulzin uit ex (issue #93).
  *   def  bepaalde vorm enkelvoud (bilen; of een lijst als beide goed zijn), pl  meervoud (bilar; of een lijst als beide goed zijn),
  *   plDef  bepaalde vorm meervoud (bilarna; alleen voor de tip bij die veelgemaakte fout),
  *   mass  true als het woord meestal zonder lidwoord wordt gebruikt (ha feber, fira jul);
@@ -212,6 +213,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
         const same = variants([gap.answer]).includes(normalize(base)) || /[()[\]{}|]/.test(base);
         const feedback = [
           ...formTips(v, gap.answer, verbs),
+          ...(v.tips ?? []),
           ...(same ? [] : [{ match: base, tip: `Goed woord! Maar in deze zin hoort een andere vorm van „${base}”.` }]),
         ];
         const forms = formsNote(v, verbs);

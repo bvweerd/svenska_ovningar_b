@@ -56,4 +56,20 @@ export function displayAnswer(answers) {
   return first === undefined ? '' : expand(String(first))[0].replace(/\s+/g, ' ').trim();
 }
 
+/**
+ * Andere goede antwoorden om na een goed antwoord te tonen („Ook goed: …”, issue #91): per patroon de
+ * eerste variant, behalve het patroon waar het antwoord van de leerling al onder valt. Hooguit max.
+ */
+export function alsoCorrect(answers, input, opts, max = 2) {
+  const n = normalize(input, opts);
+  const out = [];
+  for (const p of [].concat(answers ?? [])) {
+    const all = expand(String(p));
+    if (all.some((a) => normalize(a, opts) === n)) continue;
+    const shown = all[0].replace(/\s+/g, ' ').trim();
+    if (!out.some((o) => normalize(o, opts) === normalize(shown, opts))) out.push(shown);
+  }
+  return out.slice(0, max);
+}
+
 export const tokens = (s) => s.split(' ').filter(Boolean);

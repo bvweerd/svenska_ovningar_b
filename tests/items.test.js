@@ -83,3 +83,18 @@ describe('woorden in een zin: vormen', () => {
     expect(formTips({ sv: 'att jobba' }, 'jobbade', verbs)).toEqual([]);
   });
 });
+
+import { alsoCorrect } from '../src/core/check/normalize.js';
+describe('alsoCorrect (issue #91)', () => {
+  it('toont de andere goede patronen, niet dat van de leerling', () => {
+    const answers = ['Jag spelar gitarr ibland.', 'Ibland spelar jag gitarr.', 'Jag spelar ibland gitarr.'];
+    expect(alsoCorrect(answers, 'jag spelar gitarr ibland')).toEqual(['Ibland spelar jag gitarr.', 'Jag spelar ibland gitarr.']);
+  });
+  it('slaat een patroon over als het antwoord een variant ervan is', () => {
+    const answers = ['Jag tycker[ att] {den|soppan} är god.', 'Den är {väldigt |mycket |}god.'];
+    expect(alsoCorrect(answers, 'Jag tycker den är god.')).toEqual(['Den är väldigt god.']);
+  });
+  it('geeft niets bij één patroon', () => {
+    expect(alsoCorrect(['Hej då.'], 'hej då')).toEqual([]);
+  });
+});

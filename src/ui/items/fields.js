@@ -1,7 +1,7 @@
 // Gedeelde bouwstenen voor de renderers per vraagtype (zie index.js).
 import { h } from '../dom.js';
 import { inline } from '../md.js';
-import { displayAnswer, expand } from '../../core/check/normalize.js';
+import { alsoCorrect, displayAnswer, expand } from '../../core/check/normalize.js';
 import { gradeText, gradeFields } from '../../core/check/grade.js';
 import { shuffle } from '../../core/content/build.js';
 import { sentenceInput } from './tiles.js';
@@ -75,13 +75,18 @@ export function lockInputs(root) {
 }
 
 /** Zinsveld (typen of woordtegels) met nakijken; gedeeld door vertalen, omvormen, luisteren enz. */
-export function sentenceField(spec, ctx, { label, source, prefill, topic, placeholder } = {}) {
+export function sentenceField(spec, ctx, { label, source, prefill, topic, placeholder, also = false } = {}) {
   const field = sentenceInput(spec, { label, source, prefill, placeholder, textInput, onComplete: () => ctx.ready?.() });
   return {
     field,
     check() {
       const res = gradeText(field.value(), spec, topic ? { ...ctx, topic } : ctx);
       field.mark(res.empty ? undefined : res.correct);
+      // Goed, en er zijn nog andere goede zinnen (een andere volgorde of een ander woord): laat ze zien.
+      if (also && res.correct && !res.note) {
+        const other = alsoCorrect(spec.answers, field.value(), { caseSensitive: !!spec.caseSensitive });
+        if (other.length) return { ...res, note: `Ook goed: ${other.map((o) => `„${o}”`).join(' of ')}` };
+      }
       return res;
     },
     reveal() {
