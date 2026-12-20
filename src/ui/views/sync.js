@@ -13,34 +13,40 @@ function link(code) {
 }
 
 /**
- * Formulier dat de wachtwoordbeheerder van de browser herkent: naam + code als wachtwoord. Versturen gaat naar
- * een verborgen frame (about:blank), zodat de pagina blijft staan en er niets over het netwerk gaat. Waar de
- * browser het zelf kan (Chrome/Edge), vraagt de app het rechtstreeks.
+ * Formulier dat wachtwoordbeheerders herkennen: naam + code in een wachtwoordveld. Het wordt echt verstuurd, naar
+ * een verborgen frame (about:blank): de pagina blijft staan, er gaat niets over het netwerk, en ook een andere
+ * beheerder dan die van de browser (zoals een autofilldienst op Android) ziet het versturen. Chrome/Edge kregen
+ * al bij het koppelen de vraag via de API (link()).
  */
 function passwordForm(code, status) {
-  // De code is zichtbaar. Safari en Firefox herkennen alleen een wachtwoordveld: alleen tijdens het versturen
-  // is het er een (de klik komt vóór het versturen, ook bij Enter).
-  const pw = h('input', { type: 'text', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code), autocapitalize: 'off', spellcheck: 'false' });
+  // Een wachtwoordveld vanaf het begin: beheerders bekijken het formulier al voor het versturen. „Toon” laat de
+  // code zien; bij het versturen is het weer een wachtwoordveld (de klik komt vóór het versturen, ook bij Enter).
+  const pw = h('input', { type: 'password', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code), autocapitalize: 'off', spellcheck: 'false' });
+  const show = h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', onclick: () => {
+    const visible = pw.type === 'password';
+    pw.type = visible ? 'text' : 'password';
+    show.textContent = visible ? 'Verberg' : 'Toon';
+    show.setAttribute('aria-pressed', String(visible));
+  } }, 'Toon');
   const save = h('button', { type: 'submit', class: 'btn ghost' }, 'Bewaar als wachtwoord');
   save.addEventListener('click', () => {
     pw.type = 'password';
-    setTimeout(() => { pw.type = 'text'; }, 1000);
+    show.textContent = 'Toon';
+    show.setAttribute('aria-pressed', 'false');
   });
   const form = h('form', { class: 'pw-save', method: 'post', action: 'about:blank', target: 'pw-save' },
     h('label', { class: 'pw-field' }, h('span', {}, 'Naam'),
       h('input', { type: 'text', name: 'username', class: 'answer-input', autocomplete: 'username', value: PASSWORD_USER, autocapitalize: 'off', spellcheck: 'false' })),
     h('label', { class: 'pw-field' }, h('span', {}, 'Wachtwoord'), pw),
+    show,
     save,
   );
-  form.addEventListener('submit', (e) => {
-    if (passwordApi()) {
-      e.preventDefault();
-      storeCodeAsPassword(code);
-    } else if (!document.querySelector('iframe[name="pw-save"]')) {
-      // Pas nu: het doel van het formulier wordt na dit event opgezocht.
+  form.addEventListener('submit', () => {
+    // Pas nu: het doel van het formulier wordt na dit event opgezocht.
+    if (!document.querySelector('iframe[name="pw-save"]')) {
       document.body.append(h('iframe', { name: 'pw-save', hidden: true, title: 'leeg', tabindex: '-1' }));
     }
-    status.textContent = 'Biedt je browser niets aan? Dan staat de code er misschien al, of zet hem er zelf in.';
+    status.textContent = 'Biedt je wachtwoordbeheerder niets aan? Dan staat de code er misschien al, of zet hem er zelf in.';
   });
   return form;
 }

@@ -188,13 +188,20 @@ describe('Synchroniseren', () => {
       const code = getCode();
       expect(saved[0]).toMatchObject({ id: 'Svenska övningar', password: code.match(/.{4}/g).join('-') });
       // Formulier voor de wachtwoordbeheerder; in Chrome/Edge vraagt de app het zelf.
-      // De code is te zien; alleen bij het bewaren is het veld even een wachtwoordveld.
+      // Een wachtwoordveld (anders herkennen beheerders het niet); „Toon” laat de code zien.
       const pw = box.querySelector('input[name="password"]');
-      expect(pw.type).toBe('text');
-      expect(pw.value).toBe(saved[0].password);
-      button(box, 'Bewaar als wachtwoord').dispatchEvent(new MouseEvent('click'));
       expect(pw.type).toBe('password');
-      expect(saved).toHaveLength(2); // in Chrome/Edge vraagt de app het zelf
+      expect(pw.value).toBe(saved[0].password);
+      button(box, 'Toon').click();
+      expect(pw.type).toBe('text');
+      // Bewaren verstuurt het formulier echt (ook voor andere beheerders), als wachtwoordveld.
+      const form = box.querySelector('form.pw-save');
+      let sent = false;
+      // Vóór de app (happy-dom laadt geen frames): alleen kijken dat er echt verstuurd wordt.
+      form.addEventListener('submit', (e) => { sent = !e.defaultPrevented; e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true });
+      button(box, 'Bewaar als wachtwoord').click();
+      expect(pw.type).toBe('password');
+      expect(sent).toBe(true);
 
       // Browsergegevens gewist: de code komt terug uit de wachtwoorden.
       setCode(null);
