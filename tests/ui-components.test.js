@@ -188,9 +188,13 @@ describe('Synchroniseren', () => {
       const code = getCode();
       expect(saved[0]).toMatchObject({ id: 'Svenska övningar', password: code.match(/.{4}/g).join('-') });
       // Formulier voor de wachtwoordbeheerder; in Chrome/Edge vraagt de app het zelf.
-      expect(box.querySelector('input[type="password"]').value).toBe(saved[0].password);
-      box.querySelector('form.pw-save').dispatchEvent(new Event('submit', { cancelable: true }));
-      expect(saved).toHaveLength(2);
+      // De code is te zien; alleen bij het bewaren is het veld even een wachtwoordveld.
+      const pw = box.querySelector('input[name="password"]');
+      expect(pw.type).toBe('text');
+      expect(pw.value).toBe(saved[0].password);
+      button(box, 'Bewaar als wachtwoord').dispatchEvent(new MouseEvent('click'));
+      expect(pw.type).toBe('password');
+      expect(saved).toHaveLength(2); // in Chrome/Edge vraagt de app het zelf
 
       // Browsergegevens gewist: de code komt terug uit de wachtwoorden.
       setCode(null);

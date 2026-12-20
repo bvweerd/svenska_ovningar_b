@@ -18,12 +18,19 @@ function link(code) {
  * browser het zelf kan (Chrome/Edge), vraagt de app het rechtstreeks.
  */
 function passwordForm(code, status) {
+  // De code is zichtbaar. Safari en Firefox herkennen alleen een wachtwoordveld: alleen tijdens het versturen
+  // is het er een (de klik komt vóór het versturen, ook bij Enter).
+  const pw = h('input', { type: 'text', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code), autocapitalize: 'off', spellcheck: 'false' });
+  const save = h('button', { type: 'submit', class: 'btn ghost' }, 'Bewaar als wachtwoord');
+  save.addEventListener('click', () => {
+    pw.type = 'password';
+    setTimeout(() => { pw.type = 'text'; }, 1000);
+  });
   const form = h('form', { class: 'pw-save', method: 'post', action: 'about:blank', target: 'pw-save' },
     h('label', { class: 'pw-field' }, h('span', {}, 'Naam'),
       h('input', { type: 'text', name: 'username', class: 'answer-input', autocomplete: 'username', value: PASSWORD_USER, autocapitalize: 'off', spellcheck: 'false' })),
-    h('label', { class: 'pw-field' }, h('span', {}, 'Wachtwoord'),
-      h('input', { type: 'password', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code) })),
-    h('button', { type: 'submit', class: 'btn ghost' }, 'Bewaar als wachtwoord'),
+    h('label', { class: 'pw-field' }, h('span', {}, 'Wachtwoord'), pw),
+    save,
   );
   form.addEventListener('submit', (e) => {
     if (passwordApi()) {
