@@ -1,7 +1,67 @@
 // Synchroniseren tussen apparaten: het blok op de pagina Voortgang en de koppellink.
 import { h, fill } from '../dom.js';
-import { syncConfigured, syncNow, getCode, setCode, forgetCode, newCode, normalizeCode, formatCode, linkFor, lastSync } from '../../platform/sync.js';
+import {
+  syncConfigured, syncNow, getCode, setCode, forgetCode, newCode, normalizeCode, formatCode, linkFor, lastSync,
+  PASSWORD_USER, passwordApi, storeCodeAsPassword, codeFromPassword,
+} from '../../platform/sync.js';
 import { navigate } from '../nav.js';
+
+/** Nieuwe code instellen en (Chrome/Edge) meteen vragen hem als wachtwoord te bewaren. */
+function link(code) {
+  setCode(code);
+  storeCodeAsPassword(code);
+}
+
+/**
+ * Formulier dat de wachtwoordbeheerder van de browser herkent: naam + code als wachtwoord. Versturen gaat naar
+ * een verborgen frame (about:blank), zodat de pagina blijft staan en er niets over het netwerk gaat. Waar de
+ * browser het zelf kan (Chrome/Edge), vraagt de app het rechtstreeks.
+ */
+function passwordForm(code, status) {
+  const form = h('form', { class: 'pw-save', method: 'post', action: 'about:blank', target: 'pw-save' },
+    h('label', { class: 'pw-field' }, h('span', {}, 'Naam'),
+      h('input', { type: 'text', name: 'username', class: 'answer-input', autocomplete: 'username', value: PASSWORD_USER, autocapitalize: 'off', spellcheck: 'false' })),
+    h('label', { class: 'pw-field' }, h('span', {}, 'Wachtwoord'),
+      h('input', { type: 'password', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code) })),
+    h('button', { type: 'submit', class: 'btn ghost' }, 'Bewaar als wachtwoord'),
+  );
+  form.addEventListener('submit', (e) => {
+    if (passwordApi()) {
+      e.preventDefault();
+      storeCodeAsPassword(code);
+    } else if (!document.querySelector('iframe[name="pw-save"]')) {
+      // Pas nu: het doel van het formulier wordt na dit event opgezocht.
+      document.body.append(h('iframe', { name: 'pw-save', hidden: true, title: 'leeg', tabindex: '-1' }));
+    }
+    status.textContent = 'Biedt je browser niets aan? Dan staat de code er misschien al, of zet hem er zelf in.';
+  });
+  return form;
+}
+
+/**
+ * Chrome/Edge: knop die de als wachtwoord bewaarde code ophaalt, koppelt en synchroniseert (of null).
+ * @param status  element voor de uitkomst
+ * @param done    na koppelen (bijvoorbeeld opnieuw tekenen)
+ */
+export function passwordButton(status, done = () => {}) {
+  if (!syncConfigured() || !passwordApi()) return null;
+  return h('button', { type: 'button', class: 'btn ghost', onclick: async () => {
+    const code = await codeFromPassword();
+    if (!code) {
+      status.textContent = 'Geen bewaarde code gevonden. Vul de code in, of importeer je voortgang.';
+      return;
+    }
+    setCode(code);
+    status.textContent = 'Gekoppeld. Bezig met synchroniseren…';
+    try {
+      await syncNow();
+      status.textContent = 'Gekoppeld en gesynchroniseerd: je voortgang is terug.';
+    } catch (e) {
+      status.textContent = `Gekoppeld, maar synchroniseren lukt nu niet (${e.message}). Het wordt later vanzelf opnieuw geprobeerd.`;
+    }
+    done();
+  } }, 'Bewaarde code gebruiken');
+}
 
 const when = (t) => (t ? new Date(t).toLocaleString('nl-NL', { dateStyle: 'short', timeStyle: 'short' }) : 'nog niet');
 
@@ -35,6 +95,8 @@ export function syncSection() {
       parts = [
         h('p', {}, 'Dit apparaat is gekoppeld met code ', h('strong', { class: 'sync-code' }, formatCode(code)), `. Laatst gesynchroniseerd: ${when(lastSync())}.`),
         h('p', {}, 'Op een ander apparaat: open de koppellink, of vul daar op deze pagina de code in. De code geldt voor de A1–A2- en de B1–B2-site samen. Houd hem voor jezelf: wie de code heeft, kan je voortgang zien en aanvullen.'),
+        h('p', {}, `Bewaar de code als wachtwoord: wis je ooit je browsergegevens, dan staat hij daar nog, bij ${location.host} onder de naam „${PASSWORD_USER}”.`),
+        passwordForm(code, status),
         h('div', { class: 'actions' },
           h('button', { type: 'button', class: 'btn primary', onclick: () => run() }, 'Nu synchroniseren'),
           h('button', { type: 'button', class: 'btn ghost', onclick: copy }, 'Kopieer koppellink'),
@@ -54,17 +116,18 @@ export function syncSection() {
           status.textContent = 'Dit is geen geldige code: 16 letters en cijfers.';
           return;
         }
-        setCode(c);
+        link(c);
         run('Gekoppeld en gesynchroniseerd.');
       };
       input.addEventListener('keydown', (e) => { if (e.key === 'Enter') join(); });
       parts = [
         h('p', {}, 'Oefen je op meer apparaten, bijvoorbeeld je telefoon en je laptop? Zet synchroniseren aan. Je krijgt een code waarmee je je andere apparaten koppelt; een account is niet nodig. Je voortgang wordt dan, onder die code, bewaard bij Cloudflare. Je naam of e-mailadres gaat niet mee.'),
         h('div', { class: 'actions' },
-          h('button', { type: 'button', class: 'btn primary', onclick: () => { setCode(newCode()); run('Synchroniseren staat aan. Koppel nu je andere apparaten met de code of de link.'); } }, 'Synchroniseren aanzetten'),
+          h('button', { type: 'button', class: 'btn primary', onclick: () => { link(newCode()); run('Synchroniseren staat aan. Koppel nu je andere apparaten met de code of de link.'); } }, 'Synchroniseren aanzetten'),
         ),
-        h('p', {}, 'Heb je al een code van een ander apparaat?'),
+        h('p', {}, `Heb je al een code van een ander apparaat? Of bewaarde je hem als wachtwoord? Dan staat hij in je wachtwoorden bij ${location.host}.`),
         h('div', { class: 'actions' }, input, h('button', { type: 'button', class: 'btn ghost', onclick: join }, 'Koppelen')),
+        passwordApi() ? h('div', { class: 'actions' }, passwordButton(status, () => draw())) : null,
       ];
     }
     fill(box, ...parts, status);
@@ -82,7 +145,7 @@ export function viewLink(raw) {
   }
   const current = getCode();
   const go = async () => {
-    setCode(code);
+    link(code);
     status.textContent = 'Bezig met synchroniseren…';
     try {
       await syncNow();

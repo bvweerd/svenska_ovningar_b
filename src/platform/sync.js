@@ -57,6 +57,39 @@ export function linkFor(code, base = location.href.split('#')[0]) {
   return `${base}#/koppel/${formatCode(code)}`;
 }
 
+// ---------- De code als wachtwoord ----------
+// Wist iemand de sitegegevens, dan is de code weg (hij staat in de opslag van de browser). Een wachtwoord blijft
+// staan, en gaat met de wachtwoordsynchronisatie van de browser mee naar andere apparaten. Chrome en Edge
+// hebben daarvoor een API (PasswordCredential): de site vraagt zelf om op te slaan en haalt de code met één
+// tik terug. Andere browsers bieden opslaan aan als je het formulier op de pagina Voortgang verstuurt.
+
+/** Vaste gebruikersnaam: één wachtwoord voor beide sites (zelfde domein, zelfde code). */
+export const PASSWORD_USER = 'Svenska övningar';
+
+export const passwordApi = () => typeof window !== 'undefined' && 'PasswordCredential' in window && !!navigator.credentials?.store;
+
+/** Chrome/Edge: vraag de browser de code als wachtwoord op te slaan. → of het gevraagd kon worden. */
+export async function storeCodeAsPassword(code) {
+  if (!passwordApi()) return false;
+  try {
+    await navigator.credentials.store(new window.PasswordCredential({ id: PASSWORD_USER, name: PASSWORD_USER, password: formatCode(code) }));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Chrome/Edge: de opgeslagen code (de browser vraagt eerst of het mag), of null. */
+export async function codeFromPassword() {
+  if (!passwordApi()) return null;
+  try {
+    const cred = await navigator.credentials.get({ password: true, mediation: 'optional' });
+    return cred?.type === 'password' ? normalizeCode(cred.password) : null;
+  } catch {
+    return null;
+  }
+}
+
 const url = (code, extra = '') => `${SYNC_URL.replace(/\/?$/, '/')}sync/${code}?site=${encodeURIComponent(STORAGE_PREFIX)}${extra}`;
 
 let running = null;

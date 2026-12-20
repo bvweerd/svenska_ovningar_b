@@ -9,7 +9,7 @@ vi.mock('../src/config.js', async (orig) => ({
 }));
 
 const { reportButton, feedbackButton, currentAnswer, reportPayload } = await import('../src/ui/components/report.js');
-const { syncSection, viewLink } = await import('../src/ui/views/sync.js');
+const { syncSection, viewLink, passwordButton } = await import('../src/ui/views/sync.js');
 const { getCode, setCode } = await import('../src/platform/sync.js');
 const { h } = await import('../src/ui/dom.js');
 
@@ -164,6 +164,53 @@ describe('Synchroniseren', () => {
     button(box, 'Nu synchroniseren').click();
     await tick();
     expect(box.textContent).toContain('lukt nu niet (offline)');
+  });
+
+  it('code als wachtwoord: Chrome/Edge slaan op en halen terug', async () => {
+    fakeWorker();
+    const saved = [];
+    window.PasswordCredential = class { constructor(d) { Object.assign(this, d, { type: 'password' }); } };
+    Object.defineProperty(navigator, 'credentials', { configurable: true, value: {
+      store: vi.fn(async (c) => { saved.push(c); }),
+      get: vi.fn(async () => saved.at(-1) ?? null),
+    } });
+    try {
+      const status = h('p');
+      button(h('div', {}, passwordButton(status)), 'Bewaarde code gebruiken').click();
+      await tick();
+      expect(status.textContent).toContain('Geen bewaarde code');
+
+      const [, box] = syncSection();
+      document.body.append(box);
+      button(box, 'Synchroniseren aanzetten').click();
+      await tick();
+      await tick();
+      const code = getCode();
+      expect(saved[0]).toMatchObject({ id: 'Svenska övningar', password: code.match(/.{4}/g).join('-') });
+      // Formulier voor de wachtwoordbeheerder; in Chrome/Edge vraagt de app het zelf.
+      expect(box.querySelector('input[type="password"]').value).toBe(saved[0].password);
+      box.querySelector('form.pw-save').dispatchEvent(new Event('submit', { cancelable: true }));
+      expect(saved).toHaveLength(2);
+
+      // Browsergegevens gewist: de code komt terug uit de wachtwoorden.
+      setCode(null);
+      button(h('div', {}, passwordButton(status)), 'Bewaarde code gebruiken').click();
+      await tick();
+      await tick();
+      expect(getCode()).toBe(code);
+      expect(status.textContent).toContain('je voortgang is terug');
+    } finally {
+      delete window.PasswordCredential;
+      delete navigator.credentials;
+    }
+  });
+
+  it('zonder wachtwoord-API: alleen het formulier, geen knop', () => {
+    expect(passwordButton(h('p'))).toBeNull();
+    setCode('abcdefghjkmnpqrs');
+    const [, box] = syncSection();
+    expect(box.querySelector('form.pw-save input[autocomplete="username"]').value).toBe('Svenska övningar');
+    expect(box.querySelector('form.pw-save').getAttribute('target')).toBe('pw-save');
   });
 
   it('koppellink: geldig, ongeldig', async () => {
