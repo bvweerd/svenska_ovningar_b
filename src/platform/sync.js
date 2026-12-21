@@ -95,6 +95,17 @@ const url = (code, extra = '') => `${SYNC_URL.replace(/\/?$/, '/')}sync/${code}?
 let running = null;
 
 /**
+ * Gezipt versturen kan als de browser het kan (CompressionStream) en de Worker het aangeeft (gzip: true in
+ * zijn antwoord; een oudere Worker zegt dat niet). De voortgang wordt zo ±5× kleiner: minder verkeer en ruim
+ * onder de grens per site, ook als alles af is.
+ */
+async function requestBody(text, workerGzip) {
+  if (!workerGzip || typeof CompressionStream !== 'function') return { body: text, type: 'application/json', size: text.length };
+  const zipped = new Uint8Array(await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+  return { body: zipped, type: 'application/gzip', size: zipped.length };
+}
+
+/**
  * Haalt de voortgang van andere apparaten op, voegt samen en stuurt het resultaat terug.
  * @param opts.onlyIfChanged  niets doen als hier niets veranderd is sinds de vorige keer (bij weggaan)
  * @returns { changed } changed = er is hier iets bijgekomen; of null als synchroniseren niet aan staat
@@ -123,12 +134,13 @@ async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = 
       writeJson(META_KEY, { rev: remote.rev, hash, at: Date.now() });
       return { changed };
     }
-    const body = JSON.stringify({ rev: remote.rev, data: merged });
+    const { body, type, size } = await requestBody(JSON.stringify({ rev: remote.rev, data: merged }), remote.gzip === true);
     res = await fetchImpl(url(code), {
       method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': type },
       body,
-      keepalive: body.length < 60000,
+      // Ook bij weggaan nog versturen (keepalive), maar dat mag hooguit 64 kB zijn.
+      keepalive: size < 60000,
     });
     const answer = await res.json();
     if (res.ok) {

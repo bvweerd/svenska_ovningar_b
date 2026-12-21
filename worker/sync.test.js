@@ -48,16 +48,16 @@ describe('synchronisatie in de Worker', () => {
   it('slaat op, geeft terug en verhoogt het volgnummer', async () => {
     const e = env();
     let r = await handle(req('GET'), e);
-    expect(await r.json()).toEqual({ ok: true, rev: 0 });
+    expect(await r.json()).toEqual({ ok: true, rev: 0, gzip: true });
     r = await handle(req('PUT', { body: { rev: 0, data: data(1) } }), e);
-    expect(await r.json()).toEqual({ ok: true, rev: 1 });
+    expect(await r.json()).toEqual({ ok: true, rev: 1, gzip: true });
     r = await handle(req('GET'), e);
-    expect(await r.json()).toEqual({ ok: true, rev: 1, data: data(1) });
+    expect(await r.json()).toEqual({ ok: true, rev: 1, data: data(1), gzip: true });
     expect(r.headers.get('Access-Control-Allow-Origin')).toBe('https://bvweerd.github.io');
     r = await handle(req('GET', { since: 1 }), e);
-    expect(await r.json()).toEqual({ ok: true, rev: 1 });
+    expect(await r.json()).toEqual({ ok: true, rev: 1, gzip: true });
     r = await handle(req('PUT', { body: { rev: 1, data: data(2) } }), e);
-    expect(await r.json()).toEqual({ ok: true, rev: 2 });
+    expect(await r.json()).toEqual({ ok: true, rev: 2, gzip: true });
   });
 
   it('geeft bij een verouderd volgnummer de huidige stand terug', async () => {
@@ -76,8 +76,8 @@ describe('synchronisatie in de Worker', () => {
     const e = env();
     await handle(req('PUT', { body: { rev: 0, data: data(1) } }), e);
     expect([...e.DB.rows.keys()].join()).not.toContain('abcd');
-    expect(await (await handle(req('GET', { site: 'svensk-ovningar' }), e)).json()).toEqual({ ok: true, rev: 0 });
-    expect(await (await handle(req('GET', { code: 'abcdefghjkmnpq13' }), e)).json()).toEqual({ ok: true, rev: 0 });
+    expect(await (await handle(req('GET', { site: 'svensk-ovningar' }), e)).json()).toEqual({ ok: true, rev: 0, gzip: true });
+    expect(await (await handle(req('GET', { code: 'abcdefghjkmnpq13' }), e)).json()).toEqual({ ok: true, rev: 0, gzip: true });
     // Hoofdletters en streepjes maken niet uit.
     expect((await (await handle(req('GET', { code: 'ABCDEFGHJKMNPQ12' }), e)).json()).rev).toBe(1);
   });
@@ -91,8 +91,35 @@ describe('synchronisatie in de Worker', () => {
     expect((await handle(req('PUT', { body: { rev: -1, data: data(1) } }), e)).status).toBe(400);
     expect((await handle(req('DELETE'), e)).status).toBe(405);
     expect((await handle(req('GET', { origin: 'https://kwaad.example' }), e)).status).toBe(403);
-    const big = { ...data(1), pad: 'x'.repeat(1_000_001) };
+    const big = { ...data(1), pad: 'x'.repeat(5_000_001) };
     expect((await handle(req('PUT', { body: { rev: 0, data: big } }), e)).status).toBe(413);
+  });
+
+  it('neemt gezipte voortgang aan, bewaart gezipt en leest ook oude JSON-rijen (gzip)', async () => {
+    const e = env();
+    const zip = async (obj) => new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    const put = async (body) => new Request(`https://worker.example/sync/${CODE}?site=svensk-ovningar-b`, {
+      method: 'PUT', headers: { Origin: 'https://bvweerd.github.io', 'Content-Type': 'application/gzip' }, body: await zip(body),
+    });
+    // Groot maar goed in te pakken: ruim boven de oude grens van 1 MB.
+    const many = { v: 2, ex: {}, items: Object.fromEntries(Array.from({ length: 20000 }, (_, i) => [`3/woorden/${i}`, { s: 'good', at: 1797000000000 + i, h: 'ab12c' }])) };
+    expect(JSON.stringify(many).length).toBeGreaterThan(1_000_000);
+    let r = await handle(await put({ rev: 0, data: many }), e);
+    expect(await r.json()).toEqual({ ok: true, rev: 1, gzip: true });
+    const stored = [...e.DB.rows.values()][0].data;
+    expect(stored.startsWith('gz1:')).toBe(true);
+    expect(stored.length).toBeLessThan(JSON.stringify(many).length / 4);
+    r = await handle(req('GET'), e);
+    expect((await r.json()).data).toEqual(many);
+    // Een rij van vóór de compressie (gewone JSON) blijft leesbaar.
+    const k = [...e.DB.rows.keys()][0];
+    e.DB.rows.set(k, { rev: 1, data: JSON.stringify(data(7)) });
+    expect((await (await handle(req('GET'), e)).json()).data).toEqual(data(7));
+    // Kapotte gzip: 400. Een klein bestand dat enorm uitpakt: 413.
+    const bad = new Request(`https://worker.example/sync/${CODE}?site=svensk-ovningar-b`, { method: 'PUT', headers: { Origin: 'https://bvweerd.github.io', 'Content-Type': 'application/gzip' }, body: new Uint8Array([1, 2, 3]) });
+    expect((await handle(bad, e)).status).toBe(400);
+    const bomb = { rev: 1, data: { ...data(1), pad: ' '.repeat(6_000_000) } };
+    expect((await handle(await put(bomb), e)).status).toBe(413);
   });
 
   it('zonder database: 503', async () => {

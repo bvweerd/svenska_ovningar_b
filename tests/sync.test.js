@@ -15,25 +15,32 @@ const S = await import('../src/platform/sync.js');
 S.bindProgress(P.progressSnapshot, P.mergeProgress);
 
 /** Nep-Worker met dezelfde regels als worker/src/sync.js (volgnummer, 409 bij conflict). */
-function fakeServer() {
+function fakeServer({ gzip = false } = {}) {
   const db = new Map();
   const calls = [];
+  const types = [];
+  const answer = (data, init) => Response.json(gzip ? { ...data, gzip: true } : data, init);
   const fetchImpl = vi.fn(async (url, opts = {}) => {
     const u = new URL(url);
     const key = `${u.pathname}|${u.searchParams.get('site')}`;
     const row = db.get(key);
     calls.push(opts.method ?? 'GET');
     if (!opts.method) {
-      if (!row) return Response.json({ ok: true, rev: 0 });
-      if (Number(u.searchParams.get('since')) === row.rev) return Response.json({ ok: true, rev: row.rev });
-      return Response.json({ ok: true, rev: row.rev, data: JSON.parse(row.data) });
+      if (!row) return answer({ ok: true, rev: 0 });
+      if (Number(u.searchParams.get('since')) === row.rev) return answer({ ok: true, rev: row.rev });
+      return answer({ ok: true, rev: row.rev, data: JSON.parse(row.data) });
     }
-    const body = JSON.parse(opts.body);
-    if ((row?.rev ?? 0) !== body.rev) return Response.json({ ok: false, rev: row.rev, data: JSON.parse(row.data) }, { status: 409 });
+    const type = opts.headers?.['Content-Type'];
+    types.push(type);
+    const text = type === 'application/gzip'
+      ? await new Response(new Blob([opts.body]).stream().pipeThrough(new DecompressionStream('gzip'))).text()
+      : opts.body;
+    const body = JSON.parse(text);
+    if ((row?.rev ?? 0) !== body.rev) return answer({ ok: false, rev: row.rev, data: JSON.parse(row.data) }, { status: 409 });
     db.set(key, { rev: body.rev + 1, data: JSON.stringify(body.data) });
-    return Response.json({ ok: true, rev: body.rev + 1 });
+    return answer({ ok: true, rev: body.rev + 1 });
   });
-  return { db, calls, fetchImpl };
+  return { db, calls, types, fetchImpl };
 }
 
 const ex = { id: 'oef', items: [{ id: 'a', type: 'gap', gaps: [{ answers: ['x'] }] }, { id: 'b', type: 'gap', gaps: [{ answers: ['y'] }] }] };
@@ -83,6 +90,22 @@ describe('synchroniseren', () => {
     expect(await S.syncNow({ fetchImpl: srv.fetchImpl })).toEqual({ changed: true });
     expect(done()).toEqual(['1/oef/a', '1/oef/b']);
     expect(S.lastSync()).toBeGreaterThan(0);
+  });
+
+  it('verstuurt gezipt als de Worker dat aangeeft, anders gewone JSON', async () => {
+    for (const gzip of [true, false]) {
+      const srv = fakeServer({ gzip });
+      const code = S.newCode();
+      on('a');
+      S.setCode(code);
+      P.recordItem(1, ex, 0, 'good');
+      await S.syncNow({ fetchImpl: srv.fetchImpl });
+      expect(srv.types).toEqual([gzip ? 'application/gzip' : 'application/json']);
+      on('b');
+      S.setCode(code);
+      await S.syncNow({ fetchImpl: srv.fetchImpl });
+      expect(done()).toEqual(['1/oef/a']);
+    }
   });
 
   it('bij weggaan zonder wijzigingen: geen verzoek', async () => {

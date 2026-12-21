@@ -68,17 +68,19 @@ GITHUB_TOKEN=<token, of een token voor een testrepo>
 
 Dezelfde Worker bewaart voortgang voor het synchroniseren tussen apparaten (`src/sync.js`), in een
 Cloudflare **D1**-database. Per synccode en site staat er één rij: een SHA-256-hash van de code (niet de
-code zelf), een volgnummer en de voortgang als JSON. Samenvoegen gebeurt in de browser; bij een verouderd
+code zelf), een volgnummer en de voortgang, gezipt (`gz1:` + base64, ±5× kleiner; oudere rijen als JSON). Samenvoegen gebeurt in de browser; bij een verouderd
 volgnummer geeft de Worker een 409 met de huidige stand, en de site voegt samen en probeert opnieuw.
 
 ```
 GET /sync/<code>?site=<STORAGE_PREFIX>[&since=<rev>]   → { ok, rev, data? }
 PUT /sync/<code>?site=<STORAGE_PREFIX>   { rev, data }  → { ok, rev } of 409 { rev, data }
 ```
+Elk antwoord bevat `gzip: true`. Pas dan stuurt de app de body gezipt (`Content-Type: application/gzip`); een
+oudere app die gewone JSON stuurt, blijft werken. Na een wijziging in `src/sync.js`: `npx wrangler deploy`.
 
 Gratis limieten (november 2026): 100.000 Worker-verzoeken en 100.000 geschreven rijen per dag, 500 MB per
 database. Een sync kost 1–2 verzoeken en hooguit 1 geschreven rij: ruim voor duizenden gebruikers per dag.
-Een voortgang mag hooguit 1 MB JSON zijn.
+Een voortgang mag uitgepakt hooguit 5 MB JSON zijn (alles af is ±0,7 MB op A en ±0,9 MB op B; gezipt ±180–240 kB).
 
 ### Eenmalig instellen
 ```bash
