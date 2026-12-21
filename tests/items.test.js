@@ -98,3 +98,29 @@ describe('alsoCorrect (issue #91)', () => {
     expect(alsoCorrect(['Hej då.'], 'hej då')).toEqual([]);
   });
 });
+
+import { reviewVersion } from '../src/core/items/index.js';
+describe('reviewVersion (issue #97)', () => {
+  const step = (n) => ({ type: 'mc', prompt: `s${n}`, options: ['a', 'b'], answer: 0 });
+  const task = { id: 't', type: 'steps', explain: 'Gelukt', steps: [step(1), step(2), step(3), step(4), { type: 'free', prompt: 'vrij' }, step(5)] };
+  it('houdt drie stappen in hun volgorde, zonder vrij schrijven en slotzin', () => {
+    const r = reviewVersion(task, () => 0.5);
+    expect(r.steps).toHaveLength(3);
+    const order = r.steps.map((s) => task.steps.indexOf(s));
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+    expect(r.steps.some((s) => s.type === 'free')).toBe(false);
+    expect(r.explain).toBeUndefined();
+    expect(r.id).toBe('t');
+  });
+  it('kiest andere stappen bij een ander toeval', () => {
+    const a = reviewVersion(task, () => 0).steps.map((s) => s.prompt).join();
+    const b = reviewVersion(task, () => 0.99).steps.map((s) => s.prompt).join();
+    expect(a).not.toBe(b);
+  });
+  it('laat korte taken en andere vragen zoals ze zijn', () => {
+    const short = { type: 'steps', steps: [step(1), step(2)] };
+    expect(reviewVersion(short)).toBe(short);
+    const mc = step(9);
+    expect(reviewVersion(mc)).toBe(mc);
+  });
+});

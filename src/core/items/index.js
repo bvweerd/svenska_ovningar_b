@@ -69,6 +69,27 @@ export function hintFor(item) {
 /** Kijkt de app deze vraag na? (Niet bij vrij schrijven.) */
 export const isGradable = (item) => itemType(item?.type)?.gradable !== false;
 
+/** Hoeveel stappen een lange taak (steps) in de herhaling houdt (issue #97). */
+export const REVIEW_STEPS = 3;
+
+/**
+ * Een lange taak buiten de oefening zelf (herhaling, fouten, mix): een paar willekeurige stappen in hun
+ * volgorde, zonder vrij schrijven en zonder de slotzin over de hele taak. Elke keer andere stappen, zodat
+ * je de taak niet uit je hoofd leert en de herhaling kort blijft (issue #97). Andere vragen: ongewijzigd.
+ */
+export function reviewVersion(item, rand = Math.random, n = REVIEW_STEPS) {
+  if (item?.type !== 'steps') return item;
+  const idx = item.steps.map((s, i) => (isGradable(s) ? i : -1)).filter((i) => i >= 0);
+  if (idx.length <= n) return item;
+  for (let i = idx.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [idx[i], idx[j]] = [idx[j], idx[i]];
+  }
+  const keep = idx.slice(0, n).sort((a, b) => a - b);
+  const { explain, ...rest } = item;
+  return { ...rest, steps: keep.map((i) => item.steps[i]) };
+}
+
 /** Geschikt voor het dictee: de goede zin van dit type kun je opschrijven wat je hoort. */
 export const forDictation = (item) => !!itemType(item?.type)?.dictation;
 

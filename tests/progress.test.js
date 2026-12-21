@@ -130,6 +130,12 @@ describe('voortgang', () => {
     P.recordItem(1, kort, 0, 'wrong', { share: 0.5 });
     expect(due(kort)).toBe(1);
     expect(P.nextSrs({ box: 4, due: P.today(0) }, 'wrong', Date.now(), { slip: true }).box).toBe(4);
+    // Ingekorte taak in de herhaling (issue #97): één van de drie gevraagde stappen fout → zelfde doos.
+    const lang = { id: 'lang', items: [{ type: 'steps', steps: ['a', 'b', 'c', 'd', 'e', 'f'].map(step) }] };
+    ch.exercises.push(lang);
+    P.recordItem(1, lang, 0, 'good');
+    P.recordItem(1, lang, 0, 'wrong', { share: 2 / 3, shown: 3 });
+    expect(due(lang)).toBe(0);
   });
 
   it('herhaling: alleen vragen waarvan de datum verstreken is', () => {

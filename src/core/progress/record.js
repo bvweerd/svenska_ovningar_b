@@ -5,10 +5,13 @@ import { shuffle } from '../content/build.js';
 import { answerHash, exKey, itemId, itemKey, itemRecord, gradable, srsKey, srsRecord } from './schema.js';
 import { nextSrs, SLIP_STEPS, withDay, withGoalDay } from './srs.js';
 
-/** Een lange taak (steps) met hooguit één stap niet in één keer goed: zie nextSrs. */
-function isSlip(item, status, share) {
+/**
+ * Een lange taak (steps) met hooguit één stap niet in één keer goed: zie nextSrs.
+ * shown: het aantal stappen dat echt gevraagd is (in de herhaling maar een paar, issue #97).
+ */
+function isSlip(item, status, share, shown) {
   if (item?.type !== 'steps' || (status !== 'wrong' && status !== 'revealed') || !(share > 0)) return false;
-  const n = item.steps.filter(isGradable).length;
+  const n = shown ?? item.steps.filter(isGradable).length;
   return n >= SLIP_STEPS && share >= (n - 1) / n - 1e-9;
 }
 
@@ -18,14 +21,15 @@ function isSlip(item, status, share) {
  * @param opts.share    bij een vraag met meer vakjes of stappen die niet in één keer goed was: het deel dat bij de
  *                      eerste poging goed was (0–1), ook als een stap bekeken is. Telt naar rato mee in de score (p).
  *                      Bij een lange taak met hooguit één stap fout blijft de herhaalkaart in zijn doos (isSlip).
+ * @param opts.shown    bij een ingekorte taak (herhaling): het aantal gevraagde stappen.
  */
-export function recordItem(state, ch, ex, idx, status, { outside = false, review = false, share, now = Date.now() } = {}) {
+export function recordItem(state, ch, ex, idx, status, { outside = false, review = false, share, shown, now = Date.now() } = {}) {
   const key = itemKey(ch, ex, idx);
   const h = answerHash(ex.items[idx]);
   const srs = state.srs ?? {};
   const card = srsKey(ch, ex, idx);
   const prev = srsRecord(state, ch, ex, idx);
-  const next = nextSrs(prev, status, now, { slip: isSlip(ex.items[idx], status, share) });
+  const next = nextSrs(prev, status, now, { slip: isSlip(ex.items[idx], status, share, shown) });
   const out = {
     ...state,
     items: { ...state.items, [key]: { s: status, at: now, h, ...(outside ? { x: 1 } : {}), ...(review ? { r: 1 } : {}), ...((status === 'wrong' || status === 'revealed') && share > 0 ? { p: Math.round(share * 100) / 100 } : {}) } },

@@ -8,7 +8,7 @@ import { recordItem, getPref, setPref } from '../app/progress.js';
 export const autoNext = () => getPref('autoNext', true) !== false;
 export const setAutoNext = (on) => setPref('autoNext', !!on);
 import { trackEvent, itemSummary, STATUS_LABEL } from '../platform/analytics.js';
-import { spokenText } from '../core/items/index.js';
+import { spokenText, reviewVersion, isGradable } from '../core/items/index.js';
 import { keyboardOpen, fitField } from './components/keyboard.js';
 
 export const chapterByNo = (n) => course.find((c) => c.chapter === Number(n));
@@ -155,7 +155,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
       const card = itemCard(item, { ...ctx, ...(ref ? { ref } : {}), onSkip: items.length > 1 ? skip : undefined }, offset.done + i + 1, (r) => {
         if (ref) {
           const status = statusOf(r);
-          recordItem(ref.ch, ref.ex, ref.idx, status, { outside: !!ref.outside, review: !!ref.review, share: r.share });
+          recordItem(ref.ch, ref.ex, ref.idx, status, { outside: !!ref.outside, review: !!ref.review, share: r.share, ...(item.type === 'steps' ? { shown: item.steps.filter(isGradable).length } : {}) });
           // De vaste vraag-id (spaties → -), zodat tellingen bij een vraag blijven als de volgorde verandert.
           const qid = String(ref.ex.items[ref.idx]?.id ?? ref.idx + 1).replace(/\s+/g, '-');
           trackEvent(`vraag/${ref.ch}/${ref.ex.id}/${qid}/${STATUS_LABEL[status]}`, `H${ref.ch} · ${ref.ex.title} · ${itemSummary(item)}`);
@@ -245,7 +245,8 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
   const items = entries.map(({ item, ex, idx, chapter, rec }) => {
     const owner = chapter ?? ch;
     return {
-      item,
+      // Een lange taak: hier maar een paar stappen (issue #97). Vastleggen gebeurt op de hele taak (ref).
+      item: reviewVersion(item),
       ref: { ch: owner.chapter, ex, idx, outside: true, review, ...(review && rec ? { box: rec.box } : {}) },
       label: `${ch ? '' : `${owner.title} · `}${ex.instruction.replace(/\*\*|\*/g, '')}`,
       ctx: { topic: ex.topic, fixedOrder: !!ex.fixedOrder, findTopic: (t) => findTopic(t, owner) },
