@@ -72,4 +72,17 @@ export function alsoCorrect(answers, input, opts, max = 2) {
   return out.slice(0, max);
 }
 
+/**
+ * De goede zin zoals de leerling hem gaf, netjes uit de patronen (hoofdletters, leestekens), of null als
+ * het antwoord onder geen patroon valt. Voor „Beluister de zin” na een goed antwoord (issue #99).
+ */
+export function matchedAnswer(answers, input, opts) {
+  const n = normalize(input, opts);
+  for (const p of [].concat(answers ?? [])) {
+    const hit = expand(String(p)).find((a) => normalize(a, opts) === n);
+    if (hit) return hit.replace(/\s+/g, ' ').trim();
+  }
+  return null;
+}
+
 export const tokens = (s) => s.split(' ').filter(Boolean);

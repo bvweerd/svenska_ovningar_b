@@ -86,8 +86,9 @@ export function itemCard(item, ctx, number, onDone, label) {
     if (hintBtn) hintBtn.hidden = true;
     if (skipBtn) skipBtn.hidden = true;
     card.classList.add(revealed ? 'is-revealed' : 'is-done');
-    // Na afloop: de goede zin beluisteren (als de browser kan voorlezen).
-    const say = spokenText(item);
+    // Na afloop: de goede zin beluisteren (als de browser kan voorlezen). Goed beantwoord met een andere
+    // goede zin dan het voorbeeld: die van de leerling (issue #99).
+    const say = (!revealed && r.said?.()) || spokenText(item);
     const btn = say ? speakButton(say, { label: 'Beluister de zin', className: 'after' }) : null;
     if (btn) feedback.append(h('p', { class: 'listen-after speech-extra' }, btn, h('span', { class: 'muted', lang: 'sv' }, say)));
     // Het deel dat bij de eerste poging goed was, ook als je daarna het antwoord bekeek (zoals bij een

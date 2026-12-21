@@ -124,3 +124,15 @@ describe('reviewVersion (issue #97)', () => {
     expect(reviewVersion(mc)).toBe(mc);
   });
 });
+
+import { matchedAnswer } from '../src/core/check/normalize.js';
+describe('matchedAnswer (issue #99)', () => {
+  const answers = ['Jag tycker[ att] {den|soppan} är god.', 'Den är {väldigt |mycket |}god.'];
+  it('geeft de zin van de leerling, netjes geschreven', () => {
+    expect(matchedAnswer(answers, 'jag tycker den är god')).toBe('Jag tycker den är god.');
+    expect(matchedAnswer(answers, 'den är god')).toBe('Den är god.');
+  });
+  it('null als het antwoord onder geen patroon valt', () => {
+    expect(matchedAnswer(answers, 'jag tycker den')).toBe(null);
+  });
+});

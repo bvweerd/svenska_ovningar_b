@@ -48,7 +48,7 @@ export function gap(item, ctx) {
 export function translate(item, ctx) {
   const f = sentenceField(item, ctx, { label: 'Jouw vertaling', also: true });
   const el = h('div', {}, h('p', { class: 'prompt source', html: inline(item.prompt) }), f.field.el);
-  return { el, check: f.check, reveal: f.reveal, lock: sentenceLock(f, el) };
+  return { el, check: f.check, reveal: f.reveal, lock: sentenceLock(f, el), said: f.said };
 }
 
 // ---------- Omvormen: een Zweedse zin herschrijven (actief → passief, twee zinnen → één) ----------
