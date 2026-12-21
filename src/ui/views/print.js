@@ -5,6 +5,7 @@ import { h } from '../dom.js';
 import { markdown, inline } from '../md.js';
 import { crumbs, splitTheme } from '../shared.js';
 import { chapterHue } from '../components/chapter.js';
+import { course } from '../../app/content.js';
 
 /** Lettergrootte (pt) van de uitleg: beginnen bij MAX, kleiner tot het past, nooit onder MIN. */
 const MAX_PT = 11.5;
@@ -110,6 +111,38 @@ export function viewPrintChapter(ch, { signal } = {}) {
     intro: `Alle ${ch.grammar.length} uitlegkaarten van dit hoofdstuk, elk op een eigen A4. Kies bij het afdrukken A4, staand, zonder kop- en voetteksten van de browser.`,
     back: [{ label: 'Start', href: '#/' }, { label: ch.title, href: `#/k/${ch.chapter}` }],
     sheets: ch.grammar.map((card) => sheet(ch, card)),
+    signal,
+  });
+}
+
+/** Inhoud vooraf bij „alles afdrukken”: per hoofdstuk de kaarten met het vel waarop ze staan. */
+function contentsSheet(chapters) {
+  let page = 1;
+  const body = h('div', { class: 'sheet-body sheet-toc' }, chapters.map((ch) =>
+    h('section', {},
+      h('h2', {}, ch.title, h('span', { class: 'muted' }, ` · ${splitTheme(ch.theme).name}`)),
+      h('ol', {}, ch.grammar.map((card) => h('li', {}, h('span', {}, card.title), h('span', { class: 'toc-page' }, `vel ${++page}`)))))));
+  return h('article', { class: 'sheet' },
+    h('div', { class: 'sheet-flag', 'aria-hidden': 'true' }),
+    h('header', { class: 'sheet-head' },
+      h('p', { class: 'sheet-eyebrow' }, 'Svenska övningar'),
+      h('h1', { class: 'sheet-title' }, 'Alle uitleg')),
+    body,
+    h('footer', { class: 'sheet-foot' },
+      h('span', {}, 'Svenska övningar'),
+      h('span', {}, siteUrl()),
+      h('span', {}, 'oefenstof CC BY-NC-SA 4.0')));
+}
+
+/** Alle uitleg van alle open hoofdstukken: een inhoud en dan elke kaart op een eigen A4. */
+export function viewPrintAll({ signal } = {}) {
+  const chapters = course.filter((c) => c.available && c.grammar.length);
+  const n = chapters.reduce((sum, ch) => sum + ch.grammar.length, 0);
+  return printPage({
+    title: 'Alle uitleg',
+    intro: `Alle ${n} uitlegkaarten van ${chapters.length} hoofdstukken, elk op een eigen A4, met vooraf een inhoud (${n + 1} vellen). Kies bij het afdrukken A4, staand, zonder kop- en voetteksten van de browser. Of kies „Opslaan als PDF”.`,
+    back: [{ label: 'Start', href: '#/' }, { label: 'Grammatica', href: '#/grammatica' }],
+    sheets: [contentsSheet(chapters), ...chapters.flatMap((ch) => ch.grammar.map((card) => sheet(ch, card)))],
     signal,
   });
 }

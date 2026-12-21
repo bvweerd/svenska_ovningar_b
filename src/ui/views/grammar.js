@@ -11,7 +11,8 @@ export function viewGrammarIndex() {
     crumbs({ label: 'Start', href: '#/' }, { label: 'Grammatica' }),
     h('header', { class: 'page-head' },
       h('h1', {}, 'Grammatica'),
-      h('p', { class: 'lead' }, 'Alle uitleg op een rij, per hoofdstuk.')),
+      h('p', { class: 'lead' }, 'Alle uitleg op een rij, per hoofdstuk.'),
+      h('p', { class: 'small' }, h('a', { href: '#/grammatica/print' }, `🖨 Alle uitleg in één keer afdrukken (${chapters.reduce((n, c) => n + c.grammar.length, 0)} × A4)`))),
     chapters.map((ch) =>
       h('section', { class: 'block' },
         h('h2', {}, h('a', { href: `#/k/${ch.chapter}`, class: 'plain' }, ch.title), h('span', { class: 'h2-sub' }, ch.theme)),

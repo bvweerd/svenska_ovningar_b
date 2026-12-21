@@ -715,6 +715,12 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .sheet-rule strong, .sheet-body strong { color: var(--deep); }
 .sheet-body { flex: 1; min-height: 0; overflow: hidden; column-count: 2; column-gap: 8mm; column-fill: balance; line-height: 1.38; }
 .sheet-body > :first-child { margin-top: 0; }
+.sheet-toc section { break-inside: avoid; margin-bottom: 0.8em; }
+.sheet-toc h2 { font-size: 1.05em; margin: 0 0 0.25em; color: var(--deep); }
+.sheet-toc h2 .muted { font-weight: 400; color: var(--soft); }
+.sheet-toc ol { list-style: none; margin: 0; padding: 0; }
+.sheet-toc li { display: flex; justify-content: space-between; gap: 1em; margin: 0 0 0.15em; }
+.sheet-toc .toc-page { color: var(--soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .sheet-body p, .sheet-body ul { margin: 0 0 0.7em; }
 .sheet-body ul { padding-left: 1.2em; }
 .sheet-body li { margin-bottom: 0.25em; }

@@ -12,7 +12,7 @@ import { viewSettings } from './views/settings.js';
 import { viewLink } from './views/sync.js';
 import { viewBadges } from './views/badges.js';
 import { viewStats } from './views/stats.js';
-import { viewPrintCard, viewPrintChapter } from './views/print.js';
+import { viewPrintCard, viewPrintChapter, viewPrintAll } from './views/print.js';
 import { viewListenSettings, viewDictation } from './views/listen.js';
 import { viewPracticeHub } from './views/practice/hub.js';
 import { viewDaily } from './views/practice/daily.js';
@@ -38,6 +38,7 @@ export const routes = [
   { path: '/koppel/:code', view: ({ params }) => viewLink(params.code) },
   { path: '/luisteren', view: () => viewListenSettings() },
   { path: '/grammatica', view: () => viewGrammarIndex() },
+  { path: '/grammatica/print', view: ({ signal }) => viewPrintAll({ signal }) },
   { path: '/herhalen', view: () => viewWeakAll() },
   { path: '/prestaties', view: () => viewBadges(), refresh: true },
   { path: '/statistieken', view: () => viewStats(), refresh: true },
