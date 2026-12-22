@@ -111,9 +111,21 @@ async function requestBody(text, workerGzip) {
  * @returns { changed } changed = er is hier iets bijgekomen; of null als synchroniseren niet aan staat
  */
 export function syncNow(opts = {}) {
-  if (!running) running = doSync(opts).finally(() => { running = null; });
-  return running;
+  const code = getCode();
+  if (running?.code === code) return running.promise;
+  // Another code was set while a sync is running: that sync stops by itself (see doSync), then this one starts.
+  const before = running?.promise.catch(() => {}) ?? null;
+  const mine = { code };
+  mine.promise = (before ? before.then(() => doSync(opts)) : doSync(opts)).finally(() => {
+    if (running === mine) running = null;
+  });
+  running = mine;
+  return mine.promise;
 }
+
+/** Give up on a server that does not answer; otherwise every later sync would wait for it. */
+const TIMEOUT_MS = 30000;
+const timeout = () => globalThis.AbortSignal?.timeout?.(TIMEOUT_MS);
 
 async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = {}) {
   const code = getCode();
@@ -121,8 +133,11 @@ async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = 
   const m = meta();
   if (onlyIfChanged && m.rev && hashItem(progressSnapshot()) === m.hash) return { changed: false };
 
-  let res = await fetchImpl(url(code, m.rev ? `&since=${m.rev}` : ''), { cache: 'no-store' });
+  let res = await fetchImpl(url(code, m.rev ? `&since=${m.rev}` : ''), { cache: 'no-store', signal: timeout() });
   let remote = await res.json();
+  // Unlinked, or linked with another code in the meantime: leave that code's data and administration alone.
+  const replaced = () => getCode() !== code;
+  if (replaced()) return { changed: false };
   if (!res.ok) throw new Error(remote?.error ?? `HTTP ${res.status}`);
   let changed = false;
   for (let attempt = 0; attempt < 4; attempt++) {
@@ -141,8 +156,10 @@ async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = 
       body,
       // Ook bij weggaan nog versturen (keepalive), maar dat mag hooguit 64 kB zijn.
       keepalive: size < 60000,
+      signal: timeout(),
     });
     const answer = await res.json();
+    if (replaced()) return { changed };
     if (res.ok) {
       writeJson(META_KEY, { rev: answer.rev, hash, at: Date.now() });
       return { changed };
