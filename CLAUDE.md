@@ -1,54 +1,39 @@
-# Werkafspraken voor agents
+# Working agreements for agents
 
-Oefensite Zweeds voor Nederlandstaligen in twee repo's naast elkaar: `svenska_ovningar` (A1–A2, H0–H12) en
-`svenska_ovningar_b` (B1–B2, H13–H30). Statische PWA: vanilla JS + Vite, oefenstof in YAML
-(`content/chapters/NN-*.yaml`), voortgang in localStorage. Hoe het werkt (vraagtypen, id's, statistieken,
-publicatie): README. De eigenaar schrijft Nederlands; interface en uitleg Nederlands, commitberichten Engels.
+Practice site for Swedish, for speakers of Dutch, in two repos next to each other: `svenska_ovningar` (A1–A2,
+chapters 0–12) and `svenska_ovningar_b` (B1–B2, 13–30). Static PWA: vanilla JS + Vite, content in YAML, progress in
+localStorage. Commands and the two-repo workflow: `../svenska_ovningar/README.md`. The owner writes Dutch. Code, comments, documents and
+commit messages are English; the interface, explanations and tips are Dutch.
 
-## Plan en lijn
+Read before you start: `../svenska_ovningar/PLAN.md` for work on content (rules, didactic line; test every proposal against it and say
+in the delivery how it fits), and `CONTENT.md` (writing exercises) and `ARCHITECTURE.md` (code) there. They exist only in
+`svenska_ovningar` and hold for both sites.
 
-- **`../svenska_ovningar/PLAN.md`** (alleen in `svenska_ovningar`) is het enige plan, ook voor de B-site: spelregels,
-  onderwijskundige lijn, moeilijkheidslijn, vaste volgorde, wat gedaan is en wat open staat. Lees het vóór
-  inhoudelijk werk; toets elk voorstel aan de lijn en noem in de oplevering hoe het past. Houd het kort: afgerond
-  werk wordt één regel onder „Gedaan”.
-- Wat de lijn eist, controleert `npm test` (o.a. makkelijke teksten en „Wat zeg je?” per hoofdstuk, de vaste
-  volgorde, geen grammatica uit een later hoofdstuk). `npm run difficulty-report` en `npm run content-report`
-  (doel: 0 aandachtspunten) laten zien waar stof onder de lijn zit; `npm run vocab-report` telt woorden.
+## Rules (agreed with the owner)
 
-## Spelregels (met de eigenaar)
+- **No AI and no external services**; everything works offline. Exceptions: GoatCounter (anonymous), "Fout gezien?"
+  and opt-in synchronisation through our own Cloudflare Worker (`worker/` in the B repo).
+- **The app checks, not the learner**: no self-assessment. **No speaking or recording.**
+- **Our own work**: copy or mine nothing from a course book, answer keys included.
+- **Language review** of every new or changed Swedish sentence before publication, by a separate subagent that does
+  not know the work (checklist in `../svenska_ovningar/CONTENT.md`). Process the findings and have the changes checked again.
+- **In doubt → owner.** If the owner cannot judge it either, leave it out.
 
-- **Geen AI en geen externe diensten**; alles offline. Uitzonderingen: GoatCounter (anoniem), „Fout gezien?” en
-  opt-in synchroniseren via de eigen Cloudflare Worker (`worker/` in de B-repo).
-- **De app kijkt na, niet de leerling**: geen zelfbeoordeling. **Geen spreken of opnemen.**
-- **Eigen werk**: niets overnemen of minen uit een lesmethode (ook geen antwoordmodellen).
-- **Taalreview** van elke nieuwe of gewijzigde Zweedse zin vóór publicatie, door een aparte subagent die het werk
-  niet kent: spelling, en/ett, vormen, woordvolgorde, idiomatisch, eenduidige vertaling, alle goede antwoorden,
-  foutregels terecht, alleen stof uit dit en eerdere hoofdstukken. Verwerk en laat de wijzigingen nog eens
-  nakijken. Let vooral op: precies één goede keuzeoptie; een invulzin die niet (bijna) gelijk is aan een
-  voorbeeldzin; bij `order` alle goede volgordes in `answers`.
-- **Twijfel → eigenaar.** Kan de eigenaar het niet beoordelen, dan liever weglaten.
+## Invariants
 
-## Code en inhoud
+- **Progress hangs on ids**: never change a question id, exercise id, chapter number or badge id. Moving is fine.
+  New questions without id → `npm run ids`.
+- **Stored or linked Dutch words are data, do not translate them**: storage keys, `woord` in review keys, the topic
+  `woordenschat`, exercise ids, routes (`#/oefenen`), analytics paths, `kind` values, the Worker's error codes.
+- **Shared code is equal in both repos** (list and merge order in `../svenska_ovningar/README.md`). Change one, copy, `npm run check-sync`.
+- Layers `core` < `platform` < `app` < `ui` < `main.js`, at most 400 lines per file: `tests/architecture.test.js`.
+- Do not lower the coverage thresholds to make a test pass.
 
-- **Architectuur** (`../svenska_ovningar/ARCHITECTURE.md`): lagen `core` < `platform` < `app` < `ui` < `main.js`,
-  vraagtypen als register; `tests/architecture.test.js` bewaakt het.
-- **Gedeelde code** is in beide repo's gelijk: `src/` (behalve `src/config.js`), `tests/`, `scripts/`,
-  `vite.config.js`, `package.json`. Wijzig in één repo, kopieer, draai `npm run check-sync`. Per site:
-  `content/`, `README.md`, `CLAUDE.md`, `index.html`, `public/icons/`, `worker/`.
-- **Voortgang hangt aan id's**: nooit een vraag-id, oefening-id of hoofdstuknummer veranderen. Nieuwe vragen
-  zonder id → `npm run ids`. Verplaatsen mag.
-- **Topics**: elke oefening of vraag heeft een `topic` (id van een grammaticakaart of `woordenschat`);
-  kan-doen-uitspraken (`canDo`) tellen vragen per topic (`src/core/progress/cando.js`).
-- **Woordenlijst** (`vocab:`): `src/core/content/build.js` maakt er oefeningen van. Van elke `ex` wordt een
-  getypte invulzin: alleen het vetgedrukte deel telt goed. Past er een ander goed woord in, gebruik `{a|b}` of
-  een andere zin. Een woord niet in twee hoofdstukken (`vocab-report` meldt dubbelingen).
-- `npm test` controleert o.a. dat elk goed antwoord goed gerekend wordt, elke `feedback.match` fout, en de
-  spelling (hunspell; een goed onbekend woord → `content/stavning.txt`).
+## Checking and delivering
 
-## Controleren en opleveren
-
-1. In **beide** repo's: `npm test`, `npm run build`, `npm run check-sync`.
-2. Interface gewijzigd: bekijken op telefoonformaat (Playwright, `devices['Pixel 7']`), licht en donker.
-3. Werk op een eigen branch; commit in beide repo's met hetzelfde bericht. **Controleer vóór elke commit met
-   `git branch --show-current` in welke branch je zit.**
-4. `main` publiceert naar GitHub Pages: alleen pushen als de eigenaar dat vraagt (`dev` op verzoek).
+1. In **both** repos: `npm test`, `npm run build`, `npm run check-sync`.
+2. Interface changed: also `npm run smoke` and `npm run test:ui`, and look at it at phone size, light and dark.
+3. Content changed: `npm run difficulty-report` and `npm run content-report` (goal: 0 points of attention).
+4. Work on your own branch, with the same name and commit message in both repos. **Check with
+   `git branch --show-current` before every commit.**
+5. `main` publishes to GitHub Pages: only push or merge when the owner asks (`dev` on request).

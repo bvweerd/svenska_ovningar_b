@@ -17,7 +17,7 @@ SYNC_SITES = "svensk-ovningar,svensk-ovningar-b"
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put TURNSTILE_SECRET
 
-# Synchronization of progress (see README, "Synchronisatie"). Create the database with
+# Synchronization of progress (see README, "Synchronisation"). Create the database with
 #   npx wrangler d1 create svensk-ovningar-sync
 # and put the database_id below. Without this database /sync/ answers 503; reports then still work.
 [[d1_databases]]

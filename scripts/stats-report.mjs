@@ -1,5 +1,5 @@
 // Which questions and exercises often go wrong? Reads the anonymous events from GoatCounter
-// (see README, „Statistieken”) and puts right, wrong and viewed side by side per question.
+// (see ARCHITECTURE.md, "Statistics") and puts right, wrong and viewed side by side per question.
 //
 // Usage: GOATCOUNTER_TOKEN=<token with read rights> npm run stats [-- --min 5 --top 30 --start 2026-11-01]
 //   --min    only questions with at least this many attempts (default 5)
