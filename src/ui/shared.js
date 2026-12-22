@@ -1,10 +1,10 @@
-// Gedeelde onderdelen voor alle pagina's.
+// Shared parts for all pages.
 import { h, isTouch, scrollBehavior } from './dom.js';
 import { course } from '../app/content.js';
 import { itemCard } from './items/item-card.js';
 import { recordItem, getPref, setPref } from '../app/progress.js';
 
-/** Na een goed antwoord vanzelf naar de volgende vraag (instelling op de pagina Instellingen, per apparaat). */
+/** After a correct answer go to the next question automatically (setting on the Instellingen page, per device). */
 export const autoNext = () => getPref('autoNext', true) !== false;
 export const setAutoNext = (on) => setPref('autoNext', !!on);
 import { trackEvent, itemSummary, STATUS_LABEL } from '../platform/analytics.js';
@@ -13,7 +13,7 @@ import { keyboardOpen, fitField } from './components/keyboard.js';
 
 export const chapterByNo = (n) => course.find((c) => c.chapter === Number(n));
 
-/** Voert go uit na ms, tenzij de gebruiker intussen tikt, scrolt of typt. */
+/** Runs go after ms, unless the user taps, scrolls or types in the meantime. */
 function afterPause(go, ms) {
   const events = ['pointerdown', 'touchmove', 'wheel', 'keydown'];
   const stop = () => events.forEach((e) => removeEventListener(e, cancel, true));
@@ -59,7 +59,7 @@ export function progressBar(done, total, label) {
     h('span', { class: 'pct' }, `${pct}%`));
 }
 
-/** Boodschap bij de eindscore: kort en eerlijk, met een volgende stap. */
+/** Message with the final score: short and honest, with a next step. */
 export function scoreMessage(good, total) {
   if (!total) return 'Knap gedaan.';
   const r = good / total;
@@ -70,8 +70,8 @@ export function scoreMessage(good, total) {
 }
 
 /**
- * De vakjes van een tabel die bij de eerste poging fout waren, als „köpa, säga” (de eerste kolom van de
- * rij). Heeft een rij meer vakjes, dan met de kolom erbij: „köpa (Preteritum)”. Zonder gegevens: null.
+ * The boxes of a table that were wrong on the first attempt, as "köpa, säga" (the first column of the row). If a
+ * row has several boxes, the column is added: "köpa (Preteritum)". Without data: null.
  */
 export function wrongCells(item, fields) {
   if (item.type !== 'table' || !fields?.length) return null;
@@ -89,10 +89,10 @@ export function wrongCells(item, fields) {
 }
 
 /**
- * Lijstje met de vragen die niet in één keer goed waren. Een vraag met meer vakjes of stappen waarvan een
- * deel meteen goed was (share), staat apart onder „Bijna goed”, met dat deel erbij: één fout vakje in een
- * tabel is iets anders dan een vraag die helemaal fout ging (issue #39).
- * Bij een tabel staan alleen de vakjes die de eerste keer fout waren (issue #58).
+ * List of the questions that were not right the first time. A question with several boxes or steps of which a part
+ * was right at once (share) is listed separately under "Bijna goed" (almost right), with that part: one wrong box
+ * in a table is not the same as a question that went completely wrong (issue #39).
+ * For a table only the boxes that were wrong the first time are listed (issue #58).
  * @param missed  [{ item, share?, fields? }]
  */
 export function missedList(missed) {
@@ -114,7 +114,7 @@ export function missedList(missed) {
 
 export const statusOf = (r) => (r.neutral ? 'free' : r.revealed ? 'revealed' : r.firstTry ? 'good' : 'wrong');
 
-// ---------- Oefenronde ----------
+// ---------- Practice round ----------
 /**
  * @param items  [{ item, ctx, label?, ref?: { ch, ex, idx, outside? } }]
  * @param opts   { onFinish(good, total), offset?: { done, good, total } }
@@ -122,7 +122,7 @@ export const statusOf = (r) => (r.neutral ? 'free' : r.revealed ? 'revealed' : r
 export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, total: 0 }, onItem, advanceAfterReveal = false }) {
   let done = offset.done;
   let good = offset.good;
-  const missed = []; // vragen uit deze ronde die niet in één keer goed waren
+  const missed = []; // questions from this round that were not right the first time
   const all = offset.total || items.length;
   const score = h('div', { class: 'score', 'aria-live': 'polite' });
   const summary = h('div', { class: 'summary', hidden: true });
@@ -132,7 +132,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
   updateScore();
   const cards = [];
   let finished = 0;
-  // Nog maar één open vraag: dan kan „Later” niets meer, dus weg met die knop.
+  // Only one open question left: "Later" has no use any more, so hide that button.
   const hideLastSkip = () => {
     const open = cards.filter((c) => !c.isFinished());
     if (open.length === 1) {
@@ -140,11 +140,11 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
       if (btn) btn.hidden = true;
     }
   };
-  // „Later”: de vraag gaat naar het eind van de ronde; door naar de volgende open vraag.
+  // "Later": the question goes to the end of the round; go on to the next open question.
   const skip = (card) => {
     const pos = cards.indexOf(card);
     const next = cards.slice(pos + 1).find((c) => !c.isFinished()) ?? cards.slice(0, pos).find((c) => !c.isFinished());
-    if (!next) return void hideLastSkip(); // de laatste open vraag: overslaan kan niet meer
+    if (!next) return void hideLastSkip(); // the last open question: skipping is no longer possible
     cards.splice(pos, 1);
     cards.push(card);
     list.append(card);
@@ -156,11 +156,12 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
         if (ref) {
           const status = statusOf(r);
           recordItem(ref.ch, ref.ex, ref.idx, status, { outside: !!ref.outside, review: !!ref.review, share: r.share, ...(item.type === 'steps' ? { shown: item.steps.filter(isGradable).length } : {}) });
-          // De vaste vraag-id (spaties → -), zodat tellingen bij een vraag blijven als de volgorde verandert.
+          // The fixed question id (spaces → -), so that counts stay with a question when the order changes.
           const qid = String(ref.ex.items[ref.idx]?.id ?? ref.idx + 1).replace(/\s+/g, '-');
           trackEvent(`vraag/${ref.ch}/${ref.ex.id}/${qid}/${STATUS_LABEL[status]}`, `H${ref.ch} · ${ref.ex.title} · ${itemSummary(item)}`);
-          // Herhaling apart: hoe goed onthoud je wat in doos N zat? (woord of andere vraag). Met de vraag in het pad:
-          // GoatCounter telt een pad één keer per bezoek, en een vraag komt hooguit één keer per dag in de herhaling.
+          // Review separately: how well do you remember what was in box N? (word or other question). With the
+          // question in the path: GoatCounter counts a path once per visit, and a question comes up at most once a
+          // day in the review.
           if (ref.review && ref.box) trackEvent(`herhaling/${ref.ex.generated ? 'woord' : 'overig'}/doos-${ref.box}/${STATUS_LABEL[status]}/${ref.ch}/${ref.ex.id}/${qid}`, `Herhaling · doos ${ref.box}`);
         }
         onItem?.(items[i], r);
@@ -170,10 +171,10 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
         else if (!r.neutral) missed.push({ item, share: r.share, fields: r.fields });
         updateScore();
         hideLastSkip();
-        // Vanzelf door naar de volgende vraag. Op een telefoon iets later (net genoeg om „Goed!” te
-        // zien), en niet als je intussen
-        // tikt of scrolt (dan zou de pagina onder je vinger wegschuiven); de knop blijft als uitweg.
-        // Staat „vanzelf verder” uit (pagina Instellingen), dan alleen de knop.
+        // Go to the next question automatically. On a phone slightly later (just enough to see "Goed!"), and not
+        // if you tap or scroll in the meantime (the page would move away under your finger); the button stays as a
+        // way out.
+        // If "vanzelf verder" (continue automatically) is off (Instellingen page), only the button.
         const touch = isTouch();
         const auto = autoNext();
         const advance = (label, go, ms) => {
@@ -182,8 +183,8 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           card.offerNext(label, () => go({ tapped: true }));
           afterPause(go, ms + 200);
         };
-        // Antwoord net getoond: even laten staan. (Een vraag in stappen die je na een bekeken stap zelf
-        // goed afmaakte, telt wel als bekeken, maar gaat gewoon door.)
+        // Answer just revealed: leave it on screen for a moment. (A question in steps that you completed correctly
+        // yourself after revealing a step counts as revealed, but simply goes on.)
         const shown = r.revealed && !r.answered;
         if (finished === items.length) {
           summary.hidden = false;
@@ -195,16 +196,16 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           advance('Naar de uitslag ↓', toSummary, shown ? 1200 : 600);
           return;
         }
-        // Na een goed antwoord door naar de volgende open vraag.
+        // After a correct answer go on to the next open question.
         if (shown && !advanceAfterReveal) return;
         const pos = cards.indexOf(card);
         const next = cards.slice(pos + 1).find((c) => !c.isFinished()) ?? cards.find((c) => !c.isFinished());
         if (!next) return;
-        // Getypt op een telefoon: de cursor meteen in het volgende tekstveld, nog tijdens de tik of Enter,
-        // zodat het toetsenbord open blijft (iOS opent het alleen vanuit een tik). Daarna schuift de pagina mee.
+        // Typed on a phone: put the cursor in the next text field at once, still during the tap or Enter, so that
+        // the keyboard stays open (iOS only opens it from a tap). After that the page scrolls along.
         if (touch && auto && r.typed && !shown && next.takeKeyboard()) {
-          // Met het toetsenbord open is de vaste balk bovenaan uit beeld: dan niet scrollIntoView (die laat
-          // ruimte voor die balk en zet de kop van de vraag buiten beeld), maar de vraag passend in beeld zetten.
+          // With the keyboard open the fixed bar at the top is out of view: then no scrollIntoView (it leaves room
+          // for that bar and puts the head of the question out of view), but fit the question into view.
           setTimeout(() => {
             const field = document.activeElement;
             if (keyboardOpen() && next.contains(field)) fitField(field);
@@ -218,17 +219,15 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
       return card;
     }),
   );
-  // Bij openen: cursor in de eerste vraag zonder te scrollen (niet op touchscreens, i.v.m. het toetsenbord).
+  // On opening: cursor in the first question without scrolling (not on touchscreens, because of the keyboard).
   if (matchMedia('(pointer: fine)').matches) setTimeout(() => cards[0]?.focusFirst({ scroll: false }), 50);
   return [list, score, summary];
 }
 
 /**
- * Oefenronde met losse vragen uit één of meer hoofdstukken (mix, fouten).
- * entries: [{ item, ex, idx, chapter }]
- */
-/**
- * @param backTo  { href, label } waar „terug” heen gaat; standaard het hoofdstuk, of de start.
+ * Practice round with separate questions from one or more chapters (mix, mistakes).
+ * @param entries  [{ item, ex, idx, chapter }]
+ * @param backTo   { href, label } where "back" leads; by default the chapter, or the home page.
  */
 export function practiceView(ch, { title, instruction, entries, again, empty, left, review = false, after, backTo }) {
   const trail = ch
@@ -245,7 +244,7 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
   const items = entries.map(({ item, ex, idx, chapter, rec }) => {
     const owner = chapter ?? ch;
     return {
-      // Een lange taak: hier maar een paar stappen (issue #97). Vastleggen gebeurt op de hele taak (ref).
+      // A long task: only a few steps here (issue #97). The result is recorded on the whole task (ref).
       item: reviewVersion(item),
       ref: { ch: owner.chapter, ex, idx, outside: true, review, ...(review && rec ? { box: rec.box } : {}) },
       label: `${ch ? '' : `${owner.title} · `}${ex.instruction.replace(/\*\*|\*/g, '')}`,
@@ -255,7 +254,7 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
   const [list, score, summary] = exerciseRunner(items, {
     onFinish: (good, total, missed) => {
       const heading = [h('h2', {}, `Klaar! ${good} van ${total} in één keer goed.`), progressBar(good, total, `${good} van ${total} in één keer goed`), missedList(missed)];
-      // left: hoeveel er na deze ronde nog openstaat (fouten, herhaalvragen); 0 = alles klaar.
+      // left: how much is still open after this round (mistakes, review questions); 0 = all done.
       const n = left ? left.count() : null;
       if (n === 0) {
         back.className = 'btn primary';
@@ -272,7 +271,7 @@ export function practiceView(ch, { title, instruction, entries, again, empty, le
     crumbs(...trail),
     h('header', { class: 'page-head' }, h('h1', {}, ch ? `${title}: ${ch.title}` : title), h('p', { class: 'instruction' }, instruction)),
     score, list, summary,
-    // Altijd een weg terug, ook halverwege de ronde.
+    // Always a way back, also halfway through the round.
     h('p', { class: 'exercise-foot' }, h('a', { class: 'btn ghost', href: to.href }, `← ${to.label}`)),
   );
 }

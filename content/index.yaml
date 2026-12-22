@@ -1,7 +1,7 @@
-# Overzicht van alle hoofdstukken (13–30), in het stramien van een B1+B2-cursus:
-# 12 hoofdstukken op B1 en 6 op B2. Hoofdstuk 0–12 (A1–A2) staan op de A1–A2-site.
-# Een hoofdstuk is beschikbaar zodra er een bestand content/chapters/NN-*.yaml bestaat.
-# "theme" is de ondertitel, "goal" het praktische doel en "writing" het schrijfdoel.
+# All chapters (13–30), set up as a B1+B2 course: 12 chapters at B1 and 6 at B2.
+# Chapters 0–12 (A1–A2) are on the A1–A2 site.
+# A chapter is available as soon as there is a file content/chapters/NN-*.yaml.
+# "theme" is the subtitle, "goal" the practical goal and "writing" the writing goal.
 levels:
   - { id: B1, title: "B1 · Fortsättning", intro: "Zinnen combineren, je mening geven, formele situaties en langere teksten." }
   - { id: B2, title: "B2 · Fördjupning", intro: "Abstracte onderwerpen, betogen, register en lange zinnen." }

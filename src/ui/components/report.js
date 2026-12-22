@@ -1,5 +1,5 @@
-// „Meld een fout”: een klein formulier per vraag. De melding gaat naar een Cloudflare Worker,
-// die er een GitHub-issue van maakt (zie worker/). Gebruikers hebben geen account nodig.
+// "Meld een fout" (report an error): a small form per question. The report goes to a Cloudflare Worker, which
+// turns it into a GitHub issue (see worker/). Users do not need an account.
 import { h, fill } from '../dom.js';
 import { keyboardOpen } from './keyboard.js';
 import { REPORT_URL, TURNSTILE_SITEKEY, REPORT_REPO } from '../../config.js';
@@ -9,7 +9,7 @@ export const reportConfigured = () => !!(REPORT_URL && TURNSTILE_SITEKEY);
 
 const clean = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
-/** Wat de gebruiker op dit moment heeft ingevuld of gekozen, zo goed mogelijk als tekst. */
+/** What the user has filled in or chosen at this moment, as text as well as possible. */
 export function currentAnswer(root) {
   const parts = [];
   root.querySelectorAll('.chips.line').forEach((line) => {
@@ -32,7 +32,7 @@ export function currentAnswer(root) {
   return parts.join(' | ');
 }
 
-/** Gegevens die naar de Worker gaan. */
+/** Data sent to the Worker. */
 export function reportPayload({ item, ref, number, message, answer, token, page }) {
   return {
     repo: REPORT_REPO,
@@ -69,16 +69,16 @@ function loadTurnstile() {
   return turnstileLoading;
 }
 
-// ---------- Formulier ----------
+// ---------- Form ----------
 let dialog = null;
 
-/** general: algemene melding (pagina Over), niet over één vraag. */
+/** general: general report (Over page), not about one question. */
 function openDialog({ item = null, ref = null, number = null, card = null, general = false }) {
-  if (dialog?.open) dialog.close(); // ruimt ook de Turnstile-widget op (zie het close-event hieronder)
+  if (dialog?.open) dialog.close(); // also cleans up the Turnstile widget (see the close event below)
   const answer = card ? currentAnswer(card) : '';
   let token = '';
   let widgetId = null;
-  let waiting = false; // op Versturen geklikt voordat Turnstile klaar was: verstuur zodra het token er is
+  let waiting = false; // clicked Versturen before Turnstile was ready: send as soon as the token arrives
 
   const textarea = h('textarea', {
     class: 'answer-input', rows: 4, maxlength: 2000, required: true,
@@ -141,7 +141,7 @@ function openDialog({ item = null, ref = null, number = null, card = null, gener
       );
       form.querySelector('.btn.primary').focus();
     } catch (err) {
-      // De foutcode van de Worker (bijv. turnstile, github) helpt bij het zoeken naar de oorzaak.
+      // The error code of the Worker (e.g. turnstile, github) helps to find the cause.
       setStatus('bad', `Versturen is niet gelukt (${err.message || 'netwerk'}). Probeer het later nog eens.`);
       send.disabled = false;
       token = '';
@@ -158,7 +158,7 @@ function openDialog({ item = null, ref = null, number = null, card = null, gener
   });
   document.body.append(dlg);
   dlg.showModal();
-  // Met het schermtoetsenbord open past het venster in het zichtbare deel, met de knoppen erin.
+  // With the on-screen keyboard open the dialog fits in the visible part, including its buttons.
   const vv = window.visualViewport;
   const fit = () => {
     if (!dlg.isConnected) return;
@@ -166,7 +166,7 @@ function openDialog({ item = null, ref = null, number = null, card = null, gener
       dlg.style.margin = `${Math.round(vv.offsetTop + 8)}px auto auto`;
       dlg.style.maxHeight = `${Math.round(vv.height - 16)}px`;
       dlg.classList.add('kb');
-      // Het veld waarin je typt bovenaan in het venster, zodat de knoppenbalk onderin het niet bedekt.
+      // The field you type in at the top of the dialog, so that the button bar at the bottom does not cover it.
       const f = document.activeElement;
       if (dlg.contains(f) && f.matches('textarea, input')) dlg.scrollTop += f.getBoundingClientRect().top - dlg.getBoundingClientRect().top - 40;
     } else {
@@ -185,7 +185,7 @@ function openDialog({ item = null, ref = null, number = null, card = null, gener
 
   loadTurnstile()
     .then((ts) => {
-      if (!dlg.isConnected) return; // al gesloten
+      if (!dlg.isConnected) return; // already closed
       widgetId = ts.render(widget, {
         sitekey: TURNSTILE_SITEKEY,
         language: 'nl',
@@ -210,13 +210,13 @@ function openDialog({ item = null, ref = null, number = null, card = null, gener
     });
 }
 
-/** Knop voor een algemene melding (pagina Over); null als meldingen niet zijn ingesteld. */
+/** Button for a general report (Over page); null if reports are not configured. */
 export function feedbackButton() {
   if (!reportConfigured()) return null;
   return h('button', { type: 'button', class: 'btn primary', onclick: () => openDialog({ general: true }) }, 'Feedback of probleem melden');
 }
 
-/** Knopje voor in de kop van een vraag; null als meldingen niet zijn ingesteld. */
+/** Small button for the head of a question; null if reports are not configured. */
 export function reportButton(item, ref, number, getCard) {
   if (!reportConfigured()) return null;
   return h('button', {

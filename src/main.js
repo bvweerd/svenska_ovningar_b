@@ -1,4 +1,4 @@
-// Compositie: alles aanmaken en aan elkaar knopen. Hier staat geen pagina en geen logica.
+// Composition: create everything and tie it together. There is no page and no logic here.
 import './styles.css';
 import { course } from './app/content.js';
 import {
@@ -29,17 +29,17 @@ const app = document.getElementById('app');
 usePrefs(getPref, setPref);
 bindProgress(progressSnapshot, mergeProgress);
 setKnownWords(...knownWords(course));
-// Oude voortgang (opgeslagen op de plek van een vraag) eenmalig omzetten naar vraag-id's.
+// Convert old progress (stored by the position of an item) to item ids, once.
 migrateToIds(course);
 migrateSrs(course);
 const updateMenu = createMenu(course);
 initAnalytics();
 initPwa({ onUpdate: showUpdate });
-// Vóór countVisit: wie al eerder kwam, telt als bestaande browser.
+// Before countVisit: whoever came before counts as an existing browser.
 trackFirstVisit((getPref('visits', 0) ?? 0) > 0);
 countVisit();
 reportSpeechStatus();
-// Geïnstalleerde app: de terugknop gaat naar de bovenliggende pagina (zie nav.js).
+// Installed app: the back button goes to the parent page (see nav.js).
 if (isStandalone()) initAppNav();
 
 const router = createRouter({
@@ -55,12 +55,12 @@ const router = createRouter({
 charBar();
 themeToggle();
 router.start();
-// Voortgang van buiten (ander apparaat, import, wissen): pagina's zonder invoer opnieuw tekenen.
+// Progress from outside (other device, import, reset): redraw pages without input.
 progressStore.subscribe((_state, { reason }) => {
   if (reason === 'sync' || reason === 'import' || reason === 'reset') router.refresh();
 });
 initBadges({ onAward: announceBadges });
-// Lukt opslaan niet, zeg dat één keer: anders lijkt de app voortgang te vergeten.
+// If saving fails, say so once: otherwise the app seems to forget progress.
 let warned = false;
 progressStore.subscribe(() => {
   if (warned || !writeFailed()) return;

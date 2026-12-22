@@ -1,6 +1,5 @@
-// Eerste gebruik: een korte kaart „Zo werkt het” en, voor wie de site echt gebruikt, advies om
-// hem als app te installeren. Allebei op de startpagina, nooit als venster dat de pagina blokkeert,
-// en allebei weg te klikken.
+// First use: a short card "Zo werkt het" (how it works) and, for those who really use the site, advice to install
+// it as an app. Both on the home page, never as a dialog that blocks the page, and both can be dismissed.
 import { h, isTouch, fill } from './dom.js';
 import { getPref, setPref, hasProgress } from '../app/progress.js';
 import { isStandalone, isIos, canPromptInstall, promptInstall, watchInstall } from '../platform/pwa.js';
@@ -8,19 +7,19 @@ import { syncConfigured } from '../platform/sync.js';
 import { passwordButton } from './views/sync.js';
 
 const DAY = 24 * 60 * 60 * 1000;
-/** Na „Niet nu” komt het advies na zoveel dagen terug. */
+/** After "Niet nu" (not now) the advice comes back after this many days. */
 export const SNOOZE_DAYS = 21;
 
-/** Telt de bezoeken (één per keer dat de site opent). */
+/** Counts the visits (one each time the site opens). */
 export function countVisit() {
   setPref('visits', (getPref('visits', 0) ?? 0) + 1);
 }
 
 /**
- * Welk installatieadvies (of geen): 'prompt' (de browser kan zelf installeren), 'ios' (stappen
- * voor Safari), 'android' (stappen voor het menu) of null.
- * Alleen op een telefoon of tablet, niet in de app zelf, en pas als de site echt gebruikt wordt:
- * een gemaakte vraag of een tweede bezoek.
+ * Which install advice (or none): 'prompt' (the browser can install by itself), 'ios' (steps for Safari),
+ * 'android' (steps for the menu) or null.
+ * Only on a phone or tablet, not in the app itself, and only once the site is really used: one question done or a
+ * second visit.
  */
 export function installAdvice({ standalone, touch, canPrompt, ios, used, visits, hint, now }) {
   if (standalone || !touch) return null;
@@ -31,12 +30,12 @@ export function installAdvice({ standalone, touch, canPrompt, ios, used, visits,
   return 'android';
 }
 
-/** De kaart „Zo werkt het”: tot je hem wegklikt of je eerste vraag hebt gemaakt. */
+/** The card "Zo werkt het": until you dismiss it or have done your first question. */
 export const showIntro = ({ introDone, used }) => !introDone && !used;
 
 const touchDevice = isTouch;
 
-/** Kaarten voor bovenaan de startpagina (kan leeg zijn). */
+/** Cards for the top of the home page (can be empty). */
 export function homeNotices() {
   const used = hasProgress();
   return [introCard(used), installCard(used)].filter(Boolean);
@@ -63,8 +62,8 @@ function introCard(used) {
 }
 
 /**
- * Voor wie al eerder oefende en nu een lege app ziet (browsergegevens gewist, nieuw apparaat): zo krijg je je
- * voortgang terug. Deze kaart staat er precies dan, want ook „Zo werkt het” weggeklikt is dan vergeten.
+ * For those who practised before and now see an empty app (browser data cleared, new device): how to get your
+ * progress back. This card appears exactly then, because the dismissal of "Zo werkt het" has been forgotten too.
  */
 function comeBack() {
   const status = h('p', { class: 'muted', 'aria-live': 'polite' });
@@ -138,7 +137,7 @@ function installCard(used) {
     );
   };
   draw();
-  // Chrome meldt pas na het laden dat installeren kan: dan wordt het advies een knop.
+  // Chrome reports only after loading that installing is possible: then the advice becomes a button.
   stop = watchInstall(() => (card.isConnected ? draw() : stop()));
   return card;
 }

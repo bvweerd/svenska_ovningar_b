@@ -1,4 +1,4 @@
-// Over deze site: handleiding, uitleg, privacy, app en steun. Instellingen en voortgang hebben een eigen pagina.
+// About this site: manual, explanation, privacy, app and support. Settings and progress have their own page.
 import { h } from '../dom.js';
 import { SITE_TEXT, SIBLING } from '../../config.js';
 import { reportConfigured, feedbackButton } from '../components/report.js';

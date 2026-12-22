@@ -38,7 +38,7 @@ function fakeFetch({ human = true, githubOk = true } = {}) {
 }
 
 describe('buildIssue', () => {
-  it('maakt een titel met hoofdstuk, oefening en vraagnummer', () => {
+  it('makes a title with chapter, exercise and item number', () => {
     const { title, body } = buildIssue(payload);
     expect(title).toBe('Melding H19 · Vem som of vem? · items[3]: Ook vem som is hier goed.');
     expect(body).toContain('> Ook vem som is hier goed.');
@@ -46,27 +46,27 @@ describe('buildIssue', () => {
     expect(body).toContain('`items[3]`, nr. 2 op het scherm');
   });
 
-  it('noemt de vraag-id in titel en tabel', () => {
+  it('mentions the item id in the title and the table', () => {
     const { title, body } = buildIssue({ ...payload, itemId: 'k7q2' });
     expect(title).toBe('Melding H19 · Vem som of vem? · id k7q2: Ook vem som is hier goed.');
     expect(body).toContain('id `k7q2`, `items[3]`, nr. 2 op het scherm');
     expect(body).toContain('vem som');
   });
-  it('weigert een lege melding', () => {
+  it('rejects an empty report', () => {
     expect(buildIssue({ ...payload, message: '  ' })).toBeNull();
     expect(buildIssue(null)).toBeNull();
   });
-  it('pingt niemand en laat geen HTML door', () => {
+  it('pings nobody and lets no HTML through', () => {
     const { body } = buildIssue({ ...payload, message: 'Hoi @iemand <script>' });
     expect(body).not.toContain('@iemand');
     expect(body).not.toContain('<script>');
     expect(neutralize('@a')).toBe('@​a');
   });
-  it('kan backticks in de vraag niet laten ontsnappen', () => {
+  it('does not let backticks in the item escape', () => {
     const { body } = buildIssue({ ...payload, item: 'a ``` b' });
     expect(body).toContain('````json\na ``` b\n````');
   });
-  it('kort lange teksten in', () => {
+  it('shortens long texts', () => {
     const { title, body } = buildIssue({ ...payload, message: 'x'.repeat(5000) });
     expect(title.length).toBeLessThanOrEqual(250);
     expect(body.length).toBeLessThan(5000);
@@ -75,11 +75,11 @@ describe('buildIssue', () => {
 
 describe('pickRepo', () => {
   const multi = { GITHUB_REPO: 'bvweerd/svenska_ovningar_b, bvweerd/svenska_ovningar' };
-  it('kiest een repo van de lijst', () => {
+  it('chooses a repo from the list', () => {
     expect(pickRepo('bvweerd/svenska_ovningar', multi)).toBe('bvweerd/svenska_ovningar');
     expect(pickRepo('BVWEERD/Svenska_Ovningar', multi)).toBe('bvweerd/svenska_ovningar');
   });
-  it('valt terug op de eerste bij een onbekende of lege repo', () => {
+  it('falls back to the first one for an unknown or empty repo', () => {
     expect(pickRepo('iemand/anders', multi)).toBe('bvweerd/svenska_ovningar_b');
     expect(pickRepo(undefined, multi)).toBe('bvweerd/svenska_ovningar_b');
     expect(pickRepo('x/y', { GITHUB_REPO: 'eigenaar/repo' })).toBe('eigenaar/repo');
@@ -87,13 +87,13 @@ describe('pickRepo', () => {
 });
 
 describe('handle', () => {
-  it('maakt het issue in de gevraagde repo als die is toegestaan', async () => {
+  it('creates the issue in the requested repo if that is allowed', async () => {
     const f = fakeFetch();
     await handle(request({ ...payload, repo: 'eigenaar/a' }), { ...env, GITHUB_REPO: 'eigenaar/repo,eigenaar/a' }, f);
     expect(f.mock.calls[1][0]).toBe('https://api.github.com/repos/eigenaar/a/issues');
   });
 
-  it('maakt een issue bij een geldige melding', async () => {
+  it('creates an issue for a valid report', async () => {
     const f = fakeFetch();
     const res = await handle(request(payload), env, f);
     expect(res.status).toBe(201);
@@ -104,46 +104,46 @@ describe('handle', () => {
     expect(init.headers.Authorization).toBe('Bearer geheim');
     expect(JSON.parse(init.body).labels).toEqual(['melding']);
   });
-  it('weigert een onbekende origin zonder iets aan te roepen', async () => {
+  it('rejects an unknown origin without calling anything', async () => {
     const f = fakeFetch();
     const res = await handle(request(payload, { origin: 'https://evil.example' }), env, f);
     expect(res.status).toBe(403);
     expect(f).not.toHaveBeenCalled();
   });
-  it('beantwoordt de CORS-preflight', async () => {
+  it('answers the CORS preflight', async () => {
     const res = await handle(request(null, { method: 'OPTIONS' }), env, fakeFetch());
     expect(res.status).toBe(204);
     expect(res.headers.get('Access-Control-Allow-Methods')).toContain('POST');
   });
-  it('maakt geen issue als Turnstile nee zegt', async () => {
+  it('creates no issue if Turnstile says no', async () => {
     const f = fakeFetch({ human: false });
     const res = await handle(request(payload), env, f);
     expect(res.status).toBe(403);
     expect(f).toHaveBeenCalledTimes(1);
   });
-  it('meldt een fout van GitHub', async () => {
+  it('reports an error from GitHub', async () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     const res = await handle(request(payload), env, fakeFetch({ githubOk: false }));
     expect(res.status).toBe(502);
     spy.mockRestore();
   });
-  it('weigert ongeldige JSON en lege meldingen', async () => {
+  it('rejects invalid JSON and empty reports', async () => {
     const bad = new Request('https://worker.example/', { method: 'POST', headers: { Origin: 'http://localhost:5173' }, body: '{' });
     expect((await handle(bad, env, fakeFetch())).status).toBe(400);
     expect((await handle(request({ ...payload, message: '' }), env, fakeFetch())).status).toBe(400);
   });
 });
 
-describe('verharding', () => {
-  it('| en regeleinden breken de tabel niet', () => {
+describe('hardening', () => {
+  it('| and line breaks do not break the table', () => {
     const { body } = buildIssue({ ...payload, exerciseTitle: 'a | b', itemType: 'gap|x', page: 'https://x.example/#/a|b' });
     const rows = body.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| |'));
     for (const r of rows) expect(r.split('|').length, r).toBe(4);
   });
-  it('een pagina met spaties of HTML komt er niet in', () => {
+  it('a page with spaces or HTML is left out', () => {
     expect(buildIssue({ ...payload, page: 'https://x.example <img src=x>' }).body).not.toContain('<img');
   });
-  it('TURNSTILE_HOSTNAMES weigert tokens van een andere hostnaam', async () => {
+  it('TURNSTILE_HOSTNAMES rejects tokens from another hostname', async () => {
     const strict = { ...env, TURNSTILE_HOSTNAMES: 'andere.example' };
     expect((await handle(request(payload), strict, fakeFetch())).status).toBe(403);
     const ok = { ...env, TURNSTILE_HOSTNAMES: 'bvweerd.github.io' };

@@ -1,7 +1,7 @@
-// Voorlezen met de spraakfunctie van de browser (Web Speech API, speechSynthesis).
-// Geen eigen geluidsbestanden: de kwaliteit hangt af van de Zweedse stemmen op het apparaat.
-// Voorkeuren (stem, snelheid, toonhoogte) worden met de voortgang bewaard en gesynchroniseerd;
-// main.js geeft de functies daarvoor mee (usePrefs), zodat deze module niets van de voortgang weet.
+// Reading aloud with the speech function of the browser (Web Speech API, speechSynthesis).
+// No sound files of our own: the quality depends on the Swedish voices on the device.
+// Preferences (voice, rate, pitch) are saved and synchronized with the progress;
+// main.js passes in the functions for that (usePrefs), so that this module knows nothing about the progress.
 let prefs = { get: (_k, fallback) => fallback, set: () => {} };
 export function usePrefs(get, set) {
   prefs = { get, set };
@@ -16,7 +16,7 @@ export const speechSupported = () => !!synth() && typeof window.SpeechSynthesisU
 const isSwedish = (v) => /^sv([-_]|$)/i.test(v.lang ?? '');
 
 let voicesCache = [];
-let voicesReady = false; // de lijst is geladen (of we hebben lang genoeg gewacht)
+let voicesReady = false; // the list has been loaded (or we have waited long enough)
 const listeners = new Set();
 
 function loadVoices() {
@@ -30,22 +30,22 @@ function loadVoices() {
   return voicesCache;
 }
 
-/** Telefoon of tablet: daar leest de browser vaak Zweeds voor zonder dat er een stem in de lijst staat. */
+/** Phone or tablet: the browser there often reads Swedish aloud without a voice in the list. */
 export function isMobileDevice(ua = globalThis.navigator?.userAgent ?? '', platform = globalThis.navigator?.platform ?? '', touch = globalThis.navigator?.maxTouchPoints ?? 0) {
   return /Android|iPhone|iPad|iPod/.test(ua) || (/Mac/.test(platform) && touch > 1);
 }
 
 /**
- * Moeten de extra luisterknoppen weg? Alleen als zeker is dat er geen Zweedse stem is:
- * de lijst is geladen, er staat geen Zweedse stem in en het is geen telefoon of tablet.
- * Anders leest een Nederlandse of Engelse stem het Zweeds voor, met de verkeerde uitspraak.
+ * Should the extra listening buttons go? Only if it is certain that there is no Swedish voice:
+ * the list has been loaded, it has no Swedish voice and it is not a phone or tablet.
+ * Otherwise a Dutch or English voice reads the Swedish aloud, with the wrong pronunciation.
  */
 export function noSwedishVoice({ ready = voicesReady, voices = voicesCache, mobile = isMobileDevice(), supported = speechSupported() } = {}) {
-  // Kan de browser helemaal niet voorlezen, dan zijn er geen knoppen (status 'unsupported').
+  // If the browser cannot read aloud at all, there are no buttons (status 'unsupported').
   return supported && ready && !mobile && !voices.some(isSwedish);
 }
 
-/** Zet de klasse no-sv-voice op <html>; de CSS verbergt daarmee de extra knoppen (zie styles.css). */
+/** Sets the class no-sv-voice on <html>; the CSS uses it to hide the extra buttons (see styles.css). */
 function updateVoiceClass() {
   if (typeof document === 'undefined') return;
   document.documentElement.classList.toggle('no-sv-voice', noSwedishVoice());
@@ -54,14 +54,14 @@ function updateVoiceClass() {
 if (speechSupported()) {
   loadVoices();
   updateVoiceClass();
-  // Chrome en Firefox laden de stemmen pas later in.
+  // Chrome and Firefox load the voices only later.
   synth().addEventListener?.('voiceschanged', () => {
     loadVoices();
     voicesReady = true;
     updateVoiceClass();
     listeners.forEach((fn) => fn());
   });
-  // Komt er geen voiceschanged (sommige browsers zonder stemmen), dan na even wachten beslissen.
+  // If voiceschanged never comes (some browsers without voices), decide after a short wait.
   setTimeout(() => {
     loadVoices();
     voicesReady = true;
@@ -69,14 +69,14 @@ if (speechSupported()) {
   }, 2000);
 }
 
-/** Roept fn aan als de lijst met stemmen verandert. Geeft een afmeldfunctie terug. */
+/** Calls fn when the list of voices changes. Returns a function to unsubscribe. */
 export function onVoicesChanged(fn) {
   listeners.add(fn);
   return () => listeners.delete(fn);
 }
 
 
-/** Hogere score = waarschijnlijk betere stem. */
+/** Higher score = probably a better voice. */
 export function voiceScore(v) {
   let s = 0;
   if (/^sv[-_]SE$/i.test(v.lang)) s += 4;
@@ -86,11 +86,11 @@ export function voiceScore(v) {
   return s;
 }
 
-// De Web Speech API zegt niet of een stem een man of een vrouw is; we herkennen bekende namen.
+// The Web Speech API does not say whether a voice is male or female; we recognise known names.
 const FEMALE = /alva|klara|sofie|hillevi|astrid|elin|ingrid|karin|female|kvinna|kvinnlig|woman/i;
 const MALE = /oskar|mattias|bengt|erik|mansröst|\bmale\b|\bman\b/i;
 
-/** 'v' (vrouw), 'm' (man) of null (onbekend). */
+/** 'v' (female), 'm' (male) or null (unknown). */
 export function voiceGender(v) {
   if (FEMALE.test(v.name)) return 'v';
   if (MALE.test(v.name)) return 'm';
@@ -113,7 +113,7 @@ export const setRate = (r) => setPref('rate', r);
 export const getPitch = () => getPref('pitch', 1);
 export const setPitch = (p) => setPref('pitch', p);
 
-/** Kiest de beste stem van een geslacht. Geeft de stem terug, of null als die er niet is. */
+/** Chooses the best voice of a gender. Returns the voice, or null if there is none. */
 export function chooseGender(g) {
   const v = swedishVoices().find((x) => voiceGender(x) === g) ?? null;
   if (v) setVoice(v);
@@ -121,17 +121,17 @@ export function chooseGender(g) {
 }
 
 /**
- * Status voor de gebruiker:
- *  'ok'          Zweedse stem gevonden
- *  'no-voice'    spraak werkt, maar geen Zweedse stem (de browser probeert het toch met lang=sv-SE)
- *  'unsupported' deze browser kan niet voorlezen
+ * Status for the user:
+ *  'ok'          Swedish voice found
+ *  'no-voice'    speech works, but no Swedish voice (the browser tries anyway with lang=sv-SE)
+ *  'unsupported' this browser cannot read aloud
  */
 export function speechStatus() {
   if (!speechSupported()) return 'unsupported';
   return swedishVoices().length ? 'ok' : 'no-voice';
 }
 
-/** Lange teksten in zinnen opdelen: Chrome breekt lange uitingen soms halverwege af. */
+/** Split long texts into sentences: Chrome sometimes cuts off long utterances halfway. */
 export function splitSentences(text) {
   const clean = String(text)
     .replace(/\*\*|__|\*|_|~~/g, '')
@@ -163,7 +163,7 @@ export function stop() {
 export const isSpeaking = (id) => current?.id === id;
 
 /**
- * Leest Zweedse tekst voor. Geeft een Promise die afloopt als alles is voorgelezen (of gestopt).
+ * Reads Swedish text aloud. Returns a Promise that resolves when everything has been read (or stopped).
  * opts: { rate, id, onEnd, onSentence(i) }
  */
 export function speak(text, opts = {}) {
@@ -201,7 +201,7 @@ export function speak(text, opts = {}) {
       };
       s.speak(u);
     };
-    // Safari en Chrome raken soms in een gepauzeerde toestand.
+    // Safari and Chrome sometimes end up in a paused state.
     if (s.paused) s.resume();
     next();
   });

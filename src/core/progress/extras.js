@@ -1,4 +1,4 @@
-// Toetsen, snelle rondes, instellingen, „verder waar je was”, flitskaarten en dictee. Puur.
+// Tests, quick rounds, settings, "continue where you were", flashcards and dictation. Pure.
 import { withDay } from './srs.js';
 import { shuffle } from '../content/build.js';
 
@@ -11,7 +11,7 @@ export function saveTest(state, ch, score, total, perTopic, now = Date.now()) {
 
 export const getTest = (state, ch) => state.tests?.[ch] ?? null;
 
-/** Spelscore opslaan. → { state, record } (record: nieuw record?) */
+/** Save a game score. → { state, record } (record: is it a new record?) */
 export function saveGame(state, id, score, now = Date.now()) {
   const prev = state.games?.[id]?.best ?? 0;
   const games = { ...(state.games ?? {}), [id]: { best: Math.max(prev, score), last: score, at: now } };
@@ -25,10 +25,10 @@ export const setPref = (state, key, value) => ({ ...state, prefs: { ...(state.pr
 
 export const setLast = (state, href, title, now = Date.now()) => ({ ...state, last: { href, title, at: now } });
 
-/** Tijdstip bij een flitskaart- of dicteesleutel, zodat samenvoegen het nieuwste oordeel kiest. */
+/** Time stamp for a flashcard or dictation key, so that merging picks the latest verdict. */
 const stamp = (state, key, now) => ({ ...(state.t ?? {}), [key]: now });
 
-/** Eerst wat nieuw is, dan wat fout ging; pas als dat op is een herhaling van wat al goed was. */
+/** First what is new, then what went wrong; only when that is used up, a review of what was already right. */
 function pickDue(keys, statusOf, size, bad, rand) {
   const fresh = keys.filter((k) => !statusOf(k));
   const wrong = keys.filter((k) => statusOf(k) === bad);
@@ -38,7 +38,7 @@ function pickDue(keys, statusOf, size, bad, rand) {
 
 const cardKey = (ch, dir, sv) => `${ch}/${dir}/${sv}`;
 
-/** Uitslag van een flitskaart (de app kijkt na): alleen de eerste keuze per stapel telt (zie de flitskaarten). */
+/** Result of a flashcard (the app grades): only the first choice per stack counts (see the flashcards). */
 export function rateCard(state, ch, dir, sv, known, now = Date.now()) {
   const k = cardKey(ch, dir, sv);
   return {
@@ -49,7 +49,7 @@ export function rateCard(state, ch, dir, sv, known, now = Date.now()) {
   };
 }
 
-/** Woorden (Zweeds) voor de volgende stapel flitskaarten. */
+/** Words (Swedish) for the next stack of flashcards. */
 export function pickCards(state, ch, dir, words, size, rand = Math.random) {
   const cards = state.cards ?? {};
   return pickDue(words, (sv) => cards[cardKey(ch, dir, sv)], size, 'unknown', rand);
@@ -72,7 +72,7 @@ export function recordDictation(state, say, good, now = Date.now()) {
   };
 }
 
-/** Zinnen of woorden voor een dictee: eerst nieuw, dan fout. */
+/** Sentences or words for a dictation: first new ones, then wrong ones. */
 export function pickDictation(state, says, size, rand = Math.random) {
   const d = state.dictee ?? {};
   return pickDue(says, (k) => d[k], size, 'wrong', rand);

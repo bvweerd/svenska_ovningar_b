@@ -1,6 +1,6 @@
-// Hulpjes om van een vraag de goede Zweedse zin te maken (om voor te lezen).
+// Helpers to make the correct Swedish sentence from an item (to read aloud).
 
-/** Haakjes met hints, opmaak en dubbele spaties weg. */
+/** Remove brackets with hints, markup and double spaces. */
 export const stripHints = (s) => String(s)
   .replace(/\s*\([^)]*\)/g, '')
   .replace(/\*\*|\*/g, '')

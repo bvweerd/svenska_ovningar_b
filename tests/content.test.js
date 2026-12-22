@@ -1,5 +1,5 @@
-// Controleert alle oefenstof: structuur, en dat de nakijker de eigen antwoorden accepteert
-// en de vastgelegde foute antwoorden afwijst.
+// Checks all lesson content: the structure, and that the checker accepts the content's own answers
+// and rejects the recorded wrong answers.
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,19 +38,19 @@ function textSpecs(item) {
 const allTopics = course.flatMap((c) => c.grammar.map((g) => g.id));
 const allItems = (ex) => ex.items.flatMap((i) => (i.type === 'steps' ? [i, ...i.steps] : [i]));
 
-it.runIf(index.levels)('elk hoofdstuk in index.yaml heeft een bekend niveau', () => {
+it.runIf(index.levels)('every chapter in index.yaml has a known level', () => {
   const ids = new Set(index.levels.map((l) => l.id));
-  for (const c of index.chapters) expect(ids.has(c.level), `hoofdstuk ${c.chapter}`).toBe(true);
+  for (const c of index.chapters) expect(ids.has(c.level), `chapter ${c.chapter}`).toBe(true);
 });
 
-it('sorteren: elke categorie wordt gebruikt', () => {
+it('sorting: every category is used', () => {
   for (const ch of course) for (const ex of ch.exercises) for (const item of ex.items.filter((i) => i.type === 'sort')) {
-    item.categories.forEach((_, c) => expect(item.items.some((x) => x.cat === c), `${ex.id}: categorie ${c}`).toBe(true));
+    item.categories.forEach((_, c) => expect(item.items.some((x) => x.cat === c), `${ex.id}: category ${c}`).toBe(true));
   }
 });
 
-it('een hint verklapt het antwoord niet (behalve wat al in de vraag staat)', () => {
-  // Zweedse woorden in een hint staan cursief, vet of tussen „”; de rest is Nederlands.
+it('a hint does not give away the answer (except what is already in the question)', () => {
+  // Swedish words in a hint are in italics, bold or between „”; the rest is Dutch.
   const wordsOf = (t) => new Set(normalize(t ?? '').split(/[^\p{L}]+/u).filter(Boolean));
   const swedish = (h) => (h.match(/\*[^*]+\*|„[^”]*”/g) ?? []).join(' ').replace(/[*„”]/g, ' ');
   const bad = [];
@@ -63,82 +63,82 @@ it('een hint verklapt het antwoord niet (behalve wat al in de vraag staat)', () 
     const shown = wordsOf(`${item.text ?? ''} ${item.prompt ?? ''}`);
     for (const a of answers.flatMap((x) => expand(x))) {
       const w = normalize(a);
-      if (!/\s/.test(w) && inHint.has(w) && !shown.has(w)) bad.push(`hoofdstuk ${ch.chapter} / ${ex.id} / ${item.id}: de hint bevat het antwoord „${a}”`);
+      if (!/\s/.test(w) && inHint.has(w) && !shown.has(w)) bad.push(`chapter ${ch.chapter} / ${ex.id} / ${item.id}: the hint contains the answer "${a}"`);
     }
   }
   expect(bad).toEqual([]);
 });
 
-it('elk bestand hoort bij een hoofdstuk uit index.yaml', () => {
+it('every file belongs to a chapter from index.yaml', () => {
   const known = new Set(index.chapters.map((c) => c.chapter));
   for (const r of raw) expect(known.has(r.data.chapter), r.file).toBe(true);
 });
 
-it('een woord in meer hoofdstukken heeft overal dezelfde vertaling en vormen', () => {
+it('a word in more than one chapter has the same translation and forms everywhere', () => {
   const first = new Map();
   for (const ch of course) for (const v of ch.vocab ?? []) {
     const key = v.sv.toLowerCase();
     const sig = JSON.stringify([v.nl, v.def ?? null, v.pl ?? null]);
     if (!first.has(key)) first.set(key, { ch: ch.chapter, sig });
     else if (first.get(key).sig !== sig) {
-      // Een bewust andere betekenis mag, maar dan met dezelfde vormen.
+      // A different meaning on purpose is allowed, but then with the same forms.
       const [, def, pl] = JSON.parse(first.get(key).sig);
-      expect([v.def ?? null, v.pl ?? null], `${v.sv}: hoofdstuk ${first.get(key).ch} en ${ch.chapter}`).toEqual([def, pl]);
+      expect([v.def ?? null, v.pl ?? null], `${v.sv}: chapter ${first.get(key).ch} and ${ch.chapter}`).toEqual([def, pl]);
     }
   }
 });
 
-it('de vertaling van een woord verklapt het Zweeds niet (dat hoort in note)', () => {
-  // De vertaling is de vraag bij „Hoe zeg je het in het Zweeds?” en de goede keuze bij „Wat betekent het?”.
+it('the translation of a word does not give away the Swedish (that belongs in note)', () => {
+  // The translation is the question in „Hoe zeg je het in het Zweeds?” and the right choice in „Wat betekent het?”.
   const bare = (s) => s.toLowerCase().replace(/^(en|ett|att) /, '');
   const leaks = [];
   for (const ch of course) for (const v of ch.vocab ?? []) {
     const nl = v.nl.toLowerCase();
     const inParens = (nl.match(/\([^)]*\)/g) ?? []).join(' ');
     const has = (text, w) => new RegExp(`(^|[^a-zåäöéü])${w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-zåäöéü])`).test(text);
-    // Een leenwoord (café, podcast) mag; Zweeds tussen haakjes, na = of met å/ä/ö (niet de trema in coöperatie) niet.
+    // A loan word (café, podcast) is allowed; Swedish in brackets, after = or with å/ä/ö (not the diaeresis in coöperatie) is not.
     if (/=|[åä]|(^|[^aeiou])ö/.test(nl) || [v.sv, ...(v.alt ?? [])].some((a) => has(inParens, bare(a)))) leaks.push(`H${ch.chapter} ${v.sv}: ${v.nl}`);
   }
   expect(leaks).toEqual([]);
 });
 
 for (const ch of course) {
-  describe(`hoofdstuk ${ch.chapter}`, () => {
-    it('grammatica-id’s zijn uniek over de hele cursus', () => {
+  describe(`chapter ${ch.chapter}`, () => {
+    it('grammar ids are unique in the whole course', () => {
       for (const g of ch.grammar) expect(allTopics.filter((t) => t === g.id).length, g.id).toBe(1);
     });
 
-    it('heeft een geldige structuur', () => expect(validateChapter(ch, allTopics)).toEqual([]));
+    it('has a valid structure', () => expect(validateChapter(ch, allTopics)).toEqual([]));
 
-    it('accepteert alle eigen antwoorden', () => {
+    it('accepts all its own answers', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex)) for (const spec of textSpecs(item)) {
         for (const a of spec.answers) for (const v of expand(a)) {
           expect(gradeText(v, spec).correct, `${ex.id}: "${v}"`).toBe(true);
-          expect(v.includes('|') || v.includes('{') || v.includes('['), `${ex.id}: patroon niet goed uitgeklapt: "${v}"`).toBe(false);
+          expect(v.includes('|') || v.includes('{') || v.includes('['), `${ex.id}: pattern not expanded correctly: "${v}"`).toBe(false);
         }
       }
     });
 
-    it('met woordtegels is het eerste antwoord te leggen en goed', () => {
+    it('with word tiles the first answer can be laid and is right', () => {
       setKnownWords(...knownWords(course));
       for (const ex of ch.exercises) for (const item of allItems(ex)) for (const spec of textSpecs(item)) {
         if (!spec.answers || !isSentence(spec.answers)) continue;
         const { start, body } = tileStart(spec);
         const line = [start, ...answerTiles(body)].filter(Boolean).join(' ');
-        expect(gradeText(line, spec).correct, `${ex.id} ${item.id ?? ''}: tegels „${line}”`).toBe(true);
+        expect(gradeText(line, spec).correct, `${ex.id} ${item.id ?? ''}: tiles "${line}"`).toBe(true);
       }
     });
 
-    it('wijst alle vastgelegde fouten af', () => {
+    it('rejects all recorded mistakes', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex)) for (const spec of textSpecs(item)) {
         for (const f of spec.feedback ?? []) for (const m of [].concat(f.match ?? [])) for (const v of expand(m)) {
-          expect(gradeText(v, spec).correct, `${ex.id}: fout "${v}" wordt goed gerekend`).toBe(false);
-          expect(f.tip, `${ex.id}: lege tip`).toBeTruthy();
+          expect(gradeText(v, spec).correct, `${ex.id}: mistake "${v}" is marked right`).toBe(false);
+          expect(f.tip, `${ex.id}: empty tip`).toBeTruthy();
         }
       }
     });
 
-    it('zinsbouw: de tegels vormen precies een goed antwoord', () => {
+    it('word order: the tiles form exactly one right answer', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex).filter((i) => i.type === 'order')) {
         const words = (s) => normalize(s).split(' ').sort().join(' ');
         const tiles = words([item.start, ...item.tokens].filter(Boolean).join(' '));
@@ -147,13 +147,13 @@ for (const ch of course) {
       }
     });
 
-    it('zoek de fout: de zin zelf wordt niet goed gerekend', () => {
+    it('find the mistake: the sentence itself is not marked right', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex).filter((i) => i.type === 'findError')) {
         expect(gradeText(item.sentence, item).correct, `${ex.id}: ${item.sentence}`).toBe(false);
       }
     });
 
-    it('gap met keuzelijst: antwoord staat tussen de opties', () => {
+    it('gap with a choice list: the answer is among the options', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex).filter((i) => i.type === 'gap')) {
         for (const g of item.gaps.filter((x) => x.options)) expect(g.options).toContain(g.answers[0]);
       }
@@ -161,84 +161,84 @@ for (const ch of course) {
   });
 }
 
-// ---------- Opbouw: vaste volgorde per hoofdstuk (PLAN.md in svenska_ovningar) ----------
-// Vaste volgorde van de onderdelen. Onbekende id's zijn grammatica-onderdelen (B-site).
-// A-site: woorden → oefeningen → luisteren → herhaling → woordenschat.
-// B-site: woorden in „ord” → läsa → ord → grammatica → zoek de fout → lyssna → praktiskt → skriva → herhaling → woordenschat.
+// ---------- Structure: fixed order per chapter (PLAN.md in svenska_ovningar) ----------
+// Fixed order of the sections. Unknown ids are grammar sections (B site).
+// A site: words → exercises → listening → review → vocabulary.
+// B site: words in "ord" → läsa → ord → grammar → find the mistake → lyssna → praktiskt → skriva → review → vocabulary.
 const SECTION_RANK = { woorden: 0, lasa: 1, ord: 2, oefeningen: 3, 'zoek-de-fout': 4, luisteren: 5, lyssna: 5, praktiskt: 6, skriva: 7, herhaling: 8, eindtoets: 8, woordenschat: 9 };
 const GRAMMAR_RANK = 3;
-// Binnen „oefeningen” (A-site): eerst de onderwerpen en gemengd, dan zoek de fout, dan lezen, dialoog en taak, schrijven.
-// Een doeltaak (kind: taak) hoort bij de dialoog, ook al bestaat hij uit steps.
+// Within "oefeningen" (A site): first the topics and mixed, then find the mistake, then reading, dialogue and task, writing.
+// A task (kind: taak) belongs with the dialogue, even though it consists of steps.
 const exercisePhase = (ex) => {
   const types = new Set(ex.items.map((i) => i.type));
   if (ex.kind === 'taak') return 3;
   if (ex.text && !ex.listen) return 2;
   if (types.size === 1 && types.has('findError')) return 1;
   if (types.size === 1 && types.has('dialogue')) return 3;
-  if (types.has('free')) return 4; // schrijfopdracht met voorbereidende stappen
+  if (types.has('free')) return 4; // writing task with preparatory steps
   return 0;
 };
 const home = new Map(course.flatMap((c) => c.grammar.map((g) => [g.id, c.chapter])));
 
-describe('opbouw van de hoofdstukken', () => {
+describe('structure of the chapters', () => {
   for (const ch of course) {
-    it(`hoofdstuk ${ch.chapter}: onderdelen in de vaste volgorde`, () => {
+    it(`chapter ${ch.chapter}: sections in the fixed order`, () => {
       const ranks = ch.sections.map((s) => [s.id, SECTION_RANK[s.id] ?? GRAMMAR_RANK]);
       for (let i = 1; i < ranks.length; i++) {
-        expect(ranks[i][1], `${ranks[i - 1][0]} hoort na ${ranks[i][0]}`).toBeGreaterThanOrEqual(ranks[i - 1][1]);
+        expect(ranks[i][1], `${ranks[i - 1][0]} should come after ${ranks[i][0]}`).toBeGreaterThanOrEqual(ranks[i - 1][1]);
       }
     });
 
-    it(`hoofdstuk ${ch.chapter}: oefeningen eerst, dan zoek de fout, lezen, dialoog en schrijven`, () => {
+    it(`chapter ${ch.chapter}: exercises first, then find the mistake, reading, dialogue and writing`, () => {
       for (const s of ch.sections.filter((x) => x.id === 'oefeningen')) {
         const phases = s.exercises.map((ex) => [ex.id, exercisePhase(ex)]);
         for (let i = 1; i < phases.length; i++) {
-          expect(phases[i][1], `${phases[i][0]} staat na ${phases[i - 1][0]}`).toBeGreaterThanOrEqual(phases[i - 1][1]);
+          expect(phases[i][1], `${phases[i][0]} comes after ${phases[i - 1][0]}`).toBeGreaterThanOrEqual(phases[i - 1][1]);
         }
       }
     });
 
-    it(`hoofdstuk ${ch.chapter}: geen grammatica uit een later hoofdstuk`, () => {
+    it(`chapter ${ch.chapter}: no grammar from a later chapter`, () => {
       for (const ex of ch.exercises) for (const item of allItems(ex)) {
         const t = item.topic ?? ex.topic;
         if (home.has(t)) expect(home.get(t), `${ex.id}: topic ${t}`).toBeLessThanOrEqual(ch.chapter);
       }
     });
 
-    it(`hoofdstuk ${ch.chapter}: een taak (kind: taak) blijft in de dagelijkse herhaling`, () => {
+    it(`chapter ${ch.chapter}: a task (kind: taak) stays in the daily review`, () => {
       for (const ex of ch.exercises.filter((x) => x.kind === 'taak')) {
         expect(ex.text, ex.id).toBeUndefined();
         expect(practiceEntries([ch]).some((e) => e.ex.id === ex.id), ex.id).toBe(true);
       }
     });
 
-    // Onderwijskundige lijn (PLAN.md): makkelijke teksten vanaf H1, „Wat zeg je?” vanaf H5.
+    // Didactic line (PLAN.md): easy texts from chapter 1, „Wat zeg je?” from chapter 5.
     const line = LINE.find((l) => ch.chapter >= l.from && ch.chapter <= l.to);
-    it.runIf(line)(`hoofdstuk ${ch.chapter}: genoeg makkelijke teksten van de juiste lengte`, () => {
+    it.runIf(line)(`chapter ${ch.chapter}: enough easy texts of the right length`, () => {
       const easy = ch.exercises.filter((ex) => ex.kind === 'makkelijk');
-      expect(easy.length, `${line.level} vraagt minstens ${line.easyCount} makkelijke teksten`).toBeGreaterThanOrEqual(line.easyCount);
+      expect(easy.length, `${line.level} asks for at least ${line.easyCount} easy texts`).toBeGreaterThanOrEqual(line.easyCount);
       for (const ex of easy) {
         const n = words(ex.text);
-        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.easy.join('–')}`).toBeGreaterThanOrEqual(line.easy[0]);
-        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.easy.join('–')}`).toBeLessThanOrEqual(line.easy[1]);
+        expect(n, `${ex.id}: ${n} words, ${line.level} asks for ${line.easy.join('–')}`).toBeGreaterThanOrEqual(line.easy[0]);
+        expect(n, `${ex.id}: ${n} words, ${line.level} asks for ${line.easy.join('–')}`).toBeLessThanOrEqual(line.easy[1]);
       }
     });
 
-    it.runIf(ch.exercises.some((ex) => ex.kind === 'verhaal'))(`hoofdstuk ${ch.chapter}: een verhaal heeft de lengte van het niveau`, () => {
-      expect(line?.story, `${line?.level ?? 'dit niveau'} heeft geen verhalen (LINE.story)`).toBeDefined();
+    it.runIf(ch.exercises.some((ex) => ex.kind === 'verhaal'))(`chapter ${ch.chapter}: a story has the length of the level`, () => {
+      expect(line?.story, `${line?.level ?? 'this level'} has no stories (LINE.story)`).toBeDefined();
       for (const ex of ch.exercises.filter((x) => x.kind === 'verhaal')) {
         const n = words(ex.text);
-        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.story.join('–')}`).toBeGreaterThanOrEqual(line.story[0]);
-        expect(n, `${ex.id}: ${n} woorden, ${line.level} vraagt ${line.story.join('–')}`).toBeLessThanOrEqual(line.story[1]);
+        expect(n, `${ex.id}: ${n} words, ${line.level} asks for ${line.story.join('–')}`).toBeGreaterThanOrEqual(line.story[0]);
+        expect(n, `${ex.id}: ${n} words, ${line.level} asks for ${line.story.join('–')}`).toBeLessThanOrEqual(line.story[1]);
       }
     });
 
-    it.runIf(ch.chapter >= 1)(`hoofdstuk ${ch.chapter}: een „Wat zeg je?”-oefening om zelf te maken`, () => {
+    it.runIf(ch.chapter >= 1)(`chapter ${ch.chapter}: a „Wat zeg je?” exercise to produce language yourself`, () => {
       const n = ch.exercises.filter((ex) => ex.kind === 'situatie').reduce((a, ex) => a + ex.items.length, 0);
       expect(n).toBeGreaterThanOrEqual(4);
     });
 
-    it.runIf(ch.vocab?.length)(`hoofdstuk ${ch.chapter}: de eerste woordenoefening staat vooraan`, () => {
+    it.runIf(ch.vocab?.length)(`chapter ${ch.chapter}: the first word exercise is at the front`, () => {
       const first = ch.sections.find((s) => s.id === 'woorden' || s.id === 'ord');
       expect(first?.exercises.some((ex) => ex.id === 'woorden-sv-nl')).toBe(true);
     });
@@ -249,26 +249,26 @@ describe('kind: taak', () => {
   const steps = { id: 's', type: 'steps', steps: [{ type: 'mc', prompt: 'p', options: ['a', 'b'], answer: 0 }] };
   const chapter = (extra) => ({ chapter: 1, canDo: [], exercises: [{ id: 'taak', title: 't', instruction: 'i', items: [steps], ...extra }] });
   const kindErrors = (ch) => validateChapter(ch).filter((e) => e.includes('/ taak:') && /kind|taak heeft/.test(e));
-  it('alleen bekende waarden, en een taak zonder text', () => {
+  it('only known values, and a task without text', () => {
     expect(kindErrors(chapter({ kind: 'taak' }))).toEqual([]);
     expect(kindErrors(chapter({ kind: 'dialoog' })).join()).toMatch(/onbekende kind/);
     expect(kindErrors(chapter({ kind: 'taak', text: 'tekst' })).join()).toMatch(/geen text/);
   });
 });
 
-// ---------- Geleid schrijven (fase 3 van het verbeterplan) ----------
-describe('geleid schrijven', () => {
+// ---------- Guided writing (phase 3 of the improvement plan) ----------
+describe('guided writing', () => {
   const step = (id) => ({ id, type: 'mc', prompt: 'p', options: ['a', 'b'], answer: 0 });
   const free = { id: 'vrij', type: 'free', prompt: 'schrijf' };
   const chapter = (items, extra = {}) => ({ chapter: 1, canDo: [{ text: 'x', topics: ['woordenschat'] }, { text: 'y', topics: ['woordenschat'] }], exercises: [{ id: 'skriv', title: 't', instruction: 'i', topic: 'woordenschat', items, ...extra }, { id: 'vulling', title: 't', instruction: 'i', topic: 'woordenschat', items: [1, 2, 3, 4, 5].map((n) => step('v' + n)) }] });
   const writingErrors = (ch) => validateChapter(ch).filter((e) => e.includes('skriv'));
 
-  it('3 tot 5 nagekeken stappen en dan de vrije tekst is goed', () => {
+  it('3 to 5 checked steps and then the free text is right', () => {
     for (let n = WRITING_STEPS[0]; n <= WRITING_STEPS[1]; n++) {
       expect(writingErrors(chapter([...Array.from({ length: n }, (_, i) => step('s' + i)), free]))).toEqual([]);
     }
   });
-  it('te weinig of te veel stappen, vrije tekst niet als laatste, of schudden: fout', () => {
+  it('too few or too many steps, free text not last, or shuffling: wrong', () => {
     expect(writingErrors(chapter([step('a'), step('b'), free])).join()).toMatch(/2 voorbereidende/);
     expect(writingErrors(chapter([...Array.from({ length: 6 }, (_, i) => step('s' + i)), free])).join()).toMatch(/6 voorbereidende/);
     expect(writingErrors(chapter([free, step('a'), step('b'), step('c')])).join()).toMatch(/laatste stap/);
@@ -277,12 +277,12 @@ describe('geleid schrijven', () => {
 
   for (const ch of course) {
     const writing = ch.exercises.filter((ex) => ex.items.some((i) => i.type === 'free'));
-    it.runIf(writing.length)(`hoofdstuk ${ch.chapter}: elke schrijfopdracht heeft nagekeken stappen ervoor`, () => {
+    it.runIf(writing.length)(`chapter ${ch.chapter}: every writing task has checked steps before it`, () => {
       for (const ex of writing) {
         const steps = ex.items.filter((i) => i.type !== 'free');
         expect(steps.length, ex.id).toBeGreaterThanOrEqual(WRITING_STEPS[0]);
         expect(ex.items.at(-1).type, ex.id).toBe('free');
-        expect(ex.items.at(-1).model, `${ex.id}: voorbeeldantwoord`).toBeTruthy();
+        expect(ex.items.at(-1).model, `${ex.id}: example answer`).toBeTruthy();
       }
     });
   }

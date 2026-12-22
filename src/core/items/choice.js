@@ -1,4 +1,4 @@
-// Kiezen: meerkeuze, meer antwoorden, sorteren, rätt/fel.
+// Choosing: multiple choice, several answers, sorting, rätt/fel.
 import { displayAnswer } from '../check/normalize.js';
 import { stripHints, cutLabel } from './spoken.js';
 

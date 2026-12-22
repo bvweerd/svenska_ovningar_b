@@ -1,4 +1,4 @@
-// Gedeeld door de oefenvormen (herhaling, werkwoorden, flitskaarten, toets, snelle rondes).
+// Shared by the practice forms (review, verbs, flashcards, test, quick rounds).
 import { h } from '../../dom.js';
 import { practiceEntries } from '../../../app/content.js';
 import { plural } from '../../shared.js';
@@ -7,7 +7,7 @@ import { dueItems, reviewLeft, streak } from '../../../app/progress.js';
 export { openChapters as available } from '../../../app/content.js';
 export { plural };
 
-/** Herhaalvragen voor vandaag: wat klaarstaat, hooguit tot het dagdoel. */
+/** Review questions for today: what is due, at most up to the daily goal. */
 export function dueCount() {
   return reviewLeft(dueItems(practiceEntries()).length);
 }
@@ -19,7 +19,7 @@ export function streakText() {
   return s.today ? `${base}. Goed bezig!` : `${base}. Oefen vandaag om je reeks vast te houden.`;
 }
 
-/** Hoofdstukknoppen met nummer en naam, per niveau gegroepeerd. */
+/** Chapter buttons with number and name, grouped per level. */
 export function chapterChips(chapters, href, extra = () => null) {
   const groups = new Map();
   for (const c of chapters) {

@@ -1,4 +1,4 @@
-// Herhalen: mix van een hoofdstuk, je fouten per hoofdstuk en uit alle hoofdstukken.
+// Review: a mix from a chapter, your mistakes per chapter and from all chapters.
 import { openMistakes } from '../../app/course-progress.js';
 import { practiceEntries, balancedSample } from '../../app/content.js';
 import { practiceView, plural } from '../shared.js';
@@ -19,7 +19,7 @@ export function viewMix(ch) {
 
 export function viewWeak(ch) {
   document.title = `Je fouten · ${ch.title}`;
-  // Vragen bij een leestekst hebben de tekst nodig; die laten we hier weg.
+  // Questions about a reading text need the text; we leave them out here.
   const entries = weakItems(ch).filter(({ ex }) => !ex.text);
   return practiceView(ch, {
     title: 'Oefen je fouten',

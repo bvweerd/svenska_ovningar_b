@@ -1,5 +1,5 @@
-// Anonieme statistieken via GoatCounter: paginabezoeken en events (zoals goed/fout per vraag).
-// Geen cookies en geen persoonsgegevens. Bezoekers kunnen het uitzetten op de pagina "Instellingen".
+// Anonymous statistics with GoatCounter: page visits and events (such as right/wrong per item).
+// No cookies and no personal data. Visitors can switch it off on the "Instellingen" (settings) page.
 import { GOATCOUNTER_CODE, PATH_PREFIX } from '../config.js';
 import { read, write } from './storage.js';
 
@@ -23,7 +23,7 @@ function send(data) {
   try {
     window.goatcounter?.count?.(data);
   } catch {
-    /* meten mag de site nooit breken */
+    /* measuring must never break the site */
   }
 }
 
@@ -47,24 +47,24 @@ function push(data) {
   else if (queue.length < 50) queue.push(data);
 }
 
-/** Paginabezoek. path zonder # en zonder query, bijvoorbeeld "/k/1/o/presens-invullen". */
+/** Page visit. path without # and without query, for example "/k/1/o/presens-invullen". */
 export function trackPage(path, title) {
   push({ path: `${PATH_PREFIX}${pagePath(path)}`, title });
 }
 
-/** Wat GoatCounter van een pad te zien krijgt: nooit een koppelcode (#/koppel/<code>). */
+/** What GoatCounter gets to see of a path: never a link code (#/koppel/<code>). */
 export const pagePath = (path) => path.replace(/^\/koppel\/.*/, '/koppel');
 
-/** Event, bijvoorbeeld "vraag/1/presens-invullen/3/fout". */
+/** Event, for example "vraag/1/presens-invullen/3/fout". */
 export function trackEvent(path, title) {
   push({ path: `${PATH_PREFIX}/${path}`, title, event: true });
 }
 
 /**
- * Eén keer per browser, zodat het dashboard laat zien hoeveel verschillende browsers de site gebruiken,
- * zonder dat er een id wordt opgeslagen of verstuurd: nieuw/<jjjj-mm> voor een nieuwe browser,
- * nieuw/al-bezig voor een browser die de site al gebruikte voordat er zo geteld werd.
- * Alleen als het onthouden lukt, anders zou elk bezoek als nieuw tellen. Geeft het verstuurde pad of null.
+ * Once per browser, so that the dashboard shows how many different browsers use the site, without
+ * storing or sending an id: nieuw/<yyyy-mm> for a new browser, nieuw/al-bezig for a browser that
+ * already used the site before this was counted.
+ * Only if it can be remembered, otherwise every visit would count as new. Returns the path sent, or null.
  */
 export function trackFirstVisit(alreadyUsed, now = new Date()) {
   if (!active() || read(COUNTED_KEY) || !write(COUNTED_KEY, '1')) return null;
@@ -74,8 +74,8 @@ export function trackFirstVisit(alreadyUsed, now = new Date()) {
 }
 
 /**
- * Een event hooguit één keer per dag per browser (en per site: beide sites delen de opslag in de browser), voor tellingen
- * „per leerling per dag” zonder id. Alleen als het onthouden lukt. Geeft het verstuurde pad of null.
+ * An event at most once per day per browser (and per site: both sites share the browser storage), for counts
+ * "per learner per day" without an id. Only if it can be remembered. Returns the path sent, or null.
  */
 export function trackDaily(name, path, now = new Date()) {
   const key = `svensk-ovningar:analytics-daily${PATH_PREFIX}:${name}`;
@@ -85,13 +85,13 @@ export function trackDaily(name, path, now = new Date()) {
   return path;
 }
 
-/** Korte omschrijving van een vraag voor in het dashboard. */
-// Tabel: de eerste kolom („prata, köpa, …”), anders zou er alleen „table” staan (issue #39).
+// Table: the first column ("prata, köpa, …"), otherwise it would only say "table" (issue #39).
 const tableSummary = (item) => {
   const firsts = item.rows?.map((row) => row[0]).filter((c) => typeof c === 'string');
   return firsts?.length ? firsts.join(', ') : undefined;
 };
 
+/** Short description of an item for the dashboard. */
 export function itemSummary(item) {
   const raw = item.prompt ?? item.text ?? item.statement ?? item.sentence ?? item.time ?? item.steps?.[0]?.prompt ?? item.steps?.[0]?.text ?? tableSummary(item) ?? item.type;
   const s = String(raw).replace(/\*\*|\*|___/g, '…').replace(/\s+/g, ' ').trim();

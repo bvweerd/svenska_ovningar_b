@@ -1,16 +1,16 @@
-// Zinnen invoeren met woordtegels in plaats van typen (handig op een telefoon).
-// Een zinsveld geeft { el, value(), reveal(text), mark(ok), lock(), focus() } terug,
-// zodat de vraagtypen niet hoeven te weten of er getypt of getikt wordt.
+// Entering sentences with word tiles instead of typing (handy on a phone).
+// A sentence field returns { el, value(), reveal(text), mark(ok), lock(), focus() }, so that the item types do not
+// need to know whether the user types or taps.
 import { h, isTouch } from '../dom.js';
 import { displayAnswer, expand } from '../../core/check/normalize.js';
 import { shuffle } from '../../core/content/build.js';
 import { draggable, dropIndex, inside } from './drag.js';
 import { getPref, setPref } from '../../app/progress.js';
 
-const MIN_WORDS = 3; // kortere antwoorden blijven gewoon typen
+const MIN_WORDS = 3; // shorter answers are always typed
 const MAX_DISTRACTORS = 3;
 
-/** 'tiles', 'type' of 'auto' (tegels op een touchscreen). */
+/** 'tiles', 'type' or 'auto' (tiles on a touchscreen). */
 export const getInputMode = () => getPref('input', 'auto');
 export const setInputMode = (m) => setPref('input', m);
 
@@ -21,8 +21,8 @@ function useTiles() {
   return isTouch();
 }
 
-// Het eerste woord krijgt een kleine letter, zodat de hoofdletter niet verraadt welk woord
-// vooraan hoort. Behalve namen: woorden die in de cursus midden in een zin met een hoofdletter staan.
+// The first word gets a small letter, so that the capital does not give away which word comes first. Except names:
+// words that have a capital in the middle of a sentence in the course.
 let lowerWords = new Set();
 let names = new Set();
 export function setKnownWords(words, nameWords = []) {
@@ -35,8 +35,8 @@ const strip = (w) => w.replace(/^[„”"'«(]+|[.,!?;:…”"'»)]+$/g, '');
 const words = (s) => s.split(/\s+/).map(strip).filter(Boolean);
 
 /**
- * De tegels voor een antwoord: de woorden van het eerste antwoord, zonder de optionele stukken [..].
- * Anders kun je een optioneel stuk half leggen („så” zonder „mycket”) en is je zin fout.
+ * The tiles for an answer: the words of the first answer, without the optional parts [..].
+ * Otherwise you could place half of an optional part ("så" without "mycket") and your sentence would be wrong.
  */
 export function answerTiles(answers) {
   const ws = words(tileAnswer(answers));
@@ -45,8 +45,8 @@ export function answerTiles(answers) {
 }
 
 /**
- * Het goede antwoord zoals je het met de tegels legt: het eerste antwoord zonder de optionele stukken [..].
- * Dit toont het tegelveld na een fout, zodat je geen woord te zien krijgt dat er als tegel niet was.
+ * The correct answer as you build it with the tiles: the first answer without the optional parts [..].
+ * The tile field shows this after an error, so that you do not see a word that was not there as a tile.
  */
 export function tileAnswer(answers) {
   const first = String([].concat(answers ?? [])[0] ?? '');
@@ -62,11 +62,11 @@ export function tileAnswer(answers) {
 }
 
 /**
- * Afleiders: woorden uit vastgelegde foute antwoorden en uit de bronzin
- * die niet in het goede antwoord voorkomen.
+ * Distractors: words from the listed wrong answers and from the source sentence that do not occur in the correct
+ * answer.
  */
 export function distractorTiles(spec, { source } = {}) {
-  // Gaat het om hoofdletters (caseSensitive), dan is „Måndag” naast „måndag” juist een goede afleider.
+  // If capitals matter (caseSensitive), "Måndag" next to "måndag" is in fact a good distractor.
   const keyOf = (w) => (spec.caseSensitive ? w : w.toLowerCase());
   const inAnswer = new Set(words(displayAnswer(spec.answers)).map(keyOf));
   const pool = [];
@@ -87,13 +87,13 @@ export function distractorTiles(spec, { source } = {}) {
 
 export const isSentence = (answers) => words(displayAnswer(answers)).length >= MIN_WORDS;
 
-/**
- * Invoerveld voor een zin. spec: { answers, feedback? }.
- * opts: { label, source (bronzin voor afleiders), prefill, onComplete, textInput(spec, opts) }
- */
-// Zinsvelden op de pagina die nog mee kunnen wisselen als je „Liever typen” of „Liever woordtegels” kiest.
+// Sentence fields on the page that can still switch along when you choose "Liever typen" or "Liever woordtegels".
 const live = new Set();
 
+/**
+ * Input field for a sentence. spec: { answers, feedback? }.
+ * opts: { label, source (source sentence for distractors), prefill, onComplete, textInput(spec, opts) }
+ */
 export function sentenceInput(spec, opts) {
   const wrap = h('div', { class: 'sentence-input' });
   let impl;
@@ -108,7 +108,8 @@ export function sentenceInput(spec, opts) {
             setInputMode(impl.kind === 'tiles' ? 'type' : 'tiles');
             build();
             impl.focus();
-            // De keuze geldt ook voor de andere vragen op deze pagina waar je nog niets hebt ingevuld.
+            // The choice also applies to the other questions on this page where you have not filled in anything
+            // yet.
             for (const other of live) other.follow();
           },
         }, impl.kind === 'tiles' ? 'Liever typen' : 'Liever woordtegels')
@@ -120,7 +121,7 @@ export function sentenceInput(spec, opts) {
     follow() {
       if (!wrap.isConnected) return void live.delete(self);
       if (locked || impl.kind === (useTiles() ? 'tiles' : 'type')) return;
-      if ((impl.value() ?? '').trim() !== (opts.prefill ?? '').trim()) return; // al iets ingevuld: laten staan
+      if ((impl.value() ?? '').trim() !== (opts.prefill ?? '').trim()) return; // already filled in: leave it
       build();
     },
   };
@@ -135,7 +136,7 @@ export function sentenceInput(spec, opts) {
       locked = true;
       live.delete(self);
       impl.lock();
-      // Onzichtbaar maken in plaats van weghalen, zodat de knoppen eronder niet verspringen.
+      // Make it invisible instead of removing it, so that the buttons below do not shift.
       const sw = wrap.querySelector('.input-switch');
       if (sw) {
         sw.style.visibility = 'hidden';
@@ -170,16 +171,14 @@ function typedImpl(spec, opts) {
 }
 
 /**
- * Zin leggen met woordtegels, gedeeld door vertalen (tegels) en zinsbouw.
- * - Een gekozen tegel laat een lege plek in de bank achter, zodat de andere tegels niet onder
- *   je vinger verschuiven.
- * - Een invoegcursor in de zin (standaard achteraan): tik tussen twee woorden om daar verder
- *   te gaan. Een tik op een woord in de zin haalt het weg. Op een woord in de zin verplaatsen
- *   ←/→ het woord, Delete/Backspace haalt het weg.
- * - Tegels zijn ook te slepen (drag.js): naar een plek in de zin, of uit de zin weg.
- * - Er wordt niet vanzelf nagekeken: onComplete meldt alleen dat alle woorden liggen.
- * opts: { tiles: [{ t }], start (vaste tekst vooraan), label, placeholder, needed (aantal woorden
- *   van een volledige zin), sample (de woorden van de goede zin, om de hoogte te meten), onComplete }
+ * Building a sentence with word tiles, shared by translating (tiles) and sentence building.
+ * - A chosen tile leaves an empty space in the bank, so that the other tiles do not move under your finger.
+ * - An insertion cursor in the sentence (at the end by default): tap between two words to continue there. Tapping
+ *   a word in the sentence removes it. On a word in the sentence ←/→ move the word, Delete/Backspace removes it.
+ * - Tiles can also be dragged (drag.js): to a position in the sentence, or out of the sentence.
+ * - Nothing is checked automatically: onComplete only reports that all words are placed.
+ * opts: { tiles: [{ t }], start (fixed text at the front), label, placeholder, needed (number of words of a
+ * complete sentence), sample (the words of the correct sentence, to measure the height), onComplete }
  */
 export function tileBoard(opts) {
   const all = opts.tiles;
@@ -191,7 +190,7 @@ export function tileBoard(opts) {
   const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
   const say = (text) => { live.textContent = text; };
 
-  /** Na elke wijziging; true als de zin compleet is (dan krijgt Controleer de focus). */
+  /** After every change; true if the sentence is complete (then Controleer gets the focus). */
   const changed = () => {
     line.classList.remove('ok', 'bad');
     draw();
@@ -230,7 +229,7 @@ export function tileBoard(opts) {
   });
   const bankFirst = () => bank.querySelector('.chip:not(.used):not(:disabled)');
 
-  // ---------- Slepen ----------
+  // ---------- Dragging ----------
   const lineChips = (except) => [...line.querySelectorAll('.chip:not(.fixed)')].filter((c) => c !== except);
   const showDrop = (except) => (p) => {
     const at = inside(line, p) ? dropIndex(lineChips(except), p) : -1;
@@ -241,7 +240,7 @@ export function tileBoard(opts) {
     line.querySelectorAll('.slot.drop').forEach((s) => s.classList.remove('drop'));
     line.classList.remove('drop-out');
   };
-  /** Tegel uit de zin (plek i) losgelaten op p: verplaatsen binnen de zin, of weghalen. */
+  /** Tile from the sentence (position i) released at p: move it within the sentence, or remove it. */
   const dropFromLine = (i, el) => (p) => {
     if (!inside(line, p)) return remove(i, { refocus: false });
     const to = dropIndex(lineChips(el), p);
@@ -251,7 +250,7 @@ export function tileBoard(opts) {
     say(`„${c.t}” staat nu op plaats ${to + 1} van ${chosen.length}.`);
     changed();
   };
-  /** Tegel uit de bank losgelaten op p: invoegen op die plek in de zin. */
+  /** Tile from the bank released at p: insert it at that position in the sentence. */
   const dropFromBank = (c) => (p) => {
     if (!inside(line, p) || chosen.includes(c)) return;
     const to = dropIndex(lineChips(), p);
@@ -261,7 +260,7 @@ export function tileBoard(opts) {
     changed();
   };
 
-  // Getoond goed antwoord (reveal): blijft staan, ook als lock() de regel daarna opnieuw tekent.
+  // Correct answer shown (reveal): stays, even if lock() redraws the line afterwards.
   let revealedText = null;
 
   function draw() {
@@ -270,7 +269,7 @@ export function tileBoard(opts) {
       line.classList.remove('has-cursor', 'ok', 'bad');
       line.style.minHeight = '';
       bank.replaceChildren();
-      bank.hidden = true; // geen lege ruimte waar de tegels stonden
+      bank.hidden = true; // no empty space where the tiles were
       return;
     }
     const kids = [];
@@ -299,7 +298,7 @@ export function tileBoard(opts) {
     if (!chosen.length && !opts.start) kids.push(h('span', { class: 'placeholder' }, opts.placeholder ?? 'Tik de woorden aan in de goede volgorde.'));
     line.replaceChildren(...kids);
     line.classList.toggle('has-cursor', chosen.length > 0 && cursor < chosen.length);
-    // Gebruikte tegels blijven als lege plek staan: de bank verspringt niet.
+    // Used tiles stay as an empty space: the bank does not shift.
     bank.replaceChildren(...all.map((c) => {
       const used = chosen.includes(c);
       const chip = h('button', {
@@ -322,8 +321,8 @@ export function tileBoard(opts) {
   }
   draw();
 
-  // De zinsregel krijgt meteen de hoogte van de volledige zin, zodat hij niet groeit terwijl je
-  // tegels legt. Gemeten met een onzichtbare kopie van de goede zin (of anders de langste tegels).
+  // The sentence line gets the height of the full sentence at once, so that it does not grow while you place
+  // tiles. Measured with an invisible copy of the correct sentence (or else the longest tiles).
   const el = h('div', { class: 'tiles' }, line, bank, live);
   const sample = opts.sample ?? [...all].sort((a, b) => b.t.length - a.t.length).slice(0, opts.needed ?? all.length).map((c) => c.t);
   let fittedWidth = 0;
@@ -364,8 +363,8 @@ export function tileBoard(opts) {
 }
 
 /**
- * Een vaste opening (spec.tileStart, bv. „Klockan är” bij de klok) staat als vaste tegel vooraan als
- * het eerste antwoord met die opening als optioneel stuk begint. Zo kan de leerling hem niet half leggen.
+ * A fixed opening (spec.tileStart, e.g. "Klockan är" at the clock) is a fixed tile at the front if the first
+ * answer starts with that opening as an optional part. This way the learner cannot place half of it.
  */
 export function tileStart(spec) {
   const first = String([].concat(spec.answers ?? [])[0] ?? '');
@@ -382,7 +381,7 @@ function tileImpl(spec, opts) {
     kind: 'tiles',
     el: board.el,
     value: () => [start, ...board.tokens()].filter(Boolean).join(' '),
-    // Toont de app het eerste goede antwoord, dan zonder optionele stukken: precies de tegels die er lagen.
+    // If the app shows the first correct answer, then without optional parts: exactly the tiles that were there.
     reveal: (text) => board.reveal(text === displayAnswer(spec.answers) ? tileAnswer(spec.answers) : text),
     mark: board.mark,
     lock: board.lock,

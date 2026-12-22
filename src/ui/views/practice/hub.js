@@ -1,4 +1,4 @@
-// Overzicht van de oefenvormen.
+// Overview of the practice forms.
 import { h } from '../../dom.js';
 import { practiceEntries } from '../../../app/content.js';
 import { crumbs } from '../../shared.js';
@@ -12,7 +12,7 @@ export function viewPracticeHub() {
   const due = dueCount();
   const known = srsStats(entries).reduce((a, b) => a + b, 0);
   const weak = openMistakes().length;
-  // quiet: er valt nog niets te doen; de kaart blijft een link (met uitleg), maar valt minder op.
+  // quiet: there is nothing to do yet; the card stays a link (with explanation), but stands out less.
   const tool = (href, title, text, badge, quiet = false) =>
     h('a', { class: `tool-card${quiet ? ' quiet' : ''}`, href },
       h('span', { class: 'tool-title' }, title, badge ? h('span', { class: 'count' }, String(badge)) : null),

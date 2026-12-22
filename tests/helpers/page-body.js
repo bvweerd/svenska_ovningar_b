@@ -1,5 +1,5 @@
-// De <body> van index.html voor UI-tests, zonder <script>-elementen (de tests laden main.js zelf).
-// Via de DOM-parser van happy-dom, niet met een reguliere expressie: die mist varianten als
+// The <body> of index.html for UI tests, without <script> elements (the tests load main.js themselves).
+// Through the DOM parser of happy-dom, not with a regular expression: that misses variants such as
 // `</script >` (CodeQL: incomplete sanitization).
 import fs from 'node:fs';
 import path from 'node:path';

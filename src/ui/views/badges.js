@@ -1,4 +1,4 @@
-// Prestaties: behaalde badges en wat je nog kunt halen.
+// Badges: the ones you earned and what you can still earn.
 import { h } from '../dom.js';
 import { toast } from '../components/toast.js';
 import { crumbs, progressBar } from '../shared.js';
@@ -20,13 +20,13 @@ function badgeCard(b) {
           : null));
 }
 
-/** Aantal behaalde badges, voor links naar deze pagina. */
+/** Number of earned badges, for links to this page. */
 export function badgeSummary() {
   const list = badges();
   return { earned: list.filter((b) => b.earned).length, total: list.length };
 }
 
-// Indeling van de pagina: per strand (lezen en luisteren, zeggen en schrijven, herhalen, vlot) en de rest.
+// Layout of the page: per strand (reading and listening, speaking and writing, review, fluency) and the rest.
 const SECTIONS = [
   { title: 'Oefeningen en hoofdstukken', groups: ['oefening', 'hoofdstuk', 'alles', 'doelen', 'toets', 'foutloos'] },
   { title: 'Lezen en luisteren', groups: ['lezen', 'luisteren', 'dictee'] },
@@ -39,7 +39,7 @@ export function viewBadges() {
   document.title = 'Prestaties · Svenska övningar';
   const list = badges();
   const earned = list.filter((b) => b.earned);
-  // Per groep de behaalde en alleen de eerstvolgende die nog niet behaald is: geen muur van grijze badges.
+  // Per group the earned badges and only the next one not yet earned: no wall of grey badges.
   const shown = [];
   const seen = new Set();
   for (const b of list) {
@@ -52,7 +52,7 @@ export function viewBadges() {
   const placed = new Set(SECTIONS.flatMap((x) => x.groups));
   const sections = [...SECTIONS, { title: 'Overig', groups: [...new Set(list.map((b) => b.group))].filter((g) => !placed.has(g)) }]
     .map(({ title, groups }) => {
-      // Behaald eerst, daarna wat je nog kunt halen; binnen elk deel in de volgorde van de groepen.
+      // Earned first, then what you can still earn; within each part in the order of the groups.
       const mine = shown.filter((b) => groups.includes(b.group));
       const order = (b) => (b.earned ? 0 : 1000) + groups.indexOf(b.group);
       return { title, cards: mine.sort((x, y) => order(x) - order(y)) };
@@ -68,7 +68,7 @@ export function viewBadges() {
   );
 }
 
-/** Melding bij nieuwe badges. */
+/** Message for new badges. */
 export function announceBadges(fresh) {
   for (const b of fresh) {
     toast([h('span', { class: 'toast-icon', 'aria-hidden': 'true', html: badgeIconSvg(b) }),

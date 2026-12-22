@@ -1,4 +1,4 @@
-// Kleine DOM-helper: h('div', { class: 'x', onclick }, ...kinderen)
+// Small DOM helper: h('div', { class: 'x', onclick }, ...children)
 export function h(tag, attrs = {}, ...children) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(attrs ?? {})) {
@@ -18,12 +18,12 @@ export function h(tag, attrs = {}, ...children) {
 
 let uid = 0;
 /**
- * Vervangt de inhoud van el. Lege waarden (null, undefined, false) en geneste lijsten mogen: anders zet
- * replaceChildren een null letterlijk als „null” op het scherm.
+ * Replaces the content of el. Empty values (null, undefined, false) and nested lists are allowed: replaceChildren
+ * itself would put a null on the screen literally as "null".
  */
 export const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((k) => k !== null && k !== undefined && k !== false));
 
-/** Touchscreen (geen muis)? */
+/** Touchscreen (no mouse)? */
 export const isTouch = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
 /** Scroll smoothly, unless the device asks for less motion. */

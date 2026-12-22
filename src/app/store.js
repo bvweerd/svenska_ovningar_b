@@ -1,25 +1,25 @@
-// De voortgang van de draaiende app: lezen, veranderen met een pure functie, en melden wie wil weten
-// dat er iets veranderd is (subscribe). Opslag gaat via platform/storage.js.
+// The progress of the running app: reading, changing with a pure function, and telling whoever wants to
+// know that something changed (subscribe). Storage goes through platform/storage.js.
 //
-// get() geeft de toestand in het geheugen. De opslag wordt alleen opnieuw gelezen als een ander tabblad
-// hem veranderde (storage-event, zie storage.watch); kan de opslag dat niet melden (tests), dan wordt
-// elke keer gelezen, maar de JSON alleen ontleed als de tekst anders is. Lukt opslaan niet (privévenster,
-// vol), dan blijft de voortgang in het geheugen.
+// get() returns the state in memory. The storage is only read again if another browser tab changed it
+// (storage event, see storage.watch); if the storage cannot report that (tests), it is read every time,
+// but the JSON is only parsed if the text differs. If saving fails (private window, storage full), the
+// progress stays in memory.
 import { normalize, fromV1, VERSION } from '../core/progress/schema.js';
 
 /**
  * @param storage  { read(key), write(key, value), remove(key), watch?(key, fn) }  (platform/storage.js)
- * @param key      opslagsleutel van de huidige versie
- * @param oldKey   sleutel van versie 1 (wordt één keer omgezet en dan verwijderd)
+ * @param key      storage key of the current version
+ * @param oldKey   key of version 1 (converted once and then removed)
  */
 export function createStore({ storage, key, oldKey }) {
-  // De laatst bekende toestand, en de tekst in de opslag die daarbij hoort (dan hoeft get() niet opnieuw
-  // te ontleden). Lukt opslaan niet, dan hoort de oude tekst bij de nieuwere toestand in het geheugen;
-  // verandert een ander tabblad de opslag, dan geldt die weer.
+  // The last known state, and the text in the storage that goes with it (so that get() need not parse
+  // again). If saving fails, the old text goes with the newer state in memory; if another browser tab
+  // changes the storage, that one applies again.
   let state = normalize({});
   let cachedRaw = null;
   const listeners = new Set();
-  // fresh: de toestand in het geheugen is bijgewerkt en niemand anders heeft geschreven.
+  // fresh: the state in memory is up to date and nobody else has written.
   let fresh = false;
   const watching = storage.watch?.(key, () => { fresh = false; }) === true;
 
@@ -68,7 +68,7 @@ export function createStore({ storage, key, oldKey }) {
   }
 
   /**
-   * Nieuwe toestand opslaan en melden. reason: 'local' (antwoord, instelling), 'sync', 'import' of 'reset'.
+   * Save a new state and report it. reason: 'local' (answer, setting), 'sync', 'import' or 'reset'.
    */
   function set(next, reason = 'local') {
     const prev = state;
@@ -80,9 +80,9 @@ export function createStore({ storage, key, oldKey }) {
   return {
     get,
     set,
-    /** fn(state) → nieuwe toestand (pure functie uit core/progress). */
+    /** fn(state) → new state (pure function from core/progress). */
     update: (fn, reason) => set(fn(get()), reason),
-    /** fn(state, { reason, prev }); geeft een functie terug om af te melden. */
+    /** fn(state, { reason, prev }); returns a function to unsubscribe. */
     subscribe(fn) {
       listeners.add(fn);
       return () => listeners.delete(fn);

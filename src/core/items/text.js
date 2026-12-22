@@ -1,16 +1,16 @@
-// Zelf schrijven: invullen, vertalen, omvormen, tabel, zoek de fout en vrij schrijven.
+// Writing yourself: gaps, translating, transforming, table, find the mistake and free writing.
 import { displayAnswer } from '../check/normalize.js';
 import { stripHints, cutLabel } from './spoken.js';
 
 const answersSpoken = (item) => (item.answers?.length ? displayAnswer(item.answers) : null);
 
-/** Hint: het begin van het goede antwoord (eerste woord), zonder het hele antwoord te verklappen. */
+/** Hint: the start of the correct answer (first word), without giving away the whole answer. */
 export function firstWords(answers) {
   const ws = displayAnswer(answers).split(/\s+/).filter(Boolean);
   return ws.length > 1 ? `Het antwoord begint met „${ws[0]} …”.` : null;
 }
 
-/** Hint bij een woord of woordgroep met lidwoord of „att” (en hosta, att klä på sig): de eerste letters van het woord zelf. */
+/** Hint for a word or phrase with an article or "att" (en hosta, att klä på sig): the first letters of the word itself. */
 export function wordHint(answers) {
   const w = displayAnswer(answers);
   if (!w || !(/^(en|ett|att) \S/.test(w) || !/\s/.test(w))) return null;
@@ -19,8 +19,8 @@ export function wordHint(answers) {
 }
 
 /**
- * Beginletters van een woord, als „begint met „x…””. Een lidwoord of „att” ervoor slaan we over (dat
- * verklapt en/ett). Een woord van 1–2 letters zou met de beginletter al verklapt zijn: dan alleen de lengte.
+ * First letters of a word, as "begint met „x…”". We skip an article or "att" before it (it gives away
+ * en/ett). A word of 1–2 letters would already be given away by its first letter: then only the length.
  */
 export function firstLetters(answers) {
   const w = displayAnswer(answers).replace(/^(en|ett|att) (?=\S)/, '');
@@ -46,9 +46,9 @@ export const gap = {
     });
   },
   answerPart: (item) => ['gap', (item.gaps ?? []).map((g) => g.answers)],
-  // Geen automatische hint met beginletters: bij een grondwoord tussen haakjes herhaalde die het
-  // grondwoord of verklapte hij juist de lastige vorm (äta → å…), bij een kleine keuze het antwoord.
-  // Een invuloefening krijgt een regelhint (`help`, ook op oefeningniveau).
+  // No automatic hint with first letters: with a base word in brackets it repeated the base word or gave
+  // away exactly the difficult form (äta → å…), with a small choice it gave away the answer.
+  // A gap exercise gets a rule hint (`help`, also at exercise level).
   spoken(item) {
     if (/→|___.*:/.test(item.text) || item.noSpeak) return null;
     const parts = cutLabel(item.text).split('___');
@@ -110,7 +110,7 @@ export const findError = {
   spoken: answersSpoken,
 };
 
-/** Vrij schrijven: de app kijkt het niet na (telt niet mee in voortgang, herhaling of toetsen). */
+/** Free writing: the app does not grade it (does not count for progress, review or tests). */
 export const free = {
   type: 'free',
   name: 'schrijven',

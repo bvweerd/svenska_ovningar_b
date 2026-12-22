@@ -1,4 +1,5 @@
-// Instaptoets per hoofdstuk: wat je al kunt, hoef je niet helemaal te doorlopen (core/progress/placement.js).
+// Placement test per chapter: you do not have to go through everything you already know
+// (core/progress/placement.js).
 import { h } from '../../dom.js';
 import { practiceEntries, balancedSample } from '../../../app/content.js';
 import { crumbs, exerciseRunner, findTopic, plural } from '../../shared.js';
@@ -8,7 +9,7 @@ import { trackEvent, scoreBucket } from '../../../platform/analytics.js';
 
 export function viewPlacement(ch) {
   document.title = `Instaptoets · ${ch.title}`;
-  // Liefst geen gegenereerde woordenschat: de toets gaat over de onderwerpen van het hoofdstuk.
+  // Preferably no generated vocabulary: the test is about the topics of the chapter.
   const pool = practiceEntries([ch]);
   const own = pool.filter((e) => !e.ex.generated);
   const picked = balancedSample(own.length >= PLACEMENT_SIZE ? own : pool, PLACEMENT_SIZE, shuffle);

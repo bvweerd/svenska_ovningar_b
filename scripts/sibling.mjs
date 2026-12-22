@@ -1,5 +1,5 @@
-// De zusterrepo (svenska_ovningar ⇄ svenska_ovningar_b) staat naast deze repo,
-// of op de plek in SIBLING_DIR (zo gebruikt in GitHub Actions).
+// The other course repo (svenska_ovningar ⇄ svenska_ovningar_b) is next to this repo,
+// or at the place in SIBLING_DIR (used that way in GitHub Actions).
 import path from 'node:path';
 
 export const root = path.resolve(import.meta.dirname, '..');

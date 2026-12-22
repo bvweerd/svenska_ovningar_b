@@ -1,4 +1,4 @@
-// Grammatica: overzicht en één uitlegkaart.
+// Grammar: overview and a single explanation card.
 import { h } from '../dom.js';
 import { markdown, inline } from '../md.js';
 import { course } from '../../app/content.js';

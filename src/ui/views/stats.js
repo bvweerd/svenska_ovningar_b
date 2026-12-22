@@ -1,4 +1,5 @@
-// Jouw statistieken: hoe gaat het, vooral didactisch bekeken (dozen, beheersing, doelen, lastige onderwerpen).
+// Your statistics: how is it going, seen mainly from a learning perspective (boxes, mastery, goals, difficult
+// topics).
 import { h, fill } from '../dom.js';
 import { course, practiceEntries } from '../../app/content.js';
 import { crumbs, progressBar, splitTheme, findTopic, plural } from '../shared.js';
@@ -19,7 +20,7 @@ const BOX_TEXT = [
   'Lange termijn: een jaar.',
 ];
 
-// De dozen in drie groepen, zodat de grafiek leesbaar blijft (de details staan in de tabel en bij een staaf).
+// The boxes in three groups, so that the chart stays readable (the details are in the table and with each bar).
 const GROUPS = [
   { label: `Onzeker (doos 1–2)`, from: 1, to: 2, cls: 'g1' },
   { label: 'Eén keer goed (doos 3)', from: 3, to: 3, cls: 'g2' },
@@ -49,7 +50,7 @@ const svgEl = (tag, attrs) => {
   return el;
 };
 
-/** Eén lijn per doos (schaal 0–100, uitgerekt over de hele breedte; de lijndikte blijft gelijk). */
+/** One line per box (scale 0–100, stretched over the full width; the line thickness stays the same). */
 function lineSvg(data, top, sel) {
   const svg = svgEl('svg', { class: 'bh-lines', viewBox: '0 0 100 100', preserveAspectRatio: 'none', 'aria-hidden': 'true' });
   const x = (i) => ((i + 0.5) / data.length) * 100;
@@ -62,7 +63,7 @@ function lineSvg(data, top, sel) {
   return svg;
 }
 
-/** Doosnummers rechts naast het eind van elke lijn, uit elkaar geschoven als ze overlappen. */
+/** Box numbers to the right of the end of each line, moved apart if they overlap. */
 function endLabels(counts, top) {
   const H = 180;
   const GAP = 12;
@@ -74,7 +75,7 @@ function endLabels(counts, top) {
   return h('div', { class: 'bh-ends', 'aria-hidden': 'true' }, pos.map((p) => h('span', { class: `t${p.b}`, style: `top:${p.y}px` }, String(p.b))));
 }
 
-/** Hoe de dozen zich ontwikkelen: gestapelde staven per dag, week of maand; tik een staaf voor de cijfers. */
+/** How the boxes develop: stacked bars per day, week or month; tap a bar for the figures. */
 function boxChart(entries) {
   const root = h('div', { class: 'box-history' });
   let unitIdx = 0;
@@ -149,7 +150,7 @@ export function viewStats() {
   const s = streak();
   const badges = badgeSummary();
 
-  // Lastige onderwerpen: waar de meeste vragen nu fout staan (laatste poging).
+  // Difficult topics: where most questions are wrong now (last attempt).
   const weakByTopic = new Map();
   for (const ch of open) {
     for (const { ex, item } of weakItems(ch)) {
@@ -200,7 +201,8 @@ export function viewStats() {
               h('h2', {}, 'Per hoofdstuk'),
               h('ul', { class: 'chapter-stats' }, started.map((ch) => {
                 const p = progress.get(ch);
-                // Beheerst: van de vragen die in de herhaling kunnen komen (zonder vrij schrijven en leesteksten).
+                // Mastered: of the questions that can come up in the review (without free writing and reading
+                // texts).
                 const pool = practiceEntries([ch]);
                 const known = srsStats(pool).reduce((n, v, box) => n + (box >= CANDO_BOX ? v : 0), 0);
                 const goals = canDoStatus(ch);

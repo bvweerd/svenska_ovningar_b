@@ -1,4 +1,4 @@
-// Voortgang: statistieken, prestaties, synchroniseren en je voortgang bewaren of wissen.
+// Progress: statistics, badges, sync, and saving or clearing your progress.
 import { h } from '../dom.js';
 import { course, practiceEntries } from '../../app/content.js';
 import { crumbs, plural } from '../shared.js';

@@ -1,5 +1,5 @@
-// De app laadt twee externe scripts (GoatCounter, Turnstile). In happy-dom kan dat niet en het geeft een
-// lange foutmelding in de log. Deze helper onderschept ze: ze worden onthouden, niet in de pagina gezet.
+// The app loads two external scripts (GoatCounter, Turnstile). In happy-dom that is not possible and it gives a
+// long error in the log. This helper intercepts them: they are remembered, not put in the page.
 export const externalScripts = [];
 
 const append = HTMLHeadElement.prototype.append;

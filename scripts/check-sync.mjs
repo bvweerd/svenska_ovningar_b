@@ -1,9 +1,9 @@
-// Controleert of de code van deze repo gelijk is aan die van de zusterrepo
-// (svenska_ovningar ⇄ svenska_ovningar_b), die ernaast moet staan.
-// Gebruik: npm run check-sync   (geeft exitcode 1 bij verschillen)
+// Checks that the code of this repo is equal to that of the other course repo
+// (svenska_ovningar ⇄ svenska_ovningar_b), which must be next to it.
+// Usage: npm run check-sync   (exit code 1 when there are differences)
 //
-// Gelijk moeten zijn: src/ (behalve src/config.js), tests/, scripts/, vite.config.js en package.json.
-// De inhoud (content/), index.html, de app-iconen (public/icons/), de Worker en src/config.js verschillen per site.
+// Must be equal: src/ (except src/config.js), tests/, scripts/, vite.config.js, playwright.config.js and package.json.
+// The content (content/), index.html, the app icons (public/icons/), the Worker and src/config.js differ per site.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -15,7 +15,7 @@ if (!fs.existsSync(sibling)) {
     console.error(`SIBLING_DIR does not exist: ${sibling}`);
     process.exit(1);
   }
-  console.log(`Zusterrepo ${siblingName} niet gevonden naast ${name}; niets te vergelijken.`);
+  console.log(`Other course repo ${siblingName} not found next to ${name}; nothing to compare.`);
   process.exit(0);
 }
 
@@ -46,13 +46,13 @@ for (const rel of [...all].sort()) {
   if (PER_SITE.has(rel)) continue;
   const a = read(root, rel);
   const b = read(sibling, rel);
-  if (a === null) problems.push(`ontbreekt hier:      ${rel}`);
-  else if (b === null) problems.push(`ontbreekt in ${siblingName}: ${rel}`);
-  else if (a !== b) problems.push(`verschilt:           ${rel}`);
+  if (a === null) problems.push(`missing here:        ${rel}`);
+  else if (b === null) problems.push(`missing in ${siblingName}: ${rel}`);
+  else if (a !== b) problems.push(`different:           ${rel}`);
 }
 
 if (problems.length) {
-  console.error(`${name} en ${siblingName} lopen niet gelijk:\n  ${problems.join('\n  ')}`);
+  console.error(`${name} and ${siblingName} are not in sync:\n  ${problems.join('\n  ')}`);
   process.exit(1);
 }
-console.log(`${name} en ${siblingName} lopen gelijk.`);
+console.log(`${name} and ${siblingName} are in sync.`);

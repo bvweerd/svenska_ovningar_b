@@ -1,6 +1,6 @@
-// De voortgang voor de rest van de app: dezelfde functies als altijd, nu als dunne laag over de
-// store (app/store.js) en de pure functies in core/progress/. Een functie die iets verandert, roept
-// store.update aan; wie wil weten dat er iets veranderd is, gebruikt progressStore.subscribe.
+// The progress for the rest of the app: the same functions as always, now as a thin layer over the
+// store (app/store.js) and the pure functions in core/progress/. A function that changes something calls
+// store.update; whoever wants to know that something changed uses progressStore.subscribe.
 import { STORAGE_PREFIX } from '../config.js';
 import * as storage from '../platform/storage.js';
 import { hashItem } from '../core/hash.js';
@@ -25,9 +25,11 @@ export const { answerHash, parseProgress } = schema;
 export const { INTERVALS, DAILY_GOAL, FIRST_BOX, today, nextSrs, pickReview } = srs;
 export const { CANDO_BOX, CANDO_SHARE, canDoItems } = cando;
 
-// ---------- Vragen en rondes ----------
-/** @param opts { outside: true } als de vraag buiten de oefening zelf gemaakt is (toets, mix, herhaling). */
-// In de herhaling: is alles wat klaarstond gedaan, dan is het dagdoel ook gehaald (zie withGoalDay).
+// ---------- Items and rounds ----------
+/**
+ * @param opts { outside: true } if the item was done outside its own exercise (test, mix, review).
+ * In the review: once everything that was due is done, the daily goal is reached too (see withGoalDay).
+ */
 export const recordItem = (ch, ex, idx, status, opts) => void update((s) => {
   const entries = practiceEntries();
   const next = history.withBoxDay(rec.recordItem(s, ch, ex, idx, status, opts), entries, opts?.now);
@@ -38,7 +40,7 @@ export const pickRound = (ch, ex, size, rand) => rec.pickRound(load(), ch, ex, s
 export const roundProgress = (ch, ex) => rec.roundProgress(load(), ch, ex);
 export const openItems = (ch, ex) => rec.openItems(load(), ch, ex);
 export const startRun = (ch, ex, pick = null) => void update((s) => rec.startRun(s, ch, ex, pick));
-/** Lopende ronde van een oefening (begint zo nodig een nieuwe). → { run, partial } */
+/** Current round of an exercise (starts a new one if needed). → { run, partial } */
 export function prepareRun(ch, ex, opts) {
   const before = load();
   const out = rec.prepareRun(before, ch, ex, opts);
@@ -56,34 +58,34 @@ export const chapterProgress = (chapter) => rec.chapterProgress(load(), chapter)
 export const weakItems = (chapter) => rec.weakItems(load(), chapter);
 export const hasProgress = () => rec.hasProgress(load());
 
-// ---------- Herhaling ----------
+// ---------- Review ----------
 export const dueItems = (entries, date) => srs.dueItems(load(), entries, date);
 export const srsStats = (entries) => srs.srsStats(load(), entries);
 export const streak = () => srs.streak(load());
-/** Stand van de dozen per dag, week of maand (history.boxHistory), met de stand van nu voor vandaag. */
+/** State of the boxes per day, week or month (history.boxHistory), with the current state for today. */
 export const boxHistory = (entries, unit, n) => history.boxHistory(load().boxDays, srs.srsStats(load(), entries).slice(1), unit, n);
-/** Vragen die je al kent (doos minBox of hoger). */
+/** Items you already know (box minBox or higher). */
 export const knownEntries = (entries, minBox) => srs.knownEntries(load(), entries, minBox);
-/** Herhaalvragen die vandaag al gedaan zijn, en er één bij tellen. */
+/** Number of review items already done today. */
 export const reviewedToday = () => srs.reviewedToday(load());
-/** Hoeveel herhaalvragen er vandaag nog op het dagdoel staan (hooguit DAILY_GOAL). */
+/** How many review items are still left for today's goal (at most DAILY_GOAL). */
 export const reviewLeft = (dueCount) => srs.reviewLeft(load(), dueCount);
-/** Het dagdoel van vandaag: wat al herhaald is plus wat nog klaarstaat, hooguit DAILY_GOAL. */
+/** Today's goal: what has been reviewed plus what is still due, at most DAILY_GOAL. */
 export const todayGoal = (dueCount) => srs.todayGoal(load(), dueCount);
 
-// ---------- Kan-doen ----------
+// ---------- Can-do goals ----------
 export const canDoStatus = (ch) => cando.canDoStatus(load(), ch);
-/** Nieuw behaalde uitspraken (worden meteen als gemeld onthouden). → [{ nr, text }] */
+/** Newly reached goals (remembered as announced right away). → [{ nr, text }] */
 export function newCanDo(ch) {
   const out = cando.newCanDo(load(), ch);
   if (out.fresh.length) progressStore.set(out.state);
   return out.fresh;
 }
 
-// ---------- Toetsen, spelletjes, instellingen ----------
+// ---------- Tests, games, settings ----------
 export const saveTest = (ch, score, total, perTopic) => void update((s) => extras.saveTest(s, ch, score, total, perTopic));
 export const getTest = (ch) => extras.getTest(load(), ch);
-/** Slaat een spelscore op; geeft terug of het een nieuw record is. */
+/** Saves a game score; returns whether it is a new record. */
 export function saveGame(id, score) {
   const out = extras.saveGame(load(), id, score);
   progressStore.set(out.state);
@@ -95,7 +97,7 @@ export const setPref = (key, value) => void update((s) => extras.setPref(s, key,
 export const setLast = (href, title) => void update((s) => extras.setLast(s, href, title));
 export const getLast = () => load().last;
 
-// ---------- Flitskaarten en dictee ----------
+// ---------- Flashcards and dictation ----------
 export const rateCard = (ch, dir, sv, known) => void update((s) => extras.rateCard(s, ch, dir, sv, known));
 export const pickCards = (ch, dir, words, size, rand) => extras.pickCards(load(), ch, dir, words, size, rand);
 export const cardProgress = (ch, dir, words) => extras.cardProgress(load(), ch, dir, words);
@@ -103,26 +105,26 @@ export const recordDictation = (say, good) => void update((s) => extras.recordDi
 export const pickDictation = (says, size, rand) => extras.pickDictation(load(), says, size, rand);
 export const dictationProgress = (says) => extras.dictationProgress(load(), says);
 
-// ---------- Instaptoets ----------
+// ---------- Placement test ----------
 export const { PLACEMENT_SIZE } = placement;
-/** Uitslag van de instaptoets verwerken. → { passed: [topic], skipped: [ex] } */
+/** Process the result of the placement test. → { passed: [topic], skipped: [ex] } */
 export function applyPlacement(ch, results) {
   const out = placement.applyPlacement(load(), ch, results);
   progressStore.set(history.withBoxDay(out.state, practiceEntries()));
   return { passed: out.passed, skipped: out.skipped };
 }
 
-// ---------- Wissen, omzetten, exporteren, samenvoegen ----------
+// ---------- Reset, convert, export, merge ----------
 export const resetProgress = () => void progressStore.set({ ...schema.empty(), ids: true }, 'reset');
 
-/** Oude voortgang (op plek) eenmalig omzetten naar vraag-id's. → aantal omgezet, of null. */
+/** Convert old progress (by position) to item ids, once. → number converted, or null. */
 export function migrateToIds(chapters) {
   const out = schema.migrateToIds(load(), chapters);
   if (out.moved !== null) progressStore.set(out.state);
   return out.moved;
 }
 
-/** Herhaalkaarten van vóór de ruimere intervallen omzetten en spreiden (srs.migrateSrs). → true als er iets veranderde. */
+/** Convert and spread review cards from before the wider intervals (srs.migrateSrs). → true if something changed. */
 export function migrateSrs(chapters = course) {
   const out = srs.migrateSrs(load(), chapters);
   if (out.changed) progressStore.set(out.state);
@@ -130,21 +132,21 @@ export function migrateSrs(chapters = course) {
 }
 
 export const exportProgress = () => JSON.stringify(load(), null, 2);
-/** Kopie van de hele voortgang (voor synchronisatie). */
+/** Copy of the whole progress (for synchronization). */
 export const progressSnapshot = () => JSON.parse(JSON.stringify(load()));
 
 /**
- * Voegt andere voortgang samen met die van dit apparaat en slaat het resultaat op.
- * Geeft true als er op dit apparaat iets veranderd is.
+ * Merges other progress with that of this device and saves the result.
+ * Returns true if something changed on this device.
  */
 export function mergeProgress(input, reason = 'sync') {
   const local = load();
-  // Kaarten van een oudere versie (ander apparaat, oude export) meteen omzetten.
+  // Convert cards from an older version (other device, old export) right away.
   const merged = history.withBoxDay(srs.migrateSrs(mergeStates(local, parseProgress(input)), course).state, practiceEntries());
   const changed = JSON.stringify(merged) !== JSON.stringify(local);
   if (changed) progressStore.set(merged, reason);
   return changed;
 }
 
-/** Importeert een export en voegt die samen met wat er al staat. Gooit een fout bij een ongeldig bestand. */
+/** Imports an export and merges it with what is already there. Throws an error for an invalid file. */
 export const importProgress = (text) => mergeProgress(text, 'import');

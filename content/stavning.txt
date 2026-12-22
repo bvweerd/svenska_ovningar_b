@@ -1,5 +1,5 @@
-# Zweedse woorden die het woordenboek (hunspell sv_SE) niet kent, maar die gecontroleerd en goed zijn.
-# Eén per regel, kleine letters. Zie scripts/spelling.mjs; npm test faalt bij een onbekend woord dat hier niet staat.
+# Swedish words that the dictionary (hunspell sv_SE) does not know, but that have been checked and are right.
+# One per line, lower case. See scripts/spelling.mjs; npm test fails on an unknown word that is not in here.
 anouk
 anouks
 bakker

@@ -1,4 +1,4 @@
-// Koppelen en dialoog ordenen door te tikken (handig op een telefoon, werkt ook met toetsenbord).
+// Matching and ordering a dialogue by tapping (handy on a phone, also works with a keyboard).
 import { h, fill } from '../dom.js';
 import { shuffle } from '../../core/content/build.js';
 import { gradeMatch, gradeDialogue } from '../../core/check/grade.js';
@@ -6,21 +6,21 @@ import { prompt, displayOrder } from './fields.js';
 import { draggable, inside } from './drag.js';
 
 
-// ---------- Koppelen: kies een rij, tik daarna de betekenis aan ----------
+// ---------- Matching: choose a row, then tap the meaning ----------
 export function match(item, ctx) {
   const n = item.pairs.length;
   const order = shuffle(item.pairs.map((_, i) => i));
-  // Ook de linkerkant in willekeurige volgorde (tenzij shuffle: false): anders verraadt een vaste
-  // reeks (maandag … zondag) het antwoord.
+  // The left side is in random order too (unless shuffle: false): otherwise a fixed series (Monday … Sunday) gives
+  // away the answer.
   const rowOrder = displayOrder(item, item.pairs.length);
-  const chosen = item.pairs.map(() => null); // chosen[rij] = index van de gekozen rechterkant
+  const chosen = item.pairs.map(() => null); // chosen[row] = index of the chosen right side
   let active = rowOrder[0];
   let locked = false;
-  let marks = null; // na nakijken: true/false per rij
+  let marks = null; // after checking: true/false per row
   const rows = h('div', { class: 'tap-match', role: 'list' });
   const bank = h('div', { class: 'chips bank', 'aria-label': 'Betekenissen' });
 
-  /** De eerstvolgende lege rij (in de getoonde volgorde), vanaf de rij ná `after`. */
+  /** The next empty row (in the order shown), starting from the row after `after`. */
   const nextEmpty = (after = null) => {
     const start = after === null ? 0 : rowOrder.indexOf(after) + 1;
     for (let k = 0; k < n; k++) {
@@ -49,7 +49,7 @@ export function match(item, ctx) {
       return h('div', { class: `match-row${marks ? (marks[i] ? ' ok' : ' bad') : ''}`, role: 'listitem' },
         h('span', { class: 'match-left', lang: 'sv' }, left), slot);
     }));
-    // Gekozen betekenissen blijven als lege plek staan, zodat de rest niet onder je vinger verschuift.
+    // Chosen meanings stay as an empty space, so that the rest does not move under your finger.
     fill(bank, order.map((r) => chosen.includes(r)
       ? h('button', { type: 'button', class: 'chip used', disabled: true, tabindex: '-1', 'aria-hidden': 'true' }, item.pairs[r][1])
       : h('button', {
@@ -77,7 +77,7 @@ export function match(item, ctx) {
       const res = gradeMatch(chosen, item);
       marks = res.fields ?? null;
       if (!res.correct && marks) {
-        // Foute koppelingen terug in de bank, zodat je ze opnieuw kunt kiezen.
+        // Wrong matches go back to the bank, so that you can choose them again.
         chosen.forEach((v, i) => { if (!marks[i]) chosen[i] = null; });
         active = nextEmpty();
       }
@@ -96,15 +96,15 @@ export function match(item, ctx) {
   };
 }
 
-// ---------- Dialoog: tik de regels aan in de goede volgorde ----------
+// ---------- Dialogue: put the lines in the right order by tapping ----------
 export function dialogue(item) {
-  // Eén lijst in willekeurige volgorde (nooit al goed). Tik een regel aan en dan een andere: ze wisselen
-  // van plaats. Na Controleer staan goede regels vast (groen); de rest wissel je verder.
+  // One list in random order (never already correct). Tap a line and then another: they swap places. After
+  // Controleer the correct lines are fixed (green); you go on swapping the rest.
   let order = item.lines.map((_, i) => i);
   while (order.length > 1 && order.every((v, i) => v === i)) order = shuffle(order);
   let selected = null;
   let locked = false;
-  let marks = order.map(() => null); // per plek: true = goed (vast), false = fout, null = nog niet nagekeken
+  let marks = order.map(() => null); // per position: true = correct (fixed), false = wrong, null = not checked yet
   const list = h('ol', { class: 'dialogue tap swap', lang: 'sv', 'aria-label': 'Dialoog: tik twee regels aan om ze te wisselen' });
   const tap = (pos) => {
     if (selected === null) selected = pos;
@@ -117,7 +117,7 @@ export function dialogue(item) {
     draw();
     list.querySelectorAll('button')[pos]?.focus({ preventScroll: true });
   };
-  // Slepen (muis direct, touch na even vasthouden): de regel schuift naar de plek waar je hem loslaat.
+  // Dragging (mouse at once, touch after a short hold): the line moves to the position where you release it.
   const free = (pos) => !locked && marks[pos] !== true;
   const target = (p) => [...list.children].findIndex((li) => inside(li, p, 0));
   const showDrop = (p) => {
@@ -129,7 +129,7 @@ export function dialogue(item) {
     const to = target(p);
     if (to < 0 || to === from || !free(to)) return;
     if (marks.some((m) => m === true)) {
-      // Na nakijken staan goede regels vast: dan wisselen, zodat die niet meeschuiven.
+      // After checking, the correct lines are fixed: then swap, so that they do not move along.
       [order[from], order[to]] = [order[to], order[from]];
     } else {
       const [line] = order.splice(from, 1);

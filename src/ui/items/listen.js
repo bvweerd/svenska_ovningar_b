@@ -1,11 +1,11 @@
-// Luisteren: dictee of „wat hoor je?” (meerkeuze).
+// Listening: dictation or "wat hoor je?" (what do you hear?, multiple choice).
 import { h } from '../dom.js';
 import { speakButton, speedSelect } from '../components/speak.js';
 import { speak, speechStatus } from '../../platform/speech.js';
 import { prompt, sentenceField, sentenceLock } from './fields.js';
 import { mc } from './choice.js';
 
-// ---------- Luisteren: dictee of „wat hoor je?” ----------
+// ---------- Listening: dictation or "wat hoor je?" ----------
 function listenPlayer(item) {
   const status = speechStatus();
   if (status === 'unsupported') {
@@ -18,8 +18,8 @@ function listenPlayer(item) {
       play: () => {},
     };
   }
-  // Zonder Zweedse stem (klasse no-sv-voice op <html>) toont de CSS het blok listen-novoice in plaats
-  // van de knoppen: een andere stem leert de verkeerde uitspraak aan. „Toch voorlezen” zet ze terug.
+  // Without a Swedish voice (class no-sv-voice on <html>) the CSS shows the listen-novoice block instead of the
+  // buttons: another voice teaches the wrong pronunciation. "Toch voorlezen" (read aloud anyway) brings them back.
   const shown = h('p', { class: 'listen-text', lang: 'sv', hidden: true }, item.say);
   const el = h('div', { class: 'listen-player' },
     h('div', { class: 'listen-normal' },
@@ -33,7 +33,7 @@ function listenPlayer(item) {
       h('button', { type: 'button', class: 'btn ghost small', onclick: () => { el.classList.add('forced'); speak(item.say); } }, 'Toch voorlezen'),
       shown),
   );
-  // Enter in een leeg veld speelt alleen af als de knoppen ook zichtbaar zijn.
+  // Enter in an empty field only plays the audio if the buttons are visible too.
   const audible = () => !document.documentElement.classList.contains('no-sv-voice') || el.classList.contains('forced');
   return { el, play: () => { if (audible()) speak(item.say); } };
 }
@@ -45,9 +45,10 @@ export function listen(item, ctx) {
     return { ...inner, el: h('div', {}, player.el, inner.el) };
   }
   const spec = { ...item, answers: item.answers ?? [item.say] };
-  // Typen of woordtegels (je kunt wisselen): de opdracht zegt „maak de zin”, het veld zegt hoe.
+  // Typing or word tiles (you can switch): the instruction says "maak de zin" (make the sentence), the field says
+  // how.
   const f = sentenceField(spec, ctx, { label: 'Wat hoor je?', placeholder: 'Tik de woorden aan in de volgorde die je hoort.' });
-  // Enter in een leeg typveld: nog een keer afspelen.
+  // Enter in an empty typing field: play again.
   f.field.el.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' && e.target.matches('input') && !e.target.value.trim()) {
       e.preventDefault();

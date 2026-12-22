@@ -1,8 +1,8 @@
-// Wat de gebruiker van de app-functies ziet: melding bij een nieuwe versie en uitleg over installeren.
+// What the user sees of the app features: a notice about a new version and an explanation of how to install.
 import { h } from '../dom.js';
 import { applyUpdate, canPromptInstall, isIos, isStandalone, promptInstall, watchInstall } from '../../platform/pwa.js';
 
-/** Balk onderin: er is een nieuwe versie. */
+/** Bar at the bottom: there is a new version. */
 export function showUpdate(worker) {
   if (document.querySelector('.update-bar')) return;
   const bar = h('div', { class: 'update-bar', role: 'status' },
@@ -13,7 +13,7 @@ export function showUpdate(worker) {
   document.body.append(bar);
 }
 
-/** Uitleg en knop voor de pagina Over. */
+/** Explanation and button for the Over page. */
 export function installSection() {
   if (isStandalone()) {
     return [

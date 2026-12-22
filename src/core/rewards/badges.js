@@ -1,11 +1,11 @@
-// Prestaties (badges): vaste lijst, afgeleid uit de voortgang. Puur.
+// Badges: fixed list, derived from the progress. Pure.
 //
-// Spelregels: een badge hangt alleen aan wat de app zelf nakijkt (vragen, kan-doen-doelen, afgeronde
-// oefeningen, toetsen, dictee, snelle rondes), niet aan de flitskaarten (losse woordjes). Nadruk op
-// beheersing en op de vier strands (lezen, luisteren, zeggen en schrijven, vlot); oefendagen en dagdoelen
-// tellen in totaal, niet „op rij”, zodat een gemiste dag niets afpakt.
-// Een behaalde badge blijft staan (state.badges[id] = tijdstip), ook als de inhoud later verandert.
-// De id's staan vast, net als vraag-id's: verander ze niet.
+// Rules: a badge depends only on what the app itself grades (items, can-do goals, completed exercises,
+// tests, dictation, quick rounds), not on the flashcards (single words). Emphasis on mastery and on the
+// four strands (reading, listening, speaking and writing, fluency); practice days and daily goals count
+// in total, not "in a row", so that a missed day takes nothing away.
+// An earned badge stays (state.badges[id] = time), even if the content changes later.
+// The ids are fixed, just like item ids: do not change them.
 import { canDoStatus } from '../progress/cando.js';
 import { chapterDone } from '../progress/record.js';
 import { srsStats, FIRST_BOX } from '../progress/srs.js';
@@ -14,7 +14,7 @@ import { plural } from '../text.js';
 
 const open = (course) => course.filter((c) => c.available);
 
-// Soorten oefeningen voor de badges per strand (lezen, luisteren, zeggen, schrijven, taak).
+// Kinds of exercises for the badges per strand (reading, listening, speaking, writing, task).
 const KINDS = {
   lezen: (ex) => ex.kind === 'makkelijk' || ex.kind === 'verhaal',
   luisteren: (ex) => !!ex.listen,
@@ -30,20 +30,20 @@ const memoByCourse = (fn) => {
     return memo.get(course);
   };
 };
-// Zelf afgerond: een oefening die de plaatsingstoets heeft overgeslagen (placed), telt hier niet.
+// Completed by the learner: an exercise skipped by the placement test (placed) does not count here.
 const doneOf = (kind) => (s, course) => exercisesOf(course, kind)
   .filter(([ch, ex]) => { const r = s.ex?.[`${ch.chapter}/${ex.id}`]; return r?.completedAt && !r.placed; }).length;
 const totalOf = (kind) => memoByCourse((course) => exercisesOf(course, kind).length);
 
-/** Beheerst voor de badges: de eerste keer goed en daarna nog twee keer in de herhaling. */
+/** Mastered for the badges: correct the first time and then two more times in the review. */
 export const MASTERED_BOX = FIRST_BOX + 2;
-/** Deel van de vragen van een hoofdstuk dat in doos MASTERED_BOX of hoger moet staan om het hoofdstuk te beheersen. */
+/** Share of the items of a chapter that must be in box MASTERED_BOX or higher to master the chapter. */
 export const CHAPTER_MASTERY = 0.9;
 const count = {
   exercises: (s) => Object.values(s.ex ?? {}).filter((r) => r.completedAt).length,
   goals: (s, course) => open(course).reduce((n, ch) => n + canDoStatus(s, ch).filter((x) => x.done).length, 0),
   chapters: (s, course) => open(course).filter((ch) => chapterDone(s, ch)).length,
-  // Zelfde telling als de dozen op de pagina Statistieken (alleen actuele vragen).
+  // Same count as the boxes on the Statistics page (only current items).
   mastered: (s, course) => srsStats(s, practiceEntries(course)).reduce((n, v, box) => n + (box >= MASTERED_BOX ? v : 0), 0),
   tests80: (s) => Object.values(s.tests ?? {}).filter((t) => t.best >= 0.8).length,
   tests100: (s) => Object.values(s.tests ?? {}).filter((t) => t.best >= 1).length,
@@ -69,8 +69,8 @@ const openChapters = memoByCourse((course) => open(course).length);
 
 
 /**
- * Een reeks badges voor hetzelfde getal: brons, zilver, goud.
- * @param max  hoeveel er op deze site te halen is (course → getal): een niveau daarboven verschijnt niet.
+ * A series of badges for the same number: bronze, silver, gold.
+ * @param max  how much can be reached on this site (course → number): a level above that is not shown.
  */
 const tiered = (group, measure, levels, describe, max) => levels.map(([n, title], i) => ({
   id: `${group}-${n}`,
@@ -101,7 +101,7 @@ export const BADGES = [
   ...tiered('dictee', count.dictation, [[25, 'Goed geluisterd']], (n) => `Schrijf ${n} zinnen of woorden goed op bij het dictee.`),
   ...tiered('snel', count.game, [[15, 'Snelle denker']], (n) => `Haal ${n} goede antwoorden in één snelle ronde.`),
 
-  // Per strand (Nation): lezen, luisteren, zeggen en schrijven. Alleen oefeningen die je zelf afrondt.
+  // Per strand (Nation): reading, listening, speaking and writing. Only exercises you complete yourself.
   ...tiered('lezen', count.lezen, [[1, 'Boekenwurm'], [10, 'Lezer'], [30, 'Veellezer']],
     (n) => done(n, 'Lees een makkelijke tekst en beantwoord de vragen.', 'Rond # makkelijke teksten af.'), totalOf('lezen')),
   ...tiered('luisteren', count.luisteren, [[1, 'Een en al oor'], [5, 'Goede luisteraar']],
@@ -113,31 +113,31 @@ export const BADGES = [
   ...tiered('taak', count.taak, [[1, 'Geregeld'], [5, 'Redt zich overal']],
     (n) => done(n, 'Rond een doeltaak af.', 'Rond # doeltaken af.'), totalOf('taak')),
 
-  // Herhalen en onthouden.
+  // Reviewing and remembering.
   ...tiered('dagdoel', count.goalDays, [[5, 'Dagelijkse kost'], [25, 'Vaste prik'], [75, 'Huismerk']],
     (n) => `Haal het dagdoel van de dagelijkse herhaling op ${n} dagen (hoeven niet achter elkaar).`),
   ...tiered('hoofdstukbeheerst', count.masteredChapters, [[1, 'Kent het van buiten'], [3, 'Drie in de pocket']],
     (n) => `Krijg in ${plural(n, 'hoofdstuk', 'hoofdstukken')} minstens 9 van de 10 vragen in doos ${MASTERED_BOX} of hoger.`, openChapters),
 
-  // Vlot: per snelle ronde.
+  // Fluency: per quick round.
   ...tiered('vlot', count.gameBest('vlot'), [[25, 'Vlot'], [40, 'Bliksemsnel']],
     (n) => `Haal ${n} goede antwoorden in één ronde Vlot herhalen.`),
   ...tiered('en-ett', count.gameBest('en-ett'), [[25, 'En of ett'], [40, 'Lidwoordkenner']],
     (n) => `Haal ${n} goede antwoorden in één ronde En of ett?.`),
 
-  // Alle hoofdstukken van deze site af.
+  // All chapters of this site done.
   {
     id: 'hoofdstuk-alle', group: 'alles', tier: 0, title: 'Skål!',
     text: 'Maak alle hoofdstukken van deze site helemaal af.', measure: count.chapters, goal: openChapters,
   },
 ];
 
-/** Doel van een badge op deze site (een getal, of uit de inhoud afgeleid). */
+/** Goal of a badge on this site (a number, or derived from the content). */
 const goalOf = (b, course) => (typeof b.goal === 'function' ? b.goal(course) : b.goal);
-/** Te halen op deze site: genoeg oefeningen of hoofdstukken (de B-site heeft bijvoorbeeld geen doeltaken). */
+/** Reachable on this site: enough exercises or chapters (the B site, for example, has no target tasks). */
 const reachable = (b, course) => goalOf(b, course) > 0 && (!b.max || b.max(course) >= goalOf(b, course));
 
-/** Waarde van een maat, hooguit één keer uitgerekend (meer badges delen dezelfde maat). */
+/** Value of a measure, computed at most once (several badges share the same measure). */
 function measurer(state, course) {
   const memo = new Map();
   return (b) => {
@@ -146,7 +146,7 @@ function measurer(state, course) {
   };
 }
 
-/** Alle badges met hun stand: { …badge, earned, at, done, goal }. */
+/** All badges with their state: { …badge, earned, at, done, goal }. */
 export function badgeOverview(state, course) {
   const value = measurer(state, course);
   return BADGES.filter((b) => state.badges?.[b.id] || reachable(b, course)).map((b) => {
@@ -158,8 +158,8 @@ export function badgeOverview(state, course) {
 }
 
 /**
- * Badges die nu gehaald zijn maar nog niet in de voortgang staan. Geeft de nieuwe toestand (met de
- * badges erin) en de lijst nieuwe badges. → { state, fresh }
+ * Badges that are earned now but not in the progress yet. Returns the new state (with the badges
+ * in it) and the list of new badges. → { state, fresh }
  */
 export function awardBadges(state, course, now = Date.now()) {
   const have = state.badges ?? {};

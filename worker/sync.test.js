@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { handle } from './src/index.js';
 
-/** Nep-D1 die precies de drie query's van sync.js begrijpt. */
+/** Fake D1 that understands exactly the three queries of sync.js. */
 function fakeDb() {
   const rows = new Map();
   const db = {
@@ -44,8 +44,8 @@ const req = (method, { code = CODE, site = 'svensk-ovningar-b', since, body, ori
   });
 const data = (n) => ({ v: 2, items: { [`1/a/${n}`]: { s: 'good', at: n } }, ex: {} });
 
-describe('synchronisatie in de Worker', () => {
-  it('slaat op, geeft terug en verhoogt het volgnummer', async () => {
+describe('synchronization in the Worker', () => {
+  it('saves, returns and increases the revision number', async () => {
     const e = env();
     let r = await handle(req('GET'), e);
     expect(await r.json()).toEqual({ ok: true, rev: 0, gzip: true });
@@ -60,7 +60,7 @@ describe('synchronisatie in de Worker', () => {
     expect(await r.json()).toEqual({ ok: true, rev: 2, gzip: true });
   });
 
-  it('geeft bij een verouderd volgnummer de huidige stand terug', async () => {
+  it('returns the current state for an outdated revision number', async () => {
     const e = env();
     await handle(req('PUT', { body: { rev: 0, data: data(1) } }), e);
     let r = await handle(req('PUT', { body: { rev: 0, data: data(9) } }), e);
@@ -72,20 +72,20 @@ describe('synchronisatie in de Worker', () => {
     expect((await r.json()).rev).toBe(2);
   });
 
-  it('bewaart de code niet zelf, en houdt sites en codes uit elkaar', async () => {
+  it('does not store the code itself, and keeps sites and codes apart', async () => {
     const e = env();
     await handle(req('PUT', { body: { rev: 0, data: data(1) } }), e);
     expect([...e.DB.rows.keys()].join()).not.toContain('abcd');
     expect(await (await handle(req('GET', { site: 'svensk-ovningar' }), e)).json()).toEqual({ ok: true, rev: 0, gzip: true });
     expect(await (await handle(req('GET', { code: 'abcdefghjkmnpq13' }), e)).json()).toEqual({ ok: true, rev: 0, gzip: true });
-    // Hoofdletters en streepjes maken niet uit.
+    // Capitals and hyphens make no difference.
     expect((await (await handle(req('GET', { code: 'ABCDEFGHJKMNPQ12' }), e)).json()).rev).toBe(1);
   });
 
-  it('weigert foute codes, sites, gegevens en origins', async () => {
+  it('rejects wrong codes, sites, data and origins', async () => {
     const e = env();
     expect((await handle(req('GET', { code: 'kort' }), e)).status).toBe(400);
-    expect((await handle(req('GET', { code: 'abcdefghijklmnop' }), e)).status).toBe(400); // i en l horen niet in het alfabet
+    expect((await handle(req('GET', { code: 'abcdefghijklmnop' }), e)).status).toBe(400); // i and l are not in the alphabet
     expect((await handle(req('GET', { site: 'andere' }), e)).status).toBe(400);
     expect((await handle(req('PUT', { body: { rev: 0, data: { v: 1 } } }), e)).status).toBe(400);
     expect((await handle(req('PUT', { body: { rev: -1, data: data(1) } }), e)).status).toBe(400);
@@ -95,13 +95,13 @@ describe('synchronisatie in de Worker', () => {
     expect((await handle(req('PUT', { body: { rev: 0, data: big } }), e)).status).toBe(413);
   });
 
-  it('neemt gezipte voortgang aan, bewaart gezipt en leest ook oude JSON-rijen (gzip)', async () => {
+  it('accepts gzipped progress, stores it gzipped and also reads old JSON rows (gzip)', async () => {
     const e = env();
     const zip = async (obj) => new Uint8Array(await new Response(new Blob([JSON.stringify(obj)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
     const put = async (body) => new Request(`https://worker.example/sync/${CODE}?site=svensk-ovningar-b`, {
       method: 'PUT', headers: { Origin: 'https://bvweerd.github.io', 'Content-Type': 'application/gzip' }, body: await zip(body),
     });
-    // Groot maar goed in te pakken: ruim boven de oude grens van 1 MB.
+    // Large but easy to compress: well above the old limit of 1 MB.
     const many = { v: 2, ex: {}, items: Object.fromEntries(Array.from({ length: 20000 }, (_, i) => [`3/woorden/${i}`, { s: 'good', at: 1797000000000 + i, h: 'ab12c' }])) };
     expect(JSON.stringify(many).length).toBeGreaterThan(1_000_000);
     let r = await handle(await put({ rev: 0, data: many }), e);
@@ -111,11 +111,11 @@ describe('synchronisatie in de Worker', () => {
     expect(stored.length).toBeLessThan(JSON.stringify(many).length / 4);
     r = await handle(req('GET'), e);
     expect((await r.json()).data).toEqual(many);
-    // Een rij van vóór de compressie (gewone JSON) blijft leesbaar.
+    // A row from before the compression (plain JSON) stays readable.
     const k = [...e.DB.rows.keys()][0];
     e.DB.rows.set(k, { rev: 1, data: JSON.stringify(data(7)) });
     expect((await (await handle(req('GET'), e)).json()).data).toEqual(data(7));
-    // Kapotte gzip: 400. Een klein bestand dat enorm uitpakt: 413.
+    // Broken gzip: 400. A small file that unpacks to something huge: 413.
     const bad = new Request(`https://worker.example/sync/${CODE}?site=svensk-ovningar-b`, { method: 'PUT', headers: { Origin: 'https://bvweerd.github.io', 'Content-Type': 'application/gzip' }, body: new Uint8Array([1, 2, 3]) });
     expect((await handle(bad, e)).status).toBe(400);
     const bomb = { rev: 1, data: { ...data(1), pad: ' '.repeat(6_000_000) } };
@@ -128,7 +128,7 @@ describe('synchronisatie in de Worker', () => {
     expect(r.headers.get('Access-Control-Allow-Origin')).toBe('https://bvweerd.github.io');
   });
 
-  it('zonder database: 503', async () => {
+  it('without a database: 503', async () => {
     const e = { ...env(), DB: undefined };
     expect((await handle(req('GET'), e)).status).toBe(503);
   });

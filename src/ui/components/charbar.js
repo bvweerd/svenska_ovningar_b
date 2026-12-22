@@ -1,9 +1,9 @@
-// Å Ä Ö-knoppen bij het typen.
+// Å Ä Ö buttons for typing.
 import { h, isTouch } from '../dom.js';
 import { getPref } from '../../app/progress.js';
 import { keyboardOpen, fitField } from './keyboard.js';
 
-// Aan of uit op de pagina Instellingen (per apparaat, standaard aan). Uit: de klasse no-charbar verbergt de balk.
+// On or off on the Instellingen page (per device, on by default). Off: the class no-charbar hides the bar.
 export const charBarOn = () => getPref('charBar', true) !== false;
 export const applyCharBar = () => document.documentElement.classList.toggle('no-charbar', !charBarOn());
 
@@ -11,8 +11,8 @@ export function charBar() {
   applyCharBar();
   const bar = h('div', { class: 'charbar', hidden: true, role: 'toolbar', 'aria-label': 'Zweedse letters' });
   let target = null;
-  // Met de muis komt de letter er al bij het indrukken (niet pas bij loslaten): wie snel verder typt,
-  // krijgt de letters dan in de goede volgorde. Touch en toetsenbord gaan via click.
+  // With the mouse the letter is inserted on press (not on release): fast typists then get the letters in the
+  // right order. Touch and keyboard go through click.
   let pressed = false;
   for (const c of ['å', 'ä', 'ö', 'Å', 'Ä', 'Ö']) {
     const insert = () => {
@@ -43,14 +43,13 @@ export function charBar() {
       },
     }, c));
   }
-  // Computer (geen schermtoetsenbord): de balk staat in de knoppenrij van de vraag, naast „Controleer”
-  // (in de pagina, niet zwevend), zodat de vraag niet langer wordt en er niets verspringt. Buiten een
-  // vraag staat hij onder het veld.
-  // Touchscreen: alleen een balk terwijl het schermtoetsenbord open is, vast direct erboven, over de
-  // hele breedte en met hoofdletters. Zolang het toetsenbord nog omhoog schuift (en de browser zelf naar
-  // het veld scrollt) blijft de balk onzichtbaar. Staat alles stil, dan wordt hij in één keer geplaatst,
-  // scrollt de pagina zo nodig één keer zodat de vraag in beeld staat en het veld boven de balk, en pas
-  // dan verschijnt hij.
+  // Computer (no on-screen keyboard): the bar sits in the button row of the question, next to "Controleer" (in the
+  // page, not floating), so that the question does not get longer and nothing shifts. Outside a question it sits
+  // below the field.
+  // Touchscreen: a bar only while the on-screen keyboard is open, fixed directly above it, over the full width and
+  // with capitals. While the keyboard is still sliding up (and the browser itself scrolls to the field) the bar
+  // stays invisible. Once everything is still, it is positioned in one go, the page scrolls once if needed so that
+  // the question is in view and the field is above the bar, and only then the bar appears.
   const coarse = isTouch;
   let settleTimer = null;
   const placeAbove = () => {
@@ -69,14 +68,14 @@ export function charBar() {
       return;
     }
     bar.classList.remove('away');
-    bar.classList.add('docked'); // nog onzichtbaar (zonder .show), maar wel meetbaar
+    bar.classList.add('docked'); // still invisible (without .show), but measurable
     placeAbove();
-    // De vraag bovenaan in beeld, het veld boven de balk (zie keyboard.js).
+    // The question at the top of the view, the field above the bar (see keyboard.js).
     fitField(target);
     placeAbove();
     requestAnimationFrame(() => bar.classList.add('show'));
   };
-  // Wachten tot het toetsenbord stilstaat (geen nieuwe resize meer): dan pas plaatsen en tonen.
+  // Wait until the keyboard is still (no more resize events): only then position and show.
   const settleSoon = (hideFirst) => {
     if (hideFirst) bar.classList.remove('show');
     clearTimeout(settleTimer);
@@ -85,13 +84,13 @@ export function charBar() {
   window.visualViewport?.addEventListener('resize', () => {
     if (!bar.hidden && coarse()) settleSoon(true);
   });
-  // iOS verschuift het zichtbare deel bij scrollen met open toetsenbord: de balk schuift mee.
+  // iOS moves the visible part when scrolling with the keyboard open: the bar moves along.
   window.visualViewport?.addEventListener('scroll', () => {
     if (bar.classList.contains('show')) placeAbove();
   });
   document.addEventListener('focusin', (e) => {
     if (!e.target.matches('input[type="text"], textarea')) return;
-    // In een venster (zoals „Fout gezien?”) typ je Nederlands: geen letterbalk, en een open balk gaat weg.
+    // In a dialog (such as "Fout gezien?") you type Dutch: no letter bar, and an open bar goes away.
     if (e.target.closest('dialog')) {
       clearTimeout(settleTimer);
       undock();
@@ -103,13 +102,13 @@ export function charBar() {
     if (actions) {
       if (bar.parentElement !== actions) actions.append(bar);
     } else {
-      // Onder de hele zin of het zinsveld; bij een tabel onder de hele tabel (een cel is te smal).
+      // Below the whole sentence or the sentence field; for a table below the whole table (a cell is too narrow).
       const anchor = target.closest('.table-wrap') ?? target.closest('.sentence-input, .gap-text') ?? target;
       if (bar.previousElementSibling !== anchor) anchor.after(bar);
     }
     bar.hidden = false;
     if (!coarse()) return;
-    // Ander veld terwijl het toetsenbord al open is: de balk blijft staan. Anders: wachten op het toetsenbord.
+    // Another field while the keyboard is already open: the bar stays. Otherwise: wait for the keyboard.
     if (bar.classList.contains('show') && keyboardOpen()) settleSoon(false);
     else {
       undock();

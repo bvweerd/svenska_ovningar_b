@@ -1,10 +1,10 @@
-// Kiezen: meerkeuze, meer antwoorden, sorteren, rätt/fel (met verbetering).
+// Choosing: multiple choice, several answers, sorting, rätt/fel (true/false, with correction).
 import { h, nextId } from '../dom.js';
 import { inline } from '../md.js';
 import { gradeMc, gradeMulti, gradeTrueFalse, gradeSort } from '../../core/check/grade.js';
 import { prompt, lockInputs, sentenceField, displayOrder } from './fields.js';
 
-// ---------- Meerkeuze ----------
+// ---------- Multiple choice ----------
 export function mc(item, ctx) {
   const name = nextId('mc');
   const order = displayOrder(item, item.options.length);
@@ -64,7 +64,7 @@ export function multi(item) {
   };
 }
 
-// ---------- Sorteren: elk woord of elke zin in een categorie ----------
+// ---------- Sorting: put each word or sentence in a category ----------
 export function sort(item, ctx) {
   const order = displayOrder(item, item.items.length);
   const choice = item.items.map(() => null);
@@ -111,7 +111,7 @@ export function sort(item, ctx) {
   };
 }
 
-// ---------- Juist/fout, eventueel met verbetering ----------
+// ---------- True/false, optionally with a correction ----------
 export function truefalse(item, ctx) {
   const name = nextId('tf');
   let phase = 'choose';

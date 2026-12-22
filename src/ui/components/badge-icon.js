@@ -1,6 +1,6 @@
-// Plaatjes voor de prestaties: één Zweeds motief per badgegroep, de rand geeft het niveau.
-// Inline SVG (geen bestanden): werkt offline en is in beide sites gelijk.
-// Niveau (badge.tier): 0 = losse badge (blauw-geel), 1 brons, 2 zilver, 3 goud, 4 vlagrand.
+// Pictures for the badges: one Swedish motif per badge group, the ring shows the tier.
+// Inline SVG (no files): works offline and is the same in both sites.
+// Tier (badge.tier): 0 = single badge (blue and yellow), 1 bronze, 2 silver, 3 gold, 4 flag ring.
 
 const BLUE = '#006AA7';
 const YELLOW = '#FECC02';
@@ -14,9 +14,9 @@ const crown = (x, y) => `<g transform="translate(${x} ${y})"><path d="M0 11 L0 3
 
 const ski = (angle) => `<g transform="rotate(${angle} 32 32)"><path d="M29.5 50 L29.5 17 Q29.5 11 32 10 Q34.5 11 34.5 17 L34.5 50 Z" fill="${FALU}" stroke="#6E181B" stroke-width="0.7"/><rect x="29.5" y="30" width="5" height="4" fill="${BLUE}"/><rect x="29.5" y="31.4" width="5" height="1.2" fill="${YELLOW}"/></g>`;
 
-/** Motief per badgegroep (id's uit core/rewards/badges.js). */
+/** Motif per badge group (ids from core/rewards/badges.js). */
 const MOTIFS = {
-  // Oefeningen afronden: dalahäst
+  // Completing exercises: dalahäst (Dala horse)
   oefening: `
 <path d="M15 23 L20 19 L22 14 L24.5 18 L27 21 L28 26 L44 26 L47 24 L49 29 L46 31 L46 46 L40 46 L39 38 L29 38 L28 46 L22 46 L22 33 L20 28 L15 28 Z" fill="${FALU}" stroke="#7A1C1F" stroke-width="0.8" stroke-linejoin="round"/>
 <path d="M29 26 Q35 35 41 26 Z" fill="${BLUE}" stroke="${WHITE}" stroke-width="1"/>
@@ -26,7 +26,7 @@ const MOTIFS = {
 <path d="M24 31 q2 -2 4 0 M43 30 q1.5 -1.5 3 0" fill="none" stroke="${WHITE}" stroke-width="1" stroke-linecap="round"/>
 <circle cx="26" cy="34" r="1.1" fill="${YELLOW}"/><circle cx="43" cy="34" r="1.1" fill="${YELLOW}"/>`,
 
-  // Kan-doen-doelen: midsommarstång
+  // Can-do goals: midsommarstång (midsummer pole)
   doelen: `
 <ellipse cx="32" cy="49" rx="15" ry="3" fill="#7CB342"/>
 <rect x="30.8" y="13" width="2.4" height="36" rx="1" fill="${GREEN}"/>
@@ -40,7 +40,7 @@ const MOTIFS = {
 <path d="M32 24 Q27 36 25 42 M32 24 Q37 36 39 42" fill="none" stroke="${BLUE}" stroke-width="1.2"/>
 <path d="M32 24 Q29 36 28.5 43 M32 24 Q35 36 35.5 43" fill="none" stroke="${YELLOW}" stroke-width="1.2"/>`,
 
-  // Hoofdstukken: rood huisje met witte hoeken
+  // Chapters: red cottage with white corners
   hoofdstuk: `
 <ellipse cx="32" cy="47" rx="19" ry="3" fill="#7CB342"/>
 <rect x="39" y="18" width="3.4" height="8" fill="#3A3A3A"/>
@@ -53,7 +53,7 @@ const MOTIFS = {
 <rect x="33" y="34" width="8.5" height="7.5" fill="${YELLOW}" stroke="${WHITE}" stroke-width="1.4"/>
 <path d="M37.25 34 V41.5 M33 37.75 H41.5" stroke="${WHITE}" stroke-width="1"/>`,
 
-  // Beheerst (geheugen): eland
+  // Mastered (memory): moose
   beheerst: `
 <path d="M27.5 25 Q22 24 18.5 18 L17 12.5 L20 15.5 L20.5 11 L22.8 15.5 L24.5 10.5 L25.8 16 L28 12.5 L28.5 21 Z" fill="#D9B77E" stroke="#8A6A3A" stroke-width="0.7" stroke-linejoin="round"/>
 <path d="M36.5 25 Q42 24 45.5 18 L47 12.5 L44 15.5 L43.5 11 L41.2 15.5 L39.5 10.5 L38.2 16 L36 12.5 L35.5 21 Z" fill="#D9B77E" stroke="#8A6A3A" stroke-width="0.7" stroke-linejoin="round"/>
@@ -65,7 +65,7 @@ const MOTIFS = {
 <circle cx="29.4" cy="30.6" r="0.4" fill="${WHITE}"/><circle cx="35.4" cy="30.6" r="0.4" fill="${WHITE}"/>
 <ellipse cx="29.8" cy="43" rx="1" ry="1.4" fill="#3A2412"/><ellipse cx="34.2" cy="43" rx="1" ry="1.4" fill="#3A2412"/>`,
 
-  // Toetsen gehaald: studentmössa
+  // Tests passed: studentmössa (graduation cap)
   toets: `
 <path d="M16.5 25 L19 35 L45 35 L47.5 25 Z" fill="${WHITE}" stroke="#B9BEC7" stroke-width="0.8"/>
 <ellipse cx="32" cy="24.5" rx="16" ry="6.5" fill="${WHITE}" stroke="#B9BEC7" stroke-width="0.8"/>
@@ -75,10 +75,10 @@ const MOTIFS = {
 <circle cx="32" cy="33" r="1" fill="${BLUE}"/>
 <path d="M30 22 L32 19.5 L34 22" fill="none" stroke="${YELLOW}" stroke-width="1"/>`,
 
-  // Foutloze toets: Tre Kronor
+  // Flawless test: Tre Kronor (three crowns)
   foutloos: crown(15, 15) + crown(34, 15) + crown(24.5, 33),
 
-  // Oefendagen: fika (koffie en kanelbulle)
+  // Practice days: fika (coffee and a cinnamon bun)
   dagen: `
 <ellipse cx="27" cy="44" rx="14" ry="3.2" fill="${WHITE}" stroke="#9AA1AD" stroke-width="0.8"/>
 <path d="M36.5 33 a4 4 0 1 1 -1 7" fill="none" stroke="#9AA1AD" stroke-width="2"/>
@@ -90,7 +90,7 @@ const MOTIFS = {
 <path d="M44 40 a1.6 1.6 0 1 1 1.6 1.6 a3.2 3.2 0 1 1 -3.2 -3.2 a4.8 4.8 0 1 1 4.8 4.8" fill="none" stroke="#7A4A1E" stroke-width="1.1" stroke-linecap="round"/>
 <g fill="${WHITE}"><circle cx="41" cy="36" r="0.8"/><circle cx="47.5" cy="37.5" r="0.8"/><circle cx="40.5" cy="43" r="0.8"/><circle cx="46" cy="44.5" r="0.8"/><circle cx="44.5" cy="35" r="0.7"/></g>`,
 
-  // Dictee (luisteren): nyckelharpa
+  // Dictation (listening): nyckelharpa (keyed fiddle)
   dictee: `
 <g transform="rotate(-32 32 32)">
 <rect x="9" y="30.2" width="5.5" height="3.6" rx="1.4" fill="#7A4A1E"/>
@@ -105,13 +105,13 @@ const MOTIFS = {
 <path d="M22 50 L49 20" stroke="#5A5F6A" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M15.5 17 v-5 l4 -1 v5" fill="none" stroke="${BLUE}" stroke-width="1.2"/><circle cx="14.5" cy="17" r="1.3" fill="${BLUE}"/><circle cx="18.5" cy="16" r="1.3" fill="${BLUE}"/>`,
 
-  // Snelle ronde: ski's van de Vasaloppet
+  // Quick round: skis from Vasaloppet
   snel: `
 <path d="M12 22 H23 M10 28 H20 M13 34 H21" stroke="${YELLOW}" stroke-width="2" stroke-linecap="round"/>
 <path d="M22 13 L42 51 M42 13 L22 51" stroke="#5A5F6A" stroke-width="1.6" stroke-linecap="round"/>
 <circle cx="40" cy="47" r="2.4" fill="none" stroke="#5A5F6A" stroke-width="1.2"/><circle cx="24" cy="47" r="2.4" fill="none" stroke="#5A5F6A" stroke-width="1.2"/>
 ${ski(28)}${ski(-28)}`,
-  // Makkelijke teksten lezen: open boek met blauw-gele bladwijzer
+  // Reading easy texts: open book with a blue and yellow bookmark
   lezen: `
 <path d="M32 24 Q23 19 11 21 L11 47 Q23 45 32 50 Q41 45 53 47 L53 21 Q41 19 32 24 Z" fill="${FALU}"/>
 <path d="M32 23 Q24 18 13.5 19.5 L13.5 44.5 Q24 43 32 47.5 Z" fill="${WHITE}" stroke="#9AA1AD" stroke-width="0.7"/>
@@ -119,7 +119,7 @@ ${ski(28)}${ski(-28)}`,
 <path d="M17 25 Q23 24 28.5 26.5 M17 29.5 Q23 28.5 28.5 31 M17 34 Q23 33 28.5 35.5 M17 38.5 Q22 37.5 26 39.5 M35.5 26.5 Q41 24 47 25 M35.5 31 Q41 28.5 47 29.5" fill="none" stroke="#9AA1AD" stroke-width="1" stroke-linecap="round"/>
 <path d="M39 21.5 L39 41 L41.5 38.5 L44 41 L44 20.6 Z" fill="${BLUE}"/><rect x="39" y="30" width="5" height="1.8" fill="${YELLOW}"/>`,
 
-  // Luisteren: näverlur (herdershoorn van berkenbast) met geluidsgolven
+  // Listening: näverlur (shepherd's horn made of birch bark) with sound waves
   luisteren: `
 <g transform="translate(31 35) scale(0.84) translate(-32 -32)">
 <g transform="rotate(-28 32 32)">
@@ -130,14 +130,14 @@ ${ski(28)}${ski(-28)}`,
 <path d="M47 11 q4 3 3.5 8 M50.5 8 q6 5 4.5 13" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M44 14 q2.5 2 2.2 5" fill="none" stroke="${YELLOW}" stroke-width="1.6" stroke-linecap="round"/></g>`,
 
-  // Wat zeg je?: tekstballonnen
+  // "Wat zeg je?" (what do you say?): speech bubbles
   zeggen: `
 <path d="M14 17 H44 Q48 17 48 21 V33 Q48 37 44 37 H27 L19 44 L21 37 H14 Q10 37 10 33 V21 Q10 17 14 17 Z" fill="${BLUE}"/>
 <text x="29" y="31.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="${WHITE}">Hej!</text>
 <path d="M38 36 H50 Q53 36 53 39 V45 Q53 48 50 48 H48 L49.5 52 L44 48 H38 Q35 48 35 45 V39 Q35 36 38 36 Z" fill="${YELLOW}" stroke="#B88A00" stroke-width="0.8"/>
 <circle cx="40" cy="42" r="1.2" fill="${INK}"/><circle cx="44" cy="42" r="1.2" fill="${INK}"/><circle cx="48" cy="42" r="1.2" fill="${INK}"/>`,
 
-  // Schrijven: runensteen met slingerende runenband
+  // Writing: rune stone with a winding rune band
   schrijven: `
 <ellipse cx="32" cy="50" rx="15" ry="2.8" fill="#7CB342"/>
 <path d="M21 50 Q18 31 22.5 19 Q32 9 41.5 19 Q46 31 43 50 Z" fill="#9AA0A8" stroke="#666C75" stroke-width="0.8"/>
@@ -145,7 +145,7 @@ ${ski(28)}${ski(-28)}`,
 <path d="M25.2 44 l1.4 -2 M24.8 38 l1.6 1 M24.9 32 l1.4 -1.5 M25.8 26 l1.6 1.2 M29 19.5 l0.8 1.8 M34.2 19.2 l-0.6 1.9 M37.4 23.5 l1.6 -0.8 M38.6 29 l1.4 1.2 M39.2 35 l1.2 -1.4 M39.2 41 l1.4 1 M38.8 46 l1.4 -1.2" stroke="${WHITE}" stroke-width="0.8" stroke-linecap="round"/>
 <path d="M30.5 26 V40 M30.5 30 L34 27 M30.5 34 L34 31 M34.5 33 V43 M34.5 36 L31.5 39" fill="none" stroke="${INK}" stroke-width="1.2" stroke-linecap="round"/>`,
 
-  // Doeltaken: trätoffel (houten klomp met leren kap)
+  // Goal tasks: trätoffel (wooden clog with a leather upper)
   taak: `
 <path d="M10 40 L54 40 L54 43 Q54 47 50 47 L14 47 Q10 47 10 43 Z" fill="${WOOD}" stroke="#7A4A1E" stroke-width="0.8"/>
 <path d="M22 40 Q21 25 35 24.5 Q48 25 52 37 L52 40 Z" fill="${FALU}" stroke="#6E181B" stroke-width="0.8"/>
@@ -153,7 +153,7 @@ ${ski(28)}${ski(-28)}`,
 <g fill="${YELLOW}"><circle cx="24" cy="38.5" r="0.9"/><circle cx="24.3" cy="33" r="0.9"/><circle cx="27" cy="28" r="0.9"/><circle cx="32" cy="25.6" r="0.9"/><circle cx="38" cy="25.6" r="0.9"/><circle cx="43.5" cy="27.6" r="0.9"/><circle cx="48" cy="31.5" r="0.9"/><circle cx="51" cy="36.5" r="0.9"/></g>
 <path d="M38 33 l1.5 -2.5 l1.5 2.5 l-1.5 2.5 Z M34.5 34 h3 M41 34 h3" fill="${WHITE}" stroke="${WHITE}" stroke-width="0.8" stroke-linejoin="round"/>`,
 
-  // Dagdoel herhaling: köttbullar met lingon
+  // Daily review goal: köttbullar (meatballs) with lingonberries
   dagdoel: `
 <ellipse cx="32" cy="38" rx="21" ry="10.5" fill="${WHITE}" stroke="#9AA1AD" stroke-width="0.8"/>
 <ellipse cx="32" cy="38" rx="15" ry="7" fill="none" stroke="${BLUE}" stroke-width="0.8"/>
@@ -164,7 +164,7 @@ ${ski(28)}${ski(-28)}`,
 <path d="M43 33 q2 -4 6 -3.5 q-2 3.5 -6 3.5 Z" fill="${GREEN}"/>
 <path d="M20 22 q-2 -3 0 -6 M27 22 q-2 -3 0 -6 M34 21 q-2 -3 0 -6" fill="none" stroke="#9AA1AD" stroke-width="1.1" stroke-linecap="round"/>`,
 
-  // Hoofdstuk beheerst: kräfta
+  // Chapter mastered: kräfta (crayfish)
   hoofdstukbeheerst: `
 <g transform="translate(32 34.5) scale(0.76) translate(-32 -32)">
 <g fill="#C62828" stroke="#7F1414" stroke-width="0.7" stroke-linejoin="round">
@@ -179,7 +179,7 @@ ${ski(28)}${ski(-28)}`,
 <circle cx="30" cy="23" r="0.9" fill="${INK}"/><circle cx="34" cy="23" r="0.9" fill="${INK}"/>
 <path d="M50 44 q2 -4 1 -8 M50 44 q-3 -2 -4 -5 M50 44 q3 -1 4 -4" fill="none" stroke="${GREEN}" stroke-width="0.9" stroke-linecap="round"/></g>`,
 
-  // Vlot herhalen: vikingschip
+  // Quick review: Viking ship
   vlot: `
 <path d="M10 48 q3 -2 6 0 t6 0 t6 0 t6 0 t6 0 t6 0 t6 0" fill="none" stroke="${BLUE}" stroke-width="1.6" stroke-linecap="round"/>
 <path d="M12 36 Q14 45 32 45 Q50 45 52 36 Q32 40 12 36 Z" fill="${WOOD}" stroke="#7A4A1E" stroke-width="0.8"/>
@@ -190,7 +190,7 @@ ${ski(28)}${ski(-28)}`,
 <g fill="${FALU}"><rect x="21" y="14" width="4.4" height="18"/><rect x="29.8" y="14" width="4.4" height="18"/><rect x="38.6" y="14" width="4.4" height="18"/></g>
 <g stroke="#7A4A1E" stroke-width="0.5"><circle cx="18" cy="39" r="2" fill="${YELLOW}"/><circle cx="23.5" cy="40.3" r="2" fill="${BLUE}"/><circle cx="29" cy="41" r="2" fill="${YELLOW}"/><circle cx="35" cy="41" r="2" fill="${BLUE}"/><circle cx="40.5" cy="40.3" r="2" fill="${YELLOW}"/><circle cx="46" cy="39" r="2" fill="${BLUE}"/></g>`,
 
-  // En of ett?: falukorv
+  // En or ett?: falukorv (sausage)
   'en-ett': `
 <path d="M17 43 A15.5 15.5 0 1 1 47 43" fill="none" stroke="#7E2A1C" stroke-width="10.5" stroke-linecap="round"/>
 <path d="M17 43 A15.5 15.5 0 1 1 47 43" fill="none" stroke="#B5452F" stroke-width="8.5" stroke-linecap="round"/>
@@ -200,7 +200,7 @@ ${ski(28)}${ski(-28)}`,
 <ellipse cx="32" cy="46.5" rx="5.5" ry="4" fill="#E9A493" stroke="#7E2A1C" stroke-width="1.2"/>
 <g fill="#F6D2C8"><circle cx="30.5" cy="45.5" r="0.7"/><circle cx="33.6" cy="47.4" r="0.7"/><circle cx="31.5" cy="48.2" r="0.6"/></g>`,
 
-  // Alle hoofdstukken af: hembränt en een snapsglas (skål!)
+  // All chapters completed: hembränt (moonshine) and a shot glass (skål!)
   alles: `
 <path d="M20 22 h7 v4 Q32 29 32 34 V48 Q32 51 29 51 H18 Q15 51 15 48 V34 Q15 29 20 26 Z" fill="#DDEFF7" stroke="#7FA7BF" stroke-width="0.9"/>
 <path d="M15.6 36 H31.4 V48 Q31.4 50.4 29 50.4 H18 Q15.6 50.4 15.6 48 Z" fill="#F4FAFD"/>
@@ -213,7 +213,7 @@ ${ski(28)}${ski(-28)}`,
 <g stroke="${YELLOW}" stroke-width="1.5" stroke-linecap="round"><path d="M43.5 21 v5 M37 24 l2.5 3.5 M50 24 l-2.5 3.5"/></g>`,
 };
 
-/** Rand per niveau: [buitenrand, binnenrand]. */
+/** Ring per tier: [outer ring, inner ring]. */
 const RINGS = {
   0: [BLUE, YELLOW],
   1: ['#B87333', '#E3A86B'],
@@ -222,7 +222,7 @@ const RINGS = {
   4: [BLUE, YELLOW],
 };
 
-/** SVG-tekst voor een badge ({ group, tier }); leeg als de groep (nog) geen plaatje heeft. */
+/** SVG text for a badge ({ group, tier }); empty if the group has no picture (yet). */
 export function badgeIconSvg({ group, tier = 0 }) {
   const motif = MOTIFS[group];
   if (!motif) return '';
@@ -236,5 +236,5 @@ export function badgeIconSvg({ group, tier = 0 }) {
     + `<circle cx="32" cy="32" r="25.5" fill="${bg}"/>${flag}${motif}</svg>`;
 }
 
-/** Groepen met een plaatje (voor de tests). */
+/** Groups with a picture (for the tests). */
 export const BADGE_ICON_GROUPS = Object.keys(MOTIFS);

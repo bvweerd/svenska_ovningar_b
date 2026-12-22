@@ -1,4 +1,4 @@
-// Snelle rondes.
+// Quick rounds.
 import { h, fill } from '../../dom.js';
 import { verbs } from '../../../app/content.js';
 import { crumbs } from '../../shared.js';
@@ -19,8 +19,8 @@ function vocabPool() {
 const plain = (s) => String(s ?? '').replace(/\*\*|\*/g, '');
 
 /**
- * Vloeiendheid (Nation): stof die je al kent, zo snel mogelijk begrijpen. Alleen keuzevragen die al in
- * minstens de doos van „eerste keer goed” staan; niets nieuws, en de ronde telt niet mee voor de dozen.
+ * Fluency (Nation): understand material you already know as fast as possible. Only choice questions that are at
+ * least in the box of "right the first time"; nothing new, and the round does not count for the boxes.
  */
 function knownChoices() {
   return knownEntries(practiceEntries()).map(({ item }) => {
@@ -44,7 +44,7 @@ export const GAMES = {
     make() {
       if (!this.pool?.length) return null;
       const q = this.pool[Math.floor(Math.random() * this.pool.length)];
-      // Keuzes elke keer in een andere volgorde: je leest de vraag, niet de plek van het antwoord.
+      // Choices in a different order each time: you read the question, not the position of the answer.
       const order = shuffle(q.options.map((_, i) => i));
       return { ...q, options: order.map((i) => q.options[i]), answer: order.indexOf(q.answer) };
     },
@@ -68,7 +68,7 @@ export const GAMES = {
       const pool = vocabPool();
       if (pool.length < 2) return null;
       const v = pool[Math.floor(Math.random() * pool.length)];
-      // Foute keuzes van dezelfde soort (met lidwoord bij een zelfstandig naamwoord), zodat het lidwoord niets verraadt.
+      // Wrong choices of the same kind (with an article for a noun), so that the article gives nothing away.
       const kind = (x) => (/^(en|ett) /.test(x.sv) ? 'noun' : x.sv.startsWith('att ') ? 'verb' : 'other');
       const rest = shuffle(pool.filter((o) => o.nl !== v.nl));
       const others = [...rest.filter((o) => kind(o) === kind(v)), ...rest.filter((o) => kind(o) !== kind(v))].slice(0, 3).map((o) => o.nl);
@@ -80,7 +80,7 @@ export const GAMES = {
     title: 'Verleden tijd',
     intro: 'Kies de juiste preteritum.',
     make() {
-      // Partikelwerkwoorden niet: daar zijn de fouten dezelfde als bij het werkwoord zelf.
+      // No particle verbs: their errors are the same as those of the verb itself.
       const pool = verbs.filter((v) => v.kind !== 'partikel');
       if (!pool.length) return null;
       const verb = pool[Math.floor(Math.random() * pool.length)];
@@ -117,7 +117,7 @@ export function viewGame(id, { signal } = {}) {
   let q;
   let endAt;
   let timer;
-  let pending; // de ingeplande volgende vraag na een antwoord
+  let pending; // the scheduled next question after an answer
   let restartAfter = 0;
   let locked;
   const recent = [];
@@ -136,7 +136,7 @@ export function viewGame(id, { signal } = {}) {
   };
 
   const nextQuestion = () => {
-    if (Date.now() >= endAt) return; // tijd is op: de uitslag blijft staan
+    if (Date.now() >= endAt) return; // time is up: the result stays on screen
     let tries = 0;
     do q = game.make();
     while (q && recent.includes(q.prompt) && tries++ < 10);
@@ -194,7 +194,7 @@ export function viewGame(id, { signal } = {}) {
         h('button', { type: 'button', class: 'btn primary', onclick: start }, 'Nog een keer', h('span', { class: 'kbd-only' }, ' (Enter)')),
         h('a', { class: 'btn ghost', href: '#/oefenen/spel' }, 'Andere rondes')),
     );
-    // Even geen nieuwe ronde: een tik of toets die nog voor de laatste vraag bedoeld was, start hem niet.
+    // No new round for a moment: a tap or key that was meant for the last question does not start it.
     restartAfter = Date.now() + 1000;
     const again = stage.querySelector('.btn.primary');
     again.disabled = true;
@@ -219,7 +219,7 @@ export function viewGame(id, { signal } = {}) {
     h('header', { class: 'page-head' }, h('h1', {}, game.title)),
     stage,
   );
-  // Pagina verlaten: klok en ingeplande volgende vraag stoppen (één luisteraar, ook na „Nog een keer”).
+  // Leaving the page: stop the clock and the scheduled next question (one listener, also after "Nog een keer").
   signal?.addEventListener('abort', () => { clearInterval(timer); clearTimeout(pending); }, { once: true });
   document.addEventListener('keydown', (e) => {
     if (!q && e.key === 'Enter' && Date.now() >= restartAfter && !e.target.matches('a, button, input, textarea, select')) {

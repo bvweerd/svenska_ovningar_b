@@ -1,4 +1,4 @@
-// Manifest en service worker die scripts/pwa.mjs bij de build maakt.
+// Manifest and service worker that scripts/pwa.mjs makes during the build.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -8,7 +8,7 @@ import { APP, STORAGE_PREFIX } from '../src/config.js';
 const root = path.resolve(import.meta.dirname, '..');
 const publicDir = path.join(root, 'public');
 
-// Draait generateBundle van de plugin op een nagemaakte bundel en geeft de uitgevoerde bestanden terug.
+// Runs generateBundle of the plugin on a fake bundle and returns the emitted files.
 function build(bundle) {
   const plugin = pwaPlugin();
   plugin.configResolved({ publicDir });
@@ -30,7 +30,7 @@ const bundle = (js = 'console.log(1)') => ({
 });
 
 describe('manifest', () => {
-  it('gebruikt de naam uit config.js en bestaande iconen', () => {
+  it('uses the name from config.js and existing icons', () => {
     const m = manifest();
     expect(m.name).toBe(APP.name);
     expect(m.short_name).toBe(APP.shortName);
@@ -43,17 +43,17 @@ describe('manifest', () => {
 });
 
 describe('service worker', () => {
-  it('is geldig JavaScript', () => {
+  it('is valid JavaScript', () => {
     expect(() => new Function(serviceWorker(['./', 'index.html'], 'v1'))).not.toThrow();
   });
 
-  it('heeft een cachenaam per site, die geen voorvoegsel is van die van de andere site', () => {
-    // Beide sites staan op hetzelfde domein; elke site ruimt alleen caches met zijn eigen voorvoegsel op.
+  it('has a cache name per site that is not a prefix of the one of the other site', () => {
+    // Both sites are on the same domain; each site only cleans up caches with its own prefix.
     expect(STORAGE_PREFIX).not.toContain(':');
     expect(serviceWorker([], 'v1')).toContain(`const PREFIX = "${STORAGE_PREFIX}:app:";`);
   });
 
-  it('zet alle gebouwde bestanden en iconen in de cache, zonder sourcemaps', () => {
+  it('puts all built files and icons in the cache, without sourcemaps', () => {
     const { out, files } = build(bundle());
     expect(files).toEqual(expect.arrayContaining([
       './', 'index.html', 'assets/index-abc.js', 'assets/index-def.css', 'manifest.webmanifest',
@@ -64,12 +64,12 @@ describe('service worker', () => {
     expect(JSON.parse(out['manifest.webmanifest']).name).toBe(APP.name);
   });
 
-  it('krijgt een nieuwe versie zodra de inhoud verandert, en niet anders', () => {
+  it('gets a new version as soon as the content changes, and not otherwise', () => {
     expect(build(bundle()).version).toBe(build(bundle()).version);
     expect(build(bundle('console.log(2)')).version).not.toBe(build(bundle()).version);
   });
 
-  it('weigert een build zonder index.html', () => {
+  it('refuses a build without index.html', () => {
     const b = bundle();
     delete b['index.html'];
     expect(() => build(b)).toThrow(/index.html/);

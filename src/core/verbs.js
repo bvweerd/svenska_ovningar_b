@@ -1,4 +1,4 @@
-// Werkwoordtrainer en spelvragen: vragen genereren uit content/verbs.yaml.
+// Verb trainer and game questions: generate items from content/verbs.yaml.
 
 import { list } from './content/build.js';
 
@@ -17,18 +17,18 @@ export const KINDS = {
   partikel: 'partikelwerkwoorden (ta upp)',
 };
 
-// Partikelwerkwoorden (ta upp, komma överens): het werkwoord is het eerste woord, de rest
-// (partikel, voorzetsel, zelfstandig naamwoord) blijft onveranderd achter elke vorm staan.
+// Particle verbs (ta upp, komma överens): the verb is the first word, the rest
+// (particle, preposition, noun) stays unchanged after every form.
 const head = (s) => s.split(' ')[0];
 const tail = (verb) => verb.inf.slice(head(verb.inf).length); // " upp", " överens", " reda på"
 const withoutTail = (f, rest) => (f.endsWith(rest) ? f.slice(0, -rest.length) : f);
 const withHar = (forms, tense) => (tense === 'sup' ? forms.map((f) => `[har ]${f}`) : forms);
 
-// Soorten die al bestonden voordat de instellingen bijhielden welke soorten iemand al kende.
-// Deze lijst nooit uitbreiden: een nieuwe soort in KINDS gaat vanzelf aan voor bestaande gebruikers.
+// Kinds that already existed before the settings kept track of which kinds someone already knew.
+// Never extend this list: a new kind in KINDS is switched on automatically for existing users.
 const KINDS_BEFORE_SEEN = ['ar', 'er', 'kort', 'sterk'];
 
-/** Zet soorten aan die er sinds de vorige keer bij kwamen; geeft een nieuw object terug. */
+/** Switches on kinds that were added since the last time; returns a new object. */
 export function withNewKinds(settings, kindKeys) {
   const seen = settings.seen ?? KINDS_BEFORE_SEEN;
   return {
@@ -38,11 +38,11 @@ export function withNewKinds(settings, kindKeys) {
   };
 }
 
-/** Vormen die een leerling vaak "regelmatig" raadt. */
+/** Forms that a learner often guesses as "regular". */
 export function naiveForms(verb, tense) {
   const rest = tail(verb);
   if (rest) {
-    // Dezelfde fouten als bij het werkwoord zelf, met het partikel erachter.
+    // The same mistakes as for the verb itself, with the particle after it.
     const base = { inf: head(verb.inf), [tense]: list(verb[tense]).map((f) => withoutTail(f, rest)) };
     return naiveForms(base, tense).map((f) => f + rest);
   }
@@ -81,7 +81,7 @@ function kindTip(verb, tense) {
   }[verb.kind];
 }
 
-/** Maakt een invulvraag voor één werkwoord en één tijd. */
+/** Makes a gap item for one verb and one tense. */
 export function verbItem(verb, tense) {
   const forms = list(verb[tense]);
   const answers = withHar(forms, tense);
@@ -95,7 +95,7 @@ export function verbItem(verb, tense) {
   const naive = naiveForms(verb, tense).filter((f) => !feedback.some((fb) => fb.match.includes(f)));
   if (naive.length) feedback.push({ match: naive, tip: kindTip(verb, tense) });
   if (rest) {
-    // Alleen het werkwoord, zonder partikel: tagit in plaats van tagit upp.
+    // Only the verb, without the particle: tagit instead of tagit upp.
     const bare = forms.map((f) => withoutTail(f, rest)).filter((f) => !forms.includes(f));
     if (bare.length) feedback.push({ match: withHar(bare, tense), tip: `Vergeet „${rest.trim()}” niet: dat hoort bij dit werkwoord.` });
   }
@@ -107,7 +107,7 @@ export function verbItem(verb, tense) {
   };
 }
 
-/** Kiest een willekeurige vraag volgens de instellingen. */
+/** Picks a random item according to the settings. */
 export function pickVerbItem(verbs, { tenses, kinds }, rand = Math.random, avoid = null) {
   const pool = verbs.filter((v) => kinds.includes(v.kind));
   const pairs = pool.flatMap((v) => tenses.filter((t) => v[t]).map((t) => ({ verb: v, tense: t })));
@@ -118,7 +118,7 @@ export function pickVerbItem(verbs, { tenses, kinds }, rand = Math.random, avoid
   return { ...pick, item: verbItem(pick.verb, pick.tense) };
 }
 
-/** Drie opties voor het spel "verleden tijd": de goede vorm en twee aannemelijke fouten. */
+/** Three options for the past tense game: the correct form and two plausible mistakes. */
 export function pretOptions(verb, rand = Math.random) {
   const correct = list(verb.pret)[0];
   const wrong = naiveForms(verb, 'pret').filter((f) => !list(verb.pret).includes(f));

@@ -1,22 +1,22 @@
-// Synchronisatie van voortgang tussen apparaten, opgeslagen in Cloudflare D1.
+// Synchronization of progress between devices, stored in Cloudflare D1.
 //
-//   GET /sync/<code>?site=<site>[&since=<rev>]  → { ok, rev, data? }   (data weg als rev === since; rev 0 = nog niets)
-//   PUT /sync/<code>?site=<site>   body { rev, data } → { ok, rev }  of 409 { ok: false, rev, data } als iemand anders
-//                                   intussen heeft opgeslagen: dan voegt de site samen en probeert opnieuw.
-//                                   De body mag gzip zijn (Content-Type: application/gzip) of gewone JSON (oudere app).
-// Elk antwoord zegt gzip: true: dan weet de app dat hij gezipt mag versturen (de Worker wordt los van de site
-// gepubliceerd; een oude Worker zegt het niet, en dan blijft de app gewone JSON sturen).
+//   GET /sync/<code>?site=<site>[&since=<rev>]  → { ok, rev, data? }   (no data if rev === since; rev 0 = nothing yet)
+//   PUT /sync/<code>?site=<site>   body { rev, data } → { ok, rev }  or 409 { ok: false, rev, data } if someone else
+//                                   has saved in the meantime: then the site merges and tries again.
+//                                   The body may be gzip (Content-Type: application/gzip) or plain JSON (older app).
+// Every answer says gzip: true: then the app knows that it may send gzipped (the Worker is published separately
+// from the site; an old Worker does not say it, and then the app keeps sending plain JSON).
 //
-// De synccode is de enige sleutel (geen account). In de database staat alleen een SHA-256-hash van de code,
-// met de site, een volgnummer en de voortgang: gezipt en in base64 met het voorvoegsel gz1: (±5× kleiner),
-// of als JSON (rijen van vóór de compressie). Samenvoegen gebeurt in de browser, niet hier.
+// The sync code is the only key (no account). The database only holds a SHA-256 hash of the code, with the
+// site, a revision number and the progress: gzipped and in base64 with the prefix gz1: (±5× smaller),
+// or as JSON (rows from before the compression). Merging happens in the browser, not here.
 //
-// Instellingen:
-//   DB          D1-binding (zie wrangler.toml en migrations/)
-//   SYNC_SITES  komma-gescheiden opslagvoorvoegsels van de sites, bijv. svensk-ovningar,svensk-ovningar-b
+// Settings:
+//   DB          D1 binding (see wrangler.toml and migrations/)
+//   SYNC_SITES  comma-separated storage prefixes of the sites, e.g. svensk-ovningar,svensk-ovningar-b
 
-export const SYNC_LIMIT = 5_000_000; // tekens JSON per site (uitgepakt); alles af is ±1 MB
-const STORED_LIMIT = 1_900_000; // tekens in de database: D1 staat 2 MB per rij toe
+export const SYNC_LIMIT = 5_000_000; // characters of JSON per site (unpacked); everything done is ±1 MB
+const STORED_LIMIT = 1_900_000; // characters in the database: D1 allows 2 MB per row
 const GZ = 'gz1:';
 
 async function pipe(bytes, stream) {
@@ -29,7 +29,7 @@ const toBase64 = (bytes) => {
 };
 const fromBase64 = (text) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
-/** Uitpakken met een grens: een klein bestand dat enorm uitpakt, stopt bij limit tekens (dan null). */
+/** Unpack with a limit: a small file that unpacks to something huge stops at limit characters (then null). */
 async function gunzip(bytes, limit = Infinity) {
   const reader = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip')).pipeThrough(new TextDecoderStream()).getReader();
   let text = '';
@@ -44,7 +44,7 @@ async function gunzip(bytes, limit = Infinity) {
   }
 }
 
-/** Wat in de database staat, als object (gezipt of oude JSON). */
+/** What is in the database, as an object (gzipped or old JSON). */
 export async function decodeStored(stored) {
   return JSON.parse(stored.startsWith(GZ) ? await gunzip(fromBase64(stored.slice(GZ.length))) : stored);
 }
@@ -52,7 +52,7 @@ export async function encodeStored(text) {
   return GZ + toBase64(await pipe(new TextEncoder().encode(text), new CompressionStream('gzip')));
 }
 
-/** Een synccode: 16 tekens uit het Crockford-alfabet (80 bits), met of zonder streepjes. */
+/** A sync code: 16 characters from the Crockford alphabet (80 bits), with or without hyphens. */
 export const CODE_RE = /^[0-9abcdefghjkmnpqrstvwxyz]{16}$/;
 
 const list = (v) => String(v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
@@ -63,8 +63,8 @@ async function sha256(text) {
 }
 
 /**
- * @param url    URL van het verzoek (pad /sync/<code>)
- * @param json   (status, data) → Response, met de CORS-headers al erin
+ * @param url    URL of the request (path /sync/<code>)
+ * @param json   (status, data) → Response, with the CORS headers already in it
  */
 export async function handleSync(request, env, url, json) {
   if (!env.DB) return json(503, { ok: false, error: 'sync uit' });
@@ -123,7 +123,7 @@ export async function handleSync(request, env, url, json) {
       .bind(stored, now, id, site, body.rev).run();
   if (res.meta?.changes === 1) return reply(200, { ok: true, rev: body.rev + 1 });
 
-  // Iemand anders was eerder: stuur de huidige stand terug.
+  // Someone else was first: send back the current state.
   const row = await current();
   return reply(409, { ok: false, error: 'conflict', rev: row?.rev ?? 0, ...(row ? { data: await decodeStored(row.data) } : {}) });
 }

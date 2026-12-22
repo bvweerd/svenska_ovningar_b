@@ -1,13 +1,13 @@
-// Hand-outs om af te drukken: één grammaticakaart per A4, om bijvoorbeeld op te hangen.
-// Op het scherm een verkleinde voorvertoning; bij afdrukken alleen de vellen (zie @media print).
-// Is de uitleg lang, dan wordt de letter kleiner tot alles op één vel past.
+// Handouts to print: one grammar card per A4, for example to put on the wall.
+// On screen a reduced preview; when printing only the sheets (see @media print).
+// If the explanation is long, the font gets smaller until everything fits on one sheet.
 import { h } from '../dom.js';
 import { markdown, inline } from '../md.js';
 import { crumbs, splitTheme } from '../shared.js';
 import { chapterHue } from '../components/chapter.js';
 import { course } from '../../app/content.js';
 
-/** Lettergrootte (pt) van de uitleg: beginnen bij MAX, kleiner tot het past, nooit onder MIN. */
+/** Font size (pt) of the explanation: start at MAX, smaller until it fits, never below MIN. */
 const MAX_PT = 11.5;
 const MIN_PT = 7;
 
@@ -31,7 +31,10 @@ function sheet(ch, card) {
       h('span', {}, 'oefenstof CC BY-NC-SA 4.0')));
 }
 
-/** Kleinere letter tot de uitleg in de kolommen past (geen extra kolom rechts, niets onderaf). */
+/**
+ * Smaller font until the explanation fits in the columns (no extra column on the right, nothing cut off at the
+ * bottom).
+ */
 export function fitSheet(el) {
   const body = el.querySelector('.sheet-body');
   if (!body) return;
@@ -39,9 +42,9 @@ export function fitSheet(el) {
     body.style.fontSize = `${pt}pt`;
     return body.scrollWidth <= body.clientWidth + 1 && body.scrollHeight <= body.clientHeight + 1;
   };
-  // Grootste lettergrootte (in stappen van 0,25 pt) die past: binair zoeken, een paar metingen.
+  // Largest font size (in steps of 0.25 pt) that fits: binary search, a few measurements.
   let lo = 0;
-  let hi = (MAX_PT - MIN_PT) * 4; // aantal stappen omlaag
+  let hi = (MAX_PT - MIN_PT) * 4; // number of steps down
   if (!fits(MAX_PT)) {
     while (lo < hi) {
       const mid = (lo + hi) >> 1;
@@ -52,7 +55,7 @@ export function fitSheet(el) {
   el.classList.toggle('too-long', !fits(MAX_PT - lo / 4));
 }
 
-/** Voorvertoning op het scherm: het vel (210 mm breed) geschaald naar de beschikbare breedte. */
+/** Preview on screen: the sheet (210 mm wide) scaled to the available width. */
 function frame(el) {
   const box = h('div', { class: 'sheet-frame' }, el);
   const scale = () => {
@@ -74,13 +77,13 @@ function printPage({ title, back, sheets, intro, signal }) {
   document.title = `${title} · afdrukken`;
   const frames = sheets.map(frame);
   const layout = () => frames.forEach((f) => f.layout());
-  // Pas meten als de pagina in het document staat en de letters geladen zijn.
+  // Measure only when the page is in the document and the fonts have loaded.
   requestAnimationFrame(() => {
     layout();
     document.fonts?.ready.then(layout);
   });
   window.addEventListener('resize', () => frames.forEach((f) => f.rescale()), { signal });
-  // Voor het afdrukken geen schaal; daarna weer de voorvertoning.
+  // No scale for printing; the preview again afterwards.
   window.addEventListener('beforeprint', () => frames.forEach((f) => { f.firstChild.style.transform = ''; f.style.height = ''; }), { signal });
   window.addEventListener('afterprint', () => frames.forEach((f) => f.rescale()), { signal });
   return h('div', { class: 'print-page' },
@@ -115,7 +118,7 @@ export function viewPrintChapter(ch, { signal } = {}) {
   });
 }
 
-/** Inhoud vooraf bij „alles afdrukken”: per hoofdstuk de kaarten met het vel waarop ze staan. */
+/** Contents at the front of "print all": per chapter the cards with the sheet they are on. */
 function contentsSheet(chapters) {
   let page = 1;
   const body = h('div', { class: 'sheet-body sheet-toc' }, chapters.map((ch) =>
@@ -134,7 +137,7 @@ function contentsSheet(chapters) {
       h('span', {}, 'oefenstof CC BY-NC-SA 4.0')));
 }
 
-/** Alle uitleg van alle open hoofdstukken: een inhoud en dan elke kaart op een eigen A4. */
+/** All explanation of all open chapters: a table of contents and then each card on its own A4. */
 export function viewPrintAll({ signal } = {}) {
   const chapters = course.filter((c) => c.available && c.grammar.length);
   const n = chapters.reduce((sum, ch) => sum + ch.grammar.length, 0);

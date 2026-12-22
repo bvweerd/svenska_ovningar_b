@@ -1,9 +1,9 @@
-// Korte melding onderin het scherm (bijvoorbeeld een nieuwe prestatie). Verdwijnt vanzelf.
+// Short message at the bottom of the screen (for example a new badge). Disappears by itself.
 import { h } from '../dom.js';
 
 let box = null;
 
-/** @param content  tekst of elementen; opts.ms hoe lang zichtbaar (standaard 7 s) */
+/** @param content  text or elements; opts.ms how long it is visible (default 7 s) */
 export function toast(content, { ms = 7000 } = {}) {
   if (!box) {
     box = h('div', { class: 'toasts', role: 'status', 'aria-live': 'polite' });

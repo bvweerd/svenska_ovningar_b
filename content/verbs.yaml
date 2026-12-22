@@ -1,8 +1,8 @@
-# Werkwoorden voor de werkwoordtrainer en de snelle rondes.
-# kind: ar (jobba – jobbade), er (köpa – köpte / ringa – ringde), kort (bo – bodde), sterk (onregelmatig of sterk),
-#       partikel (meerdelig: ta upp, känna igen; alleen het eerste woord wordt vervoegd). Die groep bevat ook
-#       vaste voorzetselwerkwoorden met onbeklemtoond voorzetsel (lita på, räkna med), die vervoeg je net zo.
-# Meerdere goede vormen: als lijst. imp: null als er geen gebruikelijke gebiedende wijs is.
+# Verbs for the verb trainer and the quick rounds.
+# kind: ar (jobba – jobbade), er (köpa – köpte / ringa – ringde), kort (short: bo – bodde), sterk (irregular or strong),
+#       partikel (more than one word: ta upp, känna igen; only the first word is inflected). That group also has
+#       verbs with a fixed, unstressed preposition (lita på, räkna med), which are inflected the same way.
+# More than one correct form: a list. imp: null if there is no usual imperative.
 verbs:
   # -ar
   - { inf: jobba, nl: werken, kind: ar, pres: jobbar, pret: jobbade, sup: jobbat, imp: jobba }
@@ -41,11 +41,11 @@ verbs:
   - { inf: leka, nl: spelen (van kinderen), kind: er, pres: leker, pret: lekte, sup: lekt, imp: lek }
   - { inf: hjälpa, nl: helpen, kind: er, pres: hjälper, pret: hjälpte, sup: hjälpt, imp: hjälp }
   - { inf: tänka, nl: denken, kind: er, pres: tänker, pret: tänkte, sup: tänkt, imp: tänk }
-  # kort
+  # short
   - { inf: bo, nl: wonen, kind: kort, pres: bor, pret: bodde, sup: bott, imp: bo }
   - { inf: tro, nl: geloven, kind: kort, pres: tror, pret: trodde, sup: trott, imp: tro }
   - { inf: må, nl: zich voelen, kind: kort, pres: mår, pret: mådde, sup: mått, imp: må }
-  # sterk en onregelmatig
+  # strong and irregular
   - { inf: vara, nl: zijn, kind: sterk, pres: är, pret: var, sup: varit, imp: var }
   - { inf: ha, nl: hebben, kind: sterk, pres: har, pret: hade, sup: haft, imp: ha }
   - { inf: göra, nl: doen, kind: sterk, pres: gör, pret: gjorde, sup: gjort, imp: gör }
@@ -72,7 +72,7 @@ verbs:
   - { inf: hålla, nl: houden, kind: sterk, pres: håller, pret: höll, sup: hållit, imp: håll }
   - { inf: lägga, nl: leggen, kind: sterk, pres: lägger, pret: [la, lade], sup: lagt, imp: lägg }
   - { inf: sätta, nl: zetten, kind: sterk, pres: sätter, pret: satte, sup: satt, imp: sätt }
-  # Uitbreiding (fase 4 van het plan)
+  # Extension
   # -ar
   - { inf: arbeta, nl: "werken (iets formeler dan jobba)", kind: ar, pres: arbetar, pret: arbetade, sup: arbetat, imp: arbeta }
   - { inf: studera, nl: studeren, kind: ar, pres: studerar, pret: studerade, sup: studerat, imp: studera }
@@ -125,12 +125,12 @@ verbs:
   - { inf: röka, nl: roken, kind: er, pres: röker, pret: rökte, sup: rökt, imp: rök }
   - { inf: tömma, nl: leegmaken, kind: er, pres: tömmer, pret: tömde, sup: tömt, imp: töm }
   - { inf: höja, nl: verhogen, kind: er, pres: höjer, pret: höjde, sup: höjt, imp: höj }
-  # kort
+  # short
   - { inf: sy, nl: naaien, kind: kort, pres: syr, pret: sydde, sup: sytt, imp: sy }
   - { inf: nå, nl: bereiken, kind: kort, pres: når, pret: nådde, sup: nått, imp: nå }
   - { inf: klä, nl: "kleden (klä på sig = zich aankleden)", kind: kort, pres: klär, pret: klädde, sup: klätt, imp: klä }
   - { inf: fly, nl: vluchten, kind: kort, pres: flyr, pret: flydde, sup: flytt, imp: fly }
-  # sterk en onregelmatig
+  # strong and irregular
   - { inf: bära, nl: dragen, kind: sterk, pres: bär, pret: bar, sup: burit, imp: bär }
   - { inf: dra, nl: trekken, kind: sterk, pres: drar, pret: drog, sup: dragit, imp: dra }
   - { inf: falla, nl: vallen, kind: sterk, pres: faller, pret: föll, sup: fallit, imp: fall }
@@ -159,7 +159,7 @@ verbs:
   - { inf: ljuga, nl: liegen, kind: sterk, pres: ljuger, pret: ljög, sup: ljugit, imp: ljug }
   - { inf: skrika, nl: schreeuwen, kind: sterk, pres: skriker, pret: skrek, sup: skrikit, imp: skrik }
   - { inf: heta, nl: heten, kind: sterk, pres: heter, pret: hette, sup: hetat, imp: null }
-  # partikelwerkwoorden (B1–B2): alleen het eerste woord wordt vervoegd
+  # particle verbs (B1–B2): only the first word is inflected
   - { inf: ta upp, nl: "ter sprake brengen, oppakken", kind: partikel, pres: tar upp, pret: tog upp, sup: tagit upp, imp: ta upp }
   - { inf: ta över, nl: overnemen, kind: partikel, pres: tar över, pret: tog över, sup: tagit över, imp: ta över }
   - { inf: ta reda på, nl: uitzoeken, kind: partikel, pres: tar reda på, pret: tog reda på, sup: tagit reda på, imp: ta reda på }

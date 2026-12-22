@@ -3,8 +3,8 @@ import { parentOf, ancestors, nextStack } from '../src/ui/nav.js';
 
 const go = (...hrefs) => hrefs.reduce((s, h) => nextStack(s, h), ['#/']);
 
-describe('terugknop in de app: bovenliggende pagina', () => {
-  it('kent de ouder van elke soort pagina', () => {
+describe('back button in the app: parent page', () => {
+  it('knows the parent of every kind of page', () => {
     expect(parentOf('#/')).toBe(null);
     expect(parentOf('#/k/13')).toBe('/');
     expect(parentOf('#/k/13/o/passiv')).toBe('/k/13');
@@ -20,30 +20,30 @@ describe('terugknop in de app: bovenliggende pagina', () => {
     expect(ancestors('#/oefenen/spel/snel')).toEqual(['/', '/oefenen', '/oefenen/spel']);
   });
 
-  it('verder waar je gebleven was: hoofdstuk komt ertussen', () => {
+  it('continue where you left off: the chapter comes in between', () => {
     expect(go('#/k/13/o/passiv')).toEqual(['#/', '#/k/13', '#/k/13/o/passiv']);
   });
 
-  it('naar de volgende oefening: terug is het hoofdstuk', () => {
+  it('to the next exercise: back is the chapter', () => {
     expect(go('#/k/13', '#/k/13/o/a', '#/k/13/o/b')).toEqual(['#/', '#/k/13', '#/k/13/o/b']);
   });
 
-  it('uitleg vanuit een oefening: terug is de oefening', () => {
+  it('explanation from an exercise: back is the exercise', () => {
     expect(go('#/k/13/o/a', '#/k/13/g/passiv')).toEqual(['#/', '#/k/13', '#/k/13/o/a', '#/k/13/g/passiv']);
     expect(go('#/grammatica', '#/k/20/g/x')).toEqual(['#/', '#/grammatica', '#/k/20/g/x']);
   });
 
-  it('naar een ander onderdeel via het menu: alleen wat erboven hoort blijft', () => {
+  it('to another part through the menu: only what belongs above it stays', () => {
     expect(go('#/k/13/o/a', '#/oefenen/werkwoorden')).toEqual(['#/', '#/oefenen', '#/oefenen/werkwoorden']);
     expect(go('#/k/13/o/a', '#/k/14')).toEqual(['#/', '#/k/14']);
   });
 
-  it('naar een pagina die al op de stapel staat: terug naar die plek', () => {
+  it('to a page that is already on the stack: back to that place', () => {
     expect(go('#/k/13/o/a', '#/k/13/g/x', '#/k/13')).toEqual(['#/', '#/k/13']);
     expect(go('#/k/13', '#/')).toEqual(['#/']);
   });
 
-  it('opnieuw beginnen blijft niet op de stapel staan', () => {
+  it('starting again does not stay on the stack', () => {
     expect(go('#/k/13/o/a?opnieuw', '#/k/13/g/x')).toEqual(['#/', '#/k/13', '#/k/13/o/a', '#/k/13/g/x']);
     expect(go('#/oefenen/luisteren?set=a&opnieuw')).toEqual(['#/', '#/oefenen', '#/oefenen/luisteren?set=a']);
   });

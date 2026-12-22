@@ -9,21 +9,21 @@ import { parseProgress, answerHash } from '../src/core/progress/schema.js';
 
 const course = [];
 
-describe('prestaties', () => {
-  it('vaste, unieke id\'s', () => {
+describe('badges', () => {
+  it('fixed, unique ids', () => {
     const ids = BADGES.map((b) => b.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain('oefening-1');
   });
 
-  it('elke badge heeft een plaatje', () => {
+  it('every badge has a picture', () => {
     for (const b of BADGES) {
       expect(BADGE_ICON_GROUPS).toContain(b.group);
       expect(badgeIconSvg(b)).toMatch(/^<svg [^>]*viewBox="0 0 64 64".*<\/svg>$/s);
     }
   });
 
-  it('een afgeronde oefening geeft de eerste badge, één keer', () => {
+  it('a completed exercise gives the first badge, once', () => {
     const s = { ...empty(), ex: { '13/a': { best: 1, completedAt: 5 } } };
     const first = awardBadges(s, course, 100);
     expect(first.fresh.map((b) => b.id)).toEqual(['oefening-1']);
@@ -31,25 +31,25 @@ describe('prestaties', () => {
     expect(awardBadges(first.state, course, 200).fresh).toEqual([]);
   });
 
-  it('oefendagen tellen in totaal, niet op rij', () => {
+  it('practice days count in total, not in a row', () => {
     const s = { ...empty(), days: ['2026-01-01', '2026-02-01', '2026-03-01', '2026-04-01', '2026-05-01'] };
     expect(awardBadges(s, course).fresh.map((b) => b.id)).toEqual(['dagen-5']);
   });
 
-  it('een behaalde badge blijft staan, ook als de voortgang daalt', () => {
+  it('an earned badge stays, even when the progress goes down', () => {
     const s = { ...empty(), badges: { 'dagen-5': 1 } };
     const b = badgeOverview(s, course).find((x) => x.id === 'dagen-5');
     expect(b.earned).toBe(true);
     expect(b.at).toBe(1);
   });
 
-  it('samenvoegen houdt badges van beide kanten, met het vroegste tijdstip', () => {
+  it('merging keeps the badges of both sides, with the earliest time', () => {
     const a = { ...empty(), badges: { 'oefening-1': 50, 'dagen-5': 10 } };
     const b = { ...empty(), badges: { 'oefening-1': 20, 'snel-15': 30 } };
     expect(mergeStates(a, b).badges).toEqual({ 'oefening-1': 20, 'dagen-5': 10, 'snel-15': 30 });
   });
 
-  // Een klein hoofdstuk met van elke soort oefening één.
+  // A small chapter with one exercise of each kind.
   const mc = (id) => ({ id, type: 'mc', prompt: '?', options: ['a', 'b'], answer: 0 });
   const chapter = {
     chapter: 1,
@@ -67,35 +67,35 @@ describe('prestaties', () => {
   const done = (...ids) => ({ ...empty(), ex: Object.fromEntries(ids.map((id) => [`1/${id}`, { best: 1, completedAt: 5 }])) });
   const fresh = (s, c = one) => awardBadges(s, c).fresh.map((b) => b.id);
 
-  it('een badge per strand: lezen, zeggen, taak, luisteren en schrijven', () => {
+  it('a badge per strand: reading, saying, task, listening and writing', () => {
     expect(fresh(done('lees'))).toEqual(['oefening-1', 'lezen-1']);
     expect(fresh(done('zeg', 'taak', 'hor', 'skriv'))).toEqual(['oefening-1', 'luisteren-1', 'zeggen-1', 'schrijven-1', 'taak-1']);
   });
 
-  it('overgeslagen door de plaatsingstoets telt niet als zelf gelezen', () => {
+  it('skipped by the placement test does not count as read yourself', () => {
     const s = { ...empty(), ex: { '1/lees': { best: 0, completedAt: 5, placed: 1 } } };
     expect(fresh(s)).not.toContain('lezen-1');
   });
 
-  it('een niveau dat op deze site niet te halen is, verschijnt niet', () => {
+  it('a level that cannot be reached on this site does not appear', () => {
     const ids = badgeOverview(empty(), one).map((b) => b.id);
     expect(ids).toContain('taak-1');
     expect(ids).not.toContain('taak-5');
     expect(ids).not.toContain('hoofdstukbeheerst-3');
-    // Zonder doeltaken (zoals de B-site) geen taakbadges, maar een al behaalde blijft staan.
+    // Without tasks (like the B site) no task badges, but one that was already earned stays.
     const noTask = [{ ...chapter, exercises: chapter.exercises.filter((e) => e.kind !== 'taak') }];
     expect(badgeOverview(empty(), noTask).map((b) => b.id)).not.toContain('taak-1');
     expect(badgeOverview({ ...empty(), badges: { 'taak-1': 3 } }, noTask).find((b) => b.id === 'taak-1').earned).toBe(true);
   });
 
-  it('alle hoofdstukken af: het doel is het aantal open hoofdstukken van de site', () => {
+  it('all chapters done: the goal is the number of open chapters of the site', () => {
     const all = done(...chapter.exercises.map((e) => e.id));
     expect(fresh(all)).toContain('hoofdstuk-alle');
     const two = [chapter, { ...chapter, chapter: 2 }];
     expect(badgeOverview(all, two).find((b) => b.id === 'hoofdstuk-alle')).toMatchObject({ earned: false, done: 1, goal: 2 });
   });
 
-  it('hoofdstuk beheerst: minstens 90% van de vragen in doos 5 of hoger', () => {
+  it('chapter mastered: at least 90% of the questions in box 5 or higher', () => {
     const srs = (n) => {
       const out = {};
       let k = 0;
@@ -104,17 +104,17 @@ describe('prestaties', () => {
       }
       return out;
     };
-    // 14 losse vragen (zonder de leestekst en de vrije tekst): 12 is te weinig, 13 is genoeg.
+    // 14 separate questions (without the reading text and the free text): 12 is too few, 13 is enough.
     expect(fresh({ ...empty(), srs: srs(12) })).not.toContain('hoofdstukbeheerst-1');
     expect(fresh({ ...empty(), srs: srs(13) })).toContain('hoofdstukbeheerst-1');
   });
 
-  it('snelle rondes hebben elk hun eigen badge', () => {
+  it('quick rounds each have their own badge', () => {
     const s = { ...empty(), games: { vlot: { best: 26 }, 'en-ett': { best: 12 } } };
     expect(fresh(s, [])).toEqual(['snel-15', 'vlot-25']);
   });
 
-  it('het dagdoel van de herhaling: een dag telt één keer, ook op twee apparaten', () => {
+  it('the daily goal of the review: a day counts once, also on two devices', () => {
     const ex = { id: 'gram', items: Array.from({ length: DAILY_GOAL + 2 }, (_, i) => mc(`q${i}`)) };
     const now = new Date(2026, 10, 24, 12).getTime();
     let s = empty();

@@ -1,6 +1,6 @@
 chapter: 24
-# Kan-doen-uitspraken: de app vinkt ze zelf af als de vragen over deze onderwerpen
-# grotendeels in doos 3 of hoger staan (src/progress.js, canDoStatus).
+# Can-do goals: the app ticks them itself when most questions on these topics are in box 3 or higher
+# (src/core/progress/cando.js, canDoStatus).
 canDo:
   - { text: "Ik kan mijn mening geven en reageren op die van een ander", topics: [asikt] }
   - { text: "Ik kan tegenstelling en tijd uitdrukken met trots att, även om en medan", topics: [subjunktioner-b1] }

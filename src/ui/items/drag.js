@@ -1,14 +1,14 @@
-// Slepen van woordtegels (aanvulling op tikken; tikken blijft gewoon werken).
-// Muis en pen: slepen begint zodra je beweegt. Touch: eerst even vasthouden (HOLD_MS), zodat een
-// veeg over de tegels de pagina nog steeds scrolt. Een vinger of pen wiebelt: pas bij meer dan SLOP_PX
-// beweging is het slepen; een vastgehouden tik zonder slepen telt gewoon als tik.
+// Dragging word tiles (in addition to tapping; tapping keeps working).
+// Mouse and pen: dragging starts as soon as you move. Touch: first hold for a moment (HOLD_MS), so that a swipe over the
+// tiles still scrolls the page. A finger or pen wobbles: only a movement of more than SLOP_PX is a drag; a held
+// tap without dragging simply counts as a tap.
 import { h } from '../dom.js';
 
 const HOLD_MS = 220;
 const MOVE_PX = 6;
 const SLOP_PX = 12;
-// Na een vastgehouden tik voeren we de klik zelf uit. Komt de browser er daarna toch nog mee, dan
-// negeren we die (anders raakt hij misschien een tegel die inmiddels onder de vinger is geschoven).
+// After a held tap we perform the click ourselves. If the browser still sends one afterwards, we ignore it
+// (otherwise it might hit a tile that has moved under the finger in the meantime).
 const LATE_CLICK_MS = 350;
 
 function swallowNextClick() {
@@ -27,36 +27,36 @@ function swallowNextClick() {
 }
 
 /**
- * Maakt een element sleepbaar.
- * @param el       de tegel
- * @param opts.onMove(point)  tijdens het slepen (bijvoorbeeld om de invoegplek te tonen)
- * @param opts.onDrop(point)  bij loslaten; point = { x, y } in viewport-coördinaten
- * @param opts.onEnd()        na afloop (ook bij afbreken)
- * @param opts.disabled()     true: niet slepen
+ * Makes an element draggable.
+ * @param el       the tile
+ * @param opts.onMove(point)  while dragging (for example to show the insertion position)
+ * @param opts.onDrop(point)  on release; point = { x, y } in viewport coordinates
+ * @param opts.onEnd()        afterwards (also when cancelled)
+ * @param opts.disabled()     true: do not drag
  */
 export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, disabled = () => false }) {
-  // Vasthouden op een telefoon selecteert anders de tekst op de tegel of opent een menu (zie .draggable).
+  // A long press on a phone would otherwise select the text on the tile or open a menu (see .draggable).
   el.classList.add('draggable');
   el.addEventListener('contextmenu', (e) => e.preventDefault());
   el.addEventListener('selectstart', (e) => e.preventDefault());
-  // Android Chrome beslist bij het neerzetten van de vinger of de browser het scrollen doet. Staat er dan
-  // geen niet-passieve touchmove-luisteraar op de tegel, dan scrolt hij (of ververst hij de pagina) en
-  // breekt hij het slepen af met pointercancel (issue #89). Daarom staat deze luisteraar er altijd.
+  // When the finger touches down, Android Chrome decides whether the browser does the scrolling. If the tile has
+  // no non-passive touchmove listener at that moment, the browser scrolls (or refreshes the page) and aborts the
+  // drag with pointercancel (issue #89). That is why this listener is always present.
   let holding = false;
   el.addEventListener('touchmove', (e) => { if (holding && e.cancelable) e.preventDefault(); }, { passive: false });
   el.addEventListener('pointerdown', (down) => {
     if (disabled() || down.button !== 0) return;
     const touch = down.pointerType === 'touch';
-    // Ook vóór het vasthouden: kleine bewegingen binnen SLOP_PX mogen nog geen scroll starten.
-    // Beweegt de vinger verder voordat de tegel vastzit, dan ruimt cleanup op en scrolt de pagina.
+    // Also before the hold has completed: small movements within SLOP_PX must not start a scroll yet. If the
+    // finger moves further before the tile is picked up, cleanup runs and the page scrolls.
     holding = touch;
     const slop = down.pointerType === 'mouse' ? MOVE_PX : SLOP_PX;
     const start = { x: down.clientX, y: down.clientY };
     let ghost = null;
     let holdTimer = null;
-    let armed = !touch; // touch: pas na vasthouden
-    // Echt versleept (niet alleen vastgehouden)? Zonder beweging is het gewoon een tik: dan geen
-    // onDrop en mag de klik door, ook als de vinger langer dan HOLD_MS bleef liggen.
+    let armed = !touch; // touch: only after holding
+    // Really dragged (not just held)? Without movement it is simply a tap: then no onDrop, and the click may go
+    // through, even if the finger stayed down longer than HOLD_MS.
     let dragged = false;
 
     const begin = () => {
@@ -68,7 +68,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       document.body.append(ghost);
       el.classList.add('dragging');
     };
-    // De invoegplek meten kost een layout: hooguit één keer per beeld.
+    // Measuring the insertion position costs a layout: at most once per frame.
     let frame = 0;
     const position = (e) => {
       if (Math.hypot(e.clientX - start.x, e.clientY - start.y) > slop) dragged = true;
@@ -77,7 +77,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => onMove(point));
     };
-    // Tijdens slepen op touch: niet scrollen.
+    // While dragging on touch: do not scroll.
     const noScroll = (e) => { if (ghost) e.preventDefault(); };
     const cleanup = () => {
       holding = false;
@@ -90,7 +90,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       ghost?.remove();
       el.classList.remove('dragging', 'held');
       if (ghost && dragged) {
-        // De klik die op het loslaten volgt, mag de tegel niet ook nog verplaatsen.
+        // The click that follows the release must not move the tile as well.
         const block = (c) => { c.stopImmediatePropagation(); c.preventDefault(); };
         el.addEventListener('click', block, { capture: true, once: true });
         setTimeout(() => el.removeEventListener('click', block, { capture: true }), 0);
@@ -101,7 +101,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       const far = Math.hypot(e.clientX - start.x, e.clientY - start.y) > slop;
       if (!ghost) {
         if (!armed) {
-          if (far) cleanup(); // touch: bewogen vóór het vasthouden → gewoon scrollen
+          if (far) cleanup(); // touch: moved before the hold completed → just scroll
           return;
         }
         if (!far) return;
@@ -114,7 +114,7 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
       if (ghost && dragged) onDrop({ x: e.clientX, y: e.clientY });
       cleanup();
       if (heldTap && inside(el, { x: e.clientX, y: e.clientY }, SLOP_PX)) {
-        // Lang vastgehouden zonder te slepen: na een long press stuurt de browser vaak geen klik meer.
+        // Held for long without dragging: after a long press the browser often sends no click.
         swallowNextClick();
         el.click();
       }
@@ -134,15 +134,15 @@ export function draggable(el, { onMove = () => {}, onDrop, onEnd = () => {}, dis
   });
 }
 
-/** Ligt het punt binnen het element (met een marge)? */
+/** Is the point inside the element (with a margin)? */
 export function inside(el, { x, y }, margin = 16) {
   const r = el.getBoundingClientRect();
   return x >= r.left - margin && x <= r.right + margin && y >= r.top - margin && y <= r.bottom + margin;
 }
 
 /**
- * Op welke plek in een regel tegels komt een tegel die op dit punt wordt losgelaten?
- * chips: de tegels in de regel (in volgorde). Geeft een index van 0 tot chips.length.
+ * At which position in a line of tiles does a tile land when released at this point?
+ * chips: the tiles in the line (in order). Returns an index from 0 to chips.length.
  */
 export function dropIndex(chips, { x, y }) {
   let n = 0;

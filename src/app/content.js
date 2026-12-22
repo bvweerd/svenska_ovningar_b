@@ -8,13 +8,13 @@ const files = import.meta.glob('../../content/chapters/*.yaml', { eager: true, i
 export const course = buildCourse(index, Object.values(files), verbData.verbs);
 export const verbs = verbData.verbs;
 export const levels = index.levels ?? [];
-/** De hoofdstukken die open zijn (niet „binnenkort”). */
+/** The chapters that are open (not "coming soon"). */
 export const openChapters = () => course.filter((c) => c.available);
 
 /**
- * Neemt n willekeurige vragen, waarvan hooguit een derde uit automatisch gemaakte
- * woordenschatoefeningen (generated). Anders overheersen die in mix en toets zodra de
- * woordenlijsten groeien, en komt de grammatica van het hoofdstuk nauwelijks aan bod.
+ * Takes n random items, of which at most a third from automatically generated vocabulary
+ * exercises (generated). Otherwise those dominate the mix and the test as soon as the word
+ * lists grow, and the grammar of the chapter hardly gets a turn.
  */
 export function balancedSample(entries, n, shuffleFn) {
   const vocab = shuffleFn(entries.filter((e) => e.ex.generated));
@@ -24,5 +24,5 @@ export function balancedSample(entries, n, shuffleFn) {
   return shuffleFn([...other.slice(0, n - pickedVocab.length), ...pickedVocab]).slice(0, n);
 }
 
-/** Alle losse vragen die buiten hun oefening te gebruiken zijn (zie core/content/entries.js). */
+/** All single items that can be used outside their exercise (see core/content/entries.js). */
 export const practiceEntries = (chapters = course) => entries(chapters);

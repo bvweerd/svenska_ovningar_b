@@ -1,19 +1,19 @@
-// Spellingscontrole van het Zweeds met Hunspell en het woordenboek sv_SE (offline, alleen in de tests en dit
-// script, niet in de app). Installeren: apt-get install hunspell hunspell-sv (CI doet dat zelf). Zonder
-// hunspell slaat de test zich buiten CI over.
-// Gebruik: npm run spelling                  (onbekende woorden met hun vindplaats)
-//          npm run spelling -- --write       (zet alle onbekende woorden in content/stavning.txt)
+// Spelling check of the Swedish with Hunspell and the dictionary sv_SE (offline, only in the tests and this
+// script, not in the app). Install: apt-get install hunspell hunspell-sv (CI does that itself). Without
+// hunspell the test is skipped outside CI.
+// Usage: npm run spelling                  (unknown words with the place where they were found)
+//        npm run spelling -- --write       (puts all unknown words in content/stavning.txt)
 //
-// Gecontroleerd: woordenlijst (sv, vormen, voorbeeldzin), teksten en alle goede antwoorden (elke variant van
-// {a|b} en [..]), zinnen van gap/listen/dictee, woordtegels en de Zweedse opdracht van transform. Niet:
-// de foute zin van „Zoek de fout” (die bevat de fout met opzet), foutregels en Nederlandse opdrachten. Daarom
-// valt ook weg: tekst tussen haakjes (buiten de woordenlijst: daar staat de Nederlandse betekenis of een
-// hint), een gap-zin met → (woordvorming, met Nederlandse uitleg; de antwoorden tellen wel) en een korte
-// opdracht vóór een dubbele punt in transform („Maak één zin: …”).
+// Checked: word list (sv, forms, example sentence), texts and all right answers (every variant of
+// {a|b} and [..]), sentences of gap/listen/dictation, word tiles and the Swedish task of transform. Not checked:
+// the wrong sentence of find the mistake (it contains the mistake on purpose), error rules and Dutch instructions.
+// That is why these are left out too: text in brackets (outside the word list: it holds the Dutch meaning or a
+// hint), a gap sentence with → (word formation, with a Dutch explanation; the answers do count) and a short
+// instruction before a colon in transform („Maak één zin: …”).
 //
-// Het woordenboek mist sommige woorden (vaktermen, samenstellingen, delen als „hälso-”). Die staan in
-// content/stavning.txt, één per regel; een woord daarin is gecontroleerd en goedgekeurd. De test faalt bij
-// elk woord dat het woordenboek niet kent en dat niet in die lijst staat: een tikfout of een nieuw woord.
+// The dictionary lacks some words (technical terms, compounds, parts like "hälso-"). They are in
+// content/stavning.txt, one per line; a word in there has been checked and approved. The test fails on
+// every word that the dictionary does not know and that is not in that list: a typo or a new word.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -26,7 +26,7 @@ import { expand } from '../src/core/check/normalize.js';
 const list = (v) => (v == null ? [] : [].concat(v));
 const WORD = /\p{L}+(?:[-'’]\p{L}+)*/gu;
 
-/** Alle Zweedse tekst van een hoofdstuk als [vindplaats, tekst]. */
+/** All Swedish text of a chapter as [place, text]. */
 export function swedishTexts(ch) {
   const out = [];
   const add = (where, s, { vocab = false } = {}) => {
@@ -43,7 +43,7 @@ export function swedishTexts(ch) {
     if (it.type === 'transform') add(where, String(it.prompt ?? '').replace(/^(?:\S+\s){0,4}\S+:\s/, ''));
     for (const st of list(it.steps)) item(st, where);
   };
-  for (const v of ch.vocab ?? []) for (const k of ['sv', 'def', 'pl', 'plDef', 'ex']) if (v[k]) add(`H${ch.chapter} woordenlijst`, v[k], { vocab: true });
+  for (const v of ch.vocab ?? []) for (const k of ['sv', 'def', 'pl', 'plDef', 'ex']) if (v[k]) add(`H${ch.chapter} word list`, v[k], { vocab: true });
   for (const s of ch.sections ?? []) for (const ex of s.exercises ?? []) {
     if (ex.text) add(`H${ch.chapter} ${ex.id}`, ex.text);
     for (const it of ex.items ?? []) item(it, `H${ch.chapter} ${ex.id}${it.id ? ` ${it.id}` : ''}`);
@@ -51,22 +51,22 @@ export function swedishTexts(ch) {
   return out;
 }
 
-/** Is hunspell met het Zweedse woordenboek beschikbaar? */
+/** Is hunspell with the Swedish dictionary available? */
 export function hasHunspell() {
   const r = spawnSync('hunspell', ['-d', 'sv_SE', '-l', '-i', 'utf-8'], { input: 'hej\n', encoding: 'utf8' });
   return r.status === 0;
 }
 
-/** De woorden die hunspell niet kent (één aanroep voor de hele lijst). */
+/** The words that hunspell does not know (one call for the whole list). */
 export function misspelled(words) {
   const uniq = [...new Set(words)];
   if (!uniq.length) return new Set();
   const r = spawnSync('hunspell', ['-d', 'sv_SE', '-l', '-i', 'utf-8'], { input: `${uniq.join('\n')}\n`, encoding: 'utf8', maxBuffer: 1 << 26 });
-  if (r.status !== 0) throw new Error(`hunspell faalde: ${r.stderr || r.error}`);
+  if (r.status !== 0) throw new Error(`hunspell failed: ${r.stderr || r.error}`);
   return new Set(r.stdout.split('\n').filter(Boolean));
 }
 
-/** Basisvorm per woord volgens hunspell (`-s`); woorden die het woordenboek niet kent, ontbreken. */
+/** Base form per word according to hunspell (`-s`); words that the dictionary does not know are left out. */
 export function stems(words) {
   const uniq = [...new Set(words)];
   const out = new Map();
@@ -74,7 +74,7 @@ export function stems(words) {
   const r = spawnSync('hunspell', ['-d', 'sv_SE', '-s', '-i', 'utf-8'], {
     input: `${uniq.join('\n')}\n`, encoding: 'utf8', maxBuffer: 1 << 26, env: { ...process.env, LC_ALL: 'C.UTF-8' },
   });
-  if (r.status !== 0) throw new Error(`hunspell faalde: ${r.stderr || r.error}`);
+  if (r.status !== 0) throw new Error(`hunspell failed: ${r.stderr || r.error}`);
   for (const line of r.stdout.split('\n')) {
     const [w, stem] = line.trim().split(/\s+/);
     if (w && stem && !out.has(w)) out.set(w, stem);
@@ -83,20 +83,20 @@ export function stems(words) {
 }
 
 /**
- * Verschillende woorden (basisvormen) in de stof per hoofdstuk: [{ chapter, nieuw, totaal }], cumulatief.
- * Telt kleine-letterwoorden die het woordenboek kent (dus geen namen en geen woorden uit stavning.txt).
+ * Different words (base forms) in the material per chapter: [{ chapter, fresh, total }], cumulative.
+ * Counts lower-case words that the dictionary knows (so no names and no words from stavning.txt).
  */
 export function lemmaCounts(chapters, stem = stems) {
   const lemmaFirst = lemmaChapters(chapters, stem);
-  let totaal = 0;
+  let total = 0;
   return chapters.map((ch) => {
-    const nieuw = [...lemmaFirst.values()].filter((c) => c === ch.chapter).length;
-    totaal += nieuw;
-    return { chapter: ch.chapter, nieuw, totaal };
+    const fresh = [...lemmaFirst.values()].filter((c) => c === ch.chapter).length;
+    total += fresh;
+    return { chapter: ch.chapter, fresh, total };
   });
 }
 
-/** Map basisvorm → eerste hoofdstuk waarin hij in de stof staat (zie lemmaCounts). */
+/** Map of base form → the first chapter that has it in its material (see lemmaCounts). */
 export function lemmaChapters(chapters, stem = stems) {
   const first = new Map();
   for (const ch of chapters) for (const [, t] of swedishTexts(ch)) {
@@ -111,13 +111,13 @@ export function lemmaChapters(chapters, stem = stems) {
   return lemmaFirst;
 }
 
-/** Lijst met goedgekeurde woorden (kleine letters); regels met # zijn commentaar. */
+/** List of approved words (lower case); lines with # are comments. */
 export function loadAllowed(file = path.join(root, 'content', 'stavning.txt')) {
   if (!fs.existsSync(file)) return new Set();
   return new Set(fs.readFileSync(file, 'utf8').split('\n').map((l) => l.replace(/#.*/, '').trim().toLowerCase()).filter(Boolean));
 }
 
-/** Onbekende woorden: Map woord → vindplaatsen. Een woord met streepje telt als zijn delen (sms-kod). */
+/** Unknown words: Map of word → places. A word with a hyphen counts as its parts (sms-kod). */
 export function unknownWords(chapters, allowed = new Set(), check = misspelled) {
   const found = [];
   for (const ch of chapters) for (const [where, t] of swedishTexts(ch)) {
@@ -141,12 +141,12 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const bad = unknownWords(loadChapters(root), allowed);
   if (process.argv.includes('--write')) {
     const words = [...new Set([...allowed, ...[...bad.keys()].map((w) => w.toLowerCase())])].sort((a, b) => a.localeCompare(b, 'sv'));
-    const head = '# Zweedse woorden die het woordenboek (hunspell sv_SE) niet kent, maar die gecontroleerd en goed zijn.\n'
-      + '# Eén per regel, kleine letters. Zie scripts/spelling.mjs; npm test faalt bij een onbekend woord dat hier niet staat.\n';
+    const head = '# Swedish words that the dictionary (hunspell sv_SE) does not know, but that have been checked and are right.\n'
+      + '# One per line, lower case. See scripts/spelling.mjs; npm test fails on an unknown word that is not in here.\n';
     fs.writeFileSync(file, `${head}${words.join('\n')}\n`);
-    console.log(`${words.length} woorden in ${path.relative(root, file)}.`);
+    console.log(`${words.length} words in ${path.relative(root, file)}.`);
   } else {
     for (const [w, where] of [...bad].sort((a, b) => a[0].localeCompare(b[0], 'sv'))) console.log(`${w}\t${[...where].slice(0, 3).join('; ')}`);
-    console.log(`${bad.size} onbekende woorden.`);
+    console.log(`${bad.size} unknown words.`);
   }
 }

@@ -1,7 +1,7 @@
-// Woorden uit de oefenstof (voor de woordtegels: welke woorden een kleine letter krijgen).
+// Words from the course material (for the word tiles: which words get a lower case letter).
 import { expand } from '../check/normalize.js';
 
-// Woorden uit de oefenstof: met kleine letter midden in een zin, en namen (hoofdletter midden in een zin).
+// Returns [words with a lower case letter in mid-sentence, names (capital letter in mid-sentence)].
 export function knownWords(course) {
   const out = new Set();
   const names = new Set();
