@@ -1,5 +1,5 @@
 chapter: 24
-# Can-do goals: the app ticks them itself when most questions on these topics are in box 3 or higher
+# Can-do goals: the app ticks them itself when most questions on these topics are in box 4 or higher
 # (src/core/progress/cando.js, canDoStatus).
 canDo:
   - { text: "Ik kan mijn mening geven en reageren op die van een ander", topics: [asikt] }
