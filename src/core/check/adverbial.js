@@ -1,98 +1,98 @@
-// Een tijdsbepaling mag in het Zweeds vooraan (met inversie) of achteraan staan:
-//   „På kvällen tittar Bram på tv.” = „Bram tittar på tv på kvällen.”
-// Deze module maakt bij een goed antwoord de andere volgorde, zodat de nakijker die ook goedkeurt.
-// Bewust voorzichtig: alleen bij één enkelvoudige hoofdzin (zonder komma, voegwoord of bijzin), alleen
-// tussen plaats 1 (met inversie) en het eind van die hoofdzin, met een herkenbaar onderwerp, en nooit als
-// daardoor een zinsbijwoord als „inte” vóór het werkwoord belandt (een typische fout die de site afkeurt).
-// Werkt op een antwoord met leestekens (komma's tellen als zinsgrens) of op genormaliseerde tekst.
+// In Swedish a time adverbial can stand at the front (with inversion) or at the end:
+//   "På kvällen tittar Bram på tv." = "Bram tittar på tv på kvällen."
+// For a correct answer this module makes the other word order, so that the grader accepts that one too.
+// Deliberately cautious: only for one simple main clause (no comma, conjunction or subordinate clause), only
+// between position 1 (with inversion) and the end of that clause, with a recognisable subject, and never if
+// that would put a sentence adverb such as "inte" before the verb (a typical mistake that the site rejects).
+// Works on an answer with punctuation (commas count as a clause boundary) or on normalized text.
 import { normalize } from './normalize.js';
 
-/** Losse woorden die als tijdsbepaling vooraan of achteraan kunnen. */
+/** Single words that can stand at the front or the end as a time adverbial. */
 const TIME_WORDS = new Set([
   'idag', 'igår', 'imorgon', 'ikväll', 'inatt', 'imorse', 'iår', 'ifjol', 'iförrgår', 'iövermorgon',
   'ibland', 'nu', 'då', 'sedan', 'sen', 'snart', 'förut', 'senare', 'tidigt', 'sent',
 ]);
 
-/** Woorden die een tijdsbepaling kunnen beginnen (voorzetsels en dergelijke). */
+/** Words that can start a time adverbial (prepositions and the like). */
 const TIME_START = new Set([
   'på', 'i', 'om', 'under', 'efter', 'före', 'vid', 'från', 'till', 'sedan', 'varje', 'klockan', 'nästa', 'förra', 'hela', 'en', 'ett', 'någon',
 ]);
 
-/** Zelfstandige naamwoorden voor tijd (begin van het woord). */
+/** Nouns for time (start of the word). */
 const TIME_NOUN = /^((mån|tis|ons|tors|fre|lör|sön)dag|dag|morgon|morgn|förmiddag|eftermiddag|kväll|natt|nätt|helg(?!dag)|veck|månad|år|sommar|somr|vinter|vintr|vår|höst|jul|påsk|midsommar|nyår|timm|minut|sekund|lunch|middag|frukost|semester|stund|gång|januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december|\d)/;
 
-/** Getallen na „klockan” („klockan sex”, „klockan halv sju”). */
+/** Numbers after "klockan" ("klockan sex", "klockan halv sju"). */
 const CLOCK_NUMBERS = new Set(['ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv']);
-/** Telwoorden binnen een tijdsbepaling („i trettio år”). */
+/** Numerals inside a time adverbial ("i trettio år"). */
 const NUMBER = /^(\d+|ett|två|tre|fyra|fem|sex|sju|åtta|nio|tio|elva|tolv|tretton|fjorton|femton|sexton|sjutton|arton|nitton|tjugo|trettio|fyrtio|femtio|sextio|sjuttio|åttio|nittio|hundra)$/;
 const CLOCK_PARTS = new Set(['halv', 'kvart', 'över', 'nästan', 'ungefär', 'cirka']);
 
-/** Zinsbijwoorden: horen niet bij het onderwerp. */
+/** Sentence adverbs: not part of the subject. */
 const SENTENCE_ADVERBS = new Set([
   'inte', 'aldrig', 'alltid', 'ofta', 'också', 'bara', 'redan', 'gärna', 'nog', 'väl', 'ju', 'sällan',
   'kanske', 'verkligen', 'ibland', 'fortfarande', 'heller', 'ens', 'just', 'nästan',
 ]);
 
 /**
- * Voegwoorden en andere woorden die een bijzin of tweede zin beginnen (ook „trots att”, „så att”, „för att”
- * via att). Bij een samengestelde zin kan de tijdsbepaling bij de bijzin horen, dus dan niets doen.
+ * Conjunctions and other words that start a subordinate or second clause (also "trots att", "så att", "för att"
+ * via att). In a compound sentence the time adverbial may belong to the subordinate clause, so then do nothing.
  */
 const CONJUNCTIONS = new Set([
   'att', 'som', 'när', 'om', 'eftersom', 'därför', 'men', 'och', 'eller', 'för', 'så', 'innan', 'medan', 'fast', 'tills', 'utan', 'fastän', 'trots',
   'där', 'dit', 'varifrån', 'vars', 'vilken', 'vilket', 'vilka', 'hur', 'vad', 'vem', 'vems', 'varför', 'ifall', 'huruvida', 'sedan', 'än', 'samt',
 ]);
 
-/** Vraagwoorden die geen voegwoord zijn, als onderwerp uitgesloten (var = waar, maar ook „was”: als werkwoord wel goed). */
+/** Question words that are not conjunctions, excluded as subject (var = where, but also "was": fine as a verb). */
 const QUESTION_WORDS = new Set(['var', 'vart', 'varifrån']);
 
-/** Persoonlijke voornaamwoorden die alleen onderwerp zijn. */
+/** Personal pronouns that can only be a subject. */
 const SUBJECT_PRONOUNS = new Set(['jag', 'du', 'han', 'hon', 'vi', 'ni', 'man']);
 
-/** Werkwoorden waarna vaak een bijzin zonder att volgt („Jag tror Olle kommer imorgon”). */
+/** Verbs often followed by a subordinate clause without att ("Jag tror Olle kommer imorgon"). */
 const SAY_THINK = new Set([
   'tror', 'trodde', 'tycker', 'tyckte', 'vet', 'visste', 'säger', 'sa', 'hoppas', 'hoppades', 'menar', 'antar', 'undrar', 'märker', 'hörde', 'hör', 'lovar', 'lovade',
 ]);
 
-/** Voorzetsels: daarmee begint geen onderwerp. */
+/** Prepositions: a subject never starts with one. */
 const PREPOSITIONS = new Set([
   'på', 'i', 'om', 'under', 'efter', 'före', 'vid', 'från', 'till', 'av', 'med', 'hos', 'för', 'mot', 'över', 'genom',
   'bakom', 'framför', 'mellan', 'inom', 'utanför', 'runt', 'utan', 'sedan', 'klockan',
 ]);
 
-/** Woorden die alleen met een zelfstandig naamwoord erachter onderwerp zijn („min bror”, niet „min”). */
+/** Words that are only a subject with a noun after them ("min bror", not "min"). */
 const NEEDS_NOUN = new Set([
   'en', 'ett', 'min', 'mitt', 'mina', 'din', 'ditt', 'dina', 'sin', 'sitt', 'sina', 'hans', 'hennes', 'dess', 'deras',
   'vår', 'vårt', 'våra', 'er', 'ert', 'era', 'denna', 'detta', 'dessa', 'varje', 'hela', 'samma',
 ]);
 
-/** Woorden waarmee een onderwerp van meer woorden begint („de flesta robotar”, „två barn”). */
+/** Words that start a subject of several words ("de flesta robotar", "två barn"). */
 const DETERMINERS = new Set([
   ...NEEDS_NOUN, 'den', 'det', 'de', 'alla', 'många', 'några', 'någon', 'något', 'ingen', 'inget', 'inga', 'vissa', 'båda',
   'flera', 'andra', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio',
 ]);
 
 const MAX_ADVERBIAL = 4;
-const MAX_SUBJECT = 7; // twee woordgroepen van hoogstens 3 woorden met „och”
+const MAX_SUBJECT = 7; // two noun phrases of at most 3 words with "och"
 
 /**
- * Woorden binnen een tijdsbepaling: tijdwoorden, getallen, lidwoorden, voorzetsels en bijvoeglijke vormen
- * („om tio år”, „under de senaste åren”, „klockan sex på måndag”), geen plaats als „till skolan förra veckan”.
+ * Words inside a time adverbial: time words, numbers, articles, prepositions and adjective forms
+ * ("om tio år", "under de senaste åren", "klockan sex på måndag"), not a place as in "till skolan förra veckan".
  */
 const timeInner = (w) => !CONJUNCTIONS.has(w) && !TIME_WORDS.has(w) && w !== 'inte' && w !== 'aldrig' && (
   TIME_NOUN.test(w) || NUMBER.test(w) || TIME_START.has(w) || DETERMINERS.has(w) || CLOCK_PARTS.has(w) || /[ae]$/.test(w));
 
-/** Is dit stuk een tijdsbepaling? */
+/** Is this part a time adverbial? */
 export function isTimeAdverbial(words) {
   if (!words.length || words.length > MAX_ADVERBIAL) return false;
   if (words.length === 1) return TIME_WORDS.has(words[0]);
-  // Het tijdwoord sluit de tijdsbepaling af („varje kväll”, „om tio år”), anders slokt hij werkwoord en
-  // onderwerp mee op („varje kväll tittar Bram”).
+  // The time word closes the time adverbial ("varje kväll", "om tio år"); otherwise it would swallow the verb
+  // and the subject too ("varje kväll tittar Bram").
   const inner = words.slice(1, -1);
   const last = words.at(-1);
   const timeEnd = TIME_NOUN.test(last) || (words.includes('klockan') && CLOCK_NUMBERS.has(last));
-  // „på middag” (uitgenodigd voor het eten) is geen tijd; „efter middagen” wel.
+  // "på middag" (invited for dinner) is not a time; "efter middagen" is.
   if (/^(lunch|middag|frukost)/.test(last) && !['efter', 'före', 'vid', 'under'].includes(words[0])) return false;
-  // „till 1177” is een telefoonnummer, geen tijd.
+  // "till 1177" is a phone number, not a time.
   if (words[0] === 'till' && /^\d+$/.test(last)) return false;
   return TIME_START.has(words[0]) && timeEnd
     && inner.every(timeInner);
@@ -101,8 +101,8 @@ export function isTimeAdverbial(words) {
 const plainWord = (w) => !SENTENCE_ADVERBS.has(w) && !CONJUNCTIONS.has(w);
 
 /**
- * Kern na een genitief („Olles fru”, „Brams nya jobb”). Een genitief is niet te onderscheiden van een naam op
- * -s („Nils spelar fotboll”), dus alleen bij deze woorden; ze zijn nooit het werkwoord.
+ * Head noun after a genitive ("Olles fru", "Brams nya jobb"). A genitive looks the same as a name ending in
+ * -s ("Nils spelar fotboll"), so only with these words; they are never the verb.
  */
 const GENITIVE_HEADS = new Set([
   'fru', 'man', 'mamma', 'pappa', 'son', 'söner', 'dotter', 'döttrar', 'syster', 'systrar', 'bror', 'bröder', 'barn', 'föräldrar',
@@ -111,13 +111,13 @@ const GENITIVE_HEADS = new Set([
   'lärare', 'jobb', 'bil', 'hus', 'lägenhet',
 ]);
 
-/** Genitief van een naam of zelfstandig naamwoord: „Olles”, „Brams”, „mammas” (niet hans/hennes: die staan bij DETERMINERS). */
+/** Genitive of a name or noun: "Olles", "Brams", "mammas" (not hans/hennes: those are in DETERMINERS). */
 const genitive = (w) => w.length > 2 && w.endsWith('s') && !DETERMINERS.has(w) && !SUBJECT_PRONOUNS.has(w);
 
 /**
- * Eén woordgroep als onderwerp: één woord (jag, Bram, det), lidwoord/bezittelijk voornaamwoord of genitief
- * + zelfstandig naamwoord, eventueel met één bijvoeglijk naamwoord ertussen („min gamla bil”, „Olles fru”,
- * „den här boken”). Zo wordt „robotar vara” of „min bror tidningen” geen onderwerp.
+ * One noun phrase as subject: one word (jag, Bram, det), or article/possessive/genitive + noun, optionally
+ * with one adjective in between ("min gamla bil", "Olles fru", "den här boken"). This way "robotar vara" or
+ * "min bror tidningen" is not a subject.
  */
 function nounPhrase(words) {
   if (!words.length || words.length > 3 || !words.every(plainWord)) return false;
@@ -125,15 +125,15 @@ function nounPhrase(words) {
   const [first, second, third] = words;
   const pronoun = ['den', 'det', 'de'].includes(first);
   const standalone = pronoun || first === 'alla' || first === 'ingen';
-  // Eén woord: geen lidwoord of telwoord („många tittar svenskar …”), wel den/det/de, alla, ingen.
+  // One word: no article or numeral ("många tittar svenskar …"), but den/det/de, alla and ingen are fine.
   if (words.length === 1) return (standalone || !DETERMINERS.has(first)) && !CLOCK_NUMBERS.has(first) && !CLOCK_PARTS.has(first);
   if (words.slice(1).some((w) => DETERMINERS.has(w) || (SUBJECT_PRONOUNS.has(w) && w !== 'man'))) return false;
   const adjective = /[ae]$/.test(second);
-  // Genitief: „Olles fru”, „Brams nya jobb” (niet „Nils fotboll”).
+  // Genitive: "Olles fru", "Brams nya jobb" (not "Nils fotboll").
   if (genitive(first)) return GENITIVE_HEADS.has(words.at(-1)) && (words.length === 2 || adjective);
   if (!DETERMINERS.has(first)) return false;
-  // den/det/de + naamwoord alleen als „de flesta …”, „den här …” of met bijvoeglijk naamwoord + bepaalde vorm
-  // („de gamla möblerna”); niet „de middag” of „det ska bli”.
+  // den/det/de + noun only as "de flesta …", "den här …" or with an adjective + definite form
+  // ("de gamla möblerna"); not "de middag" or "det ska bli".
   if (pronoun) {
     return words.length === 3 && (['flesta', 'här', 'där'].includes(second) || (adjective && /(en|et|na)$/.test(third)));
   }
@@ -141,10 +141,10 @@ function nounPhrase(words) {
 }
 
 /**
- * Is dit een herkenbaar onderwerp? Eén woordgroep, of twee verbonden met „och”:
- * „Fleur och Bram”, „Erik och jag”, „Bram och hans fru”, „min syster och hennes man”.
- * Een los woord naast „och” moet een voornaamwoord of een naam (hoofdletter) zijn, zodat
- * „Jag duschar och äter frukost” geen onderwerp „jag och äter” oplevert. names: woorden met hoofdletter.
+ * Is this a recognisable subject? One noun phrase, or two joined by "och":
+ * "Fleur och Bram", "Erik och jag", "Bram och hans fru", "min syster och hennes man".
+ * A single word next to "och" must be a pronoun or a name (capital letter), so that
+ * "Jag duschar och äter frukost" does not give a subject "jag och äter". names: words with a capital letter.
  */
 function plainSubject(words, names = new Set()) {
   const i = words.indexOf('och');
@@ -153,52 +153,52 @@ function plainSubject(words, names = new Set()) {
   return i > 0 && !words.includes('och', i + 1) && conjunct(words.slice(0, i)) && conjunct(words.slice(i + 1));
 }
 
-/** Kan dit het vervoegde werkwoord op plaats 2 zijn? (We kennen de werkwoorden niet; sluit het onmogelijke uit.) */
+/** Can this be the finite verb in position 2? (We do not know the verbs; rule out what is impossible.) */
 const plainVerb = (w) => plainWord(w) && !DETERMINERS.has(w) && !TIME_WORDS.has(w) && !TIME_START.has(w)
   && !CLOCK_NUMBERS.has(w) && !CLOCK_PARTS.has(w) && !PREPOSITIONS.has(w) && !GENITIVE_HEADS.has(w) && w !== 'här' && w !== 'där';
 
 /**
- * Geen bijzin in de rest. „kommer att + infinitief” is wel goed: daar is att geen voegwoord.
- * De rest eindigt niet op een voorzetsel of lidwoord: dan hoorde de tijdsbepaling bij een groter zinsdeel
- * („bott här i nästan ett år”, „feber sen igår”, „strax efter klockan sex”).
+ * No subordinate clause in the rest. "kommer att + infinitive" is fine: there att is not a conjunction.
+ * The rest does not end in a preposition or article: then the time adverbial belonged to a larger phrase
+ * ("bott här i nästan ett år", "feber sen igår", "strax efter klockan sex").
  */
 function simpleRest(words, verb, adverbial) {
-  // „(från) måndag till torsdag” hoort bij elkaar.
+  // "(från) måndag till torsdag" belongs together.
   if (adverbial[0] === 'till' && (words.includes('från') || TIME_NOUN.test(words.at(-1) ?? ''))) return false;
   const last = words.at(-1);
   if (last && (PREPOSITIONS.has(last) || (NEEDS_NOUN.has(last) && last !== 'ett') || CLOCK_PARTS.has(last) || ['sen', 'strax', 'redan'].includes(last))) return false;
-  // Een onderwerpsvorm in de rest is een tweede zin zonder att: „Jag tror [att] Olle kommer imorgon”.
-  // („hennes man” is geen voornaamwoord.)
+  // A subject form in the rest is a second clause without att: "Jag tror [att] Olle kommer imorgon".
+  // ("man" in "hennes man" is not a pronoun.)
   const pronounAt = (w, i) => SUBJECT_PRONOUNS.has(w) && !(w === 'man' && i > 0 && (DETERMINERS.has(words[i - 1]) || genitive(words[i - 1])));
   if (words.some(pronounAt) || [verb, ...words].some((w) => SAY_THINK.has(w))) return false;
-  // „dit”/„där” als laatste woord is een plaatsbepaling („Vi åker dit imorgon”), geen bijzin.
+  // "dit"/"där" as the last word is a place adverbial ("Vi åker dit imorgon"), not a subordinate clause.
   const adverbAt = (w, i) => (w === 'dit' || w === 'där') && i === words.length - 1;
   return words.every((w, i) => !CONJUNCTIONS.has(w) || adverbAt(w, i) || (i === 0 && w === 'att' && verb === 'kommer'));
 }
 
 /**
- * Komma, puntkomma of dubbele punt binnen de zin: meer dan één zin of een bijzin. Een vraag
- * („Jobbar Fleur hemma idag?”, „Var bor ni nu?”) heeft geen onderwerp vooraan: ook niets doen.
+ * Comma, semicolon or colon inside the sentence: more than one clause, or a subordinate clause. A question
+ * ("Jobbar Fleur hemma idag?", "Var bor ni nu?") has no subject at the front: do nothing there either.
  */
 const hasClauseBreak = (text) => /[,;:]/.test(text.replace(/[\s.!?;:,]+$/u, '')) || text.includes('?');
 
-/**
- * Andere goede woordvolgordes van één antwoord, met de richting:
- *   vooraan → achteraan:  A V S R  →  S V R A   (fronted: false)
- *   achteraan → vooraan:  S V R A  →  A V S R   (fronted: true)
- * Het antwoord mag leestekens bevatten (een komma binnen de zin = geen verplaatsing). opts: zie normalize.
- */
-// Bijwoorden van wijze of plaats die gewoonlijk vóór de tijd staan („lagar middag tillsammans på kvällen”).
-// Zet de leerling de tijd ervóór („på kvällen tillsammans”), dan is dat minder gangbaar: geen fout, wel een
-// tip met de gewone volgorde (mid: true; zie gradeText). Niet bij „också”: daar verandert de betekenis.
+// Adverbs of manner or place that usually come before the time ("lagar middag tillsammans på kvällen").
+// If the learner puts the time before them ("på kvällen tillsammans"), that is less common: not a mistake, but
+// a tip with the usual order (mid: true; see gradeText). Not for "också": there the meaning changes.
 const FINAL = new Set(['tillsammans', 'hemma', 'ute', 'inne', 'själv', 'själva', 'ensam', 'igen']);
 const beforeFinal = (R, A) => (R.length >= 2 && FINAL.has(R.at(-1)) ? [...R.slice(0, -1), ...A, R.at(-1)] : null);
 
+/**
+ * Other correct word orders of one answer, with the direction:
+ *   front → end:  A V S R  →  S V R A   (fronted: false)
+ *   end → front:  S V R A  →  A V S R   (fronted: true)
+ * The answer may contain punctuation (a comma inside the sentence = no move). opts: see normalize.
+ */
 export function movedAdverbialOrders(answer, opts) {
   if (hasClauseBreak(String(answer ?? ''))) return [];
   const n = normalize(answer, opts);
   const w = n.split(' ').filter(Boolean);
-  // Woorden met een hoofdletter in het antwoord (namen; het eerste woord van de zin telt ook mee).
+  // Words with a capital letter in the answer (names; the first word of the sentence counts too).
   const names = new Set(String(answer).split(/\s+/).filter((t) => /^\p{Lu}/u.test(t)).map((t) => normalize(t)));
   const out = new Map();
   if (w.length < 3) return [];
@@ -208,13 +208,13 @@ export function movedAdverbialOrders(answer, opts) {
   };
   for (let a = 1; a <= MAX_ADVERBIAL; a++) {
     for (let s = 1; s <= MAX_SUBJECT; s++) {
-      // Vooraan → achteraan
+      // Front → end
       if (a + 1 + s <= w.length) {
         const A = w.slice(0, a);
         const V = w[a];
         const S = w.slice(a + 1, a + 1 + s);
         const R = w.slice(a + 1 + s);
-        // „Idag kommer Olles fru”: het onderwerp is niet alleen „Olles”.
+        // "Idag kommer Olles fru": the subject is not just "Olles".
         const cutGenitive = genitive(S.at(-1)) && GENITIVE_HEADS.has(R[0]);
         if (isTimeAdverbial(A) && plainVerb(V) && plainSubject(S, names) && !cutGenitive && simpleRest(R, V, A)) {
           add([...S, V, ...R, ...A], false);
@@ -222,7 +222,7 @@ export function movedAdverbialOrders(answer, opts) {
           if (mid) add([...S, V, ...mid], false, { final: R.at(-1), time: A.join(' ') });
         }
       }
-      // Achteraan → vooraan
+      // End → front
       if (s + 1 + a <= w.length) {
         const S = w.slice(0, s);
         const V = w[s];
@@ -239,7 +239,7 @@ export function movedAdverbialOrders(answer, opts) {
   return [...out.values()];
 }
 
-/** Alleen de andere volgordes (genormaliseerde tekst). */
+/** Only the other word orders (normalized text). */
 export function movedAdverbials(answer, opts) {
   return movedAdverbialOrders(answer, opts).map((m) => m.text);
 }

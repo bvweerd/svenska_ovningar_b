@@ -1,5 +1,5 @@
-// Algemene foutanalyse: zoekt uit wát er mis is aan een fout antwoord en geeft een tip
-// zonder meteen het hele antwoord te verklappen.
+// General error analysis: finds out what is wrong with a wrong answer and gives a tip
+// without giving away the whole answer at once.
 import { tokens } from './normalize.js';
 
 export function levenshtein(a, b) {
@@ -37,7 +37,7 @@ function commonPrefix(a, b) {
   return i;
 }
 
-/** Analyse van één fout woord ten opzichte van het verwachte woord. */
+/** Analysis of one wrong word compared with the expected word. */
 function wordDiagnosis(got, want) {
   if (GENDER_PAIRS.has(`${got}|${want}`)) {
     return {
@@ -52,7 +52,7 @@ function wordDiagnosis(got, want) {
       tip: `Bijna goed! Let op de puntjes en het rondje: in „${got}” hoort een „${want[i]}”, geen „${got[i]}”.`,
     };
   }
-  // Eén letter te veel of te weinig midden in het woord: een tikfout, geen uitgang.
+  // One letter too many or too few in the middle of the word: a typo, not an ending.
   const suffix = commonPrefix([...got].reverse().join(''), [...want].reverse().join(''));
   if (Math.abs(got.length - want.length) === 1 && suffix >= 1 && levenshtein(got, want) === 1) {
     return { kind: 'spelling', tip: `Bijna goed! Controleer de spelling van „${got}”.` };
@@ -88,8 +88,8 @@ function wordDiagnosis(got, want) {
 const HA = { är: 'har', var: 'hade' };
 
 /**
- * „är/var + voltooid deelwoord” waar het goede antwoord „har/hade” + datzelfde woord heeft: een typische
- * fout van Nederlandstaligen (ik ben gegaan, ik was geweest).
+ * "är/var + supinum" where the correct answer has "har/hade" + that same word: a typical mistake of
+ * Dutch speakers (ik ben gegaan, ik was geweest).
  */
 function auxiliaryDiagnosis(ti, te) {
   for (let k = 0; k < ti.length - 1; k++) {
@@ -108,8 +108,8 @@ function auxiliaryDiagnosis(ti, te) {
 }
 
 /**
- * @param {string} input     genormaliseerde invoer
- * @param {string[]} expected genormaliseerde goede varianten
+ * @param {string} input     normalized input
+ * @param {string[]} expected normalized correct variants
  * @param {{topic?: string}} ctx
  * @returns {{kind: string, tip: string} | null}
  */
@@ -121,7 +121,7 @@ export function diagnose(input, expected, { topic } = {}) {
   const ti = tokens(input);
   const te = tokens(want);
 
-  // Zelfde woorden, andere volgorde
+  // Same words, different order
   if (ti.length === te.length && ti.length > 1 && sorted(ti) === sorted(te)) {
     const withoutInte = (arr) => arr.filter((w) => w !== 'inte').join(' ');
     if (ti.includes('inte') && withoutInte(ti) === withoutInte(te)) {
@@ -133,11 +133,11 @@ export function diagnose(input, expected, { topic } = {}) {
     return { kind: 'order', tip: ORDER_TIPS[topic] ?? ORDER_TIPS.default };
   }
 
-  // „Jag är gått” (naar „ik ben gegaan”): in het Zweeds altijd ha bij de voltooide tijd.
+  // "Jag är gått" (after Dutch "ik ben gegaan"): Swedish always uses ha in the perfect tense.
   const aux = auxiliaryDiagnosis(ti, te);
   if (aux) return aux;
 
-  // Eén woord anders
+  // One word differs
   if (ti.length === te.length) {
     const diffs = ti.map((w, k) => k).filter((k) => ti[k] !== te[k]);
     if (diffs.length === 1) {
@@ -150,7 +150,7 @@ export function diagnose(input, expected, { topic } = {}) {
     }
   }
 
-  // Woord vergeten of te veel
+  // A word missing or too many
   if (te.length - ti.length === 1) {
     const missing = te.filter((w) => !ti.includes(w));
     if (missing.length === 1 && ti.every((w) => te.includes(w))) {

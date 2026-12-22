@@ -1,8 +1,8 @@
-// Licht of donker thema.
+// Light or dark theme.
 import * as storage from '../../platform/storage.js';
 import { syncThemeColor } from '../../platform/pwa.js';
 
-// Gedeeld met de andere site (zelfde domein): één keuze voor licht of donker.
+// Shared with the other site (same domain): one choice for light or dark.
 const THEME_KEY = 'svensk-ovningar:theme';
 
 const apply = (t) => {
@@ -11,7 +11,7 @@ const apply = (t) => {
   syncThemeColor();
 };
 
-/** Gekozen thema: 'light', 'dark' of '' (automatisch, zoals het apparaat). */
+/** Chosen theme: 'light', 'dark' or '' (automatic, follows the device). */
 export const getTheme = () => storage.read(THEME_KEY) || '';
 
 export function setTheme(t) {

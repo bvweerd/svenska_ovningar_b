@@ -1,4 +1,4 @@
-// Zinsbouw met woordtegels.
+// Sentence building with word tiles.
 import { h } from '../dom.js';
 import { displayAnswer } from '../../core/check/normalize.js';
 import { shuffle } from '../../core/content/build.js';
@@ -6,8 +6,8 @@ import { gradeOrder } from '../../core/check/grade.js';
 import { tileBoard } from './tiles.js';
 import { prompt } from './fields.js';
 
-// ---------- Zinsbouw ----------
-/** De tegels in de volgorde van het eerste goede antwoord (voor het meten van de zinsregel). */
+// ---------- Sentence building ----------
+/** The tiles in the order of the first correct answer (for measuring the sentence line). */
 function orderedTokens(item) {
   const answer = ` ${String(item.answers?.[0] ?? '').toLowerCase()}`;
   const at = (t) => answer.indexOf(` ${t.toLowerCase()}`) >>> 0;

@@ -1,4 +1,4 @@
-// Pure nakijkfuncties per vraagtype. Geven altijd { correct, tip?, kind? } terug.
+// Pure grading functions per item type. They always return { correct, tip?, kind? }.
 import { normalize, variants, expand } from './normalize.js';
 import { movedAdverbialOrders } from './adverbial.js';
 import { diagnose } from './diagnose.js';
@@ -6,25 +6,25 @@ import { clockAnswers, clockFeedback } from './clock.js';
 
 const asList = (x) => (x === undefined ? [] : [].concat(x));
 
-// „Fleur och Bram” = „Bram och Fleur”: twee namen (of een naam en jag/du/…) met och mogen ook andersom.
+// "Fleur och Bram" = "Bram och Fleur": two names (or a name and jag/du/…) joined by och may also be swapped.
 const PAIR = /(?<![\p{L}\p{N}])(\p{Lu}[\p{L}-]*) och (\p{Lu}[\p{L}-]*|jag|du|han|hon|vi|ni|de)(?![\p{L}\p{N}])/gu;
 const SUBJ = new Set(['jag', 'du', 'han', 'hon', 'vi', 'ni', 'de']);
 function swapPairs(text) {
   return text.replace(PAIR, (m, a, b, at) => {
-    // Een voornaamwoord aan het begin van de zin (Jag och Bram) wordt na het omdraaien klein (Bram och jag).
+    // A pronoun at the start of the sentence (Jag och Bram) becomes lower case after the swap (Bram och jag).
     const first = at === 0 && SUBJ.has(a.toLowerCase()) ? a.toLowerCase() : a;
     const second = at === 0 && SUBJ.has(b) ? b.charAt(0).toUpperCase() + b.slice(1) : b;
     return `${second} och ${first}`;
   });
 }
-/** Alle uitgeklapte goede antwoorden, plus dezelfde zinnen met de namen bij och omgedraaid. */
+/** All expanded correct answers, plus the same sentences with the names around och swapped. */
 function answerTexts(answers) {
   const list = asList(answers).flatMap((a) => expand(a));
   return [...new Set([...list, ...list.map(swapPairs)])];
 }
 
-// Per antwoordlijst één keer uitrekenen: een vraag kan honderden varianten hebben, en die worden bij elke
-// poging (en in de tests voor elke variant) opnieuw nagekeken.
+// Compute once per answer list: an item can have hundreds of variants, and they are checked again on every
+// attempt (and in the tests for every variant).
 const cache = new WeakMap();
 function prepared(answers, opts) {
   const key = Array.isArray(answers) ? answers : null;
@@ -40,9 +40,9 @@ const movedFor = (prep, opts) => (prep.moved ??= prep.texts
   .flatMap((e) => movedAdverbialOrders(e, opts).map((m) => ({ ...m, source: e }))));
 
 /**
- * Open tekstantwoord. spec: { answers, feedback?, caseSensitive?, fixedOrder? }
- * ctx.fixedOrder (of spec.fixedOrder): de opdracht schrijft de woordvolgorde voor (bijv. „begin met de
- * tijdsbepaling”). Een andere goede volgorde is dan geen fout, maar ook nog niet goed: { retry, tip }.
+ * Open text answer. spec: { answers, feedback?, caseSensitive?, fixedOrder? }
+ * ctx.fixedOrder (or spec.fixedOrder): the task prescribes the word order (e.g. "start with the time
+ * adverbial"). Another correct order is then not a mistake, but not correct yet either: { retry, tip }.
  */
 export function gradeText(input, spec, ctx = {}) {
   const opts = { caseSensitive: !!spec.caseSensitive };
@@ -52,20 +52,20 @@ export function gradeText(input, spec, ctx = {}) {
   const expected = prep.expected;
   if (prep.expectedSet.has(n)) return { correct: true };
 
-  // Echte fouten gaan voor: een retry-regel (goed Zweeds, andere vorm) komt pas als geen andere regel past.
+  // Real mistakes go first: a retry rule (correct Swedish, different form) only applies if no other rule matches.
   const rules = [...(spec.feedback ?? [])].sort((x, y) => Number(!!x.retry) - Number(!!y.retry));
   for (const f of rules) {
     const hitMatch = asList(f.match).some((m) => variants([m], opts).includes(n));
     const hitContains = asList(f.contains).some((c) => ` ${n} `.includes(` ${normalize(c, opts)} `));
-    // retry: goed Zweeds, maar niet wat de opdracht oefent. Geen fout, wel nog een poging (zoals fixedOrder).
+    // retry: correct Swedish, but not what the task practises. Not a mistake, but another attempt (like fixedOrder).
     if (hitMatch || hitContains) return f.retry ? { correct: false, retry: true, kind: 'feedback', tip: f.tip } : { correct: false, kind: 'feedback', tip: f.tip };
   }
-  // Tijdsbepaling vooraan of achteraan: ook goed (vastgelegde fouten hierboven gaan voor).
-  // Uit de patronen mét leestekens, zodat een komma (bijzin) een verplaatsing tegenhoudt.
+  // Time adverbial at the front or the end: also correct (the listed mistakes above go first).
+  // Made from the patterns with punctuation, so that a comma (subordinate clause) prevents a move.
   const moved = spec.options ? undefined : movedFor(prep, opts).find((m) => m.text === n);
   if (moved) {
     if (spec.fixedOrder || ctx.fixedOrder) {
-      // fronted: de leerling zette de tijdsbepaling vooraan, terwijl de opdracht met iets anders begint.
+      // fronted: the learner put the time adverbial first, while the task starts with something else.
       const tip = moved.fronted
         ? 'Dat is goed Zweeds, maar volg de opdracht: begin de zin zoals gevraagd.'
         : 'Dat is goed Zweeds, maar de opdracht is anders: begin de zin met de tijdsbepaling, net als in het Nederlands. Let dan op de inversie.';
@@ -76,7 +76,7 @@ export function gradeText(input, spec, ctx = {}) {
     }
     return { correct: true, moved: true, note: `Het voorbeeldantwoord zet de tijdsbepaling op een andere plek: „${moved.source.replace(/\s+/g, ' ').trim()}”` };
   }
-  // Bij een keuzelijst is een vaste tip zinvoller dan een spellingsdiagnose.
+  // For a dropdown list a fixed tip is more useful than a spelling diagnosis.
   if (spec.options && spec.tip) return { correct: false, kind: 'feedback', tip: spec.tip };
   const d = diagnose(n, expected, ctx);
   return { correct: false, kind: d?.kind ?? 'unknown', tip: d?.tip ?? spec.tip };
@@ -108,7 +108,7 @@ export function gradeTrueFalse(value, item) {
   return { correct: false, kind: 'truefalse', tip: item.tip ?? 'Lees de tekst nog eens goed.' };
 }
 
-/** Zinsbouw: gekozen tegels (inclusief vast eerste woord) tot een zin samenvoegen. */
+/** Sentence building: join the chosen tiles (including a fixed first word) into a sentence. */
 export function gradeOrder(chosenTokens, item, ctx) {
   if (chosenTokens.length < item.tokens.length) {
     return { correct: false, empty: true, tip: 'Gebruik alle woorden.' };
@@ -117,7 +117,7 @@ export function gradeOrder(chosenTokens, item, ctx) {
   return gradeText(sentence, item, ctx);
 }
 
-/** Dialoog: volgorde van regelindexen. De regels staan in de inhoud in de goede volgorde. */
+/** Dialogue: order of line indexes. The lines are in the correct order in the content. */
 export function gradeDialogue(order, item) {
   const firstWrong = order.findIndex((v, i) => v !== i);
   if (firstWrong === -1) return { correct: true };
@@ -128,7 +128,7 @@ export function gradeDialogue(order, item) {
   };
 }
 
-/** Koppelen: answer[i] is de gekozen rechterindex bij linkerindex i. */
+/** Matching: answer[i] is the chosen right index for left index i. */
 export function gradeMatch(answer, item) {
   if (answer.some((v) => v === null || v === undefined || v === '')) {
     return { correct: false, empty: true, tip: 'Koppel eerst alle woorden.' };
@@ -144,17 +144,17 @@ export function gradeMatch(answer, item) {
   };
 }
 
-/** Deel van de vakjes dat goed is (bij meer dan één vakje), voor deelpunten in de score. */
+/** Share of the fields that is correct (if there is more than one), for partial points in the score. */
 const shareOf = (fields) => (fields.length > 1 ? fields.filter(Boolean).length / fields.length : undefined);
 
-/** Meerdere tekstvelden (invullen met meerdere gaten, tabellen). */
+/** Several text fields (gap items with several gaps, tables). */
 export function gradeFields(inputs, specs, ctx) {
   const results = specs.map((spec, i) => gradeText(inputs[i], spec, { ...ctx, topic: spec.topic ?? ctx.topic }));
   if (results.every((r) => r.correct)) return { correct: true, fields: results.map(() => true) };
   if (results.every((r) => r.empty)) return { correct: false, empty: true, tip: 'Je hebt nog niets ingevuld.' };
   const firstWrong = results.find((r) => !r.correct && !r.empty && r.tip) ?? results.find((r) => !r.correct);
   const goodCount = results.filter((r) => r.correct).length;
-  // Bij meer vakjes: hoeveel er al goed zijn. Die worden groen en blijven staan (zie ui/items/fields.js).
+  // With several fields: how many are already correct. Those turn green and stay (see ui/items/fields.js).
   const prefix = specs.length > 1
     ? `${goodCount} van ${specs.length} goed.${goodCount ? ' De groene staan vast; verbeter de rode.' : ''} `
     : '';
@@ -171,11 +171,11 @@ export function clockSpec(item) {
   return {
     answers: clockAnswers(item.time),
     feedback: [...(item.feedback ?? []), ...clockFeedback(item.time)],
-    tileStart: 'Klockan är', // met woordtegels staat dit vast vooraan (ui/items/tiles.js)
+    tileStart: 'Klockan är', // with word tiles this is fixed at the front (ui/items/tiles.js)
   };
 }
 
-/** „Hulp” bij een vrije schrijfopdracht: wat er in de tekst kan, zonder het na te kijken. */
+/** "Hulp" for a free writing task: what the text can contain, without grading it. */
 export function freeHelp(item) {
   return [
     ...(item.minWords ? [`Ongeveer ${item.minWords} woorden`] : []),
@@ -183,7 +183,7 @@ export function freeHelp(item) {
   ];
 }
 
-/** Woorden tellen en kijken welke hulpwoorden erin staan (alleen intern; de leerling ziet geen vinkjes). */
+/** Count words and see which help words are in the text (internal only; the learner sees no ticks). */
 export function checkFree(text, item) {
   const n = normalize(text);
   const words = n ? n.split(' ').length : 0;
@@ -199,7 +199,7 @@ export function checkFree(text, item) {
   return { checks, allOk: checks.every((c) => c.ok), words };
 }
 
-/** Sorteren: choice[i] is de gekozen categorie bij item i. */
+/** Sorting: choice[i] is the chosen category for item i. */
 export function gradeSort(choice, item) {
   if (choice.some((c) => c === null || c === undefined)) return { correct: false, empty: true, tip: 'Kies bij elke regel een categorie.' };
   const fields = choice.map((c, i) => c === item.items[i].cat);

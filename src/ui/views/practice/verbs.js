@@ -1,4 +1,4 @@
-// Werkwoordtrainer.
+// Verb trainer.
 import { h, isTouch } from '../../dom.js';
 import { verbs } from '../../../app/content.js';
 import { crumbs, findTopic } from '../../shared.js';
@@ -9,9 +9,9 @@ import { trackEvent } from '../../../platform/analytics.js';
 
 export function viewVerbTrainer() {
   document.title = 'Werkwoordtrainer · Svenska övningar';
-  // Alleen soorten die in deze site voorkomen (partikelwerkwoorden alleen op B1–B2).
+  // Only kinds that occur in this site (particle verbs only at B1–B2).
   const kindKeys = Object.keys(KINDS).filter((k) => verbs.some((v) => v.kind === k));
-  // Een soort die er later bij kwam, staat ook bij bestaande instellingen aan.
+  // A kind that was added later is also switched on in existing settings.
   const saved = getPref('verbs', null);
   const settings = withNewKinds(saved ?? { tenses: ['pres', 'pret', 'sup'], kinds: kindKeys }, kindKeys);
   if (saved && JSON.stringify(saved) !== JSON.stringify(settings)) setPref('verbs', settings);
@@ -20,7 +20,7 @@ export function viewVerbTrainer() {
   let run = 0;
   let bestRun = 0;
   let last = null;
-  let pendingNext = null; // de ingeplande volgende vraag na een antwoord
+  let pendingNext = null; // the scheduled next question after an answer
   const stats = h('div', { class: 'score', 'aria-live': 'polite' });
   const list = h('div', { class: 'items' });
   const updateStats = () => {
@@ -29,7 +29,7 @@ export function viewVerbTrainer() {
   const next = () => {
     clearTimeout(pendingNext);
     pendingNext = null;
-    if (done > 0 && !list.isConnected) return; // pagina verlaten
+    if (done > 0 && !list.isConnected) return; // left the page
     const q = pickVerbItem(verbs, settings, Math.random, last);
     if (!q) {
       list.replaceChildren(h('p', { class: 'muted' }, 'Kies minstens één tijd en één soort werkwoord.'));
@@ -52,7 +52,7 @@ export function viewVerbTrainer() {
     [...list.children].slice(1).forEach((c) => c.classList.add('previous'));
     card.focusFirst({ scroll: false });
   };
-  // Samenvatting van de instellingen, zodat het paneel op de telefoon dicht kan blijven.
+  // Summary of the settings, so that the panel can stay closed on a phone.
   let settingsBox;
   const settingsSummary = h('summary', {});
   const summarize = () => {

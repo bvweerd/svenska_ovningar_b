@@ -1,25 +1,25 @@
-# Cloudflare Worker voor foutmeldingen en synchronisatie van voortgang. Zie worker/README.md.
+# Cloudflare Worker for error reports and synchronization of progress. See worker/README.md.
 name = "svensk-ovningar-b"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
 [vars]
-# Eerste = standaard. De A1–A2-site stuurt repo: bvweerd/svenska_ovningar mee.
+# First = default. The A1–A2 site sends repo: bvweerd/svenska_ovningar along.
 GITHUB_REPO = "bvweerd/svenska_ovningar_b,bvweerd/svenska_ovningar"
 ALLOWED_ORIGINS = "https://bvweerd.github.io,http://localhost:5173"
 ISSUE_LABELS = "melding"
-# Synchronisatie: opslagvoorvoegsels (STORAGE_PREFIX in src/config.js) van de sites die mogen synchroniseren.
+# Synchronization: storage prefixes (STORAGE_PREFIX in src/config.js) of the sites that may synchronize.
 SYNC_SITES = "svensk-ovningar,svensk-ovningar-b"
-# Optioneel: alleen Turnstile-tokens van deze hostnamen (zie README).
+# Optional: only Turnstile tokens from these hostnames (see README).
 # TURNSTILE_HOSTNAMES = "bvweerd.github.io"
 
-# Secrets (niet hier invullen, maar met wrangler):
+# Secrets (do not fill in here, but with wrangler):
 #   npx wrangler secret put GITHUB_TOKEN
 #   npx wrangler secret put TURNSTILE_SECRET
 
-# Synchronisatie van voortgang (zie README, „Synchronisatie”). Maak de database met
+# Synchronization of progress (see README, "Synchronisatie"). Create the database with
 #   npx wrangler d1 create svensk-ovningar-sync
-# en zet het database_id hieronder. Zonder deze database geeft /sync/ een 503; meldingen werken dan gewoon.
+# and put the database_id below. Without this database /sync/ answers 503; reports then still work.
 [[d1_databases]]
 binding = "DB"
 database_name = "svensk-ovningar-sync"

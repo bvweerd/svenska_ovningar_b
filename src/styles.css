@@ -14,7 +14,7 @@
   --bad: #b3261e;
   --bad-soft: #fbe9e7;
   --info-soft: #fff6d6;
-  /* Grafieken (Verantwoording): categorische kleuren, gecontroleerd op kleurenblindheid. */
+  /* Charts (Verantwoording page): categorical colours, checked for colour blindness. */
   --c1: #2672cf;
   --c1-ink: #ffffff;
   --c2: #eb6834;
@@ -141,7 +141,7 @@ code { background: var(--surface-2); padding: 0.1em 0.35em; border-radius: 4px; 
 .item-head { display: flex; gap: 10px; align-items: baseline; margin-bottom: 4px; }
 .item-no { display: inline-grid; place-items: center; min-width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.85rem; }
 .item-label { flex: 1; min-width: 0; font-size: 0.95rem; font-weight: 500; color: var(--text); line-height: 1.35; }
-/* De vraag zelf (Nederlandse zin, situatie of vraag) valt het meest op; de opdracht erboven (.item-label) is gewone tekst. */
+/* The question itself (Dutch sentence, situation or question) stands out most; the instruction above it (.item-label) is plain text. */
 .prompt { margin: 6px 0 10px; font-size: 1.1rem; font-weight: 600; line-height: 1.4; }
 .prompt strong { color: var(--accent); }
 .hint { color: var(--muted); font-size: 0.9rem; margin: 4px 0 0; }
@@ -243,7 +243,7 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
   h1 { font-size: 1.55rem; }
   .hero h1 { font-size: 1.9rem; }
   .item { padding: 14px; }
-  /* Opdracht boven een vraag: hooguit twee regels; tik voor de hele tekst. */
+  /* Instruction above a question: at most two lines; tap for the full text. */
   .item-label { font-size: 0.9rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; cursor: pointer; }
   .item-label.open { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; }
   .clock-item { grid-template-columns: 1fr; justify-items: start; }
@@ -260,7 +260,7 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
 .chapter-progress { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; max-width: 420px; font-size: 0.9rem; }
 .resume { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: space-between; padding: 10px 14px; margin-bottom: 16px; background: var(--info-soft); border-radius: 10px; font-size: 0.95rem; }
 
-/* ---------- Menubalk ---------- */
+/* ---------- Menu bar ---------- */
 .topnav { position: relative; }
 .menu-panel { display: flex; align-items: center; gap: 4px; }
 .menu-item { position: relative; }
@@ -290,13 +290,13 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
   .submenu { position: static; width: auto; max-height: none; box-shadow: none; border: 0; padding: 0 0 4px 8px; }
 }
 
-/* ---------- Zoek de fout ---------- */
+/* ---------- Find the error ---------- */
 .find-error .chip.selected { border-color: var(--accent); background: var(--accent-soft); }
 .find-error .chip.ok { border-color: var(--good); background: var(--good-soft); }
 .find-error .chip.bad { border-color: var(--bad); background: var(--bad-soft); }
 .find-error .chip:disabled { color: var(--text); opacity: 1; cursor: default; }
 
-/* ---------- Oefenen ---------- */
+/* ---------- Practice ---------- */
 .today { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 20px; }
 .today .continue { margin-bottom: 0; }
 .continue.alt { background: var(--surface); border: 1px solid var(--line); }
@@ -351,7 +351,7 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
   .game-prompt { font-size: 1.6rem; }
 }
 
-/* ---------- B1–B2: niveaus, doelen ---------- */
+/* ---------- B1–B2: levels, goals ---------- */
 .level-tag { font-size: 0.72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); margin-left: 4px; vertical-align: middle; }
 .level-head { margin: 28px 0 8px; }
 .level-head h2 { margin: 0 0 2px; }
@@ -361,7 +361,7 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
 .muted.small, p.small { font-size: 0.88rem; }
 .task { margin: 4px 0 6px; color: var(--muted); font-size: 0.95rem; }
 
-/* ---------- Luisteren ---------- */
+/* ---------- Listening ---------- */
 .speak-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--accent); font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; }
 .speak-btn:hover { border-color: var(--accent); }
 .speak-btn.icon-only { padding: 6px; }
@@ -371,8 +371,8 @@ table.fill .answer-input { width: 100%; min-width: 90px; }
 .listen-player { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 4px 0 12px; min-width: 0; max-width: 100%; }
 .listen-player p { flex-basis: 100%; margin: 0; }
 .listen-normal, .listen-novoice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; flex-basis: 100%; min-width: 0; }
-/* Geen Zweedse stem (speech.js zet no-sv-voice op <html>): extra luisterknoppen weg, bij luistervragen
-   een melding met „Toon de tekst” en „Toch voorlezen”. */
+/* No Swedish voice (speech.js sets no-sv-voice on <html>): hide the extra listen buttons; listening questions show
+   a notice with "Toon de tekst" (show the text) and "Toch voorlezen" (read aloud anyway). */
 .listen-novoice { display: none; }
 .no-sv-voice .speech-extra { display: none !important; }
 .no-sv-voice .listen-player:not(.forced) .listen-normal { display: none; }
@@ -394,7 +394,7 @@ details.howto { border: 1px solid var(--line); border-radius: 10px; padding: 8px
 details.howto summary { cursor: pointer; font-weight: 600; }
 details.howto ol { margin: 8px 0 4px; }
 
-/* ---------- Sorteren ---------- */
+/* ---------- Sorting ---------- */
 .sort { display: flex; flex-direction: column; gap: 8px; }
 .sort-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 8px 12px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-2); }
 .sort-row.ok { border-color: var(--good); background: var(--good-soft); }
@@ -416,20 +416,20 @@ details.howto ol { margin: 8px 0 4px; }
 .passage-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .rate { flex-wrap: wrap; } .rate input { min-width: 120px; }
 
-/* ---------- Woordtegels ---------- */
+/* ---------- Word tiles ---------- */
 .sentence-input { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; }
 .tiles { width: 100%; }
-/* Zelfde rand en binnenruimte als de zinsregel, zodat de tegels in beide recht onder elkaar beginnen. */
+/* Same border and padding as the sentence line, so that the tiles in both start exactly below each other. */
 .tiles .chips.bank { border: 1.5px solid transparent; }
 .link-btn { background: none; border: none; padding: 2px 0; font: inherit; font-size: 0.85rem; color: var(--accent); text-decoration: underline; cursor: pointer; }
 @media (pointer: coarse) { .tiles .chip { padding: 9px 14px; font-size: 1.02rem; } }
 
-/* ---------- Niets laten verspringen (vooral op een telefoon) ---------- */
+/* ---------- Avoid layout shifts (mainly on a phone) ---------- */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* Een gekozen tegel laat een lege plek achter. */
+/* A chosen tile leaves an empty space behind. */
 .chip.used, .line-btn.used { visibility: hidden; }
 .actions.keep { min-height: 44px; align-items: center; }
-/* Invoegcursor in de zin: smalle tikvlakken tussen de tegels; de gekozen plek toont een streep. */
+/* Insertion cursor in the sentence: narrow tap areas between the tiles; the chosen position shows a bar. */
 .chips.line { column-gap: 0; }
 .slot { position: relative; flex: 0 0 12px; align-self: stretch; min-height: 36px; padding: 0; border: 0; background: none; cursor: text; }
 .slot.end { flex: 1 0 24px; }
@@ -440,7 +440,7 @@ details.howto ol { margin: 8px 0 4px; }
 .slot:disabled::before { background: transparent; }
 .chips.line .chip { margin: 0; }
 .chip, .option, .btn, .slot, .line-btn, .game-option, .match-slot { touch-action: manipulation; }
-/* Sleepbare tegels: vasthouden mag geen tekst selecteren of een menu openen (vooral op een telefoon). */
+/* Draggable tiles: a long press must not select text or open a menu (mainly on a phone). */
 .draggable, .drag-ghost { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 @media (pointer: coarse) {
   .chips { min-height: 64px; }
@@ -455,14 +455,14 @@ details.howto ol { margin: 8px 0 4px; }
   .icon-btn { width: 40px; height: 40px; }
 }
 
-/* Foutmelding */
+/* Error report */
 .item-head .report-btn { margin-left: auto; color: var(--muted); text-decoration: none; font-size: 0.8rem; white-space: nowrap; }
 .item-head .report-btn:hover, .item-head .report-btn:focus-visible { color: var(--accent); text-decoration: underline; }
 .report-dialog { width: min(560px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain; padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--text); box-shadow: 0 10px 40px rgb(0 0 0 / 0.25); }
 .report-dialog::backdrop { background: rgb(0 0 0 / 0.45); }
-/* De knoppen blijven onderin het venster zichtbaar, ook als het venster met het toetsenbord open moet scrollen. */
+/* The buttons stay visible at the bottom of the dialog, also when the dialog has to scroll with the keyboard open. */
 .report-form > .actions { position: sticky; bottom: -20px; margin: 12px -20px -20px; padding: 12px 20px 20px; background: var(--surface); border-top: 1px solid var(--line); flex-wrap: nowrap; }
-/* Met het toetsenbord open is er weinig ruimte: een lager tekstvak, zodat het boven de knoppen past. */
+/* With the keyboard open there is little room: a lower text box, so that it fits above the buttons. */
 .report-dialog.kb textarea { min-height: 4.5em; height: 4.5em; }
 .report-form h2 { margin: 0 0 6px; font-size: 1.2rem; }
 .report-form label { display: flex; flex-direction: column; gap: 4px; margin: 12px 0 8px; font-weight: 600; }
@@ -472,8 +472,8 @@ details.howto ol { margin: 8px 0 4px; }
 .report-status.bad { color: var(--bad); }
 .report-status.info { color: var(--muted); }
 
-/* ---------- UX-verbeteringen ---------- */
-/* Hoofdstukkaarten: onderwerp als titel, nummer klein erboven */
+/* ---------- UX improvements ---------- */
+/* Chapter cards: topic as title, small number above it */
 .ch-num { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
 .page-head .eyebrow { margin: 0 0 2px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
 .chapter-actions { margin-top: 14px; }
@@ -486,7 +486,7 @@ details.howto ol { margin: 8px 0 4px; }
   .ch-theme { font-size: 0.85rem; }
 }
 
-/* Lezen: tekst en vragen naast elkaar op brede schermen */
+/* Reading: text and questions side by side on wide screens */
 main.wide { max-width: 1240px; }
 @media (min-width: 1000px) {
   .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -503,17 +503,17 @@ main.wide { max-width: 1240px; }
 .text-sheet-head { position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface); border-bottom: 1px solid var(--line); }
 .text-sheet .passage-body { padding: 4px 16px 16px; }
 
-/* Rätt/Fel even groot als meerkeuze-opties */
+/* Rätt/Fel (true/false) as large as multiple-choice options */
 .options.row .option.inline { flex: 1 1 0; justify-content: center; padding: 10px 12px; }
 
-/* Snelheid onder een klein uitklapmenu */
+/* Speed in a small dropdown menu */
 .speed-menu { position: relative; display: inline-block; }
 .speed-menu > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); color: var(--muted); font-size: 0.88rem; cursor: pointer; }
 .speed-menu > summary::-webkit-details-marker { display: none; }
 .speed-menu[open] > summary { border-color: var(--accent); color: var(--accent); }
 .speed-menu > .speed { position: absolute; z-index: 5; top: calc(100% + 6px); left: 0; padding: 8px 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12); white-space: nowrap; }
 
-/* Koppelen door te tikken */
+/* Matching by tapping */
 .tap-match { display: flex; flex-direction: column; gap: 6px; margin: 4px 0 10px; }
 .tap-match .match-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 10px; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--surface-2); }
 .tap-match .match-row.ok { border-color: var(--good); background: var(--good-soft); }
@@ -523,7 +523,7 @@ main.wide { max-width: 1240px; }
 .match-slot.active { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
 .match-slot:disabled { cursor: default; }
 
-/* Dialoog ordenen door te tikken */
+/* Ordering a dialogue by tapping */
 .dialogue.tap li { padding: 0; }
 .dialogue.tap li.placeholder { padding: 12px; color: var(--muted); border-style: dashed; background: none; }
 .dialogue.tap li.bad { border-color: var(--bad); background: var(--bad-soft); }
@@ -533,7 +533,7 @@ main.wide { max-width: 1240px; }
 @media (hover: hover) { .line-btn:hover:not(:disabled) { border-color: var(--accent); } }
 .line-btn:disabled { cursor: default; }
 
-/* Tabel invullen: op de telefoon één kaartje per rij */
+/* Filling in a table: on a phone one card per row */
 @media (max-width: 600px) {
   .table-wrap:has(> table.fill) { overflow: visible; }
   table.fill, table.fill tbody, table.fill tr, table.fill th, table.fill td { display: block; width: 100%; }
@@ -545,17 +545,17 @@ main.wide { max-width: 1240px; }
   table.fill td .answer-input { width: 100%; }
 }
 
-/* Hoofdstukknoppen per niveau */
+/* Chapter buttons per level */
 .chip-groups { display: flex; flex-direction: column; gap: 8px; }
 .chip-group { display: flex; align-items: baseline; gap: 10px; }
 .chip-group-label { min-width: 2em; font-weight: 700; color: var(--muted); font-size: 0.85rem; }
 .chip-link.num { min-width: 2.6em; justify-content: center; }
 
-/* Letterbalk: direct onder het invoerveld, in de pagina (nooit achter het toetsenbord) */
+/* Letter bar: directly below the input field, in the page (never behind the keyboard) */
 .charbar { position: static; transform: none; width: fit-content; max-width: 100%; margin: 6px 0; box-shadow: none; }
 .actions .charbar { margin: 0; padding: 0; border: none; background: none; }
 .charbar button { flex: 1 1 0; min-width: 34px; width: 44px; height: 40px; padding: 0; }
-/* Toetsenbord open (zie charBar in main.js): vast direct erboven, over de hele breedte, met hoofdletters */
+/* Keyboard open (see components/charbar.js): fixed directly above it, over the full width, with capitals */
 .charbar.docked, .actions .charbar.docked { position: fixed; left: 6px; right: 6px; bottom: auto; width: auto; max-width: none; margin: 0; padding: 6px; z-index: 30; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 2px 12px rgb(0 0 0 / 0.18); }
 .charbar.docked button { width: auto; height: 44px; }
 .charbar.docked .upper { display: block; }
@@ -565,7 +565,7 @@ main.wide { max-width: 1240px; }
 .settings > summary { cursor: pointer; }
 .dialogue.tap li.placeholder { counter-increment: none; } .dialogue.tap li.placeholder::before { content: none; }
 
-/* Melding: nieuwe versie van de app (src/pwa.js) */
+/* Notice: new version of the app (components/pwa.js) */
 .update-bar {
   position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%);
   z-index: 50; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px;
@@ -574,7 +574,7 @@ main.wide { max-width: 1240px; }
   box-shadow: 0 4px 20px rgb(0 0 0 / 0.15);
 }
 
-/* ---------- Eerste gebruik: uitleg en installatieadvies op de startpagina ---------- */
+/* ---------- First use: explanation and install advice on the home page ---------- */
 .notice { position: relative; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--radius); padding: 14px 48px 14px 18px; margin: 0 0 16px; box-shadow: var(--shadow); }
 .notice.install { border-left-color: var(--yellow); }
 .notice h2 { font-size: 1.05rem; margin: 0 0 6px; }
@@ -585,19 +585,19 @@ main.wide { max-width: 1240px; }
 .notice-close { position: absolute; top: 8px; right: 8px; font-size: 1.3rem; line-height: 1; }
 .notice[hidden] { display: none; }
 
-/* ---------- UX-review (november 2026) ---------- */
-/* Tint per hoofdstuk: een gekleurde streep op de kaart en boven de kop. */
+/* ---------- UX review (November 2026) ---------- */
+/* Tint per chapter: a coloured stripe on the card and above the heading. */
 :root { --ch-l: 46%; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --ch-l: 62%; } }
 :root[data-theme='dark'] { --ch-l: 62%; }
 .ch-card > a, .ch-card > div { border-top: 4px solid hsl(var(--ch-hue, 205) 55% var(--ch-l)); }
 .chapter-head::before { content: ''; display: block; width: 48px; height: 4px; border-radius: 2px; margin-bottom: 10px; background: hsl(var(--ch-hue, 205) 55% var(--ch-l)); }
 
-/* Startpagina: knop om te beginnen en totale voortgang. */
+/* Home page: start button and total progress. */
 .hero-actions { margin: 16px 0 8px; }
 .hero .overall { margin: 12px 0 4px; font-weight: 600; }
 
-/* In- en uitklapbare onderdelen op de hoofdstukpagina. */
+/* Collapsible sections on the chapter page. */
 details.fold > summary { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; cursor: pointer; list-style: none; padding: 6px 0; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
 details.fold > summary::-webkit-details-marker { display: none; }
 details.fold > summary h2 { margin: 0; font-size: 1.3rem; }
@@ -607,40 +607,40 @@ details.fold:not([open]) > summary { margin-bottom: 0; }
 .fold-meta { font-size: 0.85rem; color: var(--muted); }
 details.fold.block { margin: 18px 0; }
 
-/* Invullen: het veld en de hint erna („(arbeta)”) blijven samen op één regel. */
+/* Fill in the gap: the field and the hint after it ("(arbeta)") stay together on one line. */
 .gap-field { white-space: nowrap; }
 .gap-hint { color: var(--muted); white-space: normal; }
 .hint-help { margin: 8px 0 0; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); border: 1px dashed var(--line); }
-.hint-help .muted { display: block; margin-top: 2px; } /* een lange hint mag afbreken */
+.hint-help .muted { display: block; margin-top: 2px; } /* a long hint may wrap */
 
-/* Doorgestreept in de uitleg: het foute voorbeeld. */
+/* Struck through in the explanation: the wrong example. */
 del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: var(--muted); }
 
-/* Eindscherm: score als balk en wat nog niet meteen goed ging. */
+/* End screen: score as a bar, and what was not right the first time. */
 .summary .progress { margin: 4px 0 10px; max-width: 420px; font-size: 0.9rem; }
 .missed { margin: 12px 0 16px; padding: 12px 16px; background: var(--surface); border-radius: 10px; border: 1px solid var(--line); }
 .missed h3 { margin: 0 0 6px; font-size: 1rem; }
 .missed ul { margin: 0; padding-left: 1.2em; }
 .missed li { margin: 3px 0; }
 
-/* Oefenen: kaarten waar nog niets te doen is, vallen minder op. */
+/* Practice: cards with nothing to do yet stand out less. */
 .tool-card.quiet { background: transparent; box-shadow: none; border-style: dashed; }
 .tool-card.quiet .tool-title { color: var(--muted); }
 
-/* Hoofdstukknoppen met naam. */
+/* Chapter buttons with a name. */
 .chip-link.named { padding: 6px 12px 6px 6px; }
 .chip-no { display: inline-grid; place-items: center; min-width: 1.8em; height: 1.8em; padding: 0 4px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 0.85rem; }
 .chip-group { align-items: flex-start; }
 .chip-group-label { padding-top: 8px; }
 
-/* Invullen in een zin: het veld krijgt zijn eigen, normale regelhoogte (anders erft het de ruime
-   regelafstand van de zin en wordt het twee regels hoog) en staat op de grondlijn van de tekst. */
+/* Gap in a sentence: the field gets its own, normal line height (otherwise it inherits the wide line spacing of
+   the sentence and becomes two lines high) and sits on the baseline of the text. */
 .gap-text { line-height: 2.1; }
 .gap-text .answer-input { line-height: 1.3; padding: 3px 8px; vertical-align: baseline; }
 .gap-text select.answer-input { padding: 3px 4px; }
 .gap-hint { font-size: 0.95em; }
 
-/* Kan-doen-uitspraken op de hoofdstukpagina (de app vinkt ze zelf af). */
+/* Can-do statements on the chapter page (the app ticks them off itself). */
 .cando { margin: 8px 0 20px; padding: 14px 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
 .cando h2 { font-size: 1.05rem; margin: 0 0 8px; }
 .cando ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -650,12 +650,12 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .cando li.done .cando-mark { border-color: var(--good); background: var(--good-soft); }
 .cando-text { flex: 1; }
 .cando p { margin: 10px 0 0; }
-/* Eindscherm: net behaalde doelen. */
+/* End screen: goals just achieved. */
 .achieved { margin: 4px 0 12px; padding: 10px 14px; border-radius: 10px; background: var(--good-soft); border: 1px solid var(--good); }
 .achieved ul { list-style: none; margin: 4px 0 0; padding: 0; }
 .voice-note { margin-top: 6px; }
 
-/* Voortgang per kan-doen-uitspraak: licht = gemaakt, donker = beheerst. */
+/* Progress per can-do statement: light = done, dark = mastered. */
 .cando-body { flex: 1; display: flex; flex-direction: column; gap: 5px; }
 .cando-bar { position: relative; display: block; height: 6px; max-width: 320px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
 .cando-bar > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
@@ -663,10 +663,10 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .cando-bar .known, .cando-key.known { background: var(--good); }
 .cando-key { display: inline-block; width: 12px; height: 6px; border-radius: 3px; vertical-align: middle; }
 
-/* Synchroniseren (pagina Voortgang) */
+/* Sync (Voortgang page) */
 .sync-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; letter-spacing: 0.02em; white-space: nowrap; }
 .sync .actions input.answer-input { flex: 1 1 12rem; min-width: 0; max-width: 16rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-/* Code als wachtwoord bewaren: naam en code in een formulier dat de wachtwoordbeheerder herkent. */
+/* Save the code as a password: name and code in a form that the password manager recognises. */
 .pw-save { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin: 8px 0 12px; }
 .pw-field { display: flex; flex-direction: column; gap: 4px; font-size: 0.9em; color: var(--muted); }
 .pw-field .answer-input { width: 15rem; max-width: 100%; color: var(--text); font-size: 1rem; }
@@ -676,7 +676,7 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .support-ask p { margin: 0 0 10px; }
 .support-ask .actions { margin: 0; }
 
-/* ---------- Prestaties ---------- */
+/* ---------- Badges ---------- */
 .badge-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
 .badge-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .badge-card .badge-icon { flex: none; width: 52px; height: 52px; filter: grayscale(1); opacity: 0.45; }
@@ -695,8 +695,8 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 @keyframes toast-in { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
 
-/* ---------- Hand-outs (A4) ---------- */
-/* Het vel heeft altijd lichte, eigen kleuren: ook in donker thema en op papier. */
+/* ---------- Handouts (A4) ---------- */
+/* The sheet always has its own light colours: also in the dark theme and on paper. */
 .sheet-frame { position: relative; margin: 16px 0 28px; }
 .sheet {
   --ink: #1d2433; --soft: #5b6476; --line: #d9dde5; --paper: #ffffff;
@@ -766,7 +766,7 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .chips.line .slot.drop::before { background: var(--accent); width: 4px; margin-left: -2px; }
 .chips.line.drop-out { outline: 2px dashed var(--bad); outline-offset: 2px; }
 
-/* ---------- Statistieken ---------- */
+/* ---------- Statistics ---------- */
 .stat-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 24px; }
 .stat-tile { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .stat-tile strong { font-size: 1.5rem; line-height: 1.1; }
@@ -778,13 +778,13 @@ del { text-decoration-color: var(--bad); text-decoration-thickness: 2px; color: 
 .hard-list { padding-left: 1.2em; }
 .hard-list li { margin-bottom: 4px; }
 
-/* UX: kleinere tweede knoppen naast de hoofdknop, toch groot genoeg om aan te tikken */
+/* UX: smaller secondary buttons next to the main button, still large enough to tap */
 .btn.small { min-height: 40px; display: inline-flex; align-items: center; }
 .chapter-actions .btn.primary { flex-basis: 100%; justify-content: center; }
 @media (min-width: 600px) { .chapter-actions .btn.primary { flex-basis: auto; } }
 @media (pointer: coarse) { .kbd-only { display: none; } }
 
-/* Verantwoording: grafieken in gewone HTML. Elke grafiek heeft ook een tabel („Als tabel”). */
+/* Verantwoording page: charts in plain HTML. Every chart also has a table ("Als tabel"). */
 .vw-status { padding: 12px 16px; border-radius: var(--radius); margin: 8px 0 24px; }
 .vw-status p { margin: 0; }
 .vw-status ul { margin: 8px 0 0; }
@@ -838,7 +838,7 @@ details.vw-ch summary { cursor: pointer; font-weight: 600; }
 .flash-opt.good, .flash-opt.good:disabled { background: var(--good-soft); border-color: var(--good); color: var(--text); opacity: 1; }
 .flash-opt.bad, .flash-opt.bad:disabled { background: var(--bad-soft); border-color: var(--bad); color: var(--text); opacity: 1; }
 
-/* Statistieken: hoe de dozen groeien (gestapelde staven per dag, week of maand) */
+/* Statistics: how the boxes grow (stacked bars per day, week or month) */
 .box-history { --bh-1: #84b9f3; --bh-2: #2370cd; --bh-3: #0e3d7e; margin-top: 20px; max-width: 640px; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .box-history { --bh-1: #1757ac; --bh-2: #338ced; --bh-3: #b6d5f8; }
@@ -867,7 +867,7 @@ details.vw-ch summary { cursor: pointer; font-weight: 600; }
 .bh-table tbody th { text-align: left; font-weight: normal; }
 .bh-x.last { left: auto; right: 0; transform: none; }
 .bh-x.first { left: 0; transform: none; }
-/* Per doos: een lijn per doos (vaste kleuren in volgorde, licht en donker apart gekozen) */
+/* Per box: one line per box (fixed colours in order, chosen separately for light and dark) */
 .box-history { --l1: #257de0; --l2: #f47230; --l3: #00b894; --l4: #f2a600; --l5: #ee7fac; --l6: #008a17; --l7: #6a4ce2; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .box-history { --l1: #338ced; --l2: #e76624; --l3: #00a888; --l4: #d28e05; --l5: #e24d8b; --l6: #0aac23; --l7: #9887ef; }

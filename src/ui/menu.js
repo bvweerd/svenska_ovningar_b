@@ -1,11 +1,11 @@
-// Menubalk bovenaan: hoofdstukken (uitklapmenu), oefenen, grammatica, voortgang, instellingen, over.
-// Op smalle schermen klapt alles in achter één menuknop.
+// Menu bar at the top: chapters (dropdown menu), practice, grammar, progress, settings, about.
+// On narrow screens everything collapses behind one menu button.
 import { dueCount } from './views/practice/common.js';
 import { h } from './dom.js';
 import { splitTheme } from './shared.js';
 import { levels } from '../app/content.js';
 
-// Pagina's die onder een ander menu-item vallen.
+// Pages that belong under another menu item.
 const MENU_OF = { herhalen: 'oefenen', statistieken: 'voortgang', prestaties: 'voortgang', koppel: 'voortgang', luisteren: 'instellingen', verantwoording: 'over' };
 
 export function createMenu(course) {
@@ -75,7 +75,7 @@ export function createMenu(course) {
     }
   });
 
-  /** Na elke paginawissel: menu sluiten, actieve link markeren, foutenteller bijwerken. */
+  /** After every page change: close the menu, mark the active link, update the mistakes counter. */
   return function update(path) {
     closeAll();
     const parts = path.split('/').filter(Boolean);

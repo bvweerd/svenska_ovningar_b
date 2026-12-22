@@ -1,17 +1,17 @@
-// Zelf schrijven: invullen, vertalen, omvormen, tabel, zoek de fout en vrij schrijven.
+// Writing yourself: gaps, translating, transforming, table, find the error and free writing.
 import { h } from '../dom.js';
 import { inline } from '../md.js';
 import { shuffle } from '../../core/content/build.js';
 import { checkFree, freeHelp } from '../../core/check/grade.js';
 import { prompt, fieldChars, textInput, lockInputs, sentenceField, fieldsItem, sentenceLock } from './fields.js';
 
-// ---------- Invullen ----------
+// ---------- Gaps ----------
 export function gap(item, ctx) {
   const parts = item.text.split('___');
   const fields = [];
   const sentence = h('p', { class: 'gap-text', lang: 'sv' });
   parts.forEach((part, i) => {
-    // Een hint direct na het gat, zoals „(arbeta)”, blijft aan het veld vast (zie hieronder).
+    // A hint directly after the gap, such as "(arbeta)", stays attached to the field (see below).
     if (i > 0) part = part.replace(/^\s*\([^()]{1,40}\)/, '');
     sentence.append(h('span', { html: inline(part) }));
     if (i < parts.length - 1) {
@@ -30,8 +30,8 @@ export function gap(item, ctx) {
         );
       } else {
         f = textInput(g, { label: `Gat ${i + 1}` });
-        // Zo breed als het langste goede antwoord (net als het size-attribuut), in ch: dan blijft
-        // de zin bij elkaar en breekt hij niet over regels zoals bij een breed veld.
+        // As wide as the longest correct answer (like the size attribute), in ch: then the sentence stays together
+        // and does not break over lines as with a wide field.
         f.style.width = `calc(${Math.min(fieldChars(g), 30)}ch + 18px)`;
       }
       fields.push(f);
@@ -51,7 +51,7 @@ export function translate(item, ctx) {
   return { el, check: f.check, reveal: f.reveal, lock: sentenceLock(f, el), said: f.said };
 }
 
-// ---------- Omvormen: een Zweedse zin herschrijven (actief → passief, twee zinnen → één) ----------
+// ---------- Transforming: rewrite a Swedish sentence (active → passive, two sentences → one) ----------
 export function transform(item, ctx) {
   const f = sentenceField(item, ctx, { label: 'Jouw zin', source: item.prompt });
   const el = h('div', {},
@@ -81,10 +81,10 @@ export function table(item, ctx) {
   return { el, ...fieldsItem(el, inputs, specs, ctx) };
 }
 
-// ---------- Vrij schrijven ----------
-// De laatste, vrijblijvende stap van een schrijfopdracht (na de nagekeken stappen ervoor). De app
-// beoordeelt de tekst niet: geen vinkjes, geen oordeel. „Hulp” somt op wat erin kan (minWords,
-// require); na „Klaar” of „Toon voorbeeld” volgt het voorbeeldantwoord.
+// ---------- Free writing ----------
+// The last, optional step of a writing task (after the checked steps before it). The app does not judge the text:
+// no ticks, no verdict. "Hulp" (help) lists what it could contain (minWords, require); after "Klaar" (done) or
+// "Toon voorbeeld" (show example) the example answer follows.
 export function free(item) {
   const area = h('textarea', { class: 'answer-input free', rows: 6, lang: 'sv', spellcheck: false, 'aria-label': 'Jouw tekst' });
   const tips = freeHelp(item);
@@ -109,7 +109,7 @@ export function free(item) {
   };
 }
 
-// ---------- Zoek de fout ----------
+// ---------- Find the error ----------
 export function findError(item, ctx) {
   const words = item.sentence.split(' ');
   let phase = 'find';

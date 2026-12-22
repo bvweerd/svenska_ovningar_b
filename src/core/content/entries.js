@@ -1,8 +1,8 @@
-// Losse vragen die buiten hun oefening te gebruiken zijn (geen leesteksten of schrijfopdrachten):
-// voor de dagelijkse herhaling, mix, toetsen en prestaties. Puur.
+// Single items that can be used outside their exercise (no reading texts or writing tasks):
+// for the daily review, mix, tests and badges. Pure.
 import { isGradable } from '../items/index.js';
 
-// Per hoofdstuk één keer opbouwen: de inhoud verandert niet terwijl de app draait.
+// Build once per chapter: the content does not change while the app runs.
 const perChapter = new WeakMap();
 
 function chapterEntries(chapter) {
@@ -14,5 +14,5 @@ function chapterEntries(chapter) {
   return perChapter.get(chapter);
 }
 
-/** [{ chapter, ex, idx, item }] van de open hoofdstukken. */
+/** [{ chapter, ex, idx, item }] of the open chapters. */
 export const practiceEntries = (chapters) => chapters.filter((c) => c.available).flatMap(chapterEntries);

@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// Componenten die alleen werken met een Worker (meldingen, synchroniseren): met een nep-Worker (fetch) en
-// een nep-Turnstile. De echte Worker heeft zijn eigen tests (worker/ in de B-repo).
+// Components that only work with a Worker (reports, synchronising): with a fake Worker (fetch) and
+// a fake Turnstile. The real Worker has its own tests (worker/ in the B repo).
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { externalScripts } from './helpers/external-scripts.js';
 
@@ -16,7 +16,7 @@ const { h } = await import('../src/ui/dom.js');
 const tick = () => new Promise((r) => setTimeout(r, 0));
 const button = (root, text) => [...root.querySelectorAll('button')].find((b) => b.textContent === text);
 
-/** Nep-Worker: /report en /sync/<code> (volgnummer per code, zoals worker/src/sync.js). */
+/** Fake Worker: /report and /sync/<code> (revision number per code, like worker/src/sync.js). */
 function fakeWorker({ reportOk = true } = {}) {
   const db = new Map();
   const calls = [];
@@ -50,7 +50,7 @@ describe('Fout gezien?', () => {
   const item = { id: 'ab12', type: 'translate', prompt: 'Ik heet Bram.', answers: ['Jag heter Bram.'] };
   const ref = { ch: 1, ex: { id: 'vertalen', title: 'Vertaal' }, idx: 0 };
 
-  it('neemt het antwoord van de leerling mee', () => {
+  it('takes the answer of the learner along', () => {
     const card = h('article', {}, h('input', { type: 'text', value: 'Jag heter Bram' }),
       h('div', { class: 'chips line' }, h('button', { class: 'chip' }, 'Jag'), h('button', { class: 'chip' }, 'heter')),
       h('label', {}, h('input', { type: 'radio', checked: true }), 'Rätt'));
@@ -59,7 +59,7 @@ describe('Fout gezien?', () => {
       .toMatchObject({ itemId: 'ab12', chapter: 1, exercise: 'vertalen', shownNumber: 3, message: 'x', token: 't' });
   });
 
-  it('formulier: te kort, dan versturen na de controle tegen spam', async () => {
+  it('form: too short, then send after the spam check', async () => {
     const { calls } = fakeWorker();
     const card = h('article', {}, h('input', { type: 'text', value: 'Jag heter' }));
     const btn = reportButton(item, ref, 3, () => card);
@@ -83,7 +83,7 @@ describe('Fout gezien?', () => {
     expect(document.querySelector('dialog')).toBeNull();
   });
 
-  it('Worker geeft een fout: melding en opnieuw proberen kan', async () => {
+  it('Worker gives an error: a message, and trying again is possible', async () => {
     fakeWorker({ reportOk: false });
     const btn = feedbackButton();
     document.body.append(btn);
@@ -100,7 +100,7 @@ describe('Fout gezien?', () => {
     button(dlg, 'Annuleren').click();
   });
 
-  it('Turnstile laadt niet: dat staat in het formulier', async () => {
+  it('Turnstile does not load: the form says so', async () => {
     delete window.turnstile;
     const btn = feedbackButton();
     document.body.append(btn);
@@ -112,8 +112,8 @@ describe('Fout gezien?', () => {
   });
 });
 
-describe('Synchroniseren', () => {
-  it('aanzetten, synchroniseren, link kopiëren en ontkoppelen', async () => {
+describe('synchronising', () => {
+  it('turn on, synchronise, copy the link and unlink', async () => {
     const { calls } = fakeWorker();
     const [, box] = syncSection();
     document.body.append(box);
@@ -140,7 +140,7 @@ describe('Synchroniseren', () => {
     expect(box.textContent).toContain('Ontkoppeld');
   });
 
-  it('koppelen met een code van een ander apparaat', async () => {
+  it('link with a code from another device', async () => {
     fakeWorker();
     const [, box] = syncSection();
     document.body.append(box);
@@ -156,7 +156,7 @@ describe('Synchroniseren', () => {
     expect(box.textContent).toContain('Gekoppeld en gesynchroniseerd');
   });
 
-  it('Worker onbereikbaar: de app zegt het en probeert het later', async () => {
+  it('Worker unreachable: the app says so and tries later', async () => {
     globalThis.fetch = vi.fn(async () => { throw new Error('offline'); });
     setCode('abcdefghjkmnpqrs');
     const [, box] = syncSection();
@@ -166,7 +166,7 @@ describe('Synchroniseren', () => {
     expect(box.textContent).toContain('lukt nu niet (offline)');
   });
 
-  it('code als wachtwoord: Chrome/Edge slaan op en halen terug', async () => {
+  it('code as a password: Chrome/Edge save it and bring it back', async () => {
     fakeWorker();
     const saved = [];
     window.PasswordCredential = class { constructor(d) { Object.assign(this, d, { type: 'password' }); } };
@@ -187,23 +187,23 @@ describe('Synchroniseren', () => {
       await tick();
       const code = getCode();
       expect(saved[0]).toMatchObject({ id: 'Svenska övningar', password: code.match(/.{4}/g).join('-') });
-      // Formulier voor de wachtwoordbeheerder; in Chrome/Edge vraagt de app het zelf.
-      // Een wachtwoordveld (anders herkennen beheerders het niet); „Toon” laat de code zien.
+      // Form for the password manager; in Chrome/Edge the app asks for it itself.
+      // A password field (otherwise managers do not recognise it); „Toon” shows the code.
       const pw = box.querySelector('input[name="password"]');
       expect(pw.type).toBe('password');
       expect(pw.value).toBe(saved[0].password);
       button(box, 'Toon').click();
       expect(pw.type).toBe('text');
-      // Bewaren verstuurt het formulier echt (ook voor andere beheerders), als wachtwoordveld.
+      // Saving really submits the form (also for other managers), as a password field.
       const form = box.querySelector('form.pw-save');
       let sent = false;
-      // Vóór de app (happy-dom laadt geen frames): alleen kijken dat er echt verstuurd wordt.
+      // Before the app (happy-dom does not load frames): only check that it is really submitted.
       form.addEventListener('submit', (e) => { sent = !e.defaultPrevented; e.preventDefault(); e.stopImmediatePropagation(); }, { capture: true });
       button(box, 'Bewaar als wachtwoord').click();
       expect(pw.type).toBe('password');
       expect(sent).toBe(true);
 
-      // Browsergegevens gewist: de code komt terug uit de wachtwoorden.
+      // Browser data erased: the code comes back from the passwords.
       setCode(null);
       button(h('div', {}, passwordButton(status)), 'Bewaarde code gebruiken').click();
       await tick();
@@ -216,7 +216,7 @@ describe('Synchroniseren', () => {
     }
   });
 
-  it('zonder wachtwoord-API: alleen het formulier, geen knop', () => {
+  it('without the password API: only the form, no button', () => {
     expect(passwordButton(h('p'))).toBeNull();
     setCode('abcdefghjkmnpqrs');
     const [, box] = syncSection();
@@ -224,7 +224,7 @@ describe('Synchroniseren', () => {
     expect(box.querySelector('form.pw-save').getAttribute('target')).toBe('pw-save');
   });
 
-  it('koppellink: geldig, ongeldig', async () => {
+  it('link: valid, invalid', async () => {
     fakeWorker();
     expect(viewLink('onzin').textContent).toContain('werkt niet');
     const page = viewLink('abcd-efgh-jkmn-pqrs');

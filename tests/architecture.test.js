@@ -1,9 +1,9 @@
-// Bewaakt de laagregels uit ARCHITECTURE.md (in svenska_ovningar).
+// Guards the layer rules from ARCHITECTURE.md (in svenska_ovningar).
 //
-//   core < platform < app < ui < main.js      (config.js mag overal)
+//   core < platform < app < ui < main.js      (config.js is allowed everywhere)
 //
-// Een module importeert alleen uit dezelfde of een lagere laag. core/ draait ook in Node: geen
-// window, document, localStorage, navigator of fetch. localStorage alleen in platform/storage.js.
+// A module only imports from the same or a lower layer. core/ also runs in Node: no
+// window, document, localStorage, navigator or fetch. localStorage only in platform/storage.js.
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
@@ -22,7 +22,7 @@ function files(dir) {
 const rel = (f) => path.relative(SRC, f).split(path.sep).join('/');
 const all = files(SRC).map(rel).sort();
 
-/** Laag van een bestand: de eerste map (core/, platform/, app/, ui/), of main.js / config.js. */
+/** Layer of a file: the first folder (core/, platform/, app/, ui/), or main.js / config.js. */
 function layer(f) {
   if (f === 'main.js') return 'main';
   if (f === 'config.js') return 'config';
@@ -40,12 +40,12 @@ function imports(f) {
 
 const graph = Object.fromEntries(all.map((f) => [f, imports(f)]));
 
-describe('architectuur', () => {
-  it('elk bestand in src/ hoort bij een laag', () => {
+describe('architecture', () => {
+  it('every file in src/ belongs to a layer', () => {
     expect(all.filter((f) => !layer(f))).toEqual([]);
   });
 
-  it('imports gaan alleen naar dezelfde of een lagere laag', () => {
+  it('imports only go to the same or a lower layer', () => {
     const bad = [];
     for (const [f, deps] of Object.entries(graph)) {
       for (const d of deps) {
@@ -58,7 +58,7 @@ describe('architectuur', () => {
     expect(bad.sort()).toEqual([]);
   });
 
-  it('geen importcycli', () => {
+  it('no import cycles', () => {
     const cycles = [];
     const done = new Set();
     const stack = [];
@@ -75,7 +75,7 @@ describe('architectuur', () => {
     expect(cycles).toEqual([]);
   });
 
-  it('core/ gebruikt geen browser', () => {
+  it('core/ does not use the browser', () => {
     const bad = all.filter((f) => layer(f) === 'core').filter((f) => {
       const src = fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\/\/.*$/gm, '').replace(/\/\*[\s\S]*?\*\//g, '');
       return /\b(window|document|localStorage|sessionStorage|navigator|fetch|location)\b\s*[.(]/.test(src);
@@ -83,13 +83,13 @@ describe('architectuur', () => {
     expect(bad).toEqual([]);
   });
 
-  it('localStorage alleen in platform/storage.js', () => {
+  it('localStorage only in platform/storage.js', () => {
     const bad = all.filter((f) => f !== 'platform/storage.js')
       .filter((f) => /\blocalStorage\b/.test(fs.readFileSync(path.join(SRC, f), 'utf8').replace(/\/\/.*$/gm, '')));
     expect(bad).toEqual([]);
   });
 
-  it('geen bestand boven 400 regels', () => {
+  it('no file above 400 lines', () => {
     const big = all.map((f) => [f, fs.readFileSync(path.join(SRC, f), 'utf8').split('\n').length])
       .filter(([, n]) => n > 400).map(([f]) => f);
     expect(big).toEqual([]);

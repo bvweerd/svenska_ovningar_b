@@ -1,4 +1,4 @@
-// Synchroniseren tussen apparaten: het blok op de pagina Voortgang en de koppellink.
+// Sync between devices: the block on the Voortgang page and the pairing link.
 import { h, fill } from '../dom.js';
 import {
   syncConfigured, syncNow, getCode, setCode, forgetCode, newCode, normalizeCode, formatCode, linkFor, lastSync,
@@ -6,21 +6,21 @@ import {
 } from '../../platform/sync.js';
 import { navigate } from '../nav.js';
 
-/** Nieuwe code instellen en (Chrome/Edge) meteen vragen hem als wachtwoord te bewaren. */
+/** Set a new code and (Chrome/Edge) ask right away to save it as a password. */
 function link(code) {
   setCode(code);
   storeCodeAsPassword(code);
 }
 
 /**
- * Formulier dat wachtwoordbeheerders herkennen: naam + code in een wachtwoordveld. Het wordt echt verstuurd, naar
- * een verborgen frame (about:blank): de pagina blijft staan, er gaat niets over het netwerk, en ook een andere
- * beheerder dan die van de browser (zoals een autofilldienst op Android) ziet het versturen. Chrome/Edge kregen
- * al bij het koppelen de vraag via de API (link()).
+ * Form that password managers recognise: name + code in a password field. It is really submitted, to a hidden
+ * frame (about:blank): the page stays, nothing goes over the network, and a manager other than the browser's own
+ * (such as an autofill service on Android) also sees the submit. Chrome/Edge already got the question through the
+ * API when pairing (link()).
  */
 function passwordForm(code, status) {
-  // Een wachtwoordveld vanaf het begin: beheerders bekijken het formulier al voor het versturen. „Toon” laat de
-  // code zien; bij het versturen is het weer een wachtwoordveld (de klik komt vóór het versturen, ook bij Enter).
+  // A password field from the start: managers inspect the form before it is submitted. "Toon" (show) shows the
+  // code; on submit it is a password field again (the click comes before the submit, also with Enter).
   const pw = h('input', { type: 'password', name: 'password', class: 'answer-input sync-code', autocomplete: 'new-password', value: formatCode(code), autocapitalize: 'off', spellcheck: 'false' });
   const show = h('button', { type: 'button', class: 'btn ghost', 'aria-pressed': 'false', onclick: () => {
     const visible = pw.type === 'password';
@@ -42,7 +42,7 @@ function passwordForm(code, status) {
     save,
   );
   form.addEventListener('submit', () => {
-    // Pas nu: het doel van het formulier wordt na dit event opgezocht.
+    // Only now: the target of the form is looked up after this event.
     if (!document.querySelector('iframe[name="pw-save"]')) {
       document.body.append(h('iframe', { name: 'pw-save', hidden: true, title: 'leeg', tabindex: '-1' }));
     }
@@ -52,9 +52,9 @@ function passwordForm(code, status) {
 }
 
 /**
- * Chrome/Edge: knop die de als wachtwoord bewaarde code ophaalt, koppelt en synchroniseert (of null).
- * @param status  element voor de uitkomst
- * @param done    na koppelen (bijvoorbeeld opnieuw tekenen)
+ * Chrome/Edge: button that fetches the code saved as a password, pairs and syncs (or null).
+ * @param status  element for the outcome
+ * @param done    after pairing (for example draw again)
  */
 export function passwordButton(status, done = () => {}) {
   if (!syncConfigured() || !passwordApi()) return null;
@@ -149,7 +149,7 @@ export function syncSection() {
   return [h('h3', {}, 'Synchroniseren tussen apparaten'), box];
 }
 
-/** #/koppel/<code>: geopend via een koppellink van een ander apparaat. */
+/** #/koppel/<code>: opened through a pairing link from another device. */
 export function viewLink(raw) {
   const code = normalizeCode(raw); // a valid code has no characters that need decoding
   const status = h('p', { class: 'muted', 'aria-live': 'polite' });

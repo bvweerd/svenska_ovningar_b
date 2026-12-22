@@ -1,4 +1,4 @@
-// Flitskaarten.
+// Flashcards.
 import { h, fill } from '../../dom.js';
 import { crumbs, progressBar } from '../../shared.js';
 import { shuffle } from '../../../core/content/build.js';
@@ -6,7 +6,7 @@ import { getPref, setPref, rateCard, pickCards, cardProgress } from '../../../ap
 import { speak, speechSupported } from '../../../platform/speech.js';
 import { plural } from './common.js';
 
-/** Zoveel kaarten per stapel; daarna zie je hoe ver je bent (net als de rondes van een woordenlijst). */
+/** This many cards per stack; then you see how far you are (like the rounds of a word list). */
 const CARD_STACK = 15;
 
 export function viewFlashcards(ch, { signal } = {}) {
@@ -82,7 +82,7 @@ export function viewFlashcards(ch, { signal } = {}) {
       current.answered ? h('button', { type: 'button', class: 'btn primary flash-next', onclick: next }, 'Volgende (Enter)') : '',
       speechSupported() ? h('button', { type: 'button', class: 'btn ghost speech-extra', onclick: () => speak(current.v.sv) }, 'Luister (L)') : '');
   };
-  /** Drie andere woorden uit het hoofdstuk als foute keuzes, met een andere vertaling dan het goede antwoord. */
+  /** Three other words from the chapter as wrong choices, with another translation than the correct answer. */
   const optionsFor = (v) => {
     const others = shuffle(vocab.filter((o) => o !== v && back(o) !== back(v)));
     const seen = new Set([back(v)]);
@@ -93,7 +93,7 @@ export function viewFlashcards(ch, { signal } = {}) {
     }
     return shuffle([v, ...wrong]);
   };
-  // De app kijkt na: alleen de eerste keuze per kaart telt; wat fout ging, komt een paar kaarten later terug.
+  // The app checks: only the first choice per card counts; what went wrong comes back a few cards later.
   const answer = (v) => {
     if (!current || current.answered) return;
     current.answered = true;

@@ -1,13 +1,13 @@
-// Een antwoord vastleggen, rondes van een oefening en de voortgang per hoofdstuk. Puur: elke functie
-// die iets verandert, krijgt de toestand en geeft een nieuwe terug.
+// Recording an answer, rounds of an exercise and the progress per chapter. Pure: every function
+// that changes something takes the state and returns a new one.
 import { isGradable } from '../items/index.js';
 import { shuffle } from '../content/build.js';
 import { answerHash, exKey, itemId, itemKey, itemRecord, gradable, srsKey, srsRecord } from './schema.js';
 import { nextSrs, SLIP_STEPS, withDay, withGoalDay } from './srs.js';
 
 /**
- * Een lange taak (steps) met hooguit één stap niet in één keer goed: zie nextSrs.
- * shown: het aantal stappen dat echt gevraagd is (in de herhaling maar een paar, issue #97).
+ * A long task (steps) with at most one step not correct at the first attempt: see nextSrs.
+ * shown: the number of steps that were really asked (only a few in the review, issue #97).
  */
 function isSlip(item, status, share, shown) {
   if (item?.type !== 'steps' || (status !== 'wrong' && status !== 'revealed') || !(share > 0)) return false;
@@ -16,12 +16,13 @@ function isSlip(item, status, share, shown) {
 }
 
 /**
- * @param opts.outside  true als de vraag buiten de oefening zelf gemaakt is (toets, mix, herhaling)
- * @param opts.review   true als de vraag in de dagelijkse herhaling gemaakt is (r: 1, telt voor het dagdoel)
- * @param opts.share    bij een vraag met meer vakjes of stappen die niet in één keer goed was: het deel dat bij de
- *                      eerste poging goed was (0–1), ook als een stap bekeken is. Telt naar rato mee in de score (p).
- *                      Bij een lange taak met hooguit één stap fout blijft de herhaalkaart in zijn doos (isSlip).
- * @param opts.shown    bij een ingekorte taak (herhaling): het aantal gevraagde stappen.
+ * @param opts.outside  true if the item was done outside its own exercise (test, mix, review)
+ * @param opts.review   true if the item was done in the daily review (r: 1, counts for the daily goal)
+ * @param opts.share    for an item with several fields or steps that was not correct at the first attempt: the
+ *                      share that was correct at the first attempt (0–1), also if a step was revealed. Counts
+ *                      proportionally in the score (p). For a long task with at most one step wrong the review
+ *                      card stays in its box (isSlip).
+ * @param opts.shown    for a shortened task (review): the number of steps asked.
  */
 export function recordItem(state, ch, ex, idx, status, { outside = false, review = false, share, shown, now = Date.now() } = {}) {
   const key = itemKey(ch, ex, idx);
@@ -39,7 +40,7 @@ export function recordItem(state, ch, ex, idx, status, { outside = false, review
   return review ? withGoalDay(out, now) : out;
 }
 
-/** De vraagnummers (idx) van de lopende ronde: alle vragen, of de gekozen deelverzameling (pick). */
+/** The item numbers (idx) of the current round: all items, or the chosen subset (pick). */
 function roundIndices(ex, rec) {
   const all = ex.items.map((_, idx) => idx);
   if (!rec?.pick) return all;
@@ -47,10 +48,10 @@ function roundIndices(ex, rec) {
   return all.filter((idx) => ids.has(String(itemId(ex, idx))));
 }
 
-/** Punten voor één vraag: 1 als hij in één keer goed was, anders het deel dat de eerste keer goed was. */
+/** Points for one item: 1 if it was correct at the first attempt, otherwise the share that was correct then. */
 const points = (r) => (r?.s === 'good' ? 1 : r?.p ?? 0);
 
-/** Welke vragen zijn in de lopende ronde al gedaan? inRound(idx): hoort deze vraag bij de ronde? */
+/** Which items are already done in the current round? inRound(idx): does this item belong to the round? */
 export function runState(state, ch, ex) {
   const rec = state.ex[exKey(ch, ex.id)];
   const start = rec?.runStart;
@@ -67,9 +68,9 @@ export function runState(state, ch, ex) {
 }
 
 /**
- * Kiest de vragen voor een ronde van een lange oefening: eerst vragen die je nog nooit gemaakt
- * hebt, dan vragen die fout gingen of waarvan je het antwoord bekeek, dan de rest.
- * Binnen een groep willekeurig. Geeft vraagnummers (idx) terug, in de volgorde van de oefening.
+ * Picks the items for a round of a long exercise: first items you have never done, then items that
+ * went wrong or whose answer you revealed, then the rest.
+ * Random within a group. Returns item numbers (idx), in the order of the exercise.
  */
 export function pickRound(state, ch, ex, size, rand = Math.random) {
   const groups = [[], [], []];
@@ -78,13 +79,13 @@ export function pickRound(state, ch, ex, size, rand = Math.random) {
     const r = itemRecord(state, ch, ex, idx);
     groups[!r ? 0 : r.s === 'wrong' || r.s === 'revealed' ? 1 : 2].push(idx);
   });
-  // Alleen wat nieuw is of fout ging, ook als dat minder is dan een hele ronde. Pas als alles goed
-  // is, wordt het een herhaalronde met vragen die je al kende.
+  // Only what is new or went wrong, even if that is less than a whole round. Only when everything is
+  // correct does it become a review round with items you already knew.
   const due = [...shuffle(groups[0], rand), ...shuffle(groups[1], rand)];
   return (due.length ? due : shuffle(groups[2], rand)).slice(0, size).sort((a, b) => a - b);
 }
 
-/** Voortgang over een hele lange oefening (alle rondes): gehad, nog nieuw, laatst fout of bekeken. */
+/** Progress over a whole long exercise (all rounds): done, still new, last time wrong or revealed. */
 export function roundProgress(state, ch, ex) {
   const all = gradable(ex);
   let seen = 0;
@@ -99,15 +100,15 @@ export function roundProgress(state, ch, ex) {
 }
 
 /**
- * Vragen van een oefening die (nog) niet meetellen: nooit gemaakt (bijv. later toegevoegd, of bij een
- * woordenlijst nog niet aan de beurt geweest), of gemaakt toen het goede antwoord nog anders was.
- * Geeft vraagnummers (idx) terug. Dit zijn precies de vragen die in chapterProgress ontbreken.
+ * Items of an exercise that do not count (yet): never done (e.g. added later, or not yet had their turn
+ * in a word list), or done when the correct answer was still different.
+ * Returns item numbers (idx). These are exactly the items missing in chapterProgress.
  */
 export function openItems(state, ch, ex) {
   return ex.items.map((_, idx) => idx).filter((idx) => !itemRecord(state, ch, ex, idx));
 }
 
-/** Start een nieuwe ronde; pick (vraagnummers) beperkt de ronde tot die vragen. */
+/** Starts a new round; pick (item numbers) limits the round to those items. */
 export function startRun(state, ch, ex, pick = null, now = Date.now()) {
   const k = exKey(ch, ex.id);
   const { pick: _old, ...rest } = state.ex[k] ?? { best: 0 };
@@ -115,13 +116,13 @@ export function startRun(state, ch, ex, pick = null, now = Date.now()) {
   return { ...state, ex: { ...state.ex, [k]: rec } };
 }
 
-/** Een lange oefening die in rondes gaat (woordenlijst met roundSize). */
+/** A long exercise that goes in rounds (word list with roundSize). */
 export const isRoundBased = (ex) => !!ex.roundSize && ex.items.length > ex.roundSize;
 
 /**
- * Zorgt dat er een lopende ronde is en geeft die terug. Een nieuwe ronde begint als er nog geen is, als
- * de vorige af is, of bij restart. Welke vragen: bij een lange oefening een ronde (pickRound); bij een
- * al afgeronde oefening met nieuwe of gewijzigde vragen alleen die; anders alles.
+ * Makes sure there is a current round and returns it. A new round starts if there is none yet, if the
+ * previous one is finished, or with restart. Which items: for a long exercise a round (pickRound); for an
+ * already completed exercise with new or changed items only those; otherwise all.
  * → { state, run, partial }
  */
 export function prepareRun(state, ch, ex, { restart = false, rand = Math.random, now = Date.now() } = {}) {
@@ -135,11 +136,11 @@ export function prepareRun(state, ch, ex, { restart = false, rand = Math.random,
   return { state, run, partial };
 }
 
-/** Sluit een ronde af. → { state, score, total, firstTry } (score van deze ronde, met deelpunten; firstTry: vragen in één keer goed) */
+/** Closes a round. → { state, score, total, firstTry } (score of this round, with partial points; firstTry: items correct at the first attempt) */
 export function completeRun(state, ch, ex, now = Date.now()) {
   const run = runState(state, ch, ex);
   const items = gradable(ex).filter(({ idx }) => run.inRound(idx));
-  // Score met deelpunten voor vragen met meer vakjes; op twee decimalen.
+  // Score with partial points for items with several fields; to two decimals.
   const score = Math.round(items.reduce((n, { idx }) => n + run.points(idx), 0) * 100) / 100;
   const total = items.length;
   const firstTry = items.filter(({ idx }) => run.done.get(idx) === 'good').length;
@@ -150,13 +151,13 @@ export function completeRun(state, ch, ex, now = Date.now()) {
     const ratio = total ? score / total : 1;
     rec = { best: Math.max(prev.best ?? 0, ratio), score, total, completedAt: now, at: now };
   } else {
-    // Ronde van een lange oefening: pas afgerond als elke vraag een keer gemaakt is. De beste
-    // score geldt dan voor de hele oefening (laatste poging per vraag), niet voor deze ronde.
+    // Round of a long exercise: only completed when every item has been done once. The best score
+    // then applies to the whole exercise (last attempt per item), not to this round.
     const all = gradable(ex);
     const records = all.map(({ idx }) => itemRecord(state, ch, ex, idx));
     const complete = records.every(Boolean);
     const whole = all.length ? records.reduce((n, r) => n + points(r), 0) / all.length : 1;
-    // Na de instaptoets overgeslagen en nu zelf afgemaakt: telt voortaan als je eigen resultaat.
+    // Skipped after the placement test and now finished by the learner: from now on it counts as their own result.
     const { pick: _round, runStart: _start, placed, ...rest } = prev;
     rec = {
       ...rest,
@@ -174,8 +175,8 @@ export function completeRun(state, ch, ex, now = Date.now()) {
 export const getResult = (state, ch, exId) => state.ex[exKey(ch, exId)] ?? null;
 
 /**
- * Voortgang van een hoofdstuk: afgeronde oefeningen en beantwoorde vragen. De vragen van een oefening
- * die na de instaptoets is overgeslagen, tellen als gedaan.
+ * Progress of a chapter: completed exercises and answered items. The items of an exercise that was
+ * skipped after the placement test count as done.
  */
 export function chapterProgress(state, chapter) {
   const exercises = chapter.exercises ?? [];
@@ -193,7 +194,7 @@ export function chapterProgress(state, chapter) {
   return { completed, exercises: exercises.length, itemsDone, itemsTotal };
 }
 
-/** Vragen die fout gingen of waarvan het antwoord bekeken is (laatste poging). */
+/** Items that went wrong or whose answer was revealed (last attempt). */
 export function weakItems(state, chapter) {
   const out = [];
   for (const ex of chapter.exercises ?? []) {
@@ -206,18 +207,18 @@ export function weakItems(state, chapter) {
 }
 
 /**
- * Is een oefening af? Afgerond, of bij een lange oefening in rondes (woordenschat): na één ronde.
- * Die oefen je verder in rondes en in de herhaling, zonder eerst de hele lijst af te maken.
+ * Is an exercise done? Completed, or for a long exercise in rounds (vocabulary): after one round.
+ * You practise those further in rounds and in the review, without finishing the whole list first.
  */
 export function exerciseDone(state, ch, ex) {
   if (getResult(state, ch.chapter, ex.id)?.completedAt) return true;
   return isRoundBased(ex) && roundProgress(state, ch.chapter, ex).seen >= ex.roundSize;
 }
 
-/** Alle oefeningen van een (open) hoofdstuk af? */
+/** All exercises of an (open) chapter done? */
 export const chapterDone = (state, c) => c.available && c.exercises?.length > 0 && c.exercises.every((e) => exerciseDone(state, c, e));
 
-/** Heeft deze gebruiker al iets gemaakt (een vraag, flitskaart of dictee)? */
+/** Has this user done anything yet (an item, flashcard or dictation)? */
 export function hasProgress(state) {
   return Object.keys(state.items ?? {}).length > 0 || Object.keys(state.cards ?? {}).length > 0 || Object.keys(state.dictee ?? {}).length > 0;
 }

@@ -1,19 +1,19 @@
-// Schermtoetsenbord op een telefoon: is het open, en hoe zet je een vraag goed in beeld?
+// On-screen keyboard on a phone: is it open, and how do you bring a question into view properly?
 //
-// Met het toetsenbord open is alleen het zichtbare deel (visualViewport) te zien. De vaste balk bovenaan
-// hoort bij de hele pagina en valt dan vaak buiten beeld. Daarom rekenen we hier met wat echt zichtbaar is,
-// niet met een vaste ruimte voor die balk.
+// With the keyboard open only the visible part (visualViewport) can be seen. The fixed bar at the top belongs to
+// the whole page and is then often out of view. So the calculations here use what is really visible, not a fixed
+// space for that bar.
 import { isTouch } from '../dom.js';
 
-/** Staat het schermtoetsenbord open? */
+/** Is the on-screen keyboard open? */
 export function keyboardOpen() {
   const vv = window.visualViewport;
   return !!vv && isTouch() && window.innerHeight - vv.height > 120;
 }
 
-/** Hoeveel van de bovenkant van het zichtbare deel wordt bedekt door de vaste balken (kop, score)? */
+/** How much of the top of the visible part is covered by the fixed bars (header, score)? */
 function coveredTop(vv) {
-  // De balken sluiten op elkaar aan (kop, daaronder de score): tel door zolang de volgende direct aansluit.
+  // The bars are adjacent (header, below it the score): keep adding while the next one follows directly.
   let bottom = vv.offsetTop;
   for (const el of document.querySelectorAll('.topbar, .score')) {
     const r = el.getBoundingClientRect();
@@ -23,9 +23,9 @@ function coveredTop(vv) {
 }
 
 /**
- * Zet de vraag van dit tekstveld zo in beeld dat je hem leest terwijl je typt: de kop van de vraag bovenaan,
- * en het veld boven de letterbalk en het toetsenbord. Past dat niet, dan gaat het veld voor: net boven de
- * letterbalk, met zoveel mogelijk van de vraag erboven.
+ * Brings the question of this text field into view so that you can read it while typing: the head of the question
+ * at the top, and the field above the letter bar and the keyboard. If that does not fit, the field takes priority:
+ * just above the letter bar, with as much of the question as possible above it.
  */
 export function fitField(field) {
   const vv = window.visualViewport;

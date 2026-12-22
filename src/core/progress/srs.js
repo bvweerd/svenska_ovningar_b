@@ -1,28 +1,28 @@
-// Herhaling met intervallen (Leitner-dozen), oefendagen en de reeks. Puur.
+// Review with intervals (Leitner boxes), practice days and the streak. Pure.
 import { itemKey, itemRecord, srsKey, srsRecord } from './schema.js';
 
 /**
- * Aantal dagen tot de volgende herhaling, per doos. Ruim gespreid: wie iets na tien dagen nog weet, hoeft
- * het niet na twee dagen al te herhalen. Doos 0 wordt niet gebruikt.
+ * Number of days until the next review, per box. Widely spaced: whoever still knows something after ten
+ * days does not have to review it after two. Box 0 is not used.
  */
 export const INTERVALS = [0, 1, 4, 10, 25, 60, 150, 365];
 const MAX_BOX = INTERVALS.length - 1;
-/** De allereerste keer in één keer goed: meteen deze doos (over tien dagen terug). */
+/** Correct at the first attempt the very first time: straight to this box (back in ten days). */
 export const FIRST_BOX = 3;
-/** Zoveel dozen gaat een vraag terug bij een fout (niet helemaal naar het begin: er is al iets blijven hangen). */
+/** An item goes back this many boxes after a mistake (not all the way to the start: something has stuck). */
 export const LAPSE = 2;
-/** Vanaf zoveel nagekeken stappen is een taak lang: één stap fout kost dan geen dozen (zie nextSrs). */
+/** From this many graded steps a task is long: one wrong step then costs no boxes (see nextSrs). */
 export const SLIP_STEPS = 3;
 const DAY = 86400000;
 
-/** Lokale datum als 'JJJJ-MM-DD'. */
+/** Local date as 'YYYY-MM-DD'. */
 export function today(offsetDays = 0, now = Date.now()) {
   const d = new Date(now);
   d.setDate(d.getDate() + offsetDays);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
 
-/** De hoogste doos waarvan de wachttijd binnen `days` dagen past (minstens 1). */
+/** The highest box whose waiting time fits within `days` days (at least 1). */
 function boxFor(days) {
   let box = 1;
   while (box < MAX_BOX && INTERVALS[box + 1] <= days) box++;
@@ -31,16 +31,16 @@ function boxFor(days) {
 const card = (box, now) => ({ box, due: today(INTERVALS[box], now), at: now });
 
 /**
- * Volgende stand van een herhaalkaart (een vraag, of bij de woordenlijst een woord).
- * - Eerste keer: in één keer goed → doos FIRST_BOX, anders doos 1 (morgen).
- * - Fout of antwoord bekeken → LAPSE dozen terug (minstens doos 1).
- * - Goed terwijl de kaart nog niet aan de beurt was (zelfde dag nog eens, oefening overgedaan) → niets:
- *   vroeg ophalen levert voor het onthouden weinig op.
- * - Goed op of na de dag → een doos hoger; wie hem veel langer onthouden heeft dan de wachttijd, gaat
- *   meteen verder (de doos na de tijd die echt verstreken is).
- * - slip: een lange taak met hooguit één stap fout (zie SLIP_STEPS) → zelfde doos, de wachttijd begint
- *   opnieuw: anders moet je om één tikfout de hele taak morgen weer doen.
- * at: wanneer de kaart voor het laatst bijgewerkt is (voor die verstreken tijd en voor samenvoegen).
+ * Next state of a review card (an item, or a word for the word list).
+ * - First time: correct at the first attempt → box FIRST_BOX, otherwise box 1 (tomorrow).
+ * - Wrong or answer revealed → back LAPSE boxes (at least box 1).
+ * - Correct while the card was not due yet (again on the same day, exercise repeated) → nothing:
+ *   recalling early does little for remembering.
+ * - Correct on or after the day → one box up; whoever remembered it much longer than the waiting time
+ *   moves on at once (the box that matches the time that has really passed).
+ * - slip: a long task with at most one wrong step (see SLIP_STEPS) → same box, the waiting time starts
+ *   again: otherwise one typo would mean doing the whole task again tomorrow.
+ * at: when the card was last updated (for that elapsed time and for merging).
  */
 export function nextSrs(prev, status, now = Date.now(), { slip = false } = {}) {
   if (status === 'free') return prev ?? null;
@@ -51,7 +51,7 @@ export function nextSrs(prev, status, now = Date.now(), { slip = false } = {}) {
   return card(Math.min(MAX_BOX, Math.max(prev.box, boxFor(elapsed)) + 1), now);
 }
 
-/** Vandaag als oefendag erbij (de laatste 400 dagen). */
+/** Adds today as a practice day (the last 400 days). */
 export function withDay(days, now = Date.now()) {
   const t = today(0, now);
   const list = days ?? [];
@@ -59,10 +59,10 @@ export function withDay(days, now = Date.now()) {
 }
 
 /**
- * Herhaalkaarten die vandaag (of eerder) aan de beurt zijn: per kaart één vraag. Bij een woord is dat de
- * vraag over dat woord die je het langst niet gemaakt hebt, zodat de vorm afwisselt; een vraag waarin je
- * het woord alleen herkent (ex.receptive, bijna altijd goed) alleen als er niets anders is.
- * Volgorde: laagste doos eerst (die vergeet je het snelst), dan de oudste.
+ * Review cards that are due today (or earlier): one item per card. For a word that is the item about that
+ * word that you have not done for the longest time, so that the form varies; an item in which you only
+ * recognise the word (ex.receptive, almost always correct) only if there is nothing else.
+ * Order: lowest box first (you forget those fastest), then the oldest.
  * @param entries [{ chapter, ex, idx, item }]
  */
 export function dueItems(state, entries, date = today()) {
@@ -79,20 +79,20 @@ export function dueItems(state, entries, date = today()) {
   return [...cards.values()].sort((a, b) => a.rec.box - b.rec.box || (a.rec.due < b.rec.due ? -1 : a.rec.due > b.rec.due ? 1 : 0));
 }
 
-/** Vragen die je al kent: in doos minBox of hoger (actueel antwoord). */
+/** Items you already know: in box minBox or higher (current answer). */
 export function knownEntries(state, entries, minBox = FIRST_BOX) {
   return entries.filter((e) => (srsRecord(state, e.chapter.chapter, e.ex, e.idx)?.box ?? 0) >= minBox);
 }
 
 /**
- * Het dagdoel: alles wat vandaag klaarstaat, maar hooguit zoveel vragen. Wie wil, doet er meer.
- * (Met de ruime intervallen staan er bij dagelijks oefenen meestal minder klaar.)
+ * The daily goal: everything that is due today, but at most this many items. Whoever wants to can do more.
+ * (With the wide intervals there are usually fewer due if you practise daily.)
  */
 export const DAILY_GOAL = 60;
 
 /**
- * Herhaalvragen die vandaag gemaakt zijn: afgeleid uit de antwoorden zelf (r: 1, zie recordItem). Zo is
- * er geen aparte teller die bij synchroniseren extra data kost, en tellen twee apparaten vanzelf samen.
+ * Review items done today: derived from the answers themselves (r: 1, see recordItem). This way no separate
+ * counter is needed that costs extra data when synchronizing, and two devices add up by themselves.
  */
 export function reviewedToday(state, now = Date.now()) {
   const d = new Date(now);
@@ -103,9 +103,9 @@ export function reviewedToday(state, now = Date.now()) {
 }
 
 /**
- * Zet vandaag bij de dagen met het dagdoel gehaald (goalDays, voor de prestaties), zodra er vandaag
- * DAILY_GOAL herhaalvragen gemaakt zijn, of alles wat klaarstond (dueLeft: wat er nu nog klaarstaat).
- * Ongewijzigde toestand als dat al zo is of nog niet gehaald.
+ * Adds today to the days on which the daily goal was reached (goalDays, for the badges), as soon as
+ * DAILY_GOAL review items have been done today, or everything that was due (dueLeft: what is still due now).
+ * Unchanged state if that is already the case or the goal has not been reached yet.
  */
 export function withGoalDay(state, now = Date.now(), dueLeft = Infinity) {
   const t = today(0, now);
@@ -115,15 +115,16 @@ export function withGoalDay(state, now = Date.now(), dueLeft = Infinity) {
   return { ...state, goalDays: [...list, t].slice(-400) };
 }
 
-/** Hoeveel herhaalvragen er vandaag nog op het dagdoel staan (hooguit wat er klaarstaat). */
+/** Today's goal: what has been reviewed plus what is still due, at most DAILY_GOAL. */
 export const todayGoal = (state, dueCount, now = Date.now()) => Math.min(DAILY_GOAL, reviewedToday(state, now) + dueCount);
 
+/** How many review items are still left for today's goal (at most what is due). */
 export const reviewLeft = (state, dueCount, now = Date.now()) => Math.max(0, Math.min(dueCount, DAILY_GOAL - reviewedToday(state, now)));
 
 /**
- * Kiest n vragen uit de herhaalvragen (al op volgorde: oudste eerst) met afwisseling: om en om uit
- * verschillende onderwerpen, zodat er niet tien vragen over hetzelfde achter elkaar komen.
- * topicOf(entry) → onderwerp.
+ * Picks n items from the review items (already in order: oldest first) with variety: alternating between
+ * different topics, so that you do not get ten items about the same thing in a row.
+ * topicOf(entry) → topic.
  */
 export function pickReview(due, n, topicOf) {
   const groups = new Map();
@@ -140,7 +141,7 @@ export function pickReview(due, n, topicOf) {
   return out;
 }
 
-/** Hoeveel vragen zitten in welke doos (alleen bekende, actuele vragen). */
+/** How many items are in which box (only known, current items). */
 export function srsStats(state, entries) {
   const boxes = Array(INTERVALS.length).fill(0);
   for (const e of entries) {
@@ -150,7 +151,7 @@ export function srsStats(state, entries) {
   return boxes;
 }
 
-/** Aantal dagen op rij geoefend (tot en met vandaag of gisteren). */
+/** Number of days practised in a row (up to and including today or yesterday). */
 export function streak(state, now = Date.now()) {
   const days = new Set(state.days ?? []);
   let n = 0;
@@ -162,16 +163,18 @@ export function streak(state, now = Date.now()) {
   return { days: n, today: days.has(today(0, now)) };
 }
 
+/** At most this many converted cards become due per day (see migrateSrs). */
+export const SPREAD = 20;
+
 /**
- * Zet herhaalkaarten van vóór de ruimere intervallen (zonder at) om. Kan altijd opnieuw draaien: een
- * kaart met at is al omgezet. Ook na samenvoegen met een oudere voortgang (import, ander apparaat).
- * - Doos: de oude eerste-keer-goed-doos was 2, de nieuwe is FIRST_BOX; doos 2 en hoger schuiven één op.
- * - Woordenlijst: de losse vragen over één woord worden één kaart; de laatst gemaakte vraag telt.
- * - Wanneer: laatst gemaakt + de nieuwe wachttijd (al voorbij: vandaag), maar hooguit SPREAD omgezette
- *   kaarten per dag; de rest schuift door (laagste doos eerst), zodat er geen berg tegelijk klaarstaat.
+ * Converts review cards from before the wider intervals (without at). Can always run again: a card with
+ * at has already been converted. Also after merging with older progress (import, other device).
+ * - Box: the old box for correct-the-first-time was 2, the new one is FIRST_BOX; box 2 and higher move up one.
+ * - Word list: the separate items about one word become one card; the item done last counts.
+ * - When: last done + the new waiting time (already past: today), but at most SPREAD converted cards per
+ *   day; the rest moves on (lowest box first), so that there is no pile due at once.
  * → { state, changed }
  */
-export const SPREAD = 20;
 export function migrateSrs(state, chapters, now = Date.now()) {
   const old = state.srs ?? {};
   if (!Object.values(old).some((r) => !r.at)) return { state, changed: false };
@@ -192,11 +195,11 @@ export function migrateSrs(state, chapters, now = Date.now()) {
       });
     }
   }
-  // Kaarten die niet meer bij de inhoud horen, blijven zoals ze zijn (maar met at, zodat dit niet steeds opnieuw loopt).
+  // Cards that no longer belong to the content stay as they are (but with at, so that this does not run every time).
   for (const [k, r] of Object.entries(srs)) if (!r.at && !fresh.has(k)) srs[k] = { ...r, at: now };
-  // Gelijkmatig verdelen: elke kaart op zijn eigen dag (of vandaag als die al voorbij is), maar hooguit
-  // SPREAD omgezette kaarten per dag; wat niet past, schuift een dag door. Zo komt niet alles wat in
-  // dezelfde week geleerd is, op dezelfde dag terug.
+  // Spread evenly: every card on its own day (or today if that has passed), but at most SPREAD
+  // converted cards per day; what does not fit moves on a day. This way not everything learned in
+  // the same week comes back on the same day.
   const dayOf = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).getTime(); };
   const base = dayOf(today(0, now));
   const list = [...fresh].map(([k, c]) => [k, c, Math.max(0, Math.round((dayOf(today(INTERVALS[c.box], c.at)) - base) / DAY))]);

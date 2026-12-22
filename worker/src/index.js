@@ -1,40 +1,40 @@
 import { handleSync } from './sync.js';
 
-// Cloudflare Worker: ontvangt een foutmelding van de oefensite en maakt er een GitHub-issue van.
-// Gebruikers hebben geen GitHub-account nodig. Turnstile houdt bots tegen; het GitHub-token
-// staat alleen hier, als secret, en kan alleen issues aanmaken in de ingestelde repo.
+// Cloudflare Worker: receives an error report from the practice site and turns it into a GitHub issue.
+// Users do not need a GitHub account. Turnstile keeps bots out; the GitHub token is
+// only here, as a secret, and can only create issues in the configured repo.
 //
-// Instellingen (wrangler.toml / secrets):
-//   GITHUB_REPO       "eigenaar/repo", of een komma-gescheiden lijst. De eerste is de standaard;
-//                     een site kiest een andere uit de lijst met het veld "repo" in de melding.
-//   ALLOWED_ORIGINS   komma-gescheiden lijst, bijv. https://bvweerd.github.io,http://localhost:5173
-//   ISSUE_LABELS      optioneel, komma-gescheiden, bijv. melding
-//   GITHUB_TOKEN      secret: fine-grained token met alleen "Issues: Read and write" op de repo's in GITHUB_REPO
-//   TURNSTILE_SECRET  secret: geheime sleutel van de Turnstile-widget
-//   TURNSTILE_HOSTNAMES optioneel, komma-gescheiden: Turnstile-tokens van andere hostnamen worden geweigerd
+// Settings (wrangler.toml / secrets):
+//   GITHUB_REPO       "owner/repo", or a comma-separated list. The first is the default;
+//                     a site chooses another one from the list with the field "repo" in the report.
+//   ALLOWED_ORIGINS   comma-separated list, e.g. https://bvweerd.github.io,http://localhost:5173
+//   ISSUE_LABELS      optional, comma-separated, e.g. melding
+//   GITHUB_TOKEN      secret: fine-grained token with only "Issues: Read and write" on the repos in GITHUB_REPO
+//   TURNSTILE_SECRET  secret: secret key of the Turnstile widget
+//   TURNSTILE_HOSTNAMES optional, comma-separated: Turnstile tokens from other hostnames are rejected
 //
-// Daarnaast synchroniseert de Worker voortgang tussen apparaten onder /sync/<code> (zie sync.js).
+// The Worker also synchronizes progress between devices under /sync/<code> (see sync.js).
 
 export const LIMITS = { message: 2000, answer: 1000, item: 6000, short: 200 };
 
 const clip = (v, n) => String(v ?? '').trim().slice(0, n);
 
-/** Voorkomt dat tekst van gebruikers mensen pingt (@naam) of als HTML wordt gelezen. */
+/** Prevents text from users from pinging people (@name) or being read as HTML. */
 export function neutralize(text) {
   return String(text).replace(/@/g, '@​').replace(/</g, '&lt;');
 }
 
-/** Tekst voor in een tabelcel: geen | (breekt de tabel) en geen regeleinden. */
+/** Text for a table cell: no | (breaks the table) and no line breaks. */
 const cell = (text) => neutralize(String(text).replace(/[|\r\n]+/g, ' '));
 
-/** Codeblok waarvan het hek langer is dan elke reeks backticks in de inhoud. */
+/** Code block whose fence is longer than any run of backticks in the content. */
 function fence(content, lang = '') {
   const longest = Math.max(2, ...[...String(content).matchAll(/`+/g)].map((m) => m[0].length));
   const f = '`'.repeat(longest + 1);
   return `${f}${lang}\n${content}\n${f}`;
 }
 
-/** Maakt titel en tekst van het issue. Geeft null als de melding niet bruikbaar is. */
+/** Makes the title and body of the issue. Returns null if the report is not usable. */
 export function buildIssue(p) {
   const message = clip(p?.message, LIMITS.message);
   if (message.length < 3) return null;
@@ -89,7 +89,7 @@ function cors(origin) {
 
 const list = (v) => String(v ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 
-/** De repo voor deze melding: de gevraagde als die op de lijst staat, anders de eerste. */
+/** The repo for this report: the requested one if it is on the list, otherwise the first. */
 export function pickRepo(requested, env) {
   const repos = list(env.GITHUB_REPO);
   const want = String(requested ?? '').trim().toLowerCase();
@@ -123,7 +123,7 @@ export async function handle(request, env, fetchImpl = fetch) {
   const issue = buildIssue(payload);
   if (!issue) return json(400, { ok: false, error: 'leeg' }, headers);
 
-  // Turnstile: is dit een mens?
+  // Turnstile: is this a human?
   const form = new FormData();
   form.append('secret', env.TURNSTILE_SECRET);
   form.append('response', String(payload.token ?? ''));

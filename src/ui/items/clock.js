@@ -1,11 +1,11 @@
-// Klok: hoe laat is het?
+// Clock: what time is it?
 import { h } from '../dom.js';
 import { clockSpec } from '../../core/check/grade.js';
 import { swedishTime } from '../../core/check/clock.js';
 import { normalize } from '../../core/check/normalize.js';
 import { prompt, sentenceField, sentenceLock } from './fields.js';
 
-// ---------- Klok ----------
+// ---------- Clock ----------
 function clockSvg(time) {
   const [hh, mm] = time.split(':').map(Number);
   const ns = 'http://www.w3.org/2000/svg';
@@ -39,8 +39,8 @@ export function clock(item, ctx) {
   const spec = clockSpec(item);
   const f = sentenceField(spec, ctx, { label: 'Hoe laat is het?', topic: 'klockan' });
   const el = h('div', { class: 'clock-item' }, clockSvg(item.time), h('div', {}, prompt(item.prompt ?? 'Hoe laat is het?'), f.field.el));
-  // Er zijn vaak twee goede vormen (tjugo över tio = tio i halv elva). Met tegels kun je er maar één
-  // leggen; na een goed antwoord laten we de andere zien.
+  // There are often two correct forms (tjugo över tio = tio i halv elva). With tiles you can only make one; after
+  // a correct answer we show the other.
   const forms = swedishTime(item.time);
   const also = h('p', { class: 'hint', lang: 'sv', hidden: true });
   el.append(also);

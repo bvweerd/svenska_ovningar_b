@@ -1,4 +1,4 @@
-// Luisteren, klok, zinsbouw, koppelen en dialoog.
+// Listening, clock, sentence building, matching and dialogue.
 import { displayAnswer } from '../check/normalize.js';
 import { firstWords } from './text.js';
 
@@ -32,8 +32,8 @@ export const order = {
   validate(item, err) {
     if (!item.tokens?.length || !item.answers?.length) err('order heeft tokens en antwoorden nodig');
   },
-  // Met een vast begin (start) geen hint met het volgende woord: dat verklapte de inversie, precies wat
-  // zinsbouw oefent. Een regelhint kan als `help` (ook op oefeningniveau).
+  // With a fixed start (start) no hint with the next word: that gave away the inversion, exactly what
+  // sentence building practises. A rule hint can be given as `help` (also at exercise level).
   hint: (item) => (item.start ? null : firstWords(item.answers)),
   spoken: (item) => (item.answers?.length ? displayAnswer(item.answers) : null),
 };

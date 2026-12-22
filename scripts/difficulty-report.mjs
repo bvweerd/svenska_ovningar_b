@@ -1,13 +1,13 @@
-// Moeilijkheid per hoofdstuk, naast de moeilijkheidslijn (PLAN.md in svenska_ovningar).
-// Gebruik: npm run difficulty-report
+// Difficulty per chapter, next to the difficulty line (PLAN.md in svenska_ovningar).
+// Usage: npm run difficulty-report
 //
-// Meetregels (zie ook CLAUDE.md):
-// - vragen: alle items, stappen van `steps` apart, zonder de onderdelen herhaling en eindtoets en zonder
-//   de gegenereerde woordenschat;
-// - antwoordzin: woorden in het eerste goede antwoord van translate, transform, order en findError
-//   ([..] weg, {a|b} → a), en in de zin van gap (___ telt als één woord);
-// - leestekst: `text` van oefeningen zonder `listen: true`;
-// - zelf maken: translate, transform, order, findError, gap en free t.o.v. alle vragen.
+// How it is measured (see also CLAUDE.md):
+// - questions: all items, the steps of `steps` separately, without the sections herhaling and eindtoets and
+//   without the generated vocabulary;
+// - answer sentence: words in the first right answer of translate, transform, order and findError
+//   ([..] removed, {a|b} → a), and in the sentence of gap (___ counts as one word);
+// - reading text: `text` of exercises without `listen: true`;
+// - produced: translate, transform, order, findError, gap and free relative to all questions.
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -16,7 +16,7 @@ import * as yaml from 'js-yaml';
 import { root } from './sibling.mjs';
 import { isProduce, hasAnswerSentence } from '../src/core/items/index.js';
 
-/** De moeilijkheidslijn: per niveau leestekst (woorden), antwoordzin (woorden) en minimum aantal vragen. */
+/** The difficulty line: per level the reading text (words), the answer sentence (words) and the minimum number of questions. */
 export const LINE = [
   { level: 'A1', from: 1, to: 6, text: [70, 120], easy: [30, 80], easyCount: 4, answer: [4, 6], questions: 80 },
   { level: 'A2', from: 7, to: 12, text: [120, 200], easy: [40, 120], easyCount: 4, story: [200, 400], answer: [6, 9], questions: 80 },
@@ -44,7 +44,7 @@ export function measure(ch) {
     }
   }
   const all = (ch.sections ?? []).flatMap((s) => s.exercises);
-  // Makkelijke teksten (kind: makkelijk) zijn bewust korter, verhalen (kind: verhaal) staan los: niet meetellen voor de leestekst.
+  // Easy texts (kind: makkelijk) are shorter on purpose, stories (kind: verhaal) stand apart: do not count them as reading text.
   const texts = all.filter((ex) => ex.text && !ex.listen && ex.kind !== 'makkelijk' && ex.kind !== 'verhaal').map((ex) => ex.text);
   return {
     chapter: ch.chapter,
@@ -63,7 +63,7 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const dir = path.join(root, 'content', 'chapters');
   const chapters = fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()
     .map((f) => yaml.load(fs.readFileSync(path.join(dir, f), 'utf8')));
-  console.log('hfst  niveau  vragen  antwoordzin  zelf maken  leestekst  makkelijk  situatie   (! = onder de lijn)');
+  console.log('chap   level   items answer words    produced    reading       easy situation   (! = below the line)');
   let below = 0;
   for (const ch of chapters) {
     const m = measure(ch);
@@ -84,6 +84,6 @@ if (import.meta.url === pathToFileURL(process.argv[1]).href) {
       `${String(m.situation).padStart(8)}${flag(ch.chapter >= 5 && m.situation < 4)}`,
     );
   }
-  console.log(`\nDoellijn: ${LINE.map((l) => `${l.level} (H${l.from}–${l.to}) tekst ${l.text.join('–')}, antwoordzin ${l.answer.join('–')}, ≥ ${l.questions} vragen`).join('; ')}.`);
-  console.log(`${below} hoofdstuk(ken) zitten op minstens één punt onder de lijn.`);
+  console.log(`\nTarget line: ${LINE.map((l) => `${l.level} (H${l.from}–${l.to}) text ${l.text.join('–')}, answer sentence ${l.answer.join('–')}, ≥ ${l.questions} questions`).join('; ')}.`);
+  console.log(`${below} chapter(s) are below the line on at least one point.`);
 }

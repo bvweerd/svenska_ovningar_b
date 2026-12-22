@@ -1,4 +1,4 @@
-// Alle pagina's van de site. Zie ui/router.js voor wat een route is.
+// All pages of the site. See ui/router.js for what a route is.
 import { chapterByNo } from './shared.js';
 import { viewHome } from './views/home.js';
 import { viewChapter } from './views/chapter.js';
@@ -6,7 +6,7 @@ import { viewExercise } from './views/exercise.js';
 import { viewMix, viewWeak, viewWeakAll } from './views/review.js';
 import { viewGrammarIndex, viewGrammar } from './views/grammar.js';
 import { viewAbout } from './views/about.js';
-import { viewVerantwoording } from './views/verantwoording.js';
+import { viewMethod } from './views/method.js';
 import { viewProgress } from './views/progress.js';
 import { viewSettings } from './views/settings.js';
 import { viewLink } from './views/sync.js';
@@ -22,7 +22,7 @@ import { viewTest } from './views/practice/test.js';
 import { viewPlacement } from './views/practice/placement.js';
 import { viewGames, viewGame, GAMES } from './views/practice/games.js';
 
-/** Route binnen een hoofdstuk: alleen als het hoofdstuk bestaat en open is. */
+/** Route within a chapter: only if the chapter exists and is open. */
 const inChapter = (view) => ({ params, ...rest }) => {
   const ch = chapterByNo(params.ch);
   return ch?.available ? view(ch, { params, ...rest }) : null;
@@ -31,7 +31,7 @@ const inChapter = (view) => ({ params, ...rest }) => {
 export const routes = [
   { path: '/', view: () => viewHome(), refresh: true },
   { path: '/over', view: () => viewAbout() },
-  { path: '/verantwoording', view: ({ signal }) => viewVerantwoording({ signal }) },
+  { path: '/verantwoording', view: ({ signal }) => viewMethod({ signal }) },
   { path: '/voortgang', view: () => viewProgress(), refresh: true },
   { path: '/instellingen', view: () => viewSettings() },
   { path: '/koppel', view: () => viewLink() },

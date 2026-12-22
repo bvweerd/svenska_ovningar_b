@@ -1,4 +1,4 @@
-// Instellingen: luisteren, thema, antwoorden invoeren, naar de volgende vraag en anoniem meetellen.
+// Settings: listening, theme, entering answers, going to the next question and anonymous counting.
 import { h } from '../dom.js';
 import { crumbs, autoNext, setAutoNext } from '../shared.js';
 import { getInputMode, setInputMode } from '../items/tiles.js';

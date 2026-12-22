@@ -1,21 +1,21 @@
-// Prestaties uitreiken: na elke verandering van de voortgang kijken of er een badge bij is gekomen.
+// Awarding badges: after every change of the progress, check whether a badge was added.
 import { course } from './content.js';
 import { progressStore } from './progress.js';
 import { awardBadges, badgeOverview } from '../core/rewards/badges.js';
 import { trackEvent } from '../platform/analytics.js';
 
-/** Alle badges met hun stand (voor de pagina Prestaties). */
+/** All badges with their state (for the badges page). */
 export const badges = () => badgeOverview(progressStore.get(), course);
 
 /**
- * @param onAward(fresh)  nieuwe badges na iets wat de leerling hier deed (toon een melding).
- * Badges die bij het starten al verdiend blijken (oude voortgang) of via synchroniseren of import
- * binnenkomen, worden stil toegevoegd.
+ * @param onAward(fresh)  new badges after something the learner did here (show a message).
+ * Badges that turn out to be earned already at the start (old progress) or that come in through
+ * synchronization or import are added silently.
  */
 export function initBadges({ onAward = () => {} } = {}) {
-  // Alleen deze delen van de voortgang tellen voor een badge. De pure functies laten ongewijzigde delen
-  // hetzelfde object, dus „niets veranderd” is een vergelijking van verwijzingen (niet bij elke
-  // instelling of „verder waar je was” alle hoofdstukken doorrekenen).
+  // Only these parts of the progress count for a badge. The pure functions keep unchanged parts as the
+  // same object, so "nothing changed" is a comparison of references (no need to go through all chapters
+  // at every setting or "continue where you were").
   const SLICES = ['items', 'srs', 'ex', 'tests', 'games', 'days', 'goalDays', 'dictee', 'badges'];
   let seen = null;
   const award = (state, announce) => {

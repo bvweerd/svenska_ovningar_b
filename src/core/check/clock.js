@@ -1,4 +1,4 @@
-// Klokkijken in het Zweeds: alle gangbare manieren om een tijd te zeggen.
+// Telling the time in Swedish: all common ways to say a time.
 
 export const HOURS = ['tolv', 'ett', 'två', 'tre', 'fyra', 'fem', 'sex', 'sju', 'åtta', 'nio', 'tio', 'elva', 'tolv'];
 
@@ -11,7 +11,7 @@ export function parseTime(time) {
   return { h, min };
 }
 
-/** Zweedse uitdrukkingen zonder "klockan är", meest gebruikelijke eerst. */
+/** Swedish expressions without "klockan är", most common first. */
 export function swedishTime(time) {
   const { h, min } = parseTime(time);
   const cur = HOURS[h % 12];
@@ -33,12 +33,12 @@ export function swedishTime(time) {
   }
 }
 
-/** Antwoordpatronen voor de nakijker (met optioneel "klockan är"). */
+/** Answer patterns for the grader (with optional "klockan är"). */
 export function clockAnswers(time) {
   return swedishTime(time).map((t) => `[Klockan är ]${t}`);
 }
 
-/** Bekende fouten met gerichte tips. */
+/** Known mistakes with specific tips. */
 export function clockFeedback(time) {
   const { h, min } = parseTime(time);
   const cur = HOURS[h % 12];

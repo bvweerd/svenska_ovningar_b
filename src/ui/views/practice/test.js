@@ -1,4 +1,4 @@
-// Toets per hoofdstuk.
+// Test per chapter.
 import { h } from '../../dom.js';
 import { practiceEntries, balancedSample } from '../../../app/content.js';
 import { crumbs, exerciseRunner, findTopic } from '../../shared.js';

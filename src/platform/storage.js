@@ -1,11 +1,11 @@
-// De enige plek die localStorage aanraakt. In een privévenster, bij volle opslag of zonder
-// toestemming gooit de browser fouten; die worden hier opgevangen: lezen geeft dan null,
-// schrijven doet niets (de aanroeper houdt de waarde dan alleen in het geheugen).
-// localStorage wordt bij elke aanroep opnieuw opgezocht, zodat tests hem kunnen vervangen.
+// The only place that touches localStorage. In a private window, with full storage or without
+// permission the browser throws errors; those are caught here: reading then returns null,
+// writing does nothing (the caller then only keeps the value in memory).
+// localStorage is looked up again at every call, so that tests can replace it.
 
 const ls = () => globalThis.localStorage;
 
-/** Waarde als tekst, of null. */
+/** Value as text, or null. */
 export function read(key) {
   try {
     return ls()?.getItem(key) ?? null;
@@ -14,9 +14,9 @@ export function read(key) {
   }
 }
 
-/** Schrijft tekst; null of undefined verwijdert de sleutel. true als het gelukt is. */
 let failed = false;
 
+/** Writes text; null or undefined removes the key. true if it worked. */
 export function write(key, value) {
   try {
     if (value === null || value === undefined) ls().removeItem(key);
@@ -28,14 +28,14 @@ export function write(key, value) {
   }
 }
 
-/** Is opslaan ooit mislukt (opslag vol, privévenster)? Dan blijft voortgang alleen in het geheugen. */
+/** Has saving ever failed (storage full, private window)? Then progress only stays in memory. */
 export const writeFailed = () => failed;
 
 export const remove = (key) => write(key, null);
 
 /**
- * fn() als een ander tabblad deze sleutel verandert (het storage-event van de browser).
- * Geeft false als dat niet kan (geen browser, bijvoorbeeld in tests): lees dan elke keer opnieuw.
+ * fn() when another browser tab changes this key (the storage event of the browser).
+ * Returns false if that is not possible (no browser, for example in tests): then read again every time.
  */
 export function watch(key, fn) {
   if (typeof window === 'undefined' || typeof window.addEventListener !== 'function') return false;
@@ -45,7 +45,7 @@ export function watch(key, fn) {
   return true;
 }
 
-/** JSON-waarde, of fallback als er niets (geldigs) staat. */
+/** JSON value, or fallback if there is nothing (valid). */
 export function readJson(key, fallback = null) {
   const raw = read(key);
   if (raw === null) return fallback;

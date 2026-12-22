@@ -1,6 +1,6 @@
-// Verantwoording: hoe de oefenstof is opgebouwd en waarom. Dezelfde metingen als het rapport inhoud en
-// didactiek in CI (scripts/content-report.mjs), bij elke build berekend (virtual:verantwoording), hier
-// leesbaar gemaakt met eenvoudige grafieken in HTML. Elke grafiek heeft ook een tabel.
+// Verantwoording: how the course material is built up and why. The same measurements as the report on content and
+// didactics in CI (scripts/content-report.mjs), calculated at every build (virtual:method), made readable
+// here with simple charts in HTML. Every chart also has a table.
 import { h, fill, scrollBehavior } from '../dom.js';
 import { crumbs } from '../shared.js';
 
@@ -12,10 +12,10 @@ const STRANDS = [
   { key: 'vorm', label: 'Vorm oefenen', short: 'vorm' },
 ];
 
-export function viewVerantwoording({ signal } = {}) {
+export function viewMethod({ signal } = {}) {
   document.title = 'Verantwoording · Svenska övningar';
   const body = h('div', { class: 'vw-body' }, h('p', { class: 'muted' }, 'Gegevens laden …'));
-  import('virtual:verantwoording')
+  import('virtual:method')
     .then(({ default: data }) => {
       if (!signal?.aborted) fill(body, content(data));
     })
@@ -30,7 +30,7 @@ export function viewVerantwoording({ signal } = {}) {
   );
 }
 
-// ---------- inhoud ----------
+// ---------- content ----------
 
 function content(d) {
   const t = d.totals;
@@ -128,11 +128,11 @@ function attentionBlock(d) {
     h('ul', {}, a.map((f) => h('li', {}, h('strong', {}, `H${f.chapter}: `), f.text))));
 }
 
-// ---------- bouwstenen ----------
+// ---------- building blocks ----------
 
 const principle = (title, text, href) => h('li', {}, h('strong', {}, title), '. ', text, href ? [' ', h('a', { href: `#/verantwoording`, 'data-anchor': href.slice(1), onclick: jump }, 'Bekijk')] : null);
 
-/** In-pagina-link zonder de hash-router te storen. */
+/** In-page link without disturbing the hash router. */
 function jump(e) {
   e.preventDefault();
   document.getElementById(e.currentTarget.dataset.anchor)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
@@ -150,12 +150,12 @@ function figure(title, chart) {
   return h('figure', { class: 'vw-fig' }, h('figcaption', {}, title), chart);
 }
 
-/** Eén rij per hoofdstuk: label links, grafiek rechts. */
+/** One row per chapter: label on the left, chart on the right. */
 function rows(chs, draw) {
   return h('div', { class: 'vw-rows' }, chs.map((c) => h('div', { class: 'vw-row' }, h('span', { class: 'vw-label' }, `H${c.ch}`), draw(c))));
 }
 
-/** Gestapelde balk met delen; label in het deel als het breed genoeg is. */
+/** Stacked bar with parts; label inside the part if it is wide enough. */
 function stackBar(parts, total) {
   return h('div', { class: 'vw-bar vw-stack', role: 'img', 'aria-label': parts.map((p) => `${p.label} ${pct(p.n, total)}%`).join(', ') },
     parts.filter((p) => p.n).map((p) => {
@@ -164,14 +164,14 @@ function stackBar(parts, total) {
     }));
 }
 
-/** Twee dunne balken onder elkaar, elk met hun percentage. */
+/** Two thin bars below each other, each with its percentage. */
 function pairBars(parts) {
   return h('div', { class: 'vw-pair' }, parts.map((p) => h('div', { class: 'vw-pair-row' },
     h('div', { class: 'vw-track', title: `${p.label}: ${p.p}%` }, h('span', { class: `vw-fill ${p.cls}`, style: `width: ${p.p}%` })),
     h('span', { class: 'vw-val' }, `${p.p}%`))));
 }
 
-/** Percentagebalk met een streep bij het doel. */
+/** Percentage bar with a line at the target. */
 function pctBar(p, target, detail) {
   return h('div', { class: 'vw-pair-row' },
     h('div', { class: 'vw-track', title: `${p}% (${detail})` },
@@ -180,7 +180,7 @@ function pctBar(p, target, detail) {
     h('span', { class: 'vw-val' }, `${p}%`, p < target ? h('span', { class: 'vw-flag' }, ' !') : null));
 }
 
-/** Stip per hoofdstuk op een as, met het doelvak van zijn niveau. */
+/** Dot per chapter on an axis, with the target range of its level. */
 function rangeRows(chs, value, band, digits, lineOf) {
   const all = chs.flatMap((c) => [value(c), ...(lineOf(c) ? band(lineOf(c)) : [])]);
   const min = Math.max(0, Math.floor(Math.min(...all) * 0.8));
@@ -201,7 +201,7 @@ function rangeRows(chs, value, band, digits, lineOf) {
     h('div', { class: 'vw-pair-row' }, h('div', { class: 'vw-ticks' }, h('span', {}, nf(min)), h('span', {}, nf((min + max) / 2, (min + max) % 2 ? 1 : 0)), h('span', {}, nf(max))), h('span', {}))));
 }
 
-/** Stippen per makkelijke tekst op een as van 80 tot 100%, met een streep bij het doel. */
+/** Dots per easy text on an axis from 80 to 100%, with a line at the target. */
 function easyRows(chs, goal) {
   const lo = 80;
   const at = (k) => `${Math.max(0, ((k * 100 - lo) / (100 - lo)) * 100)}%`;

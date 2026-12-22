@@ -1,13 +1,13 @@
-// Synchronisatie van voortgang tussen apparaten via de Cloudflare Worker (worker/src/sync.js).
+// Synchronization of progress between devices through the Cloudflare Worker (worker/src/sync.js).
 //
-// Een synccode (16 tekens, geen account) koppelt apparaten. De code staat in de opslag van de browser onder een
-// sleutel die beide sites delen (zelfde domein): één keer koppelen geldt voor de A1–A2- én de B1–B2-site.
-// Elke site bewaart wel zijn eigen voortgang. Samenvoegen gebeurt hier, met mergeStates (core/progress/merge.js).
+// A sync code (16 characters, no account) links devices. The code is in the browser storage under a key that
+// both sites share (same domain): linking once works for the A1–A2 and the B1–B2 site.
+// Each site does keep its own progress. Merging happens here, with mergeStates (core/progress/merge.js).
 import { SYNC_URL, STORAGE_PREFIX } from '../config.js';
 import { hashItem } from '../core/hash.js';
 import { read, write, readJson, writeJson } from './storage.js';
 
-// De voortgang zelf: main.js geeft mee hoe je hem leest en samenvoegt (bindProgress).
+// The progress itself: main.js passes in how to read and merge it (bindProgress).
 let progress = { snapshot: () => ({}), merge: () => false };
 export function bindProgress(snapshot, merge) {
   progress = { snapshot, merge };
@@ -22,7 +22,7 @@ const ALPHABET = '0123456789abcdefghjkmnpqrstvwxyz';
 export const syncConfigured = () => !!SYNC_URL;
 
 
-/** Code zoals iemand hem intypt → 16 tekens, of null. Spaties, streepjes, hoofdletters en o/i/l mogen. */
+/** Code as someone types it → 16 characters, or null. Spaces, hyphens, capitals and o/i/l are allowed. */
 export function normalizeCode(input) {
   const c = String(input ?? '').toLowerCase().replace(/[\s-]/g, '').replace(/o/g, '0').replace(/[il]/g, '1');
   return /^[0-9abcdefghjkmnpqrstvwxyz]{16}$/.test(c) ? c : null;
@@ -52,23 +52,23 @@ function meta() {
 
 export const lastSync = () => meta().at ?? null;
 
-/** Koppellink voor een ander apparaat: opent de site en vraagt of dat apparaat mee wil doen. */
+/** Link for another device: opens the site and asks whether that device wants to join. */
 export function linkFor(code, base = location.href.split('#')[0]) {
   return `${base}#/koppel/${formatCode(code)}`;
 }
 
-// ---------- De code als wachtwoord ----------
-// Wist iemand de sitegegevens, dan is de code weg (hij staat in de opslag van de browser). Een wachtwoord blijft
-// staan, en gaat met de wachtwoordsynchronisatie van de browser mee naar andere apparaten. Chrome en Edge
-// hebben daarvoor een API (PasswordCredential): de site vraagt zelf om op te slaan en haalt de code met één
-// tik terug. Andere browsers bieden opslaan aan als je het formulier op de pagina Voortgang verstuurt.
+// ---------- The code as a password ----------
+// If someone clears the site data, the code is gone (it is in the browser storage). A password stays, and
+// the browser's password synchronization takes it along to other devices. Chrome and Edge have an API for
+// that (PasswordCredential): the site itself asks to save it and gets the code back with one tap. Other
+// browsers offer to save it when you submit the form on the progress page.
 
-/** Vaste gebruikersnaam: één wachtwoord voor beide sites (zelfde domein, zelfde code). */
+/** Fixed user name: one password for both sites (same domain, same code). */
 export const PASSWORD_USER = 'Svenska övningar';
 
 export const passwordApi = () => typeof window !== 'undefined' && 'PasswordCredential' in window && !!navigator.credentials?.store;
 
-/** Chrome/Edge: vraag de browser de code als wachtwoord op te slaan. → of het gevraagd kon worden. */
+/** Chrome/Edge: ask the browser to save the code as a password. → whether it could be asked. */
 export async function storeCodeAsPassword(code) {
   if (!passwordApi()) return false;
   try {
@@ -79,7 +79,7 @@ export async function storeCodeAsPassword(code) {
   }
 }
 
-/** Chrome/Edge: de opgeslagen code (de browser vraagt eerst of het mag), of null. */
+/** Chrome/Edge: the saved code (the browser first asks for permission), or null. */
 export async function codeFromPassword() {
   if (!passwordApi()) return null;
   try {
@@ -95,9 +95,9 @@ const url = (code, extra = '') => `${SYNC_URL.replace(/\/?$/, '/')}sync/${code}?
 let running = null;
 
 /**
- * Gezipt versturen kan als de browser het kan (CompressionStream) en de Worker het aangeeft (gzip: true in
- * zijn antwoord; een oudere Worker zegt dat niet). De voortgang wordt zo ±5× kleiner: minder verkeer en ruim
- * onder de grens per site, ook als alles af is.
+ * Sending gzipped is possible if the browser can do it (CompressionStream) and the Worker says so (gzip: true
+ * in its answer; an older Worker does not say that). This makes the progress ±5× smaller: less traffic and well
+ * below the limit per site, even when everything is done.
  */
 async function requestBody(text, workerGzip) {
   if (!workerGzip || typeof CompressionStream !== 'function') return { body: text, type: 'application/json', size: text.length };
@@ -106,9 +106,9 @@ async function requestBody(text, workerGzip) {
 }
 
 /**
- * Haalt de voortgang van andere apparaten op, voegt samen en stuurt het resultaat terug.
- * @param opts.onlyIfChanged  niets doen als hier niets veranderd is sinds de vorige keer (bij weggaan)
- * @returns { changed } changed = er is hier iets bijgekomen; of null als synchroniseren niet aan staat
+ * Fetches the progress of other devices, merges it and sends the result back.
+ * @param opts.onlyIfChanged  do nothing if nothing changed here since the last time (when leaving)
+ * @returns { changed } changed = something was added here; or null if synchronization is not switched on
  */
 export function syncNow(opts = {}) {
   const code = getCode();
@@ -154,7 +154,7 @@ async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = 
       method: 'PUT',
       headers: { 'Content-Type': type },
       body,
-      // Ook bij weggaan nog versturen (keepalive), maar dat mag hooguit 64 kB zijn.
+      // Still send when leaving (keepalive), but that may be at most 64 kB.
       keepalive: size < 60000,
       signal: timeout(),
     });
@@ -165,20 +165,20 @@ async function doSync({ onlyIfChanged = false, fetchImpl = globalThis.fetch } = 
       return { changed };
     }
     if (res.status !== 409) throw new Error(answer?.error ?? `HTTP ${res.status}`);
-    remote = answer; // iemand anders was eerder: opnieuw samenvoegen
+    remote = answer; // someone else was first: merge again
   }
   throw new Error('steeds een conflict');
 }
 
-/** Bij terugkomen in de app hooguit zo vaak ophalen (10 minuten). */
+/** When returning to the app, fetch at most this often (10 minutes). */
 const RESYNC_MS = 10 * 60 * 1000;
 
 /**
- * Synchroniseert vanzelf, zuinig met verkeer naar de database: bij het openen, bij weggaan (tabblad of
- * app op de achtergrond; alleen als er hier iets veranderd is), bij weer online komen, en bij terugkomen
- * hooguit eens per RESYNC_MS. Niet bij elke paginawissel: wat je oefent, gaat mee bij weggaan.
- * @param onChange  wordt aangeroepen als er voortgang van een ander apparaat is bijgekomen (optioneel;
- *                  de app luistert zelf naar de voortgang, zie main.js)
+ * Synchronizes automatically, sparing traffic to the database: on opening, on leaving (browser tab or
+ * app in the background; only if something changed here), on coming back online, and on returning
+ * at most once per RESYNC_MS. Not at every page change: what you practise goes along when you leave.
+ * @param onChange  called when progress from another device was added (optional;
+ *                  the app itself listens to the progress, see main.js)
  */
 export function initSync(onChange = () => {}) {
   if (!syncConfigured()) return;

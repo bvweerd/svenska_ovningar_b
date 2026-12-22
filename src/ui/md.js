@@ -1,5 +1,5 @@
-// Minimale markdown voor grammatica-kaarten: koppen, alinea's, lijsten, tabellen,
-// **vet**, *cursief*, ~~doorgestreept~~ en `code`. Invoer wordt eerst ge-escaped.
+// Minimal markdown for grammar cards: headings, paragraphs, lists, tables,
+// **bold**, *italic*, ~~struck through~~ and `code`. Input is escaped first.
 import { escapeHtml } from './dom.js';
 
 export function inline(s) {
@@ -30,7 +30,7 @@ export function markdown(src) {
       const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       const body = rows.filter((r) => !/^\s*\|[\s:|-]+\|?\s*$/.test(r));
       const [first, ...rest] = body;
-      if (first === undefined) continue; // alleen een scheidingsregel: geen tabel
+      if (first === undefined) continue; // only a separator line: not a table
       out.push(
         '<div class="table-wrap"><table><thead><tr>' +
           cells(first).map((c) => `<th>${inline(c)}</th>`).join('') +

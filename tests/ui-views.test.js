@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// Elke pagina van de site, getekend door de echte app (main.js met router, menu en componenten), zoals
-// de rooktest in de browser doet: geen fout, een gevulde pagina, en een paar interacties per pagina.
+// Every page of the site, drawn by the real app (main.js with router, menu and components), like
+// the smoke test does in the browser: no error, a filled page, and a few interactions per page.
 import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import './helpers/external-scripts.js';
@@ -15,7 +15,7 @@ const chapterNumbers = () => fs.readdirSync(path.join(process.cwd(), 'content', 
 const errors = [];
 const app = () => document.getElementById('app');
 
-/** Ga naar een pagina en wacht tot de router getekend heeft. */
+/** Go to a page and wait until the router has drawn it. */
 async function go(path) {
   location.hash = `#${path}`;
   window.dispatchEvent(new HashChangeEvent('hashchange'));
@@ -25,7 +25,7 @@ async function go(path) {
 
 beforeAll(async () => {
   document.body.innerHTML = body;
-  // Geen GoatCounter in de test (de app laadt dan geen extern script).
+  // No GoatCounter in the test (then the app loads no external script).
   localStorage.setItem('svensk-ovningar:analytics-opt-out', '1');
   window.addEventListener('error', (e) => errors.push(String(e.message ?? e.error)));
   window.scrollTo = () => {};
@@ -41,7 +41,7 @@ afterEach(() => {
 const STATIC = ['/', '/over', '/verantwoording', '/voortgang', '/instellingen', '/koppel', '/koppel/abcd', '/luisteren', '/grammatica', '/herhalen',
   '/prestaties', '/statistieken', '/oefenen', '/oefenen/herhaling', '/oefenen/werkwoorden', '/oefenen/luisteren', '/oefenen/spel', '/bestaat-niet'];
 
-describe('elke pagina wordt getekend', () => {
+describe('every page is drawn', () => {
   for (const path of STATIC) {
     it(path, async () => {
       const el = await go(path);
@@ -50,7 +50,7 @@ describe('elke pagina wordt getekend', () => {
     });
   }
 
-  it('verantwoording laadt de gegevens en toont grafieken en tabellen', async () => {
+  it('verantwoording loads the data and shows charts and tables', async () => {
     const el = await go('/verantwoording');
     for (let i = 0; i < 50 && !el.querySelector('.vw-fig'); i++) await new Promise((r) => setTimeout(r, 20));
     expect(el.querySelectorAll('.vw-fig').length).toBeGreaterThan(3);
@@ -58,16 +58,16 @@ describe('elke pagina wordt getekend', () => {
     expect(el.textContent).toContain('Soorten oefenen');
   });
 
-  it('alle spellen', async () => {
+  it('all games', async () => {
     const el = await go('/oefenen/spel');
     const games = [...el.querySelectorAll('a[href*="/spel/"]')].map((a) => a.getAttribute('href').slice(1));
     expect(games.length).toBeGreaterThan(0);
     for (const g of games) expect((await go(g)).childElementCount).toBeGreaterThan(0);
   });
 
-  // course staat pas na beforeAll vast; de hoofdstuknummers lezen we hier al uit de inhoud.
+  // course is only known after beforeAll; here we already read the chapter numbers from the content.
   for (const no of chapterNumbers()) {
-    it(`hoofdstuk ${no} met al zijn onderdelen, oefeningen en uitleg`, async () => {
+    it(`chapter ${no} with all its parts, exercises and explanations`, async () => {
       const ch = course.find((c) => c.chapter === no);
       if (!ch?.available) return;
       const el = await go(`/k/${ch.chapter}`);
@@ -85,8 +85,8 @@ describe('elke pagina wordt getekend', () => {
   }
 });
 
-describe('interacties op pagina’s', () => {
-  it('menu: hoofdstukken openen en sluiten', async () => {
+describe('interactions on pages', () => {
+  it('menu: open and close chapters', async () => {
     await go('/');
     const btn = document.querySelector('#menu .has-sub');
     btn.click();
@@ -95,13 +95,13 @@ describe('interacties op pagina’s', () => {
     expect(btn.getAttribute('aria-expanded')).toBe('false');
   });
 
-  it('thema wisselen', async () => {
+  it('switch the theme', async () => {
     const before = document.documentElement.dataset.theme;
     document.getElementById('theme').click();
     expect(document.documentElement.dataset.theme).not.toBe(before);
   });
 
-  it('een oefening maken tot het eind van de ronde', async () => {
+  it('do an exercise until the end of the round', async () => {
     const ch = course.find((c) => c.available && c.chapter >= 1);
     const ex = ch.exercises.find((e) => e.items.length >= 3 && e.items.every((it) => it.type === 'mc'));
     const el = await go(`/k/${ch.chapter}/o/${ex.id}`);
@@ -109,7 +109,7 @@ describe('interacties op pagina’s', () => {
       const card = [...el.querySelectorAll('article.item')].find((c) => !c.classList.contains('is-done') && !c.classList.contains('is-revealed') && !c.dataset.tried);
       if (card) card.dataset.tried = '1';
       if (!card) break;
-      // Opties proberen tot de vraag goed is, zoals een leerling.
+      // Try options until the question is right, like a learner.
       for (const radio of card.querySelectorAll('input[type="radio"]')) {
         if (card.classList.contains('is-done')) break;
         radio.checked = true;
@@ -118,11 +118,11 @@ describe('interacties op pagina’s', () => {
       }
     }
     expect(el.querySelectorAll('article.item.is-done').length).toBeGreaterThan(0);
-    // De voortgang is opgeslagen.
+    // The progress has been saved.
     expect(Object.keys(localStorage).some((k) => k.endsWith(':progress:v2'))).toBe(true);
   });
 
-  it('instellingen: knoppen en keuzes werken zonder fout', async () => {
+  it('settings: buttons and choices work without an error', async () => {
     const el = await go('/instellingen');
     for (const input of el.querySelectorAll('input[type="checkbox"], input[type="radio"]')) {
       input.click();
@@ -134,7 +134,7 @@ describe('interacties op pagina’s', () => {
     }
   });
 
-  it('voortgang: exporteren geeft een bestand', async () => {
+  it('progress: exporting gives a file', async () => {
     const el = await go('/voortgang');
     URL.createObjectURL = vi.fn(() => 'blob:x');
     URL.revokeObjectURL = vi.fn();

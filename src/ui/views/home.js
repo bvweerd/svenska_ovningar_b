@@ -1,4 +1,4 @@
-// Startpagina.
+// Home page.
 import { h } from '../dom.js';
 import { course, levels } from '../../app/content.js';
 import { SITE_TEXT, SIBLING } from '../../config.js';
@@ -15,9 +15,9 @@ export function viewHome() {
   const last = continueTarget();
   const open = course.filter((c) => c.available);
   const first = open[0];
-  // Voortgang over alle hoofdstukken, alleen als er al iets gemaakt is.
-  // Als zin, niet als balk: na een paar oefeningen staat een balk over alle stof nog op 0%.
-  // Eén keer per hoofdstuk uitrekenen: voor het totaal en voor de kaart van het hoofdstuk.
+  // Progress over all chapters, only if something has been done.
+  // As a sentence, not as a bar: after a few exercises a bar over all material is still at 0%.
+  // Calculate once per chapter: for the total and for the card of the chapter.
   const progress = new Map(open.map((c) => [c, chapterProgress(c)]));
   const totals = open.reduce((t, c) => {
     const p = progress.get(c);
@@ -27,7 +27,7 @@ export function viewHome() {
     h('section', { class: 'hero' },
       h('h1', {}, 'Svenska övningar'),
       h('p', { class: 'lead' }, SITE_TEXT.lead),
-      // Eerste bezoek: meteen een duidelijke knop om te beginnen, nog vóór de uitleg.
+      // First visit: a clear button to start right away, even before the explanation.
       !last && first
         ? h('div', { class: 'actions hero-actions' },
             h('a', { class: 'btn primary', href: `#/k/${first.chapter}` }, `Begin met ${first.title.toLowerCase()}: ${splitTheme(first.theme).name}`))
@@ -39,7 +39,7 @@ export function viewHome() {
         : null,
       h('p', { class: 'muted' }, SIBLING.home[0], h('a', { href: SIBLING.href }, SIBLING.home[1]), SIBLING.home[2]),
     ),
-    // Verder gaan is het belangrijkste: vóór de meldingen over de app en de uitleg.
+    // Continuing is the most important: before the notices about the app and the explanation.
     last
       ? h('a', { class: 'continue', href: last.href },
           h('span', { class: 'eyebrow' }, 'Verder waar je gebleven was'),
@@ -54,7 +54,7 @@ export function viewHome() {
           h('strong', {}, due ? `${due} ${due === 1 ? 'vraag staat' : 'vragen staan'} voor je klaar` : 'Werkwoordtrainer, flitskaarten en snelle rondes'),
           h('span', { class: 'streak-line' }, streakText()));
       })(),
-      // Prestaties pas tonen als er al iets gemaakt is.
+      // Show badges only when something has been done.
       totals.done
         ? (() => {
             const b = badgeSummary();
@@ -89,7 +89,7 @@ export function viewHome() {
   );
 }
 
-/** „ · 1 van 3 doelen” als er al een doel behaald is. */
+/** " · 1 van 3 doelen" (1 of 3 goals) if a goal has been achieved. */
 function goalsLine(ch) {
   const st = canDoStatus(ch);
   const done = st.filter((x) => x.done).length;

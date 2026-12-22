@@ -1,11 +1,10 @@
-// Luisterknoppen en de tekst die bij een vraag hoort om voor te lezen.
+// Listen buttons and the text of a question to read aloud.
 import { h } from '../dom.js';
 import { speak, stop, isSpeaking, speechSupported, speechStatus, getRate, setRate } from '../../platform/speech.js';
 
-/** Kleine keuzelijst voor de voorleessnelheid (geldt overal). */
 /**
- * Korte melding dat de voorleesstem een computerstem is. speech-extra: verborgen als er geen
- * Zweedse stem is (dan is er ook niets voor te lezen).
+ * Short note that the voice is a computer voice. speech-extra: hidden if there is no Swedish voice (then there is
+ * nothing to read aloud either).
  */
 export function voiceNote() {
   return h('p', { class: 'muted small voice-note speech-extra', lang: 'nl' },
@@ -13,6 +12,7 @@ export function voiceNote() {
     h('a', { href: '#/luisteren' }, 'Luisteren instellen'));
 }
 
+/** Small select for the reading speed (applies everywhere). */
 export function speedSelect() {
   if (!speechSupported()) return null;
   const opts = [0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.2];
@@ -26,7 +26,7 @@ export function speedSelect() {
   });
   const label = h('span', { class: 'speed-now' }, `${Math.round(nearest * 100)}%`);
   sel.addEventListener('change', () => { label.textContent = `${Math.round(Number(sel.value) * 100)}%`; });
-  // Klein uitklapmenu, zodat de snelheid niet bij elke tekst ruimte inneemt.
+  // Small dropdown menu, so that the speed does not take up space at every text.
   return h('details', { class: 'speed-menu' },
     h('summary', { title: 'Voorleessnelheid' }, h('span', { 'aria-hidden': 'true' }, '⚙'), h('span', { class: 'sr-only' }, 'Voorleessnelheid '), label),
     h('label', { class: 'speed' }, h('span', {}, 'Snelheid'), sel));
@@ -38,7 +38,7 @@ const ICON_STOP = '<svg viewBox="0 0 24 24" aria-hidden="true" width="18" height
 let seq = 0;
 
 /**
- * Knop die Zweedse tekst voorleest; nog een keer klikken stopt.
+ * Button that reads Swedish text aloud; clicking again stops it.
  * opts: { label, rate, className, getText }
  */
 export function speakButton(text, { label = 'Luister', rate, className = '', getText } = {}) {

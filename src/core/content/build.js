@@ -1,10 +1,10 @@
-// Zet ruwe hoofdstukinhoud (YAML) om naar het model dat de site gebruikt,
-// inclusief automatisch gegenereerde woordenschatoefeningen.
+// Converts raw chapter content (YAML) to the model that the site uses,
+// including automatically generated vocabulary exercises.
 import { normalize, variants } from '../check/normalize.js';
 import { firstLetters } from '../items/text.js';
 import { hintFor, selfChecking, isGradable } from '../items/index.js';
 
-/** Eenvoudige, voorspelbare pseudo-random generator (zodat builds en tests stabiel zijn). */
+/** Simple, predictable pseudo-random generator (so that builds and tests are stable). */
 export function rng(seed) {
   let s = seed >>> 0 || 1;
   return () => {
@@ -23,13 +23,13 @@ export function shuffle(arr, rand = Math.random) {
 }
 
 const article = (sv) => (sv.match(/^(en|ett) /) ?? [])[1];
-// Soort woord, zodat de foute keuzes op het goede antwoord lijken (zelfstandig naamwoord met lidwoord, werkwoord …).
+// Kind of word, so that the wrong options look like the correct answer (noun with article, verb …).
 const kind = (v) => (article(v.sv) ? 'noun' : v.sv.startsWith('att ') ? 'verb' : 'other');
-// Nederlandse vertaling zonder lidwoorden: "een buurman, een buurvrouw" → "buurman, buurvrouw".
+// Dutch translation without articles: "een buurman, een buurvrouw" → "buurman, buurvrouw".
 const nlBare = (nl) => nl.replace(/(^|, )(een|de|het) /g, '$1');
 const bare = (sv) => sv.replace(/^(en|ett|att) /, '');
 
-/** Lange woordenlijsten worden per ronde van zoveel woorden geoefend (zie pickRound in core/progress/record.js). */
+/** Long word lists are practised in rounds of this many words (see pickRound in core/progress/record.js). */
 export const VOCAB_ROUND = 10;
 
 export const list = (x) => [].concat(x ?? []);
@@ -37,18 +37,20 @@ export const list = (x) => [].concat(x ?? []);
 const words = (t) => normalize(t).split(/\s+/);
 const lettersHelp = (answer) => `Het woord ${firstLetters([answer])}.`;
 
-// Terugval als de site geen meervoudkaart met `hint` heeft (anders geldt die, zie vocabExercises).
+// Fallback if the site has no plural card with a `hint` (otherwise that one is used, see vocabExercises).
 const PLURAL_HELP = 'Vuistregels: en-woord op -a → **-or**, veel en-woorden → **-ar**, klemtoon op de laatste lettergreep (ook ett-woorden) of een leenwoord → **-er**, '
   + 'ett-woord op een onbeklemtoonde klinker → **-n**, ett-woord op een medeklinker → **geen uitgang**. Sommige woorden veranderen van klinker.';
 
-/** Eerste betekenis zonder lidwoord en toelichting: "een klok, een horloge" → "klok". */
-// Een toelichting vast aan een woord valt weg zonder de woorden aan elkaar te plakken: "een (telefoon)gesprek" → "gesprek".
+/**
+ * First meaning without article and explanation: "een klok, een horloge" → "klok".
+ * An explanation attached to a word is dropped without gluing words together: "een (telefoon)gesprek" → "gesprek".
+ */
 const firstSense = (nl) => nlBare(nl.replace(/\([^)]*\)(?=\S)/g, '').replace(/\s*\([^)]*\)/g, '').split(',')[0].trim());
 const BOLD = /\*\*([^*]+)\*\*/g;
 
 /**
- * Woord in een voorbeeldzin: ex = "Jag tar **bussen** varje morgon." (precies één vet stuk).
- * Geeft { text, answer } met ___ op de plek van het vette stuk, of null.
+ * Word in an example sentence: ex = "Jag tar **bussen** varje morgon." (exactly one bold part).
+ * Returns { text, answer } with ___ in place of the bold part, or null.
  */
 export function exampleGap(ex) {
   const hits = [...String(ex ?? '').matchAll(BOLD)];
@@ -57,16 +59,16 @@ export function exampleGap(ex) {
 }
 
 /**
- * Woord-entry in content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, note?, tips? }
- * tips: extra foutregels ({ match, tip }) voor de invulzin uit ex (issue #93).
- *   def  bepaalde vorm enkelvoud (bilen; of een lijst als beide goed zijn), pl  meervoud (bilar; of een lijst als beide goed zijn),
- *   plDef  bepaalde vorm meervoud (bilarna; alleen voor de tip bij die veelgemaakte fout),
- *   mass  true als het woord meestal zonder lidwoord wordt gebruikt (ha feber, fira jul);
- *         dan is het woord zonder en/ett ook goed, met een uitleg over het geslacht,
- *   ex   Zweedse voorbeeldzin met het woord **vet**, exNl  de Nederlandse vertaling daarvan,
- *   note  extra uitleg na de vertaalvraag (bijvoorbeeld een betekenis die je niet moet verwarren).
- * @param nounTopic    onderwerp voor de en/ett-oefening: "substantiv" als de cursus daar een
- *                     uitlegkaart voor heeft (A1–A2), anders "woordenschat". Zo ook pluralTopic.
+ * Word entry in the content: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, note?, tips? }
+ * tips: extra feedback rules ({ match, tip }) for the gap sentence from ex (issue #93).
+ *   def  definite singular (bilen; or a list if both are correct), pl  plural (bilar; or a list if both are correct),
+ *   plDef  definite plural (bilarna; only for the tip about that common mistake),
+ *   mass  true if the word is mostly used without an article (ha feber, fira jul);
+ *         then the word without en/ett is also correct, with an explanation of the gender,
+ *   ex   Swedish example sentence with the word in **bold**, exNl  its Dutch translation,
+ *   note  extra explanation after the translation item (for example a meaning not to confuse it with).
+ * @param nounTopic    topic for the en/ett exercise: "substantiv" if the course has an explanation
+ *                     card for it (A1–A2), otherwise "woordenschat". The same goes for pluralTopic.
  */
 export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', pluralTopic = 'woordenschat', pluralFrom = 0, cardHints = new Map(), verbs = new Map() } = {}) {
   if (!vocab?.length) return [];
@@ -79,7 +81,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
     instruction: 'Kies de juiste Nederlandse vertaling.',
     topic: 'woordenschat',
     generated: true,
-    // Alleen herkennen: in de herhaling komt een vorm waarin je het woord zelf maakt (srs.dueItems).
+    // Recognition only: the review uses a form in which you produce the word yourself (srs.dueItems).
     receptive: true,
     shuffle: true,
     roundSize: VOCAB_ROUND,
@@ -87,7 +89,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       const pool = shuffle(vocab.filter((o) => o.nl !== v.nl), rand);
       const same = pool.filter((o) => kind(o) === kind(v));
       const others = [...same, ...pool.filter((o) => kind(o) !== kind(v))].slice(0, 3).map((o) => o.nl);
-      // Meestal zonder lidwoord (ha tur, fira jul): dan ook zo tonen; „en tur” is iets anders (een ritje).
+      // Mostly without an article (ha tur, fira jul): show it that way too; "en tur" is something else (a ride).
       const shown = v.mass && article(v.sv) ? bare(v.sv) : v.sv;
       return { id: v.sv, type: 'mc', prompt: shown, say: shown, options: [v.nl, ...others], answer: 0 };
     }),
@@ -112,7 +114,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
         });
       }
       const defs = list(v.def).filter((d) => d !== bare(v.sv));
-      // Nederlands met de/het („het weer”): dan is de bepaalde vorm (vädret) ook een goede vertaling.
+      // Dutch with de/het ("het weer"): then the definite form (vädret) is also a correct translation.
       const nlDefinite = /^(de|het) /.test(v.nl);
       if (art && defs.length && !nlDefinite) {
         feedback.push({ match: defs, tip: `Dat is de bepaalde vorm. Gevraagd wordt de onbepaalde vorm: ${v.mass ? `„${bare(v.sv)}”` : `„${v.sv}”`}.` });
@@ -162,7 +164,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
     });
   }
 
-  // Het meervoud pas oefenen vanaf het hoofdstuk waarin het wordt uitgelegd (pluralFrom).
+  // Practise the plural only from the chapter that explains it (pluralFrom).
   const plurals = chapterNo >= pluralFrom ? vocab.filter((v) => article(v.sv) && v.pl) : [];
   if (plurals.length) {
     exercises.push({
@@ -173,7 +175,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       generated: true,
       shuffle: true,
       roundSize: VOCAB_ROUND,
-      // Regelhint: de vuistregels, niet de beginletters (die herhaalden het enkelvoud).
+      // Rule hint: the rules of thumb, not the first letters (those only repeated the singular).
       help: cardHints.get('plural') ?? PLURAL_HELP,
       items: plurals.map((v) => {
         const pl = list(v.pl);
@@ -204,12 +206,12 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       generated: true,
       shuffle: true,
       roundSize: VOCAB_ROUND,
-      // Geen zichtbare hint met het grondwoord: die verklapte vaak het antwoord (förmiddag →
-      // förmiddagen). Wie het woord niet weet, vraagt het met de knop Hint (telt dan niet als in één
-      // keer goed). Het grondwoord typen waar een andere vorm hoort, geeft een gerichte tip.
+      // No visible hint with the base word: it often gave away the answer (förmiddag → förmiddagen).
+      // Whoever does not know the word asks for it with the Hint button (which then does not count as correct
+      // at the first attempt). Typing the base word where another form is needed gives a specific tip.
       items: examples.map(({ v, gap }) => {
         const base = bare(v.sv);
-        // Is het grondwoord zelf al goed (een woord dat niet verbuigt)? Dan geen tip over de vorm.
+        // Is the base word itself already correct (a word that does not inflect)? Then no tip about the form.
         const same = variants([gap.answer]).includes(normalize(base)) || /[()[\]{}|]/.test(base);
         const feedback = [
           ...formTips(v, gap.answer, verbs),
@@ -222,8 +224,8 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
           type: 'gap',
           prompt: v.exNl,
           text: gap.text,
-          // Verbuigt het woord, dan is het grondwoord een hint (de vorm blijft het werk); zo niet, dan
-          // zou het grondwoord het hele antwoord zijn: dan alleen de beginletters.
+          // If the word inflects, the base word is a hint (the form is still the work); if not, the
+          // base word would be the whole answer: then only the first letters.
           help: same || variants([gap.answer]).some((a) => words(base).includes(a)) ? lettersHelp(gap.answer) : `Het woord is „${base}” (${firstSense(v.nl)}). Welke vorm hoort in deze zin?`,
           gaps: [{ answers: [gap.answer], ...(feedback.length ? { feedback } : {}) }],
           ...(forms ? { explain: forms } : {}),
@@ -234,7 +236,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
   return exercises;
 }
 
-/** Uitleg na een meervoudsvraag: bij welke groep het meervoud hoort, met een bekend voorbeeld. */
+/** Explanation after a plural item: which group the plural belongs to, with a familiar example. */
 const PLURAL_GROUPS = [
   ['-or', 'en flicka – flickor'], ['-ar', 'en bil – bilar'], ['-er', 'en stad – städer'],
   ['-r', 'en bio – bior'], ['-n', 'ett äpple – äpplen'], ['geen uitgang', 'ett hus – hus'],
@@ -260,7 +262,7 @@ export function pluralNote(v) {
 }
 
 const oneOrMore = (x) => (Array.isArray(x) ? x : [x]);
-/** Een werkwoord uit de woordenlijst (att gifta sig, att komma fram) → { verb (uit verbs.yaml), rest }. */
+/** A verb from the word list (att gifta sig, att komma fram) → { verb (from verbs.yaml), rest }. */
 function verbOf(v, verbs) {
   const m = /^att (\S+)(.*)$/.exec(v.sv);
   const verb = m && verbs.get(m[1]);
@@ -268,8 +270,8 @@ function verbOf(v, verbs) {
 }
 
 /**
- * Uitleg na een woord in een zin: alle vormen op een rij, zodat je ziet welke vorm in de zin stond.
- * Werkwoorden uit content/verbs.yaml; zelfstandige naamwoorden met hun bepaalde vorm en meervoud.
+ * Explanation after a word in a sentence: all forms in a row, so that you see which form the sentence had.
+ * Verbs from content/verbs.yaml; nouns with their definite form and plural.
  */
 export function formsNote(v, verbs = new Map()) {
   const vo = verbOf(v, verbs);
@@ -285,8 +287,8 @@ export function formsNote(v, verbs = new Map()) {
 }
 
 /**
- * Tips voor een werkwoord dat niet bij de -ar-groep hoort: wie de verleden tijd of het supinum maakt alsof
- * het regelmatig is (*gråtade*, *gjordat*), krijgt de goede vorm te zien. Alleen vormen die echt fout zijn.
+ * Tips for a verb outside the -ar group: whoever forms the past tense or the supinum as if it were
+ * regular (*gråtade*, *gjordat*) gets to see the correct form. Only forms that are really wrong.
  */
 export function formTips(v, answer, verbs = new Map()) {
   const vo = verbOf(v, verbs);
@@ -307,18 +309,18 @@ export function formTips(v, answer, verbs = new Map()) {
   return tips;
 }
 
-/**
- * Regelhints voor vragen waar je iets typt: een eigen `help` gaat voor, dan een `help` op oefeningniveau.
- * Geeft het vraagtype zelf geen hint (invullen, zinsbouw met vast begin), dan de `hint` van de
- * grammaticakaart van het topic. Bij keuzevragen geen hint.
- */
 const CARD_HINT_TYPES = new Set(['gap', 'order']);
 
+/**
+ * Rule hints for items where you type something: an own `help` goes first, then a `help` at exercise level.
+ * If the item type gives no hint itself (gap, sentence building with a fixed start), then the `hint` of the
+ * grammar card of the topic. No hint for choice items.
+ */
 function withHelp(ex, cardHints = new Map()) {
   const help = (it) => {
     if (it.help || selfChecking(it) || !isGradable(it)) return it.help;
     if (ex.help) return ex.help;
-    // De kaarthint (een regel over vorm of woordvolgorde) past alleen bij invullen en zinsbouw.
+    // The card hint (a rule about form or word order) only suits gap items and sentence building.
     return CARD_HINT_TYPES.has(it.type) && !hintFor(it) ? cardHints.get(it.topic ?? ex.topic) : undefined;
   };
   return { ...ex, items: (ex.items ?? []).map((it) => { const h = help(it); return h && h !== it.help ? { ...it, help: h } : it; }) };
@@ -328,8 +330,8 @@ export function buildChapter(raw, opts = {}) {
   const sections = (raw.sections ?? []).map((s) => ({ ...s, exercises: (s.exercises ?? []).map((ex) => withHelp(ex, opts.cardHints)) }));
   const generated = vocabExercises(raw.vocab, raw.chapter, opts).map((ex) => withHelp(ex, opts.cardHints));
   if (generated.length) {
-    // De eerste woordenoefening („Wat betekent het?”) komt vooraan: de woorden heb je nodig in de
-    // oefeningen. Op de B-site aan het begin van „Ord och fraser”, anders in een eigen onderdeel.
+    // The first vocabulary exercise ("Wat betekent het?") goes to the front: you need the words in the
+    // exercises. On the B site at the start of "Ord och fraser", otherwise in a section of its own.
     const [first, ...rest] = generated;
     const ord = sections.find((s) => s.id === 'ord');
     if (ord) ord.exercises.unshift(first);

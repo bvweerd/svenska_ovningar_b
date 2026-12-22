@@ -1,8 +1,8 @@
-// Samenvoegen van twee voortgangen (import en synchronisatie). Puur.
+// Merging two sets of progress (import and synchronization). Pure.
 import { empty, VERSION } from './schema.js';
 import { mergeBoxDays } from './history.js';
 
-/** De nieuwste van twee records; bij gelijke tijd een vaste keuze, zodat beide kanten hetzelfde kiezen. */
+/** The newest of two records; at equal times a fixed choice, so that both sides choose the same one. */
 function newest(x, y, time) {
   const tx = time(x);
   const ty = time(y);
@@ -20,19 +20,19 @@ const atOf = (r) => r?.at ?? 0;
 const exTime = (r) => r?.at ?? Math.max(r?.completedAt ?? 0, r?.runStart ?? 0);
 
 /**
- * Voegt twee voortgangen samen zonder iets kwijt te raken. a is dit apparaat, b de andere kant.
- * - Per vraag telt de laatst gemaakte poging; de Leitner-doos hoort bij die poging (een woordkaart: de nieuwste).
- * - Per oefening, toets en spel: de nieuwste ronde, met de hoogste beste score van beide.
- * - Flitskaarten en dictee: het nieuwste oordeel. Oefendagen en dagen met het dagdoel: allebei.
- * - Instellingen (stem, invoer, enz.) horen bij het apparaat: die van a blijven staan, b vult alleen aan.
- * - Badges: allebei, met het vroegste tijdstip.
- * - Stand van de dozen per dag: per dag de stand met de meeste vragen.
+ * Merges two sets of progress without losing anything. a is this device, b the other side.
+ * - Per item the latest attempt counts; the Leitner box belongs to that attempt (a word card: the newest).
+ * - Per exercise, test and game: the newest round, with the highest best score of the two.
+ * - Flashcards and dictation: the latest verdict. Practice days and days with the daily goal: both.
+ * - Settings (voice, input etc.) belong to the device: those of a stay, b only fills in what is missing.
+ * - Badges: both, with the earliest time.
+ * - State of the boxes per day: per day the state with the most items.
  */
 export function mergeStates(a, b, now = Date.now()) {
   a = { ...empty(), ...a };
   b = { ...empty(), ...b };
   const items = mergeMap(a.items, b.items, (x, y) => newest(x, y, atOf));
-  // Een kaart met at (ruimere intervallen) gaat voor een oude zonder; twee met at: de nieuwste.
+  // A card with at (wider intervals) goes before an old one without; two with at: the newest.
   const srs = mergeMap(a.srs, b.srs, (x, y, k) => {
     if (items[k] === b.items[k] && items[k] !== a.items[k]) return y;
     if (items[k] === a.items[k] && items[k] !== b.items[k]) return x;
@@ -58,7 +58,7 @@ export function mergeStates(a, b, now = Date.now()) {
     ex: mergeMap(a.ex, b.ex, (x, y) => best(x, y, exTime)),
     tests: mergeMap(a.tests, b.tests, (x, y) => best(x, y, atOf)),
     games: mergeMap(a.games, b.games, (x, y) => best(x, y, atOf)),
-    // Een tijdstip ver in de toekomst (klok van een apparaat loopt voor) zou altijd winnen: dan telt dat niet.
+    // A time far in the future (a device clock that is ahead) would always win: then it does not count.
     last: a.last && b.last ? newest(a.last, b.last, (r) => (atOf(r) > now + 3600000 ? 0 : atOf(r))) : a.last ?? b.last ?? null,
     days: [...new Set([...(a.days ?? []), ...(b.days ?? [])])].sort().slice(-400),
     goalDays: [...new Set([...(a.goalDays ?? []), ...(b.goalDays ?? [])])].sort().slice(-400),

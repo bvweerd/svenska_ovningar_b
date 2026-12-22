@@ -1,4 +1,4 @@
-// Korte, stabiele hash van een JSON-waarde (djb2), voor antwoordhashes en synchronisatie.
+// Short, stable hash of a JSON value (djb2), for answer hashes and synchronization.
 export function hashItem(item) {
   const s = JSON.stringify(item);
   let h = 5381;

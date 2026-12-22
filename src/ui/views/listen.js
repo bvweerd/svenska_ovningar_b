@@ -1,4 +1,4 @@
-// Luisteren: instellingen, uitleg per browser en een dicteeronde.
+// Listening: settings, explanation per browser and a dictation round.
 import { forDictation, spokenText } from '../../core/items/index.js';
 import { h, fill } from '../dom.js';
 import { course } from '../../app/content.js';
@@ -14,7 +14,7 @@ import { recordDictation, pickDictation, dictationProgress } from '../../app/pro
 
 const TEST_SENTENCE = 'Hej! Jag heter Sanne och jag bor i Uppsala. Nu ska jag dricka en kopp kaffe, sju sjösjuka sjömän och en tjock kjol.';
 
-/** Herkent de browser grofweg, alleen om de juiste uitleg bovenaan te zetten. */
+/** Recognises the browser roughly, only to put the right explanation at the top. */
 export function detectBrowser(ua = navigator.userAgent, platform = navigator.platform ?? '') {
   const ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(platform) && navigator.maxTouchPoints > 1);
   if (ios) return 'ios';
@@ -246,7 +246,7 @@ function ratingBox() {
 }
 
 let reported = false;
-/** Eén keer per bezoek anoniem meetellen of voorlezen werkt (zonder stemnaam als er geen is). */
+/** Counts anonymously, once per visit, whether reading aloud works (without a voice name if there is none). */
 export function reportSpeechStatus() {
   if (reported) return;
   reported = true;
@@ -307,10 +307,10 @@ export function viewListenSettings() {
   );
 }
 
-// ---------- Dicteeronde ----------
+// ---------- Dictation round ----------
 const wordCount = (s) => s.split(/\s+/).filter(Boolean).length;
 
-/** Zinnen en woorden uit de beschikbare hoofdstukken om te dicteren. */
+/** Sentences and words from the available chapters for dictation. */
 export function dictationPool(chapters = course.filter((c) => c.available), { level } = {}) {
   const pool = [];
   for (const ch of chapters) {
@@ -334,7 +334,7 @@ export function viewDictation(query) {
   document.title = 'Dictee · Svenska övningar';
   const kind = query?.get('soort') ?? 'zin';
   const pool = dictationPool().filter((p) => p.kind === kind);
-  // Eerst wat je nog niet gehad hebt of fout had, zodat je niet steeds dezelfde zinnen krijgt.
+  // First what you have not had yet or had wrong, so that you do not keep getting the same sentences.
   const says = pool.map((p) => p.say);
   const chosen = new Set(pickDictation(says, 10));
   const picked = shuffle(pool.filter((p) => chosen.has(p.say)));

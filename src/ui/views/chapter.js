@@ -1,4 +1,4 @@
-// Hoofdstukpagina.
+// Chapter page.
 import { h } from '../dom.js';
 import { inline } from '../md.js';
 import { typeName } from '../../core/items/index.js';
@@ -12,9 +12,9 @@ export function viewChapter(ch) {
   const p = chapterProgress(ch);
   const weak = weakItems(ch);
   const { name, topics } = splitTheme(ch.theme);
-  // Waar ga je verder? De oefening die bezig is, anders de eerste die nog niet af is. Een lange
-  // oefening in rondes (woordenschat) telt na één ronde als gedaan: die oefen je verder in rondes en
-  // in de herhaling, zonder dat de leerling eerst de hele lijst moet afmaken.
+  // Where do you continue? The exercise in progress, otherwise the first one not completed yet. A long exercise in
+  // rounds (vocabulary) counts as done after one round: you practise it further in rounds and in the review,
+  // without having to finish the whole list first.
   const next = ch.exercises.find((ex) => { const r = runState(ch.chapter, ex); return r.started && r.done.size > 0 && r.done.size < r.total; })
     ?? ch.exercises.find((ex) => !exerciseDone(ch, ex))
     ?? ch.exercises.find((ex) => openItems(ch.chapter, ex).length);
@@ -39,13 +39,14 @@ export function viewChapter(ch) {
         weak.length ? h('a', { class: 'btn ghost small', href: `#/k/${ch.chapter}/fouten` }, `Oefen je fouten (${weak.length})`) : null,
         h('a', { class: 'btn ghost small', href: `#/k/${ch.chapter}/mix` }, 'Mix'),
         h('a', { class: 'btn ghost small', href: `#/k/${ch.chapter}/toets` }, 'Toets'),
-        // Nog (bijna) niets gedaan: wie de stof al kent, slaat met de instaptoets over wat hij kan.
+        // (Almost) nothing done yet: if you already know the material, the placement test lets you skip what you
+        // can do.
         p.itemsDone < p.itemsTotal / 4 ? h('a', { class: 'btn ghost small', href: `#/k/${ch.chapter}/instap` }, 'Instaptoets') : null,
         ch.vocab?.length ? h('a', { class: 'btn ghost small', href: `#/k/${ch.chapter}/kaarten` }, 'Flitskaarten') : null),
     ),
     canDoList(ch),
-    // Onderdelen zijn in- en uitklapbaar, zodat de pagina op een telefoon niet eindeloos lang is.
-    // Open staat het onderdeel waar je verder gaat; bij een nieuw hoofdstuk ook de uitleg.
+    // Sections are collapsible, so that the page is not endlessly long on a phone. The section where you continue
+    // is open; in a new chapter the explanation too.
     ch.grammar.length
       ? foldSection('Grammatica', !p.itemsDone, plural(ch.grammar.length, 'onderwerp', 'onderwerpen'),
           h('ul', { class: 'cards' }, ch.grammar.map((g) =>
@@ -55,8 +56,8 @@ export function viewChapter(ch) {
     ch.sections.map((s, i) => {
       const done = s.exercises.filter((ex) => getResult(ch.chapter, ex.id)?.completedAt).length;
       const open = next ? s.exercises.includes(next) : i === 0;
-      // Alles afgerond maar nog vragen open (nieuw, gewijzigd, of woorden die nog niet aan de beurt waren): geen vinkje.
-      // Na de instaptoets overgeslagen oefeningen tellen als gedaan, ook hun nog niet gemaakte vragen.
+      // Everything completed but some questions still open (new, changed, or words that have not come up yet): no
+      // tick. Exercises skipped after the placement test count as done, including their questions not done yet.
       const left = done === s.exercises.length
         ? s.exercises.reduce((n, ex) => n + (getResult(ch.chapter, ex.id)?.placed ? 0 : openItems(ch.chapter, ex).length), 0)
         : 0;

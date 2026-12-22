@@ -1,4 +1,4 @@
-// Controleert de structuur van een (gebouwd) hoofdstuk. Geeft een lijst foutmeldingen.
+// Checks the structure of a (built) chapter. Returns a list of error messages.
 import { exampleGap } from './build.js';
 import { itemType, isGradable } from '../items/index.js';
 
@@ -10,7 +10,7 @@ function checkItem(item, where, errors, topics) {
   t.validate?.(item, err, (sub, label) => checkItem(sub, `${where} ${label}`, errors, topics));
 }
 
-/** Woordenlijst: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, tips? } (zie vocabExercises in build.js). */
+/** Word list: { sv, nl, def?, pl?, plDef?, mass?, alt?, ex?, exNl?, tips? } (see vocabExercises in build.js). */
 function checkVocab(ch, errors) {
   const seen = new Set();
   (ch.vocab ?? []).forEach((v, i) => {
@@ -42,7 +42,7 @@ function checkVocab(ch, errors) {
   });
 }
 
-/** Kan-doen-uitspraken: 2–4 per hoofdstuk, elk met bekende onderwerpen en genoeg vragen om af te vinken. */
+/** Can-do goals: 2–4 per chapter, each with known topics and enough items to tick it off. */
 function checkCanDo(ch, topics, errors) {
   const err = (msg) => errors.push(`hoofdstuk ${ch.chapter} / canDo: ${msg}`);
   if (!Array.isArray(ch.canDo)) return err('ontbreekt (2 tot 4 uitspraken)');
@@ -51,7 +51,7 @@ function checkCanDo(ch, topics, errors) {
     if (typeof c?.text !== 'string' || !c.text.trim()) err(`#${i + 1} heeft geen tekst`);
     if (!Array.isArray(c?.topics) || !c.topics.length) return err(`#${i + 1} heeft geen topics`);
     for (const t of c.topics) if (!topics.has(t)) err(`#${i + 1}: onbekend topic "${t}"`);
-    // Zonder genoeg vragen in dit hoofdstuk kan de uitspraak nooit (eerlijk) worden afgevinkt.
+    // Without enough items in this chapter the goal can never be ticked off (fairly).
     const set = new Set(c.topics);
     const n = ch.exercises.reduce((sum, ex) => sum + ex.items.filter((it) => isGradable(it) && set.has(it.topic ?? ex.topic)).length, 0);
     if (n < 5) err(`#${i + 1}: maar ${n} vragen over deze topics in dit hoofdstuk (minstens 5)`);
@@ -59,8 +59,8 @@ function checkCanDo(ch, topics, errors) {
 }
 
 /**
- * Geleid schrijven: een schrijfopdracht (`free`) is de laatste, vrijblijvende stap van zijn oefening,
- * na 3 tot 5 vragen die de app nakijkt en die naar de tekst toe werken.
+ * Guided writing: a writing task (`free`) is the last, optional step of its exercise,
+ * after 3 to 5 items that the app grades and that work towards the text.
  */
 export const WRITING_STEPS = [3, 5];
 function checkWriting(ex, where, errors) {
@@ -75,12 +75,12 @@ function checkWriting(ex, where, errors) {
   if (steps < WRITING_STEPS[0] || steps > WRITING_STEPS[1]) err(`${steps} voorbereidende stappen vóór de schrijfopdracht, verwacht ${WRITING_STEPS[0]} tot ${WRITING_STEPS[1]}`);
 }
 
-// taak = doeltaak; makkelijk = makkelijke tekst (input met aandacht voor betekenis, telt niet mee voor de
-// leestekst-lijn); situatie = „Wat zeg je?” (een situatie in het Nederlands, de leerling zegt het in het Zweeds);
-// verhaal = een langer verhaal met bekende woorden, zoals een makkelijke tekst (vanaf A2, zie LINE.story).
+// taak = target task; makkelijk = easy text (input with attention to meaning, does not count for the
+// reading text line); situatie = "Wat zeg je?" (a situation in Dutch, the learner says it in Swedish);
+// verhaal = a longer story with known words, like an easy text (from A2, see LINE.story).
 export const EXERCISE_KINDS = new Set(['taak', 'makkelijk', 'situatie', 'verhaal']);
 
-/** @param extraTopics  grammatica-onderwerpen uit andere hoofdstukken (voor herhaling) */
+/** @param extraTopics  grammar topics from other chapters (for review) */
 export function validateChapter(ch, extraTopics = []) {
   const errors = [];
   const topics = new Set([...(ch.grammar ?? []).map((g) => g.id), 'woordenschat', ...extraTopics]);
@@ -98,13 +98,13 @@ export function validateChapter(ch, extraTopics = []) {
     if (!ex.title || !ex.instruction) errors.push(`${where}: title en instruction zijn verplicht`);
     if (ex.topic && !topics.has(ex.topic)) errors.push(`${where}: onbekend topic "${ex.topic}"`);
     if (!ex.items?.length) errors.push(`${where}: geen items`);
-    // kind: taak = doeltaak; staat in de volgorde bij de dialoog (tests/content.test.js, exercisePhase).
+    // kind: taak = target task; its place in the order is next to the dialogue (tests/content.test.js, exercisePhase).
     if (ex.kind !== undefined && !EXERCISE_KINDS.has(ex.kind)) errors.push(`${where}: onbekende kind "${ex.kind}" (bekend: ${[...EXERCISE_KINDS].join(', ')})`);
     if (ex.kind === 'taak' && ex.text) errors.push(`${where}: een taak heeft geen text (anders valt hij uit de dagelijkse herhaling)`);
     if ((ex.kind === 'makkelijk' || ex.kind === 'verhaal') && (!ex.text || ex.listen)) errors.push(`${where}: een makkelijke tekst of verhaal heeft text en geen listen`);
     if ((ex.kind === 'makkelijk' || ex.kind === 'verhaal') && ex.items?.some((it) => !isGradable(it))) errors.push(`${where}: bij een makkelijke tekst of verhaal alleen nagekeken vragen`);
     if (ex.kind === 'situatie' && (ex.text || ex.items?.some((it) => it.type !== 'translate'))) errors.push(`${where}: „Wat zeg je?” heeft geen text en alleen translate-vragen (een situatie als prompt)`);
-    // Elke vraag heeft een vaste id (npm run ids); daar hangt de voortgang van gebruikers aan.
+    // Every item has a fixed id (npm run ids); the progress of users depends on it.
     const itemIds = new Set();
     ex.items?.forEach((it, i) => {
       if (it.id === undefined || it.id === null || it.id === '') errors.push(`${where} #${i + 1}: vraag zonder id (draai npm run ids)`);

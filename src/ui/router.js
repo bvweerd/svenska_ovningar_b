@@ -1,23 +1,23 @@
-// Router: een tabel van routes (ui/routes.js) in plaats van een keten van ifs.
+// Router: a table of routes (ui/routes.js) instead of a chain of ifs.
 //
-// Een route: { path: '/k/:ch/o/:ex', view, refresh? }
-//   view({ params, query, signal }) → element of null (= pagina niet gevonden). De pagina zet zelf document.title.
-//   signal: AbortSignal dat afbreekt zodra je de pagina verlaat. Geef het mee aan
-//           addEventListener(…, { signal }) en ruim timers op met signal.addEventListener('abort', …).
-//   refresh: true → de pagina wordt opnieuw getekend als er voortgang van buiten binnenkomt
-//           (synchronisatie, import). Alleen voor pagina's zonder invoer die je kwijt kunt raken.
+// A route: { path: '/k/:ch/o/:ex', view, refresh? }
+//   view({ params, query, signal }) → element or null (= page not found). The page sets document.title itself.
+//   signal: AbortSignal that aborts as soon as you leave the page. Pass it to
+//           addEventListener(…, { signal }) and clear timers with signal.addEventListener('abort', …).
+//   refresh: true → the page is drawn again when progress comes in from outside
+//           (sync, import). Only for pages without input that you could lose.
 import { h } from './dom.js';
 
 const notFound = () =>
   h('div', { class: 'prose' }, h('h1', {}, 'Pagina niet gevonden'), h('p', {}, h('a', { href: '#/' }, 'Terug naar de start')));
 
-/** '/k/:ch' → RegExp met benoemde groepen. */
+/** '/k/:ch' → RegExp with named groups. */
 export function compile(path) {
   const pattern = path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/:(\w+)/g, '(?<$1>[^/]+)');
   return new RegExp(`^${pattern}/?$`);
 }
 
-/** Zoekt de route bij een pad; geeft { route, params } of null. */
+/** Finds the route for a path; returns { route, params } or null. */
 export function matchRoute(compiled, path) {
   for (const route of compiled) {
     const m = route.re.exec(path);
@@ -33,9 +33,9 @@ export function parseHash(hash) {
 }
 
 /**
- * @param root    element waarin de pagina komt
- * @param routes  zie boven
- * @param after(path)  na het tekenen (menu bijwerken, teller, scrollen)
+ * @param root    element that holds the page
+ * @param routes  see above
+ * @param after(path)  after drawing (update menu, counter, scrolling)
  */
 export function createRouter({ root, routes, after = () => {} }) {
   const compiled = routes.map((r) => ({ ...r, re: compile(r.path) }));
@@ -50,7 +50,7 @@ export function createRouter({ root, routes, after = () => {} }) {
     const out = found ? found.route.view({ params: found.params, query, signal: controller.signal }) : null;
     const el = out ?? notFound();
     current = found?.route ?? null;
-    // Leesoefeningen krijgen op brede schermen tekst en vragen naast elkaar.
+    // Reading exercises show text and questions side by side on wide screens.
     root.classList.toggle('wide', !!el.querySelector?.('.reading-layout'));
     root.replaceChildren(el);
     after(path);
@@ -58,7 +58,7 @@ export function createRouter({ root, routes, after = () => {} }) {
 
   return {
     render,
-    /** Opnieuw tekenen als de huidige pagina dat wil (zie refresh). */
+    /** Draw again if the current page wants that (see refresh). */
     refresh() {
       if (current?.refresh) render();
     },

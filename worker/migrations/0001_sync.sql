@@ -1,5 +1,5 @@
--- Voortgang per synccode en site. id = SHA-256 van de synccode (de code zelf staat nergens).
--- WITHOUT ROWID: één schrijfactie per opslag (telt mee voor de gratis limiet van D1).
+-- Progress per sync code and site. id = SHA-256 of the sync code (the code itself is stored nowhere).
+-- WITHOUT ROWID: one write per save (counts towards the free limit of D1).
 CREATE TABLE IF NOT EXISTS progress (
   id TEXT NOT NULL,
   site TEXT NOT NULL,

@@ -1,11 +1,11 @@
-// Welke vragen en oefeningen gaan vaak fout? Leest de anonieme events uit GoatCounter
-// (zie README, „Statistieken”) en zet per vraag goed, fout en bekeken naast elkaar.
+// Which questions and exercises often go wrong? Reads the anonymous events from GoatCounter
+// (see README, „Statistieken”) and puts right, wrong and viewed side by side per question.
 //
-// Gebruik: GOATCOUNTER_TOKEN=<token met leesrechten> npm run stats [-- --min 5 --top 30 --start 2026-11-01]
-//   --min    alleen vragen met minstens zoveel pogingen (standaard 5)
-//   --top    zoveel regels per lijst (standaard 30)
-//   --start  alleen events vanaf deze datum (standaard: 2026-11-01, vóór de eerste meting)
-// Een token maak je in GoatCounter onder Settings → API (rechten: statistieken lezen).
+// Usage: GOATCOUNTER_TOKEN=<token with read rights> npm run stats [-- --min 5 --top 30 --start 2026-11-01]
+//   --min    only questions with at least this many attempts (default 5)
+//   --top    this many lines per list (default 30)
+//   --start  only events from this date (default: 2026-11-01, before the first measurement)
+// Create a token in GoatCounter under Settings → API (permissions: read statistics).
 import fs from 'node:fs';
 import path from 'node:path';
 import * as yaml from 'js-yaml';
@@ -22,7 +22,7 @@ const START = opt('start', null);
 
 const token = process.env.GOATCOUNTER_TOKEN;
 if (!token) {
-  console.error('Zet GOATCOUNTER_TOKEN (GoatCounter → Settings → API, rechten: statistieken lezen).');
+  console.error('Set GOATCOUNTER_TOKEN (GoatCounter → Settings → API, permissions: read statistics).');
   process.exit(1);
 }
 const BASE = `https://${GOATCOUNTER_CODE}.goatcounter.com/api/v0`;
@@ -34,13 +34,13 @@ async function get(url) {
     if (res.status !== 429 && res.status < 500) throw new Error(`GoatCounter: ${res.status} ${await res.text()}`);
     await new Promise((r) => setTimeout(r, 3000 * (attempt + 1)));
   }
-  throw new Error('GoatCounter antwoordt niet');
+  throw new Error('GoatCounter does not respond');
 }
 
 /**
- * Alle paden met hun aantallen, opgeteld over tijdvakken. De API geeft per verzoek 100 paden; de volgende
- * pagina sluit de vorige paden uit (exclude_paths). Bij duizenden paden wordt die URL te lang, dus vraagt dit
- * per dag, en een dag met heel veel paden in twee helften. (De lijst /paths bladert niet betrouwbaar.)
+ * All paths with their counts, added up over time periods. The API gives 100 paths per request; the next
+ * page excludes the previous paths (exclude_paths). With thousands of paths that URL gets too long, so this asks
+ * per day, and a day with very many paths in two halves. (Paging through the list /paths is not reliable.)
  */
 const MAX_EXCLUDE = 500;
 async function hitsIn(from, to) {
@@ -71,7 +71,7 @@ async function allHits() {
   return [...total.values()];
 }
 
-// Vragen uit de inhoud, zodat het rapport de tekst laat zien en niet alleen een id.
+// Questions from the content, so that the report shows the text and not only an id.
 const root = path.resolve(import.meta.dirname, '..');
 const dir = path.join(root, 'content', 'chapters');
 const questions = new Map();
@@ -115,40 +115,40 @@ const hard = (r) => (r.fout + r.bekeken) / total(r);
 const pct = (x) => `${Math.round(x * 100)}%`.padStart(4);
 const table = (title, map, label) => {
   const rows = [...map].filter(([, r]) => total(r) >= MIN).sort((a, b) => hard(b[1]) - hard(a[1]) || total(b[1]) - total(a[1])).slice(0, TOP);
-  console.log(`\n${title} (minstens ${MIN} pogingen; moeilijk = fout of antwoord bekeken)`);
-  if (!rows.length) return console.log('  (nog te weinig gegevens)');
+  console.log(`\n${title} (at least ${MIN} attempts; hard = wrong or answer viewed)`);
+  if (!rows.length) return console.log('  (not enough data yet)');
   for (const [key, r] of rows) console.log(`  ${pct(hard(r))}  ${String(total(r)).padStart(4)}×  ${key}${label(key) ? `  „${label(key)}”` : ''}`);
 };
 
 const sum = (map) => [...map.values()].reduce((s, r) => s + total(r), 0);
-console.log(`GoatCounter ${GOATCOUNTER_CODE}${prefix ? ` (pad ${prefix}/)` : ''}${START ? ` vanaf ${START}` : ''}: ${sum(perQ)} antwoorden op ${perQ.size} vragen.`);
+console.log(`GoatCounter ${GOATCOUNTER_CODE}${prefix ? ` (path ${prefix}/)` : ''}${START ? ` from ${START}` : ''}: ${sum(perQ)} answers to ${perQ.size} questions.`);
 const fresh = hits.filter((h) => h.path.startsWith('nieuw/'));
 if (fresh.length) {
   const n = (h) => h.count;
   const existing = fresh.filter((h) => h.path === 'nieuw/al-bezig').reduce((t, h) => t + n(h), 0);
   const months = fresh.filter((h) => h.path !== 'nieuw/al-bezig').sort((a, b) => a.path.localeCompare(b.path));
-  console.log(`Browsers (één keer geteld, niet per persoon): ${existing + months.reduce((t, h) => t + n(h), 0)}, waarvan ${existing} al bezig toen de telling begon; nieuw per maand: ${months.map((h) => `${h.path.slice(6)} ${n(h)}`).join(', ') || 'nog geen'}.`);
+  console.log(`Browsers (counted once, not per person): ${existing + months.reduce((t, h) => t + n(h), 0)}, of which ${existing} were already active when the count began; new per month: ${months.map((h) => `${h.path.slice(6)} ${n(h)}`).join(', ') || 'none yet'}.`);
 }
-table('Moeilijkste oefeningen', perEx, () => '');
-table('Moeilijkste vragen', perQ, (k) => questions.get(k));
+table('Hardest exercises', perEx, () => '');
+table('Hardest questions', perQ, (k) => questions.get(k));
 
-// Herhaling: per soort en doos (vóór het antwoord) hoeveel er nog goed ging. Zo is te zien of de wachttijden passen.
+// Review: per kind and box (before the answer) how many were still right. This shows whether the waiting times fit.
 const perBox = new Map();
 for (const { path: p, count } of hits) {
-  // Oud pad zonder vraag (tot december 2026) telde per bezoek, niet per antwoord: overslaan.
+  // Old path without a question (until December 2026) counted per visit, not per answer: skip it.
   const m = p.match(/^herhaling\/(woord|overig)\/doos-(\d+)\/(goed|fout|bekeken)\/.+$/);
-  if (m) add(perBox, `${m[1]} doos ${m[2]}`, m[3], count);
+  if (m) add(perBox, `${m[1]} box ${m[2]}`, m[3], count);
 }
 if (perBox.size) {
-  console.log('\nHerhaling: in één keer goed per doos (vóór het antwoord):');
-  for (const [k, r] of [...perBox].sort(([a], [b]) => a.localeCompare(b, 'nl', { numeric: true }))) console.log(`  ${pct(r.goed / total(r))} goed  ${String(total(r)).padStart(4)}×  ${k}`);
+  console.log('\nReview: right the first time per box (before the answer):');
+  for (const [k, r] of [...perBox].sort(([a], [b]) => a.localeCompare(b, 'nl', { numeric: true }))) console.log(`  ${pct(r.goed / total(r))} right  ${String(total(r)).padStart(4)}×  ${k}`);
 }
 
-// Per browser per dag: hoeveel stond er klaar bij het eerste openen van de herhaling?
+// Per browser per day: how much was ready when the review was first opened?
 const open = hits.filter((h) => /^herhaling\/klaar-bij-openen\//.test(h.path));
 if (open.length) {
   const n = open.reduce((t, h) => t + h.count, 0);
-  console.log(`\nHerhaling geopend (browser-dagen: ${n}), zoveel stond er klaar:`);
+  console.log(`\nReview opened (browser days: ${n}), this much was ready:`);
   for (const h of open.sort((a, b) => parseInt(a.path.split('/').pop().replace(/\D+/, ''), 10) - parseInt(b.path.split('/').pop().replace(/\D+/, ''), 10))) {
     console.log(`  ${pct(h.count / n)}  ${String(h.count).padStart(4)}×  ${h.path.split('/').pop()}`);
   }
@@ -156,6 +156,6 @@ if (open.length) {
 
 const voice = hits.filter((h) => h.path.startsWith('luisteren/status/'));
 if (voice.length) {
-  console.log('\nVoorlezen (status per apparaat):');
+  console.log('\nReading aloud (status per device):');
   for (const h of voice.sort((a, b) => b.count - a.count)) console.log(`  ${String(h.count).padStart(4)}×  ${h.path.slice('luisteren/status/'.length)}`);
 }

@@ -7,13 +7,13 @@ import { gradeText } from '../src/core/check/grade.js';
 
 const verbs = yaml.load(fs.readFileSync(path.resolve(import.meta.dirname, '../content/verbs.yaml'), 'utf8')).verbs;
 
-describe('werkwoordenlijst', () => {
-  it('heeft voor elk werkwoord alle vormen en een geldige soort', () => {
+describe('verb list', () => {
+  it('has all forms and a valid kind for every verb', () => {
     for (const v of verbs) {
       for (const k of ['inf', 'nl', 'kind', 'pres', 'pret', 'sup']) expect(v[k], `${v.inf}.${k}`).toBeTruthy();
       expect(Object.keys(KINDS)).toContain(v.kind);
-      // Partikelwerkwoorden: elke vorm eindigt op hetzelfde partikel als de infinitief.
-      // Een infinitief van meer woorden is altijd een partikelwerkwoord (en omgekeerd).
+      // Particle verbs: every form ends in the same particle as the infinitive.
+      // An infinitive of more than one word is always a particle verb (and the other way round).
       expect(v.inf.includes(' '), `${v.inf} kind`).toBe(v.kind === 'partikel');
       if (v.kind === 'partikel') {
         const rest = v.inf.slice(v.inf.indexOf(' '));
@@ -23,7 +23,7 @@ describe('werkwoordenlijst', () => {
     expect(new Set(verbs.map((v) => v.inf)).size).toBe(verbs.length);
   });
 
-  it('regelmatige werkwoorden volgen hun patroon', () => {
+  it('regular verbs follow their pattern', () => {
     for (const v of verbs.filter((x) => x.kind === 'ar')) {
       expect(v.pret, v.inf).toBe(`${v.inf.slice(0, -1)}ade`);
       expect(v.sup, v.inf).toBe(`${v.inf.slice(0, -1)}at`);
@@ -32,30 +32,30 @@ describe('werkwoordenlijst', () => {
   });
 });
 
-describe('vragen', () => {
-  it('elke vraag accepteert de goede vorm en wijst gangbare fouten af', () => {
+describe('questions', () => {
+  it('every question accepts the right form and rejects common mistakes', () => {
     for (const v of verbs) for (const t of Object.keys(TENSES)) {
       if (!v[t]) continue;
       const item = verbItem(v, t);
       const spec = item.gaps[0];
       for (const f of [].concat(v[t])) expect(gradeText(f, spec).correct, `${v.inf} ${t} ${f}`).toBe(true);
-      for (const fb of spec.feedback) for (const m of fb.match) expect(gradeText(m, spec).correct, `${v.inf} ${t} fout ${m}`).toBe(false);
+      for (const fb of spec.feedback) for (const m of fb.match) expect(gradeText(m, spec).correct, `${v.inf} ${t} mistake ${m}`).toBe(false);
     }
   });
 
-  it('supinum mag met of zonder har', () => {
+  it('supine is allowed with or without har', () => {
     const spec = verbItem(verbs.find((v) => v.inf === 'skriva'), 'sup').gaps[0];
     expect(gradeText('har skrivit', spec).correct).toBe(true);
     expect(gradeText('skrivit', spec).correct).toBe(true);
   });
 
-  it('herkent een vorm van een andere tijd', () => {
+  it('recognises a form of another tense', () => {
     const spec = verbItem(verbs.find((v) => v.inf === 'äta'), 'pret').gaps[0];
     expect(gradeText('ätit', spec).tip).toMatch(/supinum/);
     expect(gradeText('ätade', spec).tip).toMatch(/sterk/);
   });
 
-  it('kiest alleen uit de gekozen soorten en tijden', () => {
+  it('only picks from the chosen kinds and tenses', () => {
     for (let i = 0; i < 50; i++) {
       const q = pickVerbItem(verbs, { tenses: ['pret'], kinds: ['sterk'] });
       expect(q.verb.kind).toBe('sterk');
@@ -64,7 +64,7 @@ describe('vragen', () => {
     expect(pickVerbItem(verbs, { tenses: [], kinds: ['ar'] })).toBeNull();
   });
 
-  it('partikelwerkwoord: tip bij een vergeten partikel en bij een verkeerd vervoegd werkwoord', () => {
+  it('particle verb: tip for a forgotten particle and for a wrongly inflected verb', () => {
     const ta = { inf: 'ta upp', nl: 'oppakken', kind: 'partikel', pres: 'tar upp', pret: 'tog upp', sup: 'tagit upp', imp: 'ta upp' };
     const spec = verbItem(ta, 'pret').gaps[0];
     expect(gradeText('tog upp', spec).correct).toBe(true);
@@ -75,18 +75,18 @@ describe('vragen', () => {
     expect(gradeText('har tagit', sup).tip).toMatch(/Vergeet/);
   });
 
-  it('nieuwe soorten gaan aan bij oude instellingen, zonder die te wijzigen', () => {
+  it('new kinds are turned on for old settings, without changing those', () => {
     const all = Object.keys(KINDS);
     const old = { tenses: ['pret'], kinds: ['ar'] };
     const s = withNewKinds(old, all);
     expect(s.kinds).toEqual(['ar', 'partikel']);
     expect(s.seen).toEqual(expect.arrayContaining(all));
     expect(old).toEqual({ tenses: ['pret'], kinds: ['ar'] });
-    // Wie de nieuwe soort daarna uitzet, krijgt hem niet opnieuw.
+    // Someone who turns the new kind off afterwards does not get it again.
     expect(withNewKinds({ ...s, kinds: ['ar'] }, all).kinds).toEqual(['ar']);
   });
 
-  it('spel: drie verschillende opties met de goede erbij', () => {
+  it('game: three different options including the right one', () => {
     for (const v of verbs) {
       const { correct, options } = pretOptions(v);
       expect(options).toContain(correct);

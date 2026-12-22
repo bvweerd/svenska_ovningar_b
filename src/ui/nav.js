@@ -1,21 +1,22 @@
-// Terugknop in de geïnstalleerde app (Android): naar de bovenliggende pagina, zoals in een app,
-// niet naar de vorige pagina zoals in een browser. In een gewoon browsertabblad verandert er niets.
+// Back button in the installed app (Android): to the parent page, as in an app, not to the previous page as in a
+// browser. In a normal browser tab nothing changes.
 //
-// De app houdt zelf een stapel pagina's bij (bijv. start → hoofdstuk → oefening). De browsergeschiedenis
-// heeft steeds hooguit twee items: de start en de huidige pagina. Terug haalt de bovenste pagina van de
-// stapel en zet de pagina eronder weer als huidig item; op de start sluit terug de app.
+// The app keeps its own stack of pages (e.g. home → chapter → exercise). The browser history always has at most
+// two entries: the home page and the current page. Back removes the top page from the stack and makes the page
+// below it the current entry again; on the home page, back closes the app.
 //
-// - Naar een pagina die al op de stapel staat: terug naar die plek (de rest valt eraf).
-// - Anders vallen pagina's die er niet boven horen eraf, en komen ontbrekende bovenliggende pagina's erbij:
-//   van een oefening naar de volgende oefening is terug dus het hoofdstuk, niet de vorige oefening.
-// - Uitleg (grammatica) is naslag: die komt bovenop wat er al stond, zodat terug weer bij de oefening uitkomt.
+// - To a page that is already on the stack: back to that position (the rest is dropped).
+// - Otherwise pages that do not belong above it are dropped, and missing parent pages are added: from one exercise
+//   to the next exercise, back is therefore the chapter, not the previous exercise.
+// - Explanation (grammar) is reference material: it goes on top of what was already there, so that back returns to
+//   the exercise.
 
 const pathOf = (href) => String(href ?? '').replace(/^#/, '').split('?')[0].replace(/\/+$/, '') || '/';
 
-// Losse pagina's die bij een overzichtspagina horen.
+// Separate pages that belong to an overview page.
 const PARENT = { statistieken: '/voortgang', prestaties: '/voortgang', luisteren: '/instellingen' };
 
-/** Bovenliggende pagina van een pad, of null voor de start. */
+/** Parent page of a path, or null for the home page. */
 export function parentOf(href) {
   const p = pathOf(href).split('/').filter(Boolean);
   if (!p.length) return null;
@@ -26,14 +27,14 @@ export function parentOf(href) {
   return '/';
 }
 
-/** Alle bovenliggende pagina's, van de start tot en met de directe ouder. */
+/** All parent pages, from the home page up to and including the direct parent. */
 export function ancestors(href) {
   const out = [];
   for (let p = parentOf(href); p; p = parentOf(p)) out.unshift(p);
   return out;
 }
 
-/** Href zonder eenmalige opdrachten (?opnieuw): terugkomen op een oefening begint die niet opnieuw. */
+/** Href without one-time commands (?opnieuw): coming back to an exercise does not restart it. */
 function stored(href) {
   const [p, q] = String(href).split('?');
   if (!q) return p;
@@ -45,7 +46,7 @@ function stored(href) {
 
 const isLookup = (href) => /^\/(k\/\d+\/g\/|grammatica$)/.test(pathOf(href));
 
-/** Nieuwe stapel (lijst van hrefs, onderaan '#/') na het openen van href. */
+/** New stack (list of hrefs, '#/' at the bottom) after opening href. */
 export function nextStack(stack, href) {
   const path = pathOf(href);
   const item = stored(href);
@@ -61,19 +62,19 @@ export function nextStack(stack, href) {
 
 let navigateImpl = (href) => { location.hash = href; };
 
-/** Naar een pagina binnen de site (gebruik dit in plaats van location.hash = …). */
+/** To a page within the site (use this instead of location.hash = …). */
 export const navigate = (href) => navigateImpl(href);
 
 /**
- * Zet de app-navigatie aan (alleen in de geïnstalleerde app aanroepen).
- * Pagina's worden getekend via het gewone hashchange-event.
+ * Turns on the app navigation (call only in the installed app).
+ * Pages are drawn through the normal hashchange event.
  */
 export function initAppNav() {
   const fire = () => window.dispatchEvent(new HashChangeEvent('hashchange'));
   const home = '#/';
   const first = location.hash || home;
   let stack = nextStack([home], first);
-  let onTop = false; // staat er een pagina-item boven het start-item in de browsergeschiedenis?
+  let onTop = false; // is there a page entry above the home entry in the browser history?
   let goingHome = false;
 
   const show = (href) => {
@@ -81,7 +82,7 @@ export function initAppNav() {
     if (stack.length === 1) {
       if (onTop) {
         goingHome = true;
-        history.back(); // popstate → start; de app sluit bij de volgende keer terug
+        history.back(); // popstate → home; the app closes the next time you go back
       } else {
         history.replaceState(null, '', home);
         fire();
@@ -104,14 +105,14 @@ export function initAppNav() {
     onTop = false;
     if (goingHome) {
       goingHome = false;
-      return; // hashchange tekent de start
+      return; // hashchange draws the home page
     }
     stack = stack.slice(0, -1);
     if (stack.length > 1) {
       history.pushState(null, '', stack[stack.length - 1]);
       onTop = true;
     }
-    // De browser stuurt hierna zelf een hashchange met de nieuwe pagina.
+    // After this the browser itself sends a hashchange with the new page.
   });
 
   navigateImpl = (href) => {
@@ -119,7 +120,7 @@ export function initAppNav() {
     show(stack.length > 1 ? href : undefined);
   };
 
-  // Links binnen de site via de stapel, niet via de browsergeschiedenis.
+  // Links within the site go through the stack, not through the browser history.
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     const a = e.target.closest?.('a[href^="#/"]');

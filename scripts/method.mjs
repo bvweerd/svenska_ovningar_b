@@ -1,9 +1,9 @@
-// Gegevens voor de pagina Verantwoording (#/verantwoording): dezelfde metingen als het rapport inhoud en
-// didactiek in CI (scripts/content-report.mjs), maar als kleine JSON voor de site. Wordt bij elke build
-// opnieuw berekend via de virtuele module `virtual:verantwoording` (zie vite.config.js).
+// Data for the page Verantwoording (#/verantwoording): the same measurements as the report on content and
+// didactics in CI (scripts/content-report.mjs), but as small JSON for the site. Calculated again on every
+// build through the virtual module `virtual:method` (see vite.config.js).
 //
-// De B-site telt de A-site mee als bekende stof (zusterrepo naast deze repo, of SIBLING_DIR). Ontbreekt die,
-// dan staat `beforeMissing` aan en meldt de pagina dat de dekking van teksten lager uitvalt.
+// The B site counts the A site as known material (the other course repo next to this one, or SIBLING_DIR). If it is
+// missing, `beforeMissing` is on and the page says that the coverage of the texts comes out lower.
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -14,8 +14,8 @@ import { root, name, sibling } from './sibling.mjs';
 const round = (x, d = 1) => Math.round(x * 10 ** d) / 10 ** d;
 const plain = (md) => md.replace(/`([^`]*)`/g, '$1').replace(/\*\*/g, '');
 
-/** Samenvatting van het rapport, zonder Zweedse woordenlijsten: alleen getallen per hoofdstuk. */
-export function verantwoording(chapters, before = [], { beforeMissing = false } = {}) {
+/** Summary of the report, without Swedish word lists: only numbers per chapter. */
+export function methodData(chapters, before = [], { beforeMissing = false } = {}) {
   const { rows } = analyse(chapters, before);
   const sum = (f) => rows.reduce((n, r) => n + f(r), 0);
   return {
@@ -60,12 +60,12 @@ export function verantwoording(chapters, before = [], { beforeMissing = false } 
   };
 }
 
-/** Vite-plugin: `import data from 'virtual:verantwoording'`. */
-export function verantwoordingPlugin() {
-  const id = 'virtual:verantwoording';
+/** Vite plugin: `import data from 'virtual:method'`. */
+export function methodPlugin() {
+  const id = 'virtual:method';
   const resolved = `\0${id}`;
   return {
-    name: 'verantwoording',
+    name: 'method',
     resolveId: (x) => (x === id ? resolved : null),
     load(x) {
       if (x !== resolved) return null;
@@ -73,7 +73,7 @@ export function verantwoordingPlugin() {
       for (const f of fs.readdirSync(dir)) this.addWatchFile(path.join(dir, f));
       const isB = name.endsWith('_b');
       const before = isB ? loadChapters(sibling) : [];
-      const data = verantwoording(loadChapters(root), before, { beforeMissing: isB && !before.length });
+      const data = methodData(loadChapters(root), before, { beforeMissing: isB && !before.length });
       return `export default ${JSON.stringify(data)};`;
     },
   };

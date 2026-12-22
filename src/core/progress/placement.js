@@ -1,9 +1,9 @@
-// Instaptoets (plaatsingstoets) per hoofdstuk: wie de stof al kent, hoeft niet alles te doorlopen. Puur.
+// Placement test per chapter: whoever already knows the material does not have to go through everything. Pure.
 //
-// - Een goed beantwoorde vraag gaat meteen naar doos PLACED_BOX (komt pas over een paar dagen terug).
-// - Een onderwerp met minstens MIN_PER_TOPIC vragen in de toets, allemaal goed: de oefeningen over dat
-//   onderwerp tellen als afgerond („overgeslagen”, placed: 1). Ze blijven gewoon te maken.
-// - Kan-doen-vinkjes komen niet vanzelf: daarvoor moet nog steeds CANDO_SHARE van alle vragen beheerst zijn.
+// - An item answered correctly goes straight to box PLACED_BOX (only comes back after some days).
+// - A topic with at least MIN_PER_TOPIC items in the test, all correct: the exercises about that
+//   topic count as completed ("skipped", placed: 1). You can still do them as usual.
+// - Can-do ticks do not come by themselves: for those CANDO_SHARE of all items must still be mastered.
 import { answerHash, exKey, itemKey, srsKey, srsRecord } from './schema.js';
 import { FIRST_BOX, INTERVALS, today, withDay } from './srs.js';
 
@@ -14,7 +14,7 @@ const MIN_PER_TOPIC = 2;
 const topicOf = (ex, item) => item.topic ?? ex.topic ?? 'woordenschat';
 
 /**
- * @param results [{ ex, idx, ok }] de vragen uit de toets en of ze in één keer goed waren
+ * @param results [{ ex, idx, ok }] the items from the test and whether they were correct at the first attempt
  * → { state, passed: [topic], skipped: [ex] }
  */
 export function applyPlacement(state, ch, results, now = Date.now()) {

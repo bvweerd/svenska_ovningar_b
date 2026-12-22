@@ -1,11 +1,11 @@
-// Geschiedenis van de Leitner-dozen: per dag hoeveel vragen in welke doos zaten. Puur.
+// History of the Leitner boxes: per day how many items were in which box. Pure.
 //
-// state.boxDays = { 'JJJJ-MM-DD': [doos 1, doos 2, …] }: de stand aan het eind van die dag (de laatste keer dat
-// er die dag iets veranderde). Een dag staat er alleen als de stand anders was dan de vorige keer: de dozen
-// veranderen alleen als je oefent, dus tussen twee dagen in is de stand gewoon die van de vorige.
+// state.boxDays = { 'YYYY-MM-DD': [box 1, box 2, …] }: the state at the end of that day (the last time that
+// something changed that day). A day is only listed if the state differed from the previous one: the boxes
+// only change when you practise, so between two days the state is simply that of the earlier day.
 import { srsStats, today } from './srs.js';
 
-/** Zoveel dagen met een andere stand blijven bewaard (ruim een jaar). */
+/** This many days with a different state are kept (well over a year). */
 export const BOX_DAYS = 400;
 
 const latestBefore = (boxDays, date) => {
@@ -14,7 +14,7 @@ const latestBefore = (boxDays, date) => {
   return best ? boxDays[best] : null;
 };
 
-/** Zet de stand van vandaag in boxDays (entries: de vragen die in de herhaling kunnen komen). */
+/** Puts today's state in boxDays (entries: the items that can come up in the review). */
 export function withBoxDay(state, entries, now = Date.now()) {
   const counts = srsStats(state, entries).slice(1);
   const t = today(0, now);
@@ -31,7 +31,7 @@ export function withBoxDay(state, entries, now = Date.now()) {
   return { ...state, boxDays: all };
 }
 
-/** Samenvoegen: per dag de stand met de meeste vragen (die van het apparaat dat de meeste voortgang kende). */
+/** Merging: per day the state with the most items (that of the device that knew the most progress). */
 export function mergeBoxDays(a, b) {
   const out = { ...(a ?? {}) };
   const sum = (x) => x.reduce((s, n) => s + n, 0);
@@ -48,10 +48,10 @@ const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Da
 const fmt = (d) => today(0, d.getTime());
 
 /**
- * De stand per periode, voor een grafiek. unit: 'day' | 'week' (maandag t/m zondag) | 'month'.
- * Per periode de stand aan het eind ervan (de lopende periode: nu). Periodes vóór de eerste bekende stand
- * vallen weg. current: de stand van nu (telt voor vandaag, ook als die nog niet bewaard is).
- * → [{ start: 'JJJJ-MM-DD', end: 'JJJJ-MM-DD', counts: [doos 1, …] }], oudste eerst, hooguit n.
+ * The state per period, for a chart. unit: 'day' | 'week' (Monday to Sunday) | 'month'.
+ * Per period the state at its end (the current period: now). Periods before the first known state
+ * are left out. current: the state now (counts for today, even if it has not been saved yet).
+ * → [{ start: 'YYYY-MM-DD', end: 'YYYY-MM-DD', counts: [box 1, …] }], oldest first, at most n.
  */
 export function boxHistory(boxDays, current, unit, n, now = Date.now()) {
   const t = today(0, now);

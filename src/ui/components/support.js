@@ -1,4 +1,4 @@
-// Steun via Ko-fi.
+// Support via Ko-fi.
 import { h } from '../dom.js';
 import { course } from '../../app/content.js';
 import { trackEvent } from '../../platform/analytics.js';
@@ -7,14 +7,14 @@ import { chapterDone } from '../../app/course-progress.js';
 
 export const KOFI_URL = 'https://ko-fi.com/bvweerd';
 
-/** Een maandelijkse bijdrage kan alleen via het vinkje bij Ko-fi (geen link die dat vooraf aanzet). */
+/** A monthly contribution is only possible via the checkbox at Ko-fi (no link that ticks it in advance). */
 export const MONTHLY_TEXT = 'Je kunt ook maandelijks bijdragen: vink bij Ko-fi „Make this monthly” aan. Zo\'n vaste bijdrage houdt de site beschikbaar.';
 
 /**
- * Vraag om steun, onder de uitslag van de oefening waarmee een hoofdstuk af is: de eerste keer vanaf
- * 3 afgeronde hoofdstukken, nog één keer vanaf 10 als de vraag toen is overgeslagen. Na „Nee, dank je”
- * of een klik op Ko-fi nooit meer. Geen venster: een blokje onder de knoppen. Per apparaat (prefs).
- * supportAsked: 0 = nog niet, 1 = één keer getoond, 2 = twee keer, 99 = beantwoord.
+ * Asks for support, below the result of the exercise that completes a chapter: the first time from 3 completed
+ * chapters, once more from 10 if the request was skipped then. After "Nee, dank je" or a click on Ko-fi never
+ * again. Not a dialog: a block below the buttons. Per device (prefs).
+ * supportAsked: 0 = not yet, 1 = shown once, 2 = shown twice, 99 = answered.
  */
 export function supportAsk(ch) {
   if (!chapterDone(ch)) return null;
@@ -33,7 +33,7 @@ export function supportAsk(ch) {
     h('div', { class: 'actions' },
       h('a', { class: 'btn ghost', href: KOFI_URL, target: '_blank', rel: 'noopener', onclick: () => {
         answered('kofi');
-        // Pas na de klik vervangen: een link die tijdens de klik uit de pagina verdwijnt, opent niet.
+        // Replace only after the click: a link that disappears from the page during the click does not open.
         setTimeout(() => box.replaceChildren(h('p', {}, 'Dank je wel! ❤')), 0);
       } }, 'Steun via Ko-fi ☕'),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => {

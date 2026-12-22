@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
-// Elke vraag van de cursus in de echte renderer: tekenen, het goede antwoord laten invullen (reveal) en
-// nakijken moet „goed” geven. Daarna dezelfde vraag in de vraagkaart: een fout antwoord geeft een tip.
+// Every question of the course in the real renderer: draw it, have the right answer filled in (reveal), and
+// checking must give "right". Then the same question in the question card: a wrong answer gives a tip.
 import { describe, it, expect, beforeEach } from 'vitest';
 import { course } from '../src/app/content.js';
 import { RENDERERS } from '../src/ui/items/index.js';
@@ -12,25 +12,25 @@ const ctx = (ch) => ({ topic: null, findTopic: () => null, ref: { ch: ch.chapter
 const first = (p) => expand(String(p))[0];
 const clean = (w) => w.replace(/^[„”"'«(]+|[.,!?;:…”"'»)]+$/g, '').toLowerCase();
 
-/** Zet tekst in een invoerveld zoals een gebruiker (met input-event). */
+/** Puts text in an input field like a user does (with an input event). */
 function type(input, text) {
   input.value = text;
   input.dispatchEvent(new Event('input', { bubbles: true }));
   input.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-/** Kies een optie (happy-dom stuurt bij een klik geen change-event). */
+/** Choose an option (happy-dom sends no change event on a click). */
 function pick(radio) {
   radio.checked = true;
   radio.dispatchEvent(new Event('change', { bubbles: true }));
 }
 
-/** Naar typen in plaats van tegels, als de vraag tegels toont. */
+/** Switch to typing instead of tiles, if the question shows tiles. */
 function preferTyping(el) {
   [...el.querySelectorAll('.input-switch')].find((b) => b.textContent === 'Liever typen')?.click();
 }
 
-/** Tik tegels aan in de volgorde van `sentence` (hoofdletters en leestekens tellen niet). */
+/** Tap tiles in the order of `sentence` (capitals and punctuation do not count). */
 function tapTiles(el, sentence) {
   for (const w of sentence.split(/\s+/).map(clean).filter(Boolean)) {
     const chip = [...el.querySelectorAll('.chips.bank .chip:not(.used):not([disabled])')].find((c) => clean(c.textContent) === w);
@@ -39,8 +39,8 @@ function tapTiles(el, sentence) {
 }
 
 /**
- * Beantwoord een vraag in `el` zoals een gebruiker: kiezen, typen, tegels tikken, een woord aanklikken.
- * Geeft false als dat voor dit type niet lukt; dan vult de test het antwoord in met reveal().
+ * Answer a question in `el` like a user: choose, type, tap tiles, click a word.
+ * Returns false when that does not work for this type; then the test fills in the answer with reveal().
  */
 function answer(item, el) {
   const t = item.type;
@@ -55,7 +55,7 @@ function answer(item, el) {
     return true;
   }
   if (t === 'sort') {
-    // Per regel de goede categorie (de regels kunnen geschud zijn: zoek op de tekst).
+    // The right category per row (the rows can be shuffled: search by the text).
     for (const row of el.querySelectorAll('.sort-row')) {
       const text = row.querySelector('.sort-text').textContent.trim();
       const it = item.items.find((x) => x.text.replace(/\*/g, '').trim() === text);
@@ -72,7 +72,7 @@ function answer(item, el) {
     return true;
   }
   if (t === 'order') {
-    // Tegels kunnen woordgroepen zijn; het begin (start) ligt er al. Leg ze op volgorde van het antwoord.
+    // Tiles can be word groups; the start is already there. Lay them in the order of the answer.
     const norm = (s) => s.split(/\s+/).map(clean).filter(Boolean).join(' ');
     let rest = norm(first(item.answers[0]));
     if (item.start) rest = rest.slice(norm(item.start).length).trim();
@@ -100,7 +100,7 @@ function answer(item, el) {
   return false;
 }
 
-/** Beantwoord en kijk na tot de vraag klaar is: steps en zoek de fout geven eerst { advance }. */
+/** Answer and check until the question is done: steps and find the mistake first give { advance }. */
 function play(item, r) {
   const ok = item.type === 'steps' ? answer(item.steps[0], r.el.querySelector('.step')) : answer(item, r.el);
   if (!ok) r.reveal();
@@ -110,7 +110,7 @@ function play(item, r) {
       const steps = r.el.querySelectorAll('.step');
       const step = item.steps[steps.length - 1];
       if (!answer(step, steps[steps.length - 1])) r.reveal();
-    } else r.reveal(); // zoek de fout: de verbeterde zin
+    } else r.reveal(); // find the mistake: the corrected sentence
     res = r.check();
   }
   return res;
@@ -121,14 +121,14 @@ beforeEach(() => {
   localStorage.clear();
 });
 
-describe('renderers: elke vraag, het onthulde antwoord is goed', () => {
+describe('renderers: every question, the revealed answer is right', () => {
   for (const ch of course.filter((c) => c.available)) {
-    it(`hoofdstuk ${ch.chapter}`, () => {
+    it(`chapter ${ch.chapter}`, () => {
       const bad = [];
       for (const ex of ch.exercises) {
         for (const [i, item] of ex.items.entries()) {
           const render = RENDERERS[item.type];
-          if (!render) { bad.push(`${ex.id}[${i}]: geen renderer voor ${item.type}`); continue; }
+          if (!render) { bad.push(`${ex.id}[${i}]: no renderer for ${item.type}`); continue; }
           const r = render(item, { ...ctx(ch), auto: () => {}, ready: () => {} });
           document.body.append(r.el);
           const res = play(item, r);
@@ -142,7 +142,7 @@ describe('renderers: elke vraag, het onthulde antwoord is goed', () => {
   }
 });
 
-describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
+describe('question card: checking, tips, hint and showing the answer', () => {
   const card = (item, extra = {}) => {
     const done = [];
     const ctxCard = { topic: null, findTopic: () => ({ card: { summary: 'De **regel**.' }, href: '#/k/1/g/x' }), ref: { ch: 1, ex: 'x', idx: 0 }, onSkip: () => {}, ...extra };
@@ -151,36 +151,36 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     const btn = (text) => [...el.querySelectorAll('button')].find((b) => b.textContent === text && !b.hidden);
     return { el, done, btn, feedback: () => el.querySelector('.feedback') };
   };
-  // Vragen met één fase (rätt/fel met verbeterzin heeft er twee; die zit in de renderertest).
+  // Questions with one phase (right/wrong with a corrected sentence has two; that one is in the renderer test).
   const simple = ['mc', 'translate', 'transform', 'gap', 'free', 'order'];
 
   for (const ch of course.filter((c) => c.available)) {
-    it(`hoofdstuk ${ch.chapter}: goed in één keer, en fout → tip → antwoord tonen`, () => {
+    it(`chapter ${ch.chapter}: right the first time, and wrong → tip → show the answer`, () => {
       const bad = [];
       for (const ex of ch.exercises) {
         for (const item of ex.items.filter((it) => simple.includes(it.type))) {
-          // Goed in één keer.
+          // Right the first time.
           let c = card(item);
           answer(item, c.el);
           c.btn('Controleer')?.click();
           c.btn('Klaar')?.click();
-          if (!c.done.length) bad.push(`${ex.id} ${item.id} ${item.type}: goed antwoord niet afgerond (${c.feedback().textContent.slice(0, 60)})`);
-          else if (item.type !== 'free' && !c.done[0].firstTry) bad.push(`${ex.id} ${item.id}: goed antwoord niet in één keer goed`);
+          if (!c.done.length) bad.push(`${ex.id} ${item.id} ${item.type}: right answer not completed (${c.feedback().textContent.slice(0, 60)})`);
+          else if (item.type !== 'free' && !c.done[0].firstTry) bad.push(`${ex.id} ${item.id}: right answer not right the first time`);
           c.el.remove();
 
-          // Eén keer fout, dan al „Toon antwoord”.
+          // Wrong once, then „Toon antwoord” is there already.
           if (!['translate', 'transform', 'gap'].includes(item.type)) continue;
           c = card(item);
           preferTyping(c.el);
-          // Alleen vragen waar je typt (een gat met keuzelijst heeft geen tekstveld).
+          // Only questions where you type (a gap with a choice list has no text field).
           if (!c.el.querySelector('input[type="text"], textarea')) { c.el.remove(); continue; }
           c.el.querySelectorAll('input[type="text"]:not(:disabled), textarea:not(:disabled)').forEach((inp) => type(inp, 'xyz qqq'));
           c.btn('Controleer')?.click();
-          if (!c.feedback().classList.contains('bad') || !c.feedback().textContent.trim()) bad.push(`${ex.id} ${item.id}: geen foutmelding met tekst`);
+          if (!c.feedback().classList.contains('bad') || !c.feedback().textContent.trim()) bad.push(`${ex.id} ${item.id}: no error message with text`);
           const reveal = c.btn('Toon antwoord');
-          if (!reveal) bad.push(`${ex.id} ${item.id}: na een fout geen „Toon antwoord”`);
+          if (!reveal) bad.push(`${ex.id} ${item.id}: no „Toon antwoord” after a mistake`);
           reveal?.click();
-          if (!c.done[0]?.revealed) bad.push(`${ex.id} ${item.id}: antwoord tonen rondt niet af`);
+          if (!c.done[0]?.revealed) bad.push(`${ex.id} ${item.id}: showing the answer does not complete it`);
           c.el.remove();
         }
       }
@@ -188,7 +188,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     });
   }
 
-  it('stappen: „Toon antwoord” toont alleen die stap; de rest doe je zelf, met deelpunten (issue #32)', () => {
+  it('steps: „Toon antwoord” shows only that step; you do the rest yourself, with partial points (issue #32)', () => {
     const tr = (answer) => ({ type: 'translate', prompt: 'x', answers: [answer] });
     const item = { id: 'st', type: 'steps', steps: [tr('Jag heter Fleur.'), tr('Jag sjunger ofta.'), tr('Jag bor i Lund.')] };
     const c = card(item);
@@ -201,7 +201,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     say('Jag heter Fleur.');
     for (let i = 0; i < 3; i++) say('xyz qqq');
     c.btn('Toon antwoord').click();
-    // Stap 2 ingevuld, stap 3 staat open en is nog leeg.
+    // Step 2 filled in, step 3 is open and still empty.
     expect(c.el.querySelectorAll('.step').length).toBe(3);
     expect(c.done.length).toBe(0);
     expect(c.btn('Toon antwoord')).toBeUndefined();
@@ -212,7 +212,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.el.classList.contains('is-revealed')).toBe(true);
   });
 
-  it('stappen: de regel hoort bij de stap, geen Controleer bij een keuzestap', () => {
+  it('steps: the rule belongs to the step, no Controleer button for a choice step', () => {
     const found = [];
     const item = { id: 'st', type: 'steps', topic: 'a', steps: [
       { type: 'translate', topic: 'b', prompt: 'x', answers: ['Jag heter Fleur.'] },
@@ -229,7 +229,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.btn('Controleer')).toBeUndefined();
   });
 
-  it('stappen: een fout in één stap kost alleen die stap', () => {
+  it('steps: a mistake in one step costs only that step', () => {
     const tr = (answer) => ({ type: 'translate', prompt: 'x', answers: [answer] });
     const item = { id: 'st', type: 'steps', steps: [tr('Jag heter Fleur.'), tr('Jag sjunger ofta.')] };
     const c = card(item);
@@ -245,7 +245,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.done[0]).toMatchObject({ firstTry: false, revealed: false, share: 0.5 });
   });
 
-  it('stappen: een vrije schrijfstap telt niet mee in de deelpunten', () => {
+  it('steps: a free writing step does not count in the partial points', () => {
     const item = { id: 'st', type: 'steps', steps: [
       { type: 'translate', prompt: 'x', answers: ['Jag heter Fleur.'] },
       { type: 'translate', prompt: 'x', answers: ['Jag sjunger ofta.'] },
@@ -265,7 +265,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.done[0]).toMatchObject({ firstTry: false, share: 0.5 });
   });
 
-  it('hint: telt niet als in één keer goed', () => {
+  it('hint: does not count as right the first time', () => {
     const item = course[1].exercises.flatMap((e) => e.items).find((it) => it.type === 'translate');
     const c = card(item);
     c.btn('Hint').click();
@@ -275,7 +275,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.done[0]).toMatchObject({ firstTry: false, revealed: false });
   });
 
-  it('toets: één poging, geen hint, het goede antwoord meteen', () => {
+  it('test: one attempt, no hint, the right answer straight away', () => {
     const item = course[1].exercises.flatMap((e) => e.items).find((it) => it.type === 'translate');
     const c = card(item, { testMode: true });
     expect(c.btn('Hint')).toBeUndefined();
@@ -286,7 +286,7 @@ describe('vraagkaart: nakijken, tips, hint en het antwoord tonen', () => {
     expect(c.done[0]).toMatchObject({ revealed: true });
   });
 
-  it('Enter in een tekstveld kijkt na; cijfertoets kiest een optie', () => {
+  it('Enter in a text field checks the answer; a number key picks an option', () => {
     const tr = course[1].exercises.flatMap((e) => e.items).find((it) => it.type === 'translate');
     let c = card(tr);
     answer(tr, c.el);

@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
-// Pagina's met veel knoppen (kaartjes, toets, instap, dictee, voortgang, statistieken): de echte app, en
-// dan elke knop op de pagina een paar keer aanklikken. Bevestigingsvragen krijgen „nee”, dus er wordt
-// niets gewist. Verder: de Å Ä Ö-balk, de terugknop in de geïnstalleerde app en de installatieknop.
+// Pages with many buttons (cards, test, placement test, dictation, progress, statistics): the real app, and
+// then click every button on the page a few times. Confirmation questions get "no", so nothing is
+// erased. Also: the Å Ä Ö bar, the back button in the installed app and the install button.
 import { describe, it, expect, beforeAll, afterEach } from 'vitest';
 import './helpers/external-scripts.js';
 import { pageBody } from './helpers/page-body.js';
@@ -20,7 +20,7 @@ async function go(hash) {
   return app();
 }
 
-/** Klik `rounds` keer op alle zichtbare, bruikbare knoppen (geen links: die verlaten de pagina). */
+/** Click all visible, usable buttons `rounds` times (no links: those leave the page). */
 async function clickAll(root, rounds = 3) {
   for (let r = 0; r < rounds; r++) {
     for (const b of [...root.querySelectorAll('button:not([disabled])')]) {
@@ -47,14 +47,14 @@ afterEach(() => expect(errors).toEqual([]));
 
 const first = () => course.find((c) => c.available && c.chapter >= 1);
 
-describe('pagina’s met knoppen', () => {
-  it('kaartjes: kiezen, nakijken, volgende', async () => {
+describe('pages with buttons', () => {
+  it('cards: choose, check, next', async () => {
     const el = await go(`/k/${first().chapter}/kaarten`);
     await clickAll(el, 6);
     expect(el.childElementCount).toBeGreaterThan(0);
   });
 
-  it('kaartjes: de app kijkt de keuze na', async () => {
+  it('cards: the app checks the choice', async () => {
     const el = await go(`/k/${first().chapter}/kaarten`);
     const opts = el.querySelectorAll('.flash-opt');
     expect(opts.length).toBe(4);
@@ -65,7 +65,7 @@ describe('pagina’s met knoppen', () => {
     expect(el.querySelectorAll('.flash-opt.good').length).toBe(0);
   });
 
-  it('toets en instap: alles beantwoorden tot de uitslag', async () => {
+  it('test and placement test: answer everything until the result', async () => {
     for (const sub of ['toets', 'instap']) {
       const el = await go(`/k/${first().chapter}/${sub}`);
       for (let i = 0; i < 40; i++) {
@@ -87,7 +87,7 @@ describe('pagina’s met knoppen', () => {
     }
   });
 
-  it('dagelijkse herhaling, mix, fouten, werkwoorden en dictee', async () => {
+  it('daily review, mix, mistakes, verbs and dictation', async () => {
     for (const p of ['/oefenen/herhaling', `/k/${first().chapter}/mix`, `/k/${first().chapter}/fouten`, '/herhalen', '/oefenen/werkwoorden', '/oefenen/luisteren']) {
       const el = await go(p);
       el.querySelectorAll('input[type="text"]').forEach((f) => { f.value = 'jag'; f.dispatchEvent(new Event('input', { bubbles: true })); });
@@ -95,14 +95,14 @@ describe('pagina’s met knoppen', () => {
     }
   });
 
-  it('voortgang, statistieken, prestaties, luisteren en instellingen', async () => {
+  it('progress, statistics, badges, listening and settings', async () => {
     for (const p of ['/voortgang', '/statistieken', '/prestaties', '/luisteren', '/instellingen', '/over', '/oefenen']) {
       const el = await go(p);
       await clickAll(el, 1);
     }
   });
 
-  it('grammaticakaart en afdrukpagina', async () => {
+  it('grammar card and print page', async () => {
     const ch = first();
     const el = await go(`/k/${ch.chapter}/g/${ch.grammar[0].id}`);
     await clickAll(el, 1);
@@ -111,8 +111,8 @@ describe('pagina’s met knoppen', () => {
   });
 });
 
-describe('Å Ä Ö-balk', () => {
-  it('zet een letter op de plek van de cursor', async () => {
+describe('Å Ä Ö bar', () => {
+  it('puts a letter at the place of the cursor', async () => {
     const ex = first().exercises.find((e) => e.items.length <= 8 && e.items.every((it) => it.type === 'gap' && it.gaps.every((g) => !g.options)));
     const el = await go(`/k/${first().chapter}/o/${ex.id}`);
     const input = el.querySelector('input[type="text"]');
@@ -125,15 +125,15 @@ describe('Å Ä Ö-balk', () => {
     btn.click();
     expect(input.value).toBe('håej');
     btn.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'mouse', button: 0 }));
-    btn.click(); // na pointerdown niet nog een keer
+    btn.click(); // not once more after pointerdown
     expect(input.value).toBe('hååej');
     input.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
     await tick();
   });
 });
 
-describe('geïnstalleerde app: terugknop', () => {
-  it('links gaan via de stapel, terug naar de bovenliggende pagina', async () => {
+describe('installed app: back button', () => {
+  it('links go through the stack, back to the parent page', async () => {
     const { initAppNav, navigate, parentOf } = await import('../src/ui/nav.js');
     await go('/');
     initAppNav();
@@ -153,8 +153,8 @@ describe('geïnstalleerde app: terugknop', () => {
   });
 });
 
-describe('installeren als app', () => {
-  it('het installatieverzoek van de browser wordt bewaard en gebruikt', async () => {
+describe('install as an app', () => {
+  it('the install request of the browser is kept and used', async () => {
     const pwa = await import('../src/platform/pwa.js');
     let asked = false;
     const ev = new Event('beforeinstallprompt');

@@ -1,4 +1,4 @@
-// Omhulsel rond één vraag: knop "Controleer", feedback en oplopende hulp.
+// Wrapper around one question: the "Controleer" button, feedback and help in increasing steps.
 import { h, isTouch, scrollBehavior } from '../dom.js';
 import { inline } from '../md.js';
 import { RENDERERS } from './index.js';
@@ -9,17 +9,17 @@ import { reportButton } from '../components/report.js';
 const GENERIC_WRONG = 'Nog niet goed.';
 
 /**
- * @param item    de vraag
- * @param ctx     { topic, findTopic(topic) → {card, href}, ref?: { ch, ex, idx } (voor foutmeldingen) }
+ * @param item    the question
+ * @param ctx     { topic, findTopic(topic) → {card, href}, ref?: { ch, ex, idx } (for error reports) }
  * @param onDone  callback({ firstTry, revealed, neutral, typed, share, fields, answered })
  */
 export function itemCard(item, ctx, number, onDone, label) {
   const topic = item.topic ?? ctx.topic;
   let check = () => {};
-  let arrowNav = false; // keuze via pijltjestoetsen: niet meteen nakijken, wacht op Enter
-  // Renderers roepen auto() aan zodra een antwoord compleet is (keuze gemaakt, laatste tegel gelegd).
-  // ready(): alle tegels liggen; niet vanzelf nakijken (je wilt misschien nog schuiven), wel de
-  // knop Controleer klaarzetten.
+  let arrowNav = false; // choice made with the arrow keys: do not check at once, wait for Enter
+  // Renderers call auto() as soon as an answer is complete (choice made, last tile placed).
+  // ready(): all tiles are placed; do not check automatically (you may still want to move some), but do get the
+  // Controleer button ready.
   const r = RENDERERS[item.type](item, { ...ctx, topic, auto: () => {
     if (!arrowNav) return check();
     arrowNav = false;
@@ -28,27 +28,27 @@ export function itemCard(item, ctx, number, onDone, label) {
     if (!checkBtn.hidden) checkBtn.focus({ preventScroll: true });
   } });
   const feedback = h('div', { class: 'feedback', 'aria-live': 'polite' });
-  // Vrij schrijven wordt niet nagekeken („Klaar”) en mag je overslaan („Toon voorbeeld”).
-  // Vrij schrijven kijkt de app niet na (register: gradable: false).
+  // The app does not check free writing (register: gradable: false): the button says "Klaar" (done), and you may
+  // skip it with "Toon voorbeeld" (show example).
   const neutral = !isGradable(item);
   const checkBtn = h('button', { type: 'button', class: 'btn primary', hidden: selfChecking(item) }, neutral ? 'Klaar' : 'Controleer');
   const revealBtn = h('button', { type: 'button', class: 'btn ghost small', hidden: !neutral }, neutral ? 'Toon voorbeeld' : 'Toon antwoord');
-  // Vragen met de knop Controleer houden hun knoppenrij altijd even hoog, ook als de knop na
-  // afloop verdwijnt: dan verspringt de rest van de pagina niet.
-  // Hint: het begin van het antwoord (of een eigen help-tekst). Wie hem gebruikt, heeft de vraag niet
-  // „in één keer goed”: hij telt als goed na hulp en komt in de herhaling terug. Niet in een toets.
+  // Hint: the beginning of the answer (or a separate help text). If you use it, the question is not "right the
+  // first time": it counts as right after help and comes back in the review. Not in a test.
   const hint = ctx.testMode ? null : hintFor(item);
   const hintBox = h('p', { class: 'hint-help', hidden: true, 'aria-live': 'polite' });
   const hintBtn = hint ? h('button', { type: 'button', class: 'btn ghost small hint-btn' }, 'Hint') : null;
-  // Later: de vraag naar het eind van de ronde (telt niet mee). Handig als je even niet kunt luisteren,
-  // of als je eerst de rest wilt doen. Niet in een toets.
+  // Later: move the question to the end of the round (does not count). Useful if you cannot listen right now, or
+  // want to do the rest first. Not in a test.
   const skipBtn = ctx.onSkip && !ctx.testMode
     ? h('button', { type: 'button', class: 'btn ghost small skip-btn', title: 'Deze vraag komt aan het eind van de ronde terug' },
         item.type === 'listen' ? 'Nu niet luisteren' : 'Later')
     : null;
+  // Questions with the Controleer button keep a button row of the same height, also when the button
+  // disappears afterwards: then the rest of the page does not shift.
   const actions = h('div', { class: selfChecking(item) ? 'actions' : 'actions keep' }, checkBtn, hintBtn, revealBtn, skipBtn);
-  // Een knop aantikken haalt de cursor niet uit het tekstveld: op een telefoon blijft het toetsenbord
-  // dan open en verspringt het scherm niet.
+  // Tapping a button does not take the cursor out of the text field: on a phone the keyboard then stays open and
+  // the screen does not shift.
   for (const b of [checkBtn, hintBtn]) {
     b?.addEventListener('mousedown', (e) => {
       if (document.activeElement?.matches?.('input[type="text"], textarea') && card.contains(document.activeElement)) e.preventDefault();
@@ -57,7 +57,7 @@ export function itemCard(item, ctx, number, onDone, label) {
   const card = h('article', { class: `item type-${item.type}` },
     h('div', { class: 'item-head' },
       h('span', { class: 'item-no' }, String(number)),
-      // De opdracht (gemengde rondes). Op een telefoon hooguit twee regels; tik voor de hele tekst.
+      // The instruction (mixed rounds). On a phone at most two lines; tap for the full text.
       label ? h('span', { class: 'item-label', title: label, onclick: (e) => e.currentTarget.classList.toggle('open') }, label) : null,
       reportButton(item, ctx.ref, number, () => card)),
     r.el, hintBox, actions, feedback,
@@ -65,20 +65,20 @@ export function itemCard(item, ctx, number, onDone, label) {
 
   let attempts = 0;
   let hadError = false;
-  // Vraag met meer vakjes (tabel, meer gaten): welk deel was bij de eerste poging goed? Telt naar rato
-  // mee in de score van de oefening, zodat één fout in een tabel niet 0% geeft.
+  // Question with several boxes (table, several gaps): which part was right on the first attempt? Counts
+  // proportionally in the score of the exercise, so that one error in a table does not give 0%.
   let share;
-  // Welke vakjes waren bij die eerste poging goed (true) of fout? Het eindscherm noemt alleen de foute.
+  // Which boxes were right (true) or wrong on that first attempt? The end screen lists only the wrong ones.
   let firstFields;
   let finished = false;
-  // Vraag in stappen: het antwoord van een stap bekeken, daarna verder. De vraag telt dan als bekeken.
+  // Question in steps: the answer of a step was revealed, then continued. The question then counts as revealed.
   let stepRevealed = false;
 
-  // answered: afgerond met een goed antwoord (ook als eerder een stap bekeken is), niet met „Toon antwoord”.
+  // answered: finished with a correct answer (even if a step was revealed earlier), not with "Toon antwoord".
   const finish = (revealed, answered = !revealed) => {
     finished = true;
     fieldWatcher.disconnect();
-    // Stond de cursor in een tekstveld van deze vraag (toetsenbord open)? Dan mag het volgende veld hem overnemen.
+    // Was the cursor in a text field of this question (keyboard open)? Then the next field may take it over.
     const active = document.activeElement;
     const typed = !!active?.matches?.('input[type="text"], textarea') && card.contains(active);
     r.lock();
@@ -87,18 +87,18 @@ export function itemCard(item, ctx, number, onDone, label) {
     if (hintBtn) hintBtn.hidden = true;
     if (skipBtn) skipBtn.hidden = true;
     card.classList.add(revealed ? 'is-revealed' : 'is-done');
-    // Na afloop: de goede zin beluisteren (als de browser kan voorlezen). Goed beantwoord met een andere
-    // goede zin dan het voorbeeld: die van de leerling (issue #99).
+    // Afterwards: listen to the correct sentence (if the browser can read aloud). Answered correctly with another
+    // sentence than the example: the learner's sentence (issue #99).
     const say = (!revealed && r.said?.()) || spokenText(item);
     const btn = say ? speakButton(say, { label: 'Beluister de zin', className: 'after' }) : null;
     if (btn) feedback.append(h('p', { class: 'listen-after speech-extra' }, btn, h('span', { class: 'muted', lang: 'sv' }, say)));
-    // Het deel dat bij de eerste poging goed was, ook als je daarna het antwoord bekeek (zoals bij een
-    // vraag in stappen): een tabel met twee foute vakjes is „bijna goed”, niet helemaal fout (issue #58).
+    // The part that was right on the first attempt, even if you revealed the answer afterwards (as with a question
+    // in steps): a table with two wrong boxes is "almost right", not completely wrong (issue #58).
     const part = r.share ? r.share() : share;
     onDone({ firstTry: !hadError && !revealed, revealed, neutral, typed, share: part, fields: r.share ? undefined : firstFields, answered });
   };
 
-  // Vraag in stappen: de regel en de knop horen bij de stap die nu loopt.
+  // Question in steps: the rule and the button belong to the step in progress.
   const current = () => r.currentStep?.() ?? item;
   const rule = () => {
     const t = current().topic ?? topic;
@@ -125,10 +125,10 @@ export function itemCard(item, ctx, number, onDone, label) {
     if (finished) return;
     const res = r.check();
 
-    // Vrij schrijven: geen oordeel, alleen het voorbeeld om mee te vergelijken.
+    // Free writing: no verdict, only the example to compare with.
     if (res.neutral) return finishNeutral();
 
-    // Leeg, of goed Zweeds in een andere volgorde dan de opdracht vraagt: geen fout, nog een keer.
+    // Empty, or correct Swedish in another order than the instruction asks for: not an error, try again.
     if (res.empty || res.retry) {
       show('info', h('p', { html: inline(res.tip) }));
       return;
@@ -136,7 +136,7 @@ export function itemCard(item, ctx, number, onDone, label) {
     if (res.correct && res.advance) {
       attempts = 0;
       revealBtn.hidden = true;
-      // Volgende stap die zichzelf nakijkt (kiezen): geen knop. Typen, tegels of een verbeterzin: wel.
+      // Next step that checks itself (choosing): no button. Typing, tiles or a correction sentence: button.
       checkBtn.hidden = res.newStep ? selfChecking(current()) : false;
       show('good', h('p', {}, 'Goed! Nu de volgende stap.'));
       return;
@@ -156,23 +156,23 @@ export function itemCard(item, ctx, number, onDone, label) {
     attempts++;
     hadError = true;
     if (ctx.testMode) {
-      // Toets: één poging, geen tips. Het goede antwoord wordt meteen getoond.
+      // Test: one attempt, no tips. The correct answer is shown at once.
       r.reveal();
       show('bad', h('p', {}, 'Niet goed. Het goede antwoord staat nu ingevuld.'));
       finish(true);
       return;
     }
-    // Tips mogen *cursief* en **vet** bevatten (zoals in de taken); inline() escapet eerst.
+    // Tips may contain *italic* and **bold** (as in the tasks); inline() escapes first.
     const tip = h('p', { html: inline(res.tip ?? GENERIC_WRONG) });
-    // Wat nu? Voor wie net begint is niet vanzelf duidelijk dat je zelf verbetert.
+    // What now? For beginners it is not obvious that you correct the answer yourself.
     const next = h('p', { class: 'next-step' }, selfChecking(item) && !card.querySelector('input[type="text"]:not(:disabled)')
       ? 'Kies opnieuw, of bekijk het goede antwoord.'
       : 'Verbeter je antwoord en kijk opnieuw na, of bekijk het goede antwoord.');
-    // Eerste fout met een eigen tip: alleen die tip. Zonder eigen tip meteen de regel erbij,
-    // anders leert de leerling niets van de eerste poging.
+    // First error with its own tip: only that tip. Without its own tip show the rule at once, otherwise the
+    // learner learns nothing from the first attempt.
     if (attempts === 1 && res.tip) show('bad', tip, next);
     else show('bad', tip, rule(), next);
-    // Na de eerste fout mag je het goede antwoord bekijken; opnieuw proberen kan ook.
+    // After the first error you may reveal the correct answer; trying again is also possible.
     revealBtn.hidden = false;
   };
 
@@ -189,15 +189,15 @@ export function itemCard(item, ctx, number, onDone, label) {
   });
   card.addEventListener('keydown', (e) => {
     if (e.key.startsWith('Arrow') && e.target.matches('input[type="radio"]')) {
-      // De browser verplaatst de keuze (en stuurt change) direct na deze toets. Gebeurt dat niet,
-      // bijvoorbeeld bij de laatste optie, dan mag de vlag de volgende klik niet blokkeren.
+      // The browser moves the choice (and sends change) directly after this key. If that does not happen, for
+      // example at the last option, the flag must not block the next click.
       arrowNav = true;
       setTimeout(() => { arrowNav = false; }, 0);
       return;
     }
     if (e.key === 'Enter' && e.target.matches('input[type="text"], input[type="radio"], input[type="checkbox"]')) {
       e.preventDefault();
-      // Meerdere velden in één vraag: eerst naar het volgende lege veld, pas daarna nakijken.
+      // Several fields in one question: first go to the next empty field, only then check.
       if (e.target.matches('input[type="text"]') && e.target.value.trim()) {
         const fields = [...card.querySelectorAll('input[type="text"]:not(:disabled)')];
         const nextEmpty = fields.slice(fields.indexOf(e.target) + 1).find((f) => !f.value.trim());
@@ -209,7 +209,7 @@ export function itemCard(item, ctx, number, onDone, label) {
       check();
       return;
     }
-    // Cijfertoetsen kiezen een meerkeuzeoptie (niet tijdens het typen).
+    // Number keys choose a multiple-choice option (not while typing).
     if (/^[1-9]$/.test(e.key) && item.type !== 'sort' && !e.target.matches('input[type="text"], textarea, select')) {
       const radios = [...card.querySelectorAll('input[type="radio"]:not(:disabled), input[type="checkbox"]:not(:disabled)')];
       const target = radios[Number(e.key) - 1];
@@ -221,8 +221,8 @@ export function itemCard(item, ctx, number, onDone, label) {
     }
   });
 
-  // Telefoontoetsenbord: „Volgende” als er in deze vraag nog een veld na komt, anders „Klaar”.
-  // Zonder deze hint springt de knop naar het volgende veld op de pagina zonder dat er wordt nagekeken.
+  // Phone keyboard: "Next" if another field follows in this question, otherwise "Done". Without this hint the key
+  // jumps to the next field on the page without checking.
   const labelEnterKeys = () => {
     const fields = [...card.querySelectorAll('input[type="text"]')];
     fields.forEach((f, i) => f.setAttribute('enterkeyhint', i < fields.length - 1 ? 'next' : 'done'));
@@ -235,20 +235,21 @@ export function itemCard(item, ctx, number, onDone, label) {
     'input[type="text"]:not(:disabled), textarea:not(:disabled), select:not(:disabled), input[type="radio"]:not(:disabled), input[type="checkbox"]:not(:disabled), button.chip:not(:disabled), button.move:not(:disabled)',
   );
   /**
-   * Zet de focus op het eerste invulbare element van deze vraag.
-   * @param keyboard  ook op een telefoon een tekstveld focussen (toetsenbord open): alleen als de gebruiker
-   *                  net typte of zelf op „Volgende vraag” tikte.
+   * Puts the focus on the first element of this question that can be filled in.
+   * @param keyboard  also focus a text field on a phone (keyboard open): only if the user was just typing or
+   *                  tapped "Volgende vraag" themselves.
    */
   card.focusFirst = ({ scroll = true, keyboard = false } = {}) => {
     const el = firstField();
-    // Bovenaan het scherm (onder de vaste balken, zie scroll-margin-top), zodat er zoveel mogelijk ruimte onder de vraag is.
+    // At the top of the screen (below the fixed bars, see scroll-margin-top), so that there is as much room as
+    // possible below the question.
     if (scroll) card.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
-    // Op een telefoon anders geen tekstveld focussen: dan springt het toetsenbord open en schuift alles.
+    // On a phone do not focus a text field otherwise: the keyboard would pop up and everything would shift.
     const touch = isTouch();
     if (touch && !keyboard && el?.matches('input[type="text"], textarea')) return;
     el?.focus({ preventScroll: true });
   };
-  /** Begint deze vraag met een tekstveld? Zet de cursor erin zonder te scrollen (het toetsenbord blijft open). */
+  /** Does this question start with a text field? Put the cursor in it without scrolling (the keyboard stays open). */
   card.takeKeyboard = () => {
     const el = firstField();
     if (!el?.matches('input[type="text"], textarea')) return false;
@@ -256,16 +257,16 @@ export function itemCard(item, ctx, number, onDone, label) {
     return true;
   };
   card.isFinished = () => finished;
-  /** Knop om zelf verder te gaan op een telefoon (als het vanzelf verder gaan is afgebroken), op de plek van Controleer. */
+  /** Button to continue yourself on a phone (if advancing automatically was cancelled), in the place of Controleer. */
   card.offerNext = (text, go) => {
     const btn = h('button', { type: 'button', class: 'btn ghost next-btn', onclick: go }, text);
     actions.append(btn);
   };
   revealBtn.addEventListener('click', () => {
-    // Vraag in stappen: alleen deze stap tonen; de volgende stappen doe je zelf.
+    // Question in steps: reveal only this step; you do the next steps yourself.
     if (!neutral && r.revealStep) {
       stepRevealed = true;
-      const stepRule = rule(); // de regel van de stap die je bekijkt, niet van de volgende
+      const stepRule = rule(); // the rule of the step you reveal, not of the next one
       if (r.revealStep()) {
         attempts = 0;
         revealBtn.hidden = true;

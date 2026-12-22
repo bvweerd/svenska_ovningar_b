@@ -21,7 +21,7 @@ function memoryStorage(fail = false) {
 const ex = { id: 'o', items: [{ id: 'a', type: 'translate', prompt: 'x', answers: ['y'] }] };
 
 describe('store', () => {
-  it('slaat op, leest terug en meldt veranderingen met een reden', () => {
+  it('saves, reads back and reports changes with a reason', () => {
     const storage = memoryStorage();
     const store = createStore({ storage, key: 'k' });
     const seen = [];
@@ -33,7 +33,7 @@ describe('store', () => {
     expect(seen).toEqual([['local', 0, 1], ['sync', 1, 0]]);
   });
 
-  it('ziet een verandering van een ander tabblad', () => {
+  it('sees a change from another tab', () => {
     const storage = memoryStorage();
     const store = createStore({ storage, key: 'k' });
     store.set(empty());
@@ -41,13 +41,13 @@ describe('store', () => {
     expect(store.get().last.href).toBe('#/x');
   });
 
-  it('zonder opslag blijft de voortgang in het geheugen', () => {
+  it('without storage the progress stays in memory', () => {
     const store = createStore({ storage: memoryStorage(true), key: 'k' });
     store.update((s) => recordItem(s, 13, ex, 0, 'wrong'));
     expect(store.get().items['13/o/a'].s).toBe('wrong');
   });
 
-  it('zet versie 1 één keer om', () => {
+  it('converts version 1 once', () => {
     const storage = memoryStorage();
     storage.write('old', JSON.stringify({ '13/o': { best: 0.5, score: 1, total: 2, at: 5 } }));
     const store = createStore({ storage, key: 'k', oldKey: 'old' });
@@ -55,7 +55,7 @@ describe('store', () => {
     expect(storage.read('old')).toBe(null);
   });
 
-  it('leest de opslag pas opnieuw als een ander tabblad schreef', () => {
+  it('only reads the storage again when another tab wrote to it', () => {
     const storage = memoryStorage();
     let reads = 0;
     let changed = null;
@@ -69,7 +69,7 @@ describe('store', () => {
     store.get();
     expect(reads).toBe(0);
     storage.write('k', JSON.stringify({ ...empty(), last: { href: '#/y' } }));
-    expect(store.get().last).toBe(null); // nog niet gemeld
+    expect(store.get().last).toBe(null); // not reported yet
     changed();
     expect(store.get().last.href).toBe('#/y');
   });

@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 
 vi.mock('../src/config.js', async (orig) => ({ ...(await orig()), SYNC_URL: 'https://worker.example/' }));
 
-// Twee apparaten = twee localStorages; de module leest bij elke aanroep opnieuw uit de opslag.
+// Two devices = two localStorages; the module reads from the storage again on every call.
 const devices = { a: new Map(), b: new Map() };
 let store = devices.a;
 globalThis.localStorage = {
@@ -14,7 +14,7 @@ const P = await import('../src/app/progress.js');
 const S = await import('../src/platform/sync.js');
 S.bindProgress(P.progressSnapshot, P.mergeProgress);
 
-/** Nep-Worker met dezelfde regels als worker/src/sync.js (volgnummer, 409 bij conflict). */
+/** Fake Worker with the same rules as worker/src/sync.js (revision number, 409 on a conflict). */
 function fakeServer({ gzip = false } = {}) {
   const db = new Map();
   const calls = [];
@@ -44,7 +44,7 @@ function fakeServer({ gzip = false } = {}) {
 }
 
 const ex = { id: 'oef', items: [{ id: 'a', type: 'gap', gaps: [{ answers: ['x'] }] }, { id: 'b', type: 'gap', gaps: [{ answers: ['y'] }] }] };
-// Een nieuw apparaat begint leeg (anders valt de store terug op de voortgang in het geheugen).
+// A new device starts empty (otherwise the store falls back on the progress in memory).
 const on = (d) => {
   store = devices[d];
   if (!store.size) P.resetProgress();
@@ -56,8 +56,8 @@ beforeEach(() => {
   devices.b.clear();
 });
 
-describe('synchroniseren', () => {
-  it('codes: maken, normaliseren en tonen', () => {
+describe('synchronisation', () => {
+  it('codes: make, normalise and show', () => {
     const c = S.newCode();
     expect(c).toMatch(/^[0-9abcdefghjkmnpqrstvwxyz]{16}$/);
     expect(S.normalizeCode(S.formatCode(c).toUpperCase())).toBe(c);
@@ -66,13 +66,13 @@ describe('synchroniseren', () => {
     expect(S.linkFor('abcdefghjkmnpq01', 'https://x.example/')).toBe('https://x.example/#/koppel/abcd-efgh-jkmn-pq01');
   });
 
-  it('zonder code gebeurt er niets', async () => {
+  it('without a code nothing happens', async () => {
     const srv = fakeServer();
     expect(await S.syncNow({ fetchImpl: srv.fetchImpl })).toBe(null);
     expect(srv.fetchImpl).not.toHaveBeenCalled();
   });
 
-  it('twee apparaten wisselen voortgang uit zonder iets kwijt te raken', async () => {
+  it('two devices exchange progress without losing anything', async () => {
     const srv = fakeServer();
     const code = S.newCode();
     on('a');
@@ -92,7 +92,7 @@ describe('synchroniseren', () => {
     expect(S.lastSync()).toBeGreaterThan(0);
   });
 
-  it('verstuurt gezipt als de Worker dat aangeeft, anders gewone JSON', async () => {
+  it('sends gzipped when the Worker says so, otherwise plain JSON', async () => {
     for (const gzip of [true, false]) {
       const srv = fakeServer({ gzip });
       const code = S.newCode();
@@ -108,7 +108,7 @@ describe('synchroniseren', () => {
     }
   });
 
-  it('bij weggaan zonder wijzigingen: geen verzoek', async () => {
+  it('on leaving without changes: no request', async () => {
     const srv = fakeServer();
     on('a');
     S.setCode(S.newCode());
@@ -117,12 +117,12 @@ describe('synchroniseren', () => {
     srv.calls.length = 0;
     await S.syncNow({ fetchImpl: srv.fetchImpl, onlyIfChanged: true });
     expect(srv.calls).toEqual([]);
-    // Niets veranderd, wel een gewone sync: alleen ophalen (zonder gegevens), niet opslaan.
+    // Nothing changed, but a normal sync: only fetch (without data), do not save.
     await S.syncNow({ fetchImpl: srv.fetchImpl });
     expect(srv.calls).toEqual(['GET']);
   });
 
-  it('voegt opnieuw samen als een ander apparaat net eerder opsloeg', async () => {
+  it('merges again when another device saved just before', async () => {
     const srv = fakeServer();
     const code = S.newCode();
     on('a');
@@ -132,7 +132,7 @@ describe('synchroniseren', () => {
     on('b');
     S.setCode(code);
     P.recordItem(1, ex, 1, 'good');
-    // Tussen ophalen en opslaan van B slaat A op: B krijgt een 409, voegt samen en probeert opnieuw.
+    // Between the fetch and the save of B, A saves: B gets a 409, merges and tries again.
     let raced = false;
     const racing = async (url, opts) => {
       if (opts?.method === 'PUT' && !raced) {
