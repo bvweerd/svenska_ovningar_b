@@ -10,7 +10,7 @@ import { normalize, fromV1, VERSION } from '../core/progress/schema.js';
 /**
  * @param storage  { read(key), write(key, value), remove(key), watch?(key, fn) }  (platform/storage.js)
  * @param key      storage key of the current version
- * @param oldKey   key of version 1 (converted once and then removed)
+ * @param oldKey   key of version 1 (converted once; removed when the result is saved)
  */
 export function createStore({ storage, key, oldKey }) {
   // The last known state, and the text in the storage that goes with it (so that get() need not parse
@@ -18,6 +18,7 @@ export function createStore({ storage, key, oldKey }) {
   // changes the storage, that one applies again.
   let state = normalize({});
   let cachedRaw = null;
+  let triedV1 = false;
   const listeners = new Set();
   // fresh: the state in memory is up to date and nobody else has written.
   let fresh = false;
@@ -27,18 +28,17 @@ export function createStore({ storage, key, oldKey }) {
     state = next;
     fresh = watching;
     const raw = JSON.stringify(next);
-    cachedRaw = storage.write(key, raw) ? raw : storage.read(key);
+    const saved = storage.write(key, raw);
+    cachedRaw = saved ? raw : storage.read(key);
+    return saved;
   }
 
+  /** Once per store: if saving fails, the converted state stays in memory and the old text in the storage. */
   function migrateV1() {
-    try {
-      const old = JSON.parse(storage.read(oldKey) ?? 'null');
-      if (!old) return null;
-      storage.remove(oldKey);
-      return fromV1(old);
-    } catch {
-      return null;
-    }
+    if (!oldKey || triedV1) return;
+    triedV1 = true;
+    const old = JSON.parse(storage.read(oldKey) ?? 'null');
+    if (old && persist(fromV1(old))) storage.remove(oldKey);
   }
 
   function get() {
@@ -58,8 +58,7 @@ export function createStore({ storage, key, oldKey }) {
           return state;
         }
       }
-      const migrated = oldKey ? migrateV1() : null;
-      if (migrated) persist(migrated);
+      migrateV1();
       fresh = watching;
       return state;
     } catch {

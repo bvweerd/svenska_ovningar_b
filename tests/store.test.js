@@ -55,6 +55,22 @@ describe('store', () => {
     expect(storage.read('old')).toBe(null);
   });
 
+  it('keeps version 1 in the storage until the converted progress is saved', () => {
+    const storage = memoryStorage();
+    const v1 = JSON.stringify({ '13/o': { best: 0.5, score: 1, total: 2, at: 5 } });
+    storage.write('old', v1);
+    const write = storage.write;
+    storage.write = (k, v) => (k === 'k' ? false : write(k, v)); // full
+    const store = createStore({ storage, key: 'k', oldKey: 'old' });
+    expect(store.get().ex['13/o'].best).toBe(0.5);
+    store.update((s) => recordItem(s, 13, ex, 0, 'good'));
+    expect(store.get().items['13/o/a'].s).toBe('good'); // not converted again over newer answers
+    expect(storage.read('old')).toBe(v1);
+    storage.write = write;
+    expect(createStore({ storage, key: 'k', oldKey: 'old' }).get().ex['13/o'].best).toBe(0.5);
+    expect(storage.read('old')).toBe(null);
+  });
+
   it('only reads the storage again when another tab wrote to it', () => {
     const storage = memoryStorage();
     let reads = 0;
