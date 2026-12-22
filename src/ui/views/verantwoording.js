@@ -1,7 +1,7 @@
 // Verantwoording: hoe de oefenstof is opgebouwd en waarom. Dezelfde metingen als het rapport inhoud en
 // didactiek in CI (scripts/content-report.mjs), bij elke build berekend (virtual:verantwoording), hier
 // leesbaar gemaakt met eenvoudige grafieken in HTML. Elke grafiek heeft ook een tabel.
-import { h, fill } from '../dom.js';
+import { h, fill, scrollBehavior } from '../dom.js';
 import { crumbs } from '../shared.js';
 
 const nf = (x, d = 0) => Number(x).toLocaleString('nl-NL', { minimumFractionDigits: d, maximumFractionDigits: d });
@@ -135,7 +135,7 @@ const principle = (title, text, href) => h('li', {}, h('strong', {}, title), '. 
 /** In-pagina-link zonder de hash-router te storen. */
 function jump(e) {
   e.preventDefault();
-  document.getElementById(e.currentTarget.dataset.anchor)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  document.getElementById(e.currentTarget.dataset.anchor)?.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
 }
 
 function tiles(list) {

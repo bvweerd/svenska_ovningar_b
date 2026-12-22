@@ -2,6 +2,7 @@
 import { h } from '../dom.js';
 import { course, practiceEntries } from '../../app/content.js';
 import { crumbs, plural } from '../shared.js';
+import { toast } from '../components/toast.js';
 import { syncConfigured, getCode, forgetCode } from '../../platform/sync.js';
 import { isStandalone } from '../../platform/pwa.js';
 import { resetProgress, exportProgress, importProgress, migrateToIds, srsStats } from '../../app/progress.js';
@@ -44,7 +45,9 @@ function progressTools() {
     try {
       const changed = importProgress(await f.text());
       migrateToIds(course);
-      status.textContent = changed ? 'Voortgang geïmporteerd en samengevoegd.' : 'Niets nieuws in dit bestand: alles stond er al.';
+      // A toast: the page is drawn again when the progress changes, and then this status line is gone.
+      toast(changed ? 'Voortgang geïmporteerd en samengevoegd.' : 'Niets nieuws in dit bestand: alles stond er al.');
+      status.textContent = '';
     } catch (e) {
       status.textContent = `Importeren mislukt: ${e.message}`;
     }
@@ -65,10 +68,10 @@ function progressTools() {
       h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, 'Importeren'),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => {
         const linked = getCode();
-        if (!confirm(linked ? 'Alle voortgang op dit apparaat wissen? Dit apparaat wordt dan ook ontkoppeld; op je andere apparaten blijft de voortgang staan.' : 'Alle voortgang wissen?')) return;
+        if (!confirm(linked ? 'Alle voortgang op dit apparaat wissen? Dit apparaat wordt dan ook ontkoppeld; op je andere apparaten blijft de voortgang staan.' : 'Alle voortgang wissen? Dit kun je niet ongedaan maken. Wil je de voortgang bewaren, kies dan eerst Exporteren.')) return;
         if (linked) forgetCode();
         resetProgress();
-        status.textContent = 'Voortgang gewist.';
+        toast('Voortgang gewist.');
       } }, 'Voortgang wissen'),
     ),
     file, status);

@@ -1,5 +1,5 @@
 // Gedeelde onderdelen voor alle pagina's.
-import { h, isTouch } from './dom.js';
+import { h, isTouch, scrollBehavior } from './dom.js';
 import { course } from '../app/content.js';
 import { itemCard } from './items/item-card.js';
 import { recordItem, getPref, setPref } from '../app/progress.js';
@@ -189,7 +189,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           summary.hidden = false;
           summary.replaceChildren(...onFinish(good, done, missed).filter(Boolean));
           const toSummary = () => {
-            summary.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            summary.scrollIntoView({ behavior: scrollBehavior(), block: 'center' });
             summary.querySelector('.btn.primary')?.focus({ preventScroll: true });
           };
           advance('Naar de uitslag ↓', toSummary, shown ? 1200 : 600);
@@ -208,7 +208,7 @@ export function exerciseRunner(items, { onFinish, offset = { done: 0, good: 0, t
           setTimeout(() => {
             const field = document.activeElement;
             if (keyboardOpen() && next.contains(field)) fitField(field);
-            else next.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            else next.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
           }, 700);
           return;
         }

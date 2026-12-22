@@ -15,6 +15,7 @@
     "stats": "node scripts/stats-report.mjs",
     "difficulty-report": "node scripts/difficulty-report.mjs",
     "content-report": "node scripts/content-report.mjs",
+    "test:ui": "playwright test",
     "smoke": "node scripts/smoke.mjs",
     "spelling": "node scripts/spelling.mjs",
     "coverage": "vitest run --coverage"

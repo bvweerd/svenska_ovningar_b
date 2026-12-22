@@ -26,6 +26,9 @@ export const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).f
 /** Touchscreen (geen muis)? */
 export const isTouch = () => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
 
+/** Scroll smoothly, unless the device asks for less motion. */
+export const scrollBehavior = () => (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+
 export const nextId = (prefix = 'id') => `${prefix}-${++uid}`;
 
 export function escapeHtml(s) {

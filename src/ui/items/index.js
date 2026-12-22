@@ -2,7 +2,7 @@
 //   { el, check() → resultaat, reveal(), lock() }
 // Een resultaat met { correct: true, advance: true } betekent: volgende fase van dezelfde vraag.
 // De pure kant van elk type (controle, antwoordhash, nakijkhulp) staat in core/items/.
-import { h, isTouch } from '../dom.js';
+import { h, isTouch, scrollBehavior } from '../dom.js';
 import { isGradable } from '../../core/items/index.js';
 import { mc, multi, sort, truefalse } from './choice.js';
 import { gap, translate, transform, table, free, findError } from './text.js';
@@ -30,7 +30,7 @@ function steps(item, ctx) {
     const first = r.el.querySelector('input, select, textarea, button');
     const touch = isTouch();
     if (first && !(touch && first.matches('input[type="text"], textarea'))) first.focus({ preventScroll: true });
-    if (i > 0) requestAnimationFrame(() => step.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' }));
+    if (i > 0) requestAnimationFrame(() => step.scrollIntoView?.({ behavior: scrollBehavior(), block: 'nearest' }));
   };
   // Na de laatste stap: alles op slot. Anders de volgende stap erbij.
   const next = () => {

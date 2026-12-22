@@ -20,7 +20,7 @@ if (!fs.existsSync(sibling)) {
 }
 
 const SHARED_DIRS = ['src', 'tests', 'scripts'];
-const SHARED_FILES = ['vite.config.js', 'package.json'];
+const SHARED_FILES = ['vite.config.js', 'playwright.config.js', 'package.json'];
 const PER_SITE = new Set(['src/config.js']);
 
 function files(base, dir) {

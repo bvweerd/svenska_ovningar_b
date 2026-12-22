@@ -169,7 +169,9 @@ export function viewStats() {
       h('h1', {}, 'Jouw statistieken'),
       h('p', { class: 'lead' }, 'Hoe het gaat, op basis van wat de app nakijkt. Alles staat alleen op dit apparaat (en op je andere apparaten als je synchroniseert).')),
     !graded.length
-      ? h('p', {}, 'Nog niets te zien: maak eerst een paar oefeningen.')
+      ? h('div', {},
+          h('p', {}, 'Nog niets te zien: maak eerst een paar oefeningen.'),
+          h('p', { class: 'actions' }, h('a', { class: 'btn primary', href: '#/' }, 'Naar de hoofdstukken')))
       : [
           h('div', { class: 'stat-tiles' },
             tile(String(graded.length), 'vragen gemaakt'),

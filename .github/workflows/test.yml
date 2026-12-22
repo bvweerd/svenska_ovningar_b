@@ -33,6 +33,8 @@ jobs:
       # Every page and every question type in a real browser (phone size, light and dark).
       - run: npx playwright install --with-deps chromium
       - run: npm run smoke
+      # The core tasks on a phone and a desktop, with accessibility checks (axe).
+      - run: npm run test:ui
       # The shared code must equal the other course repo: its branch with the same name, or its main.
       # This cannot deadlock: open the pull requests in both repos from branches with the same name, then
       # both are green; after merging one, the other still equals either that branch or that main.
