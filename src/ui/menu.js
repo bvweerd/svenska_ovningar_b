@@ -68,8 +68,10 @@ export function createMenu(course) {
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && (!sub.hidden || nav.classList.contains('open'))) {
+      // On a narrow screen the chapters button is hidden again with the panel: focus what is still visible.
+      const back = nav.classList.contains('open') ? toggle : chaptersBtn;
       closeAll();
-      chaptersBtn.focus();
+      back.focus();
     }
   });
 

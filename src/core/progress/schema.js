@@ -122,5 +122,7 @@ export function parseProgress(input) {
     || (data.goalDays !== undefined && !Array.isArray(data.goalDays))) {
     throw new Error('Dit is geen geldig voortgangsbestand.');
   }
-  return normalize(data);
+  // The page to continue on becomes a link on the start page: accept only pages of this site.
+  const last = typeof data.last?.href === 'string' && data.last.href.startsWith('#/') ? data.last : null;
+  return normalize({ ...data, last });
 }

@@ -68,7 +68,7 @@ async function sha256(text) {
  */
 export async function handleSync(request, env, url, json) {
   if (!env.DB) return json(503, { ok: false, error: 'sync uit' });
-  const code = decodeURIComponent(url.pathname.split('/')[2] ?? '').toLowerCase().replace(/-/g, '');
+  const code = (url.pathname.split('/')[2] ?? '').toLowerCase().replace(/-/g, '');
   if (!CODE_RE.test(code)) return json(400, { ok: false, error: 'code' });
   const site = url.searchParams.get('site') ?? '';
   if (!list(env.SYNC_SITES).includes(site)) return json(400, { ok: false, error: 'site' });

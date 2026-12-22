@@ -52,7 +52,7 @@ function introCard(used) {
     h('h2', { id: 'intro-title' }, 'Zo werkt het'),
     h('ul', {},
       h('li', {}, 'Kies hieronder een hoofdstuk en begin met de eerste oefening. Elke oefening wordt meteen nagekeken.'),
-      h('li', {}, 'Fout? Dan krijg je een tip en probeer je het nog eens. Na drie pogingen kun je het antwoord bekijken.'),
+      h('li', {}, 'Fout? Dan krijg je een tip en probeer je het nog eens, of je bekijkt het goede antwoord.'),
       h('li', {}, 'Langere antwoorden typ je, of je tikt woordtegels aan. Dat kies je zelf bij de vraag.'),
       h('li', {}, 'Je voortgang blijft op dit apparaat bewaard; je hebt geen account nodig.'),
     ),

@@ -151,7 +151,7 @@ export function syncSection() {
 
 /** #/koppel/<code>: geopend via een koppellink van een ander apparaat. */
 export function viewLink(raw) {
-  const code = normalizeCode(decodeURIComponent(raw ?? ''));
+  const code = normalizeCode(raw); // a valid code has no characters that need decoding
   const status = h('p', { class: 'muted', 'aria-live': 'polite' });
   if (!syncConfigured() || !code) {
     return h('div', { class: 'prose' }, h('h1', {}, 'Koppellink'), h('p', {}, 'Deze link werkt niet (meer). Kijk op de pagina ', h('a', { href: '#/voortgang' }, 'Voortgang'), '.'));

@@ -122,6 +122,12 @@ describe('synchronisatie in de Worker', () => {
     expect((await handle(await put(bomb), e)).status).toBe(413);
   });
 
+  it('answers a malformed code with 400 and CORS headers instead of failing', async () => {
+    const r = await handle(req('GET', { code: '%E0%A4%A' }), env());
+    expect(r.status).toBe(400);
+    expect(r.headers.get('Access-Control-Allow-Origin')).toBe('https://bvweerd.github.io');
+  });
+
   it('zonder database: 503', async () => {
     const e = { ...env(), DB: undefined };
     expect((await handle(req('GET'), e)).status).toBe(503);
