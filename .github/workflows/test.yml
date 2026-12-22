@@ -2,57 +2,62 @@ name: Tests
 
 on:
   pull_request:
-  push:
-    branches-ignore: [main]
+  workflow_dispatch:
 
-# Alleen lezen: de tests schrijven niets naar de repo.
+# Read only: the tests write nothing to the repo.
 permissions:
   contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: 22
+          node-version: 26
           cache: npm
       - run: npm ci
-      # Spellingscontrole van het Zweeds (tests/spelling.test.js) gebruikt hunspell met het woordenboek sv_SE.
+      # The Swedish spelling check (tests/spelling.test.js) uses hunspell with the sv_SE dictionary.
       - run: sudo apt-get install -y --no-install-recommends hunspell hunspell-sv
-      # Alle tests, met codedekking van src/ (minimum in vite.config.js).
+      # All tests, with coverage of src/ (minimum in vite.config.js).
       - run: npm run coverage
       - run: npm run build
-      # Rooktest in een browser (elke pagina, telefoonformaat, licht en donker). Playwright staat
-      # niet in package.json; hier wordt het alleen voor deze stap geïnstalleerd.
-      - name: Rooktest
-        run: |
-          npm install --no-save playwright@1.63.0
-          npx playwright install --with-deps chromium
-          npm run smoke
-      # Gedeelde code (src/, tests/, scripts/ …) moet gelijk zijn aan die van de zusterrepo:
-      # zelfde branch als die bestaat, anders main.
-      - name: Gedeelde code gelijk aan zusterrepo
+      # Every page and every question type in a real browser (phone size, light and dark).
+      - run: npx playwright install --with-deps chromium
+      - run: npm run smoke
+      # The shared code must equal the other course repo: its branch with the same name, or its main.
+      # This cannot deadlock: open the pull requests in both repos from branches with the same name, then
+      # both are green; after merging one, the other still equals either that branch or that main.
+      - name: Shared code equals the other course repo
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
         run: |
-          case "${GITHUB_REPOSITORY}" in
-            *_b) SIB="${GITHUB_REPOSITORY%_b}" ;;
-            *) SIB="${GITHUB_REPOSITORY}_b" ;;
+          case "$GITHUB_REPOSITORY" in
+            *_b) SIBLING="${GITHUB_REPOSITORY%_b}" ;;
+            *) SIBLING="${GITHUB_REPOSITORY}_b" ;;
           esac
-          git clone --depth 1 --branch "$BRANCH" "https://github.com/$SIB.git" "$RUNNER_TEMP/sibling" \
-            || git clone --depth 1 "https://github.com/$SIB.git" "$RUNNER_TEMP/sibling"
+          URL="https://github.com/$SIBLING.git"
+          git clone --quiet --depth 1 --branch main "$URL" "$RUNNER_TEMP/sibling"
+          if git clone --quiet --depth 1 --branch "$BRANCH" "$URL" "$RUNNER_TEMP/sibling-branch"; then
+            SIBLING_DIR="$RUNNER_TEMP/sibling-branch" npm run check-sync && exit 0
+            echo "Not equal to branch $BRANCH of $SIBLING; comparing with its main."
+          fi
           SIBLING_DIR="$RUNNER_TEMP/sibling" npm run check-sync
-      # Rapport over taalinhoud en didactiek (scripts/content-report.mjs): verschijnt als samenvatting van
-      # deze run. Alleen ter informatie; laat de run nooit falen. De B-site leest de A-site als bekende stof.
-      - name: Rapport inhoud en didactiek
+      # Report on language content and didactics (scripts/content-report.mjs) in the summary of this run.
+      # Information only: it never fails the run. The B site counts the A site as known material.
+      - name: Content report
         if: always()
         continue-on-error: true
         env:
           SIBLING_DIR: ${{ runner.temp }}/sibling
         run: |
-          npm run --silent content-report -- --out "$RUNNER_TEMP/inhoud.md"
-          cat "$RUNNER_TEMP/inhoud.md" >> "$GITHUB_STEP_SUMMARY"
+          npm run --silent content-report -- --out "$RUNNER_TEMP/content.md"
+          cat "$RUNNER_TEMP/content.md" >> "$GITHUB_STEP_SUMMARY"

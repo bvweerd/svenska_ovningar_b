@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { root } from './sibling.mjs';
 import { isProduce, hasAnswerSentence } from '../src/core/items/index.js';

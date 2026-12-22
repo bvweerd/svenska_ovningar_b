@@ -10,6 +10,11 @@ import path from 'node:path';
 import { root, name, siblingName, sibling } from './sibling.mjs';
 
 if (!fs.existsSync(sibling)) {
+  // Asked for a specific directory (as CI does): not finding it must not count as equal.
+  if (process.env.SIBLING_DIR) {
+    console.error(`SIBLING_DIR does not exist: ${sibling}`);
+    process.exit(1);
+  }
   console.log(`Zusterrepo ${siblingName} niet gevonden naast ${name}; niets te vergelijken.`);
   process.exit(0);
 }

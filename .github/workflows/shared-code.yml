@@ -1,0 +1,32 @@
+# Weekly check that main of both course repos has the same shared code. Pull requests are checked in test.yml;
+# this finds a change of which only one of the two pull requests was merged. It does not run on a push to
+# main: between the two merges the repos differ for a moment, and that is fine.
+name: Shared code
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+      - name: Compare with main of the other repo
+        run: |
+          case "$GITHUB_REPOSITORY" in
+            *_b) SIBLING="${GITHUB_REPOSITORY%_b}" ;;
+            *) SIBLING="${GITHUB_REPOSITORY}_b" ;;
+          esac
+          git clone --quiet --depth 1 "https://github.com/$SIBLING.git" "$RUNNER_TEMP/sibling"
+          SIBLING_DIR="$RUNNER_TEMP/sibling" npm run check-sync

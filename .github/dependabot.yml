@@ -1,0 +1,20 @@
+# package.json is shared code: Dependabot opens the same update in svenska_ovningar and svenska_ovningar_b.
+# The check on shared code is red until both pull requests exist (re-run it then), see README.md.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      npm:
+        patterns: ['*']
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ['*']

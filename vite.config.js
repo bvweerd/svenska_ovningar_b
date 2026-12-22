@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import { defineConfig } from 'vite';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { pwaPlugin } from './scripts/pwa.mjs';
 import { verantwoordingPlugin } from './scripts/verantwoording.mjs';
 
@@ -34,6 +34,8 @@ export default defineConfig({
   // Elk hoofdstuk een eigen bestand: geen bundel boven de 500 kB, en een nieuwe versie van één hoofdstuk
   // laat de rest van de cache van de browser en de service worker ongemoeid.
   build: {
+    // The default target of Vite 6. Newer Vite versions drop phones and tablets from before 2023.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -44,6 +46,8 @@ export default defineConfig({
     },
   },
   test: {
+    // Node 25+ has its own (file based) localStorage, which hides the one of happy-dom.
+    execArgv: ['--no-experimental-webstorage'],
     include: ['tests/**/*.test.js', 'worker/**/*.test.js'],
     // npm run coverage (ook in CI): faalt als de dekking van src/ onder deze grens zakt. Verhoog de grens
     // als de dekking stijgt; verlaag hem niet om een test te laten slagen.

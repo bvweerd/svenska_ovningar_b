@@ -8,7 +8,7 @@
 // Een token maak je in GoatCounter onder Settings → API (rechten: statistieken lezen).
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { GOATCOUNTER_CODE, PATH_PREFIX } from '../src/config.js';
 
 const args = process.argv.slice(2);
