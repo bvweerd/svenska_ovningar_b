@@ -28,7 +28,7 @@ export function speedSelect() {
   sel.addEventListener('change', () => { label.textContent = `${Math.round(Number(sel.value) * 100)}%`; });
   // Klein uitklapmenu, zodat de snelheid niet bij elke tekst ruimte inneemt.
   return h('details', { class: 'speed-menu' },
-    h('summary', { title: 'Voorleessnelheid', 'aria-label': 'Voorleessnelheid' }, h('span', { 'aria-hidden': 'true' }, '⚙'), label),
+    h('summary', { title: 'Voorleessnelheid' }, h('span', { 'aria-hidden': 'true' }, '⚙'), h('span', { class: 'sr-only' }, 'Voorleessnelheid '), label),
     h('label', { class: 'speed' }, h('span', {}, 'Snelheid'), sel));
 }
 

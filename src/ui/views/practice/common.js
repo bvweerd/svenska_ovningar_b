@@ -31,8 +31,9 @@ export function chapterChips(chapters, href, extra = () => null) {
     h('div', { class: 'chip-group' },
       level ? h('span', { class: 'chip-group-label' }, level) : null,
       h('div', { class: 'chip-links' }, list.map((c) =>
-        h('a', { class: 'chip-link named', href: href(c), 'aria-label': `${c.title}: ${c.theme.split(' · ')[0]}` },
-          h('span', { class: 'chip-no', 'aria-hidden': 'true' }, String(c.chapter)),
-          h('span', { 'aria-hidden': 'true' }, c.theme.split(' · ')[0]),
+        h('a', { class: 'chip-link named', href: href(c) },
+          h('span', { class: 'sr-only' }, 'Hoofdstuk '),
+          h('span', { class: 'chip-no' }, String(c.chapter)), ' ',
+          h('span', {}, c.theme.split(' · ')[0]),
           extra(c)))))));
 }

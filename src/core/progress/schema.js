@@ -112,7 +112,14 @@ export function migrateToIds(state, chapters) {
 
 /** Controleert een export (tekst of object) en geeft de voortgang terug. Gooit een fout bij een ongeldig bestand. */
 export function parseProgress(input) {
-  const data = typeof input === 'string' ? JSON.parse(input) : input;
+  let data = input;
+  if (typeof input === 'string') {
+    try {
+      data = JSON.parse(input);
+    } catch {
+      data = null; // not JSON at all: same message as below, not the English one of the browser
+    }
+  }
   const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
   const optional = (x) => x === undefined || x === null || isObj(x);
   if (!isObj(data) || data.v !== VERSION || !isObj(data.items) || !isObj(data.ex)

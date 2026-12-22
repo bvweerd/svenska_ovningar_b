@@ -1,5 +1,5 @@
 // Omhulsel rond één vraag: knop "Controleer", feedback en oplopende hulp.
-import { h, isTouch } from '../dom.js';
+import { h, isTouch, scrollBehavior } from '../dom.js';
 import { inline } from '../md.js';
 import { RENDERERS } from './index.js';
 import { speakButton } from '../components/speak.js';
@@ -21,8 +21,9 @@ export function itemCard(item, ctx, number, onDone, label) {
   // ready(): alle tegels liggen; niet vanzelf nakijken (je wilt misschien nog schuiven), wel de
   // knop Controleer klaarzetten.
   const r = RENDERERS[item.type](item, { ...ctx, topic, auto: () => {
-    if (arrowNav) arrowNav = false;
-    else check();
+    if (!arrowNav) return check();
+    arrowNav = false;
+    show('info', h('p', {}, 'Druk op Enter om je keuze na te kijken.'));
   }, ready: () => {
     if (!checkBtn.hidden) checkBtn.focus({ preventScroll: true });
   } });
@@ -241,7 +242,7 @@ export function itemCard(item, ctx, number, onDone, label) {
   card.focusFirst = ({ scroll = true, keyboard = false } = {}) => {
     const el = firstField();
     // Bovenaan het scherm (onder de vaste balken, zie scroll-margin-top), zodat er zoveel mogelijk ruimte onder de vraag is.
-    if (scroll) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (scroll) card.scrollIntoView({ behavior: scrollBehavior(), block: 'start' });
     // Op een telefoon anders geen tekstveld focussen: dan springt het toetsenbord open en schuift alles.
     const touch = isTouch();
     if (touch && !keyboard && el?.matches('input[type="text"], textarea')) return;
