@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { verbItem, naiveForms, pretOptions, pickVerbItem, withNewKinds, TENSES, KINDS } from '../src/core/verbs.js';
 import { gradeText } from '../src/core/check/grade.js';
 

@@ -5,7 +5,7 @@
 // Vormen: vertalen met woordtegels, vertalen door te typen, invullen (gap), meerkeuze (mc) en zoek de fout.
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 import { expand } from '../src/core/check/normalize.js';
 
 const plain = (s) => String(s ?? '').replace(/\*\*|\*|_/g, '').replace(/\s+/g, ' ').trim();

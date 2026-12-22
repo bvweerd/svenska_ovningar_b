@@ -6,23 +6,15 @@
 //
 // Gebruik: npm run build && npm run smoke            (alle oefeningen van alle hoofdstukken)
 //          npm run smoke -- --quick                   (alleen het eerste hoofdstuk)
-// Playwright staat niet in package.json; zonder Playwright slaat dit script zich over.
-import { createRequire } from 'node:module';
+// De browser zelf: npx playwright install chromium. Zonder die browser faalt dit script.
 import fs from 'node:fs';
 import path from 'node:path';
+import { chromium, devices } from '@playwright/test';
 import { preview } from 'vite';
 
 import { root } from './sibling.mjs';
 import { interact } from './interact.mjs';
 
-const require = createRequire(import.meta.url);
-let playwright;
-try {
-  playwright = require('playwright');
-} catch {
-  console.log('Playwright niet gevonden: rooktest overgeslagen.');
-  process.exit(0);
-}
 if (!fs.existsSync(path.join(root, 'dist', 'index.html'))) {
   console.error('Eerst npm run build.');
   process.exit(1);
@@ -31,12 +23,12 @@ if (!fs.existsSync(path.join(root, 'dist', 'index.html'))) {
 const quick = process.argv.includes('--quick');
 const server = await preview({ root, preview: { port: 0, strictPort: false }, logLevel: 'silent' });
 const base = server.resolvedUrls.local[0];
-const browser = await playwright.chromium.launch();
+const browser = await chromium.launch();
 const problems = [];
 let visited = 0;
 
 async function session(scheme, visit) {
-  const ctx = await browser.newContext({ ...playwright.devices['Pixel 7'], colorScheme: scheme, serviceWorkers: 'block' });
+  const ctx = await browser.newContext({ ...devices['Pixel 7'], colorScheme: scheme, serviceWorkers: 'block' });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => problems.push(`[${scheme}] ${page.url()}: ${e.message}`));
   page.on('console', (m) => {

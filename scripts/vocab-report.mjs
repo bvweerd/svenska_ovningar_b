@@ -4,7 +4,7 @@
 // Gebruik: npm run vocab-report
 import fs from 'node:fs';
 import path from 'node:path';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 import { root, name, siblingName, sibling } from './sibling.mjs';
 import { hasHunspell, lemmaCounts, lemmaChapters } from './spelling.mjs';

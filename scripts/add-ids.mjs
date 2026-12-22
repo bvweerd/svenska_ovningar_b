@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { randomInt } from 'node:crypto';
-import yaml from 'js-yaml';
+import * as yaml from 'js-yaml';
 
 const dir = path.resolve(import.meta.dirname, '..', 'content', 'chapters');
 const ITEMS = /^ {8}items:\s*$/; // de lijst met vragen van een oefening
