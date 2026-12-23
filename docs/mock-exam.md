@@ -18,16 +18,16 @@ Opened and checked on **23 December 2026**, on the publisher's own site. The app
 
 | Exam | Publisher, page | What the page offers |
 |---|---|---|
-| Swedex B2C1 and A2B1 | Folkuniversitetet, [mock exams](https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/mock-exams/) | complete sample tests with sound and key |
+| YKI Swedish, intermediate level (B1–B2, Finland) | Finnish National Agency for Education, [reading](https://ykitesti.solki.jyu.fi/sv/node/38), [listening](https://ykitesti.solki.jyu.fi/sv/node/48), [writing](https://ykitesti.solki.jyu.fi/sv/node/45), [speaking](https://ykitesti.solki.jyu.fi/sv/node/44) | practice test per part, with a link to the digital one |
 | Tisus | Stockholm University, [reading](https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/lasforstaelse), [writing](https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/skriftlig-fardighet), [speaking](https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/muntlig-fardighet-sverige) | sample test per part |
 | National tests, svenska som andraspråk | Uppsala University, [level 1](https://www.uu.se/nationella-prov/svenska-och-svenska-som-andrasprak/gymnasiet/gy1/exempel-pa-provmaterial-i-niva-1), [course 3](https://www.uu.se/nationella-prov/svenska-och-svenska-som-andrasprak/gymnasiet/gy3/exempel-pa-provmaterial-i-kurs-3) | sample tasks, no complete tests |
 | YKI Swedish, basic level (A1–A2, Finland) | Finnish National Agency for Education, [practice tests](https://ykitesti.solki.jyu.fi/sv/node/8) | complete practice test; new digital ones due by January 2027: check the links then |
 | National tests, sfi B, C and D | Skolverket, [example tasks](https://www.skolverket.se/prov-och-bedomning/nationella-prov/bestall-nationella-prov/gamla-nationella-prov) | loose tasks; no test for course A; not linked to CEFR levels |
 | National test, sfi course D | Stockholm University, [about the tests](https://www.su.se/enheter/nationella-prov-i-sfi/om-sfi-proven) | explanation only; the tests are secret |
 
-**Swedex stops:** it cannot be taken after 31 December 2026 and no successor is announced
-([notice](https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/important-information/)). The app says so.
-Check early in 2027 whether the sample tests are still online, and whether another exam fits better.
+**Swedex** cannot be taken after 31 December 2026 and has no successor
+([notice](https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/important-information/)), so the app no longer
+links to it. Our B1 and B2 exams keep its format; the pages below are its sources and may disappear.
 
 ## A1 and A2
 

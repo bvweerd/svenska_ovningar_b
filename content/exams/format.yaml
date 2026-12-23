@@ -11,21 +11,16 @@ elsewhere: { text: "Proefexamens op A1- en A2-niveau staan op", label: "de begin
 # Every link was opened on this date. Only pages of the publisher itself.
 checked: "2026-12-23"
 official:
-  - id: swedex-b2c1
-    name: Swedex B2C1
-    level: B2 en C1
-    text: "Algemeen examen lezen, luisteren, schrijven en spreken, voor wie een andere moedertaal heeft en een bewijs van taalvaardigheid zoekt. Onze B2-examens volgen deze opzet."
-    note: "Swedex stopt: na 31 december 2026 kun je dit examen niet meer doen, en een opvolger is nog niet bekend. Behaalde certificaten blijven geldig."
+  - id: yki
+    name: YKI svenska, mellannivå
+    level: B1 en B2
+    text: "Het Finse staatsexamen Zweeds, middenniveau: lezen, luisteren, schrijven en spreken. Van de officiële voorbeeldexamens die we vonden, past dit het best bij deze site."
+    note: "Het is Zweeds uit Finland, dus de uitspraak en een paar woorden zijn anders. Op elke pagina staat ook een link naar de digitale oefentoets („Öva på det digitala testet”)."
     links:
-      - { label: "Officieel proefexamen van Swedex", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/mock-exams/" }
-      - { label: "Bericht dat Swedex stopt", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/important-information/" }
-  - id: swedex-a2b1
-    name: Swedex A2B1
-    level: A2 en B1
-    text: "Hetzelfde examen een niveau lager, voor wie de B1-hoofdstukken (13–24) heeft gedaan. Ons B1-examen volgt deze opzet."
-    note: "Ook dit examen stopt na 31 december 2026. Het proefexamen staat op dezelfde pagina."
-    links:
-      - { label: "Officieel proefexamen van Swedex", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/mock-exams/" }
+      - { label: "Lezen", url: "https://ykitesti.solki.jyu.fi/sv/node/38" }
+      - { label: "Luisteren", url: "https://ykitesti.solki.jyu.fi/sv/node/48" }
+      - { label: "Schrijven", url: "https://ykitesti.solki.jyu.fi/sv/node/45" }
+      - { label: "Spreken", url: "https://ykitesti.solki.jyu.fi/sv/node/44" }
   - id: tisus
     name: Tisus
     level: Svenska som andraspråk 3
@@ -57,8 +52,8 @@ official:
 levels:
   - id: b1
     name: B1
-    intro: "In de opzet van Swedex A2B1. Voor wie de hoofdstukken tot en met 24 heeft gedaan."
-    judged: "Bij Swedex krijg je voor elk onderdeel apart een niveau, en telt je laagste onderdeel."
+    intro: "In de opzet van Swedex A2B1, een examen dat eind 2026 is gestopt. Voor wie de hoofdstukken tot en met 24 heeft gedaan."
+    judged: "Bij Swedex kreeg je voor elk onderdeel apart een niveau, en telde je laagste onderdeel."
     parts:
       - id: lasa
         skill: read
@@ -66,7 +61,7 @@ levels:
         nl: lezen
         minutes: 60
         points: 30
-        compare: "Ter vergelijking: bij Swedex A2B1 heb je voor A2 17 van de 30 punten nodig en voor B1 22. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
+        compare: "Ter vergelijking: bij Swedex A2B1 had je voor A2 17 van de 30 punten nodig en voor B1 22. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
         intro: "Vier delen. Bij een meerkeuzevraag is één antwoord goed. In deel 4 schrijf je het nummer van een zin."
       - id: hora
         skill: listen
@@ -74,7 +69,7 @@ levels:
         nl: luisteren
         minutes: 35
         points: 30
-        compare: "Ter vergelijking: bij Swedex A2B1 heb je voor A2 14 van de 30 punten nodig en voor B1 22. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
+        compare: "Ter vergelijking: bij Swedex A2B1 had je voor A2 14 van de 30 punten nodig en voor B1 22. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
         intro: "Vijf delen. Lees eerst de vragen en start dan zelf het geluid. Met tijd hoor je alles twee keer. Bij een open vraag schrijf je een kort antwoord; een kleine spelfout telt niet mee."
       - id: skriva
         skill: write
@@ -90,7 +85,7 @@ levels:
         minutes: 20
         points: 20
         extra: true
-        intro: "Extra onderdeel: Swedex toetst grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
+        intro: "Extra onderdeel: Swedex toetste grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
     tips:
       - "Beantwoord je alle drie de vragen van Linnea, en staan de voorbereiding, de eerste werkdag en een voorstel erin?"
       - "Heeft je mail 120 tot 150 woorden, met een begroeting en een afsluiting?"
@@ -100,8 +95,8 @@ levels:
       - "Past de toon bij een mail aan een vriend of vriendin?"
   - id: b2
     name: B2
-    intro: "In de opzet van Swedex B2C1. Voor wie de hoofdstukken tot en met 30 heeft gedaan."
-    judged: "Bij Swedex krijg je voor elk onderdeel apart een niveau, en telt je laagste onderdeel."
+    intro: "In de opzet van Swedex B2C1, een examen dat eind 2026 is gestopt. Voor wie de hoofdstukken tot en met 30 heeft gedaan."
+    judged: "Bij Swedex kreeg je voor elk onderdeel apart een niveau, en telde je laagste onderdeel."
     parts:
       - id: lasa
         skill: read
@@ -109,7 +104,7 @@ levels:
         nl: lezen
         minutes: 60
         points: 35
-        compare: "Ter vergelijking: bij Swedex B2C1 heb je voor B2 20 van de 35 punten nodig en voor C1 25. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
+        compare: "Ter vergelijking: bij Swedex B2C1 had je voor B2 20 van de 35 punten nodig en voor C1 25. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
         intro: "Vier delen. Bij een meerkeuzevraag is één antwoord goed. Bij een open vraag schrijf je een kort antwoord; een kleine spelfout telt niet mee."
       - id: hora
         skill: listen
@@ -117,7 +112,7 @@ levels:
         nl: luisteren
         minutes: 30
         points: 35
-        compare: "Ter vergelijking: bij Swedex B2C1 heb je voor B2 20 van de 35 punten nodig en voor C1 25. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
+        compare: "Ter vergelijking: bij Swedex B2C1 had je voor B2 20 van de 35 punten nodig en voor C1 25. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde."
         intro: "Vijf delen. Lees eerst de vragen en start dan zelf het geluid. Met tijd hoor je alles één keer, behalve deel 4: dat hoor je twee keer."
       - id: skriva
         skill: write
@@ -133,7 +128,7 @@ levels:
         minutes: 20
         points: 20
         extra: true
-        intro: "Extra onderdeel: Swedex toetst grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
+        intro: "Extra onderdeel: Swedex toetste grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
     tips:
       - "Doet je tekst alles wat de opdracht vraagt: inleiding, vergelijkingen, eigen gedachten en een slot dat samenvat?"
       - "Heeft hij 350 tot 400 woorden?"
