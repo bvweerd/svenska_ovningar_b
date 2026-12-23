@@ -60,8 +60,8 @@ export const routes = [
   }, refresh: true },
   { path: '/oefenen/proefexamen/:exam/:part', view: ({ params, signal }) => {
     const exam = examById(params.exam);
-    const part = partById(params.part);
-    return exam && part ? viewExamPart(exam, part, { signal }) : null;
+    const part = exam && partById(exam, params.part);
+    return part ? viewExamPart(exam, part, { signal }) : null;
   } },
   { path: '/k/:ch', view: inChapter((ch) => viewChapter(ch)), refresh: true },
   { path: '/k/:ch/o/:ex', view: inChapter((ch, { params, query }) => {

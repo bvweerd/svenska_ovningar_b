@@ -4,6 +4,7 @@ anouk
 anouks
 bakker
 bekanten
+besöksvän
 bram
 daan
 daans
@@ -31,6 +32,7 @@ kees
 kyrkgården
 lindhem
 lindhems
+lindskolan
 mail
 mailet
 marloes
@@ -43,6 +45,7 @@ sorry
 svärfarn
 svärmorn
 säj
+tjugofyrahundra
 torkor
 vab
 virtanen

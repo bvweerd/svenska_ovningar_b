@@ -13,15 +13,6 @@ Object.defineProperty(window, 'speechSynthesis', {
   },
 });
 
-// The site's own exams, or a small one on a site without exams: the pages are shared code and are tested in both repos.
-vi.mock('../src/app/exam.js', async (original) => {
-  const real = await original();
-  if (real.exams.length) return real;
-  const { format, exam } = await import('./helpers/sample-exam.js');
-  const exams = [real.prepareExam(exam)];
-  return { ...real, examFormat: format, exams, examById: (id) => exams.find((e) => e.id === id) ?? null, partById: (id) => format.parts.find((p) => p.id === id) ?? null };
-});
-
 const { exams, examFormat } = await import('../src/app/exam.js');
 const P = await import('../src/app/progress.js');
 const { getRun } = await import('../src/app/exam-runs.js');
@@ -35,7 +26,7 @@ let page;
 const open = (exam, id) => {
   page?.abort();
   page = new AbortController();
-  const el = viewExamPart(exam, examFormat.parts.find((p) => p.id === id), { signal: page.signal });
+  const el = viewExamPart(exam, exam.format.parts.find((p) => p.id === id), { signal: page.signal });
   document.body.replaceChildren(el);
   return el;
 };
@@ -57,16 +48,16 @@ describe('mock exam', () => {
       for (const l of o.links) expect(el.querySelector(`a[href="${l.url}"]`)).not.toBeNull();
     }
     expect(el.textContent).toContain('geen officieel examen');
-    expect(viewExam(exams[0]).querySelectorAll('.exam-parts li')).toHaveLength(examFormat.parts.length);
+    expect(viewExam(exams[0]).querySelectorAll('.exam-parts li')).toHaveLength(exams[0].format.parts.length);
   });
 
   it('points to the exams at the end of a level only', () => {
     expect(examNotice({ chapter: examFormat.notice.chapters[0] })).not.toBeNull();
-    expect(examNotice({ exercise: examFormat.notice.exercises[0] })).not.toBeNull();
+    for (const exercise of examFormat.notice.exercises) expect(examNotice({ exercise })).not.toBeNull();
     expect(examNotice({ chapter: -1 })).toBeNull();
   });
 
-  for (const exam of exams) for (const part of examFormat.parts) {
+  for (const exam of exams) for (const part of exam.format.parts) {
     it(`${exam.id}/${part.id}: start, hand in, result`, () => {
       const el = open(exam, part.id);
       press(el, 'Zonder tijd');
@@ -90,7 +81,7 @@ describe('mock exam', () => {
         expect(el.textContent).toContain('Alles goed');
       } else {
         press(el, 'Inleveren');
-        expect(el.textContent).toContain(examFormat.tips[0]);
+        expect(el.textContent).toContain(exam.format.tips[0]);
         expect(el.querySelector('input[type=checkbox]')).toBeNull(); // the learner does not judge their own work
         expect(P.getExam(`${exam.id}/${part.id}`)).toMatchObject({ words: 0, timed: expect.any(Boolean) });
         expect(P.getExam(`${exam.id}/${part.id}`).score).toBeUndefined();
@@ -102,7 +93,7 @@ describe('mock exam', () => {
   it('shows the own wrong answer next to the right one, with advice that links to a chapter', () => {
     const el = open(exams[0], 'lasa');
     press(el, 'Zonder tijd');
-    const { item } = itemsOf(exams[0].parts.lasa)[0];
+    const { item } = itemsOf(exams[0].parts.lasa).find((x) => x.item.type === 'truefalse');
     const radio = el.querySelector(`[data-id="${item.id}"] input[value="${!item.answer}"]`);
     radio.checked = true;
     radio.dispatchEvent(new Event('change', { bubbles: true }));
@@ -129,16 +120,19 @@ describe('mock exam', () => {
     vi.useFakeTimers();
     let el = open(exams[0], 'sprak');
     press(el, 'Start met tijd');
+    const { item } = itemsOf(exams[0].parts.sprak).find((x) => x.item.type === 'gap');
+    const word = item.gaps[0].answers[0];
+    const { minutes } = exams[0].format.parts.find((p) => p.id === 'sprak');
     const field = el.querySelector('input[type="text"]');
-    field.value = 'anställda';
+    field.value = word;
     field.dispatchEvent(new Event('input', { bubbles: true }));
     vi.advanceTimersByTime(60000);
     page.abort();
     vi.advanceTimersByTime(3600000);
     el = open(exams[0], 'sprak');
-    expect(el.querySelector('input[type="text"]').value).toBe('anställda');
-    expect(el.querySelector('[role="timer"]').textContent).toBe('Nog 19:00');
-    vi.advanceTimersByTime(9 * 60000);
+    expect(el.querySelector('input[type="text"]').value).toBe(word);
+    expect(el.querySelector('[role="timer"]').textContent).toBe(`Nog ${minutes - 1}:00`);
+    vi.advanceTimersByTime((minutes - 11) * 60000);
     expect(el.querySelector('.exam-bar [role="status"]').textContent).toBe('Nog 10 minuten.');
     vi.advanceTimersByTime(10 * 60000 + 1000);
     expect(el.textContent).toContain('De tijd is om');

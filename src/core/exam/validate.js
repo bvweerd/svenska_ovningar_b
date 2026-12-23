@@ -44,12 +44,17 @@ function checkSpread(sections, err) {
  */
 export function checkExams(format, exams, known) {
   const errors = [];
-  const partIds = format.parts.map((p) => p.id);
   if (new Set(exams.map((e) => e.id)).size !== exams.length) errors.push('dubbele examen-id');
   for (const o of format.official) for (const l of o.links) if (!/^https:\/\//.test(l.url) || !filled(l.label)) errors.push(`${o.id}: link klopt niet`);
   for (const exam of exams) {
+    const level = format.levels.find((l) => l.id === exam.level);
+    if (!level) {
+      errors.push(`${exam.id}: onbekend niveau „${exam.level}”`);
+      continue;
+    }
+    const partIds = level.parts.map((p) => p.id);
     if (Object.keys(exam.parts).sort().join() !== [...partIds].sort().join()) errors.push(`${exam.id}: andere onderdelen dan in format.yaml`);
-    for (const part of format.parts) {
+    for (const part of level.parts) {
       const content = exam.parts[part.id];
       const at = `${exam.id}/${part.id}`;
       const err = (msg) => errors.push(`${at}: ${msg}`);
@@ -57,7 +62,7 @@ export function checkExams(format, exams, known) {
         if (!list?.length || !list.every((c) => known.chapters.has(c))) err(`${where}: onbekend hoofdstuk`);
       };
       if (!SCORED.includes(part.skill)) {
-        if (!format.tips?.length) err('geen tips bij het nalezen');
+        if (!level.tips?.length) err('geen tips bij het nalezen');
         chaptersOk(content?.chapters, 'chapters');
         if (!filled(content?.task) || !filled(content.item?.model)) err('opdracht of voorbeeldtekst ontbreekt');
         continue;
@@ -65,7 +70,7 @@ export function checkExams(format, exams, known) {
       const all = itemsOf(content);
       const ids = all.flatMap(({ item }) => pointKeys(item));
       if (new Set(ids).size !== ids.length || ids.some((id) => !id)) err('ids ontbreken of zijn dubbel');
-      if (part.c1 && ids.length !== 35) err(`${ids.length} punten in plaats van 35`);
+      if (ids.length !== part.points) err(`${ids.length} punten in plaats van ${part.points}`);
       const sectionIds = content.map((s) => s.id);
       for (const s of content) for (const b of s.blocks) {
         const where = `${s.id} ${b.title ?? ''}`.trim();

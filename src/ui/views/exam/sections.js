@@ -113,7 +113,7 @@ export function examSections(part, sections, run, opts) {
     const body = h('div', { class: 'passage-body', lang: 'sv', html: markdown(source.text) });
     const passage = h('section', { class: 'passage', 'aria-label': `Tekst: ${source.title}`, tabindex: '0' },
       h('h3', { lang: 'sv' }, source.title),
-      block.textFrom ? h('details', { class: 'passage-toggle', open: wide() }, h('summary', {}, 'De tekst van deel 2'), body) : body);
+      block.textFrom ? h('details', { class: 'passage-toggle', open: wide() }, h('summary', {}, `De tekst van ${sections.find((s) => s.id === block.textFrom).title}`), body) : body);
     const questions = h('div', { class: 'reading-questions' }, items);
     withText.push({ title: source.title, text: source.text, passage, questions });
     return h('div', { class: 'exam-block reading-layout' }, passage, questions);

@@ -44,7 +44,7 @@ export function scoredResult(part, sections, result) {
       h('tbody', {}, sectionScores(sections, wrong).map((s) => h('tr', { class: s.score / s.total < 0.6 ? 'weak' : '' },
         h('td', { lang: 'sv' }, s.title), h('td', {}, `${s.score} van ${s.total}`)))))),
     result.read ? h('p', {}, 'Je hebt de tekst van een of meer fragmenten gelezen. Deze score zegt dus minder over je luisteren.') : null,
-    part.b2 ? h('p', { class: 'muted' }, `Ter vergelijking: bij Swedex B2C1 heb je voor B2 ${part.b2} van de 35 punten nodig en voor C1 ${part.c1}. Onze vragen zijn niet op dat examen afgestemd, dus dezelfde score betekent niet hetzelfde.`) : null,
+    part.compare ? h('p', { class: 'muted' }, part.compare) : null,
     links.length
       ? adviceBox(part.skill === 'language' ? 'Lees de uitleg bij wat fout ging:' : 'Je fouten zaten bij teksten die passen bij deze hoofdstukken:', links.filter(Boolean))
       : h('p', {}, 'Alles goed. Knap gedaan!'),
