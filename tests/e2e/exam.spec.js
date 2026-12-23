@@ -85,8 +85,7 @@ test('listening without a voice shows the text; writing keeps the text and gets 
   await expect(page.getByText('Voorbeeldtekst', { exact: true })).toHaveCount(0);
   await page.getByRole('button', { name: 'Inleveren' }).first().click();
   await expect(page.getByText('Voorbeeldtekst', { exact: true })).toBeVisible();
-  await page.getByRole('checkbox').first().check();
-  await expect(page.getByText(/^1 van \d+ afgevinkt/)).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Lees je tekst nog eens na' })).toBeVisible();
   await noProblems(page);
-  expect((await run(page))['a/skriva'].checks).toHaveLength(1);
+  expect((await run(page))['a/skriva'].words).toBe(5);
 });

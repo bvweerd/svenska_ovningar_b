@@ -57,10 +57,9 @@ export function checkExams(format, exams, known) {
         if (!list?.length || !list.every((c) => known.chapters.has(c))) err(`${where}: onbekend hoofdstuk`);
       };
       if (!SCORED.includes(part.skill)) {
-        if (!format.checks[part.id]?.length) err('geen lijst om jezelf te beoordelen');
+        if (!format.tips?.length) err('geen tips bij het nalezen');
         chaptersOk(content?.chapters, 'chapters');
-        if (part.skill === 'write' && (!filled(content?.task) || !filled(content.item?.model))) err('opdracht of voorbeeldtekst ontbreekt');
-        if (part.skill === 'speak' && !content?.tasks?.every((t) => t.points?.length)) err('opdracht zonder punten');
+        if (!filled(content?.task) || !filled(content.item?.model)) err('opdracht of voorbeeldtekst ontbreekt');
         continue;
       }
       const all = itemsOf(content);

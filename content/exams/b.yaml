@@ -36,9 +36,9 @@ parts:
 
             *Yasmin, 29 år*
           items:
-            - { id: l1-9, type: truefalse, statement: "Bella klarar inte att vara ensam en hel arbetsdag.", answer: true, explain: "Ze kan een paar uur alleen zijn, „men inte en hel arbetsdag”." }
+            - { id: l1-9, type: truefalse, statement: "Bella är inte van vid att vara ensam en hel arbetsdag.", answer: true, explain: "Ze kan een paar uur alleen zijn, „men inte en hel arbetsdag”." }
             - { id: l1-10, type: truefalse, statement: "Yasmin betalar över fyra tusen kronor i månaden för hunddagis.", answer: false, explain: "Dat kóst het, maar ze kan het niet betalen („det har jag inte råd med”)." }
-            - { id: l1-11, type: truefalse, statement: "Kollegor som är rädda för hundar slipper möta dem i hundrummet.", answer: true, explain: "De honden zitten in een aparte ruimte, „långt från kollegor som är rädda eller allergiska”." }
+            - { id: l1-11, type: truefalse, statement: "Tack vare hundrummet slipper kollegor som är rädda för hundar möta dem.", answer: true, explain: "De honden zitten in een aparte ruimte, „långt från kollegor som är rädda eller allergiska”." }
             - { id: l1-12, type: truefalse, statement: "Yasmin har bytt till ett jobb med högre lön.", answer: false, explain: "Ze heeft dat aanbod juist afgeslagen („tackat nej”), omdat haar hond niet mee mocht." }
         - title: "Vem städar?"
           chapters: [13, 24]
@@ -109,7 +109,7 @@ parts:
             - id: l2-6
               type: mc
               prompt: "Vad är Aino orolig för i dag?"
-              options: ["Att hantverkarna får för få kunder.", "Att platsen bara blir till för turister.", "Att ungdomar inte vill lära sig ett hantverk.", "Att resebolagen ska sluta komma."]
+              options: ["Att hantverkarna får för få kunder.", "Att Älvfors bara blir en turistattraktion.", "Att ungdomar inte vill lära sig ett hantverk.", "Att resebolagen ska sluta komma."]
               answer: 1
               explain: "Ze weigert grote groepen: als niemand er nog echt werkt, is er straks niets meer te zien."
     - id: l3
@@ -191,22 +191,22 @@ parts:
             - id: l4-1
               type: gap
               text: "Hur lång tid i förväg måste man ansöka? ___"
-              gaps: [{ lenient: true, answers: ["en månad", "[{Minst |Senast }]{en|1} månad[ {innan|före|i förväg|tidigare}]"] }]
+              gaps: [{ lenient: true, answers: ["en månad", "[{Minst |Senast }]{en|1} månad[ {innan|före|i förväg|tidigare}]", "[{Minst |Senast }]{en|1} månad {innan|före} {uthyrningen|man hyr ut}"] }]
               explain: "„Senast en månad innan du vill börja hyra ut.” De tien werkdagen zijn de tijd tot je antwoord krijgt."
             - id: l4-2
               type: gap
               text: "Vad ska man bifoga för att visa att skälet stämmer? ___"
-              gaps: [{ lenient: true, answers: ["[Ett ]intyg", "[Ett ]intyg från {[sin ]arbetsgivare|arbetsgivaren|skolan|arbetsgivaren eller skolan}"] }]
+              gaps: [{ lenient: true, answers: ["[Ett ]intyg", "[Ett ]intyg från {[sin ]arbetsgivare|arbetsgivaren|skolan|arbetsgivaren eller skolan}", "[Ett ]intyg som styrker {skälet|skälen|sitt skäl|ditt skäl|mitt skäl}", "[Ett ]intyg från {jobbet|sitt jobb}", "[Ett ]arbetsgivarintyg"] }]
               explain: "„Bifoga ett intyg som styrker ditt skäl”: een verklaring, bijvoorbeeld van je werkgever of school."
             - id: l4-3
               type: gap
               text: "Hur länge gäller ett tillstånd som längst? ___"
-              gaps: [{ lenient: true, answers: ["ett år", "[I ][{Högst |Max |Maximalt }]{ett|1} år[ i taget]", "[I ][{Högst |Max |Maximalt }]{tolv|12} månader"] }]
+              gaps: [{ lenient: true, answers: ["ett år", "[I ][{Högst |Max |Maximalt }]{ett|1} år[ i taget]", "[I ][{Högst |Max |Maximalt }]{tolv|12} månader", "Upp till {ett|1} år", "Upp till {tolv|12} månader"] }]
               explain: "„Tillståndet gäller i högst ett år.” Daarna moet je opnieuw aanvragen."
             - id: l4-4
               type: gap
               text: "Hur många procent får man lägga till på hyran för en möblerad lägenhet? ___"
-              gaps: [{ lenient: true, answers: ["femton procent", "[{Högst |Max |Maximalt }]{femton|15}[{ procent| %|%}]"] }]
+              gaps: [{ lenient: true, answers: ["femton procent", "[{Högst |Max |Maximalt }]{femton|15}[{ procent| %|%}]", "Upp till {femton|15}[{ procent| %|%}]"] }]
               explain: "„Om du hyr ut lägenheten möblerad får du lägga till högst femton procent.”"
             - id: l4-5
               type: gap
@@ -216,7 +216,7 @@ parts:
             - id: l4-6
               type: gap
               text: "Vad kan man förlora om man hyr ut utan tillstånd? ___"
-              gaps: [{ lenient: true, answers: ["sitt kontrakt", "[Man kan förlora ][Sitt ]{kontrakt|hyreskontrakt}", "{Kontraktet|Hyreskontraktet}", "[Sin ]lägenhet", "Lägenheten", "[Sitt ]kontrakt {på|för} lägenheten"] }]
+              gaps: [{ lenient: true, answers: ["sitt kontrakt", "[Man kan förlora ][Sitt ]{kontrakt|hyreskontrakt}", "{Kontraktet|Hyreskontraktet}", "[Sin ]lägenhet", "Lägenheten", "[Sitt ]kontrakt {på|för} lägenheten", "Ditt {kontrakt|hyreskontrakt}", "Man kan förlora {kontraktet|hyreskontraktet|lägenheten}", "[Sitt ]förstahandskontrakt", "Förstahandskontraktet", "[Sin ]hyresrätt", "Hyresrätten"] }]
               explain: "Wie zonder toestemming verhuurt, „riskerar att förlora sitt kontrakt”: kan zijn huurcontract kwijtraken."
 
   hora:
@@ -280,12 +280,12 @@ parts:
           lines: ["Ulla: Välkomna! Vi ska alltså planera gårdsfesten. Nadja, har du hittat något datum?", "Nadja: Ja, jag frågade grannarna. Den tjugotredje augusti passade sämst, då är många bortresta. De flesta vill ha den sjätte september.", "Kenneth: Är det en lördag?", "Nadja: Ja. Vi kan börja klockan tre, så att barnfamiljerna också kan vara med.", "Ulla: Då säger vi det. Och maten? Förra året beställde vi tårta, och den tog slut på tio minuter.", "Kenneth: Jag föreslår att vi grillar. Föreningen köper korv och bröd, så får var och en ta med en sallad.", "Nadja: Bra, men då måste vi ha något för vegetarianerna också.", "Ulla: Naturligtvis. Kenneth, kan du ta hand om inköpen? Du får göra av med högst tre tusen kronor.", "Kenneth: Det ska räcka. Men om det regnar då?", "Ulla: Då flyttar vi in i tvättstugan.", "Nadja: Tvättstugan? Där får ju ingen plats! Kan vi inte använda garaget?", "Ulla: Jo, det är bättre. Vi säger garaget.", "Nadja: Jag kan ordna musiken. Min bror spelar dragspel, och han tar inget betalt.", "Ulla: Så trevligt! Då skriver jag en inbjudan och sätter upp den i trapphuset. När måste man anmäla sig?", "Kenneth: Senast en vecka före festen, så att jag hinner handla.", "Ulla: Perfekt. Då är vi klara."]
           chapters: [21, 15]
           items:
-            - { id: h3-1, type: gap, text: "Vilket datum blir festen? ___", gaps: [{ lenient: true, answers: ["[{lördag |lördagen }][den ]{6|6:e|6e|sjätte} september", "[den ]6/9", "lördag 6/9"] }], explain: "23 augustus viel af; de meesten willen „den sjätte september”." }
+            - { id: h3-1, type: gap, text: "Vilket datum blir festen? ___", gaps: [{ lenient: true, answers: ["[{lördag |lördagen }][den ]{6|6:e|6e|sjätte} september", "[den ]6/9", "lördag 6/9", "[{lördag |lördagen }][den ]6/9", "den {sjätte|6|6:e}"] }], explain: "23 augustus viel af; de meesten willen „den sjätte september”." }
             - { id: h3-2, type: gap, text: "Hur dags börjar festen? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{tre|3|15|15.00|3.00|1500}[ på eftermiddagen]"] }], explain: "„Vi kan börja klockan tre”, zodat gezinnen met kinderen ook kunnen komen." }
             - { id: h3-3, type: gap, text: "Hur mycket får inköpen kosta? ___", gaps: [{ lenient: true, answers: ["tre tusen kronor", "[{Högst |Max |Maximalt }]{tre tusen|tretusen|3 000|3000|3 tusen}[{ kronor| kr}]"] }], explain: "„Du får göra av med högst tre tusen kronor”: hij mag maximaal 3000 kronor uitgeven." }
-            - { id: h3-4, type: gap, text: "Var ska man vara om det regnar? ___", gaps: [{ lenient: true, answers: ["i garaget", "[I ][föreningens ]{garaget|garage}"] }], explain: "De wasruimte („tvättstugan”) is te klein: „Vi säger garaget.”" }
+            - { id: h3-4, type: gap, text: "Var ska man vara om det regnar? ___", gaps: [{ lenient: true, answers: ["i garaget", "[I ]{garaget|garage}", "[I ]föreningens garage", "inne i garaget"] }], explain: "De wasruimte („tvättstugan”) is te klein: „Vi säger garaget.”" }
             - { id: h3-5, type: gap, text: "Vilket instrument spelar Nadjas bror? ___", gaps: [{ lenient: true, answers: ["dragspel", "[Han spelar ][Ett ]{dragspel|dragspelet}"] }], explain: "„Ett dragspel” = een accordeon („dra” + „spel”)." }
-            - { id: h3-6, type: gap, text: "Vem skriver inbjudan? ___", gaps: [{ lenient: true, answers: ["Ulla", "{Det gör|Det är} Ulla", "Ulla {gör det|skriver den}"] }], explain: "Ulla zegt zelf: „Då skriver jag en inbjudan och sätter upp den i trapphuset.”" }
+            - { id: h3-6, type: gap, text: "Vem skriver inbjudan? ___", gaps: [{ lenient: true, answers: ["Ulla", "{Det gör|Det är} Ulla", "Ulla {gör det|skriver den}", "Ulla skriver inbjudan"] }], explain: "Ulla zegt zelf: „Då skriver jag en inbjudan och sätter upp den i trapphuset.”" }
     - id: h4
       title: Del 4 · Presentation A
       instruction: "Vul in wat je hoort: één woord per gat. Hier moet de spelling kloppen."
@@ -309,7 +309,7 @@ parts:
                 - { answers: ["främmande"], explain: "„Ett främmande språk” = een vreemde taal; dubbel m en -ande." }
                 - { answers: ["innehållet"], explain: "„Ett innehåll” = inhoud, met dubbel n; bepaalde vorm „innehållet”." }
                 - { answers: ["slutsatsen"], explain: "„Dra slutsatsen att” = de conclusie trekken dat; bepaalde vorm." }
-                - { answers: ["råd"], explain: "„Ett råd” = advies; je hoort „å”, dus geen o." }
+                - { answers: ["råd"], explain: "„Ett råd” = advies; de lange å-klank schrijf je hier met „å”, niet met „o”." }
                 - { answers: ["betonar"], explain: "„Betona” = benadrukken; tegenwoordige tijd „betonar”." }
               explain: "Twaalf woorden uit de presentatie."
     - id: h5
@@ -317,13 +317,13 @@ parts:
       instruction: "Je hoort uitleg voor nieuwe leden van een tuinvereniging. Kies het goede antwoord, of antwoord met 1 tot 5 woorden."
       blocks:
         - title: "Välkommen till odlingsföreningen"
-          say: "Hej allihop och välkomna till Solgårdens odlingsförening! Jag heter Tomas och är ordförande. Ni har alla väntat på en odlingslott, en del av er i över två år, så jag förstår att ni är ivriga att komma i gång. Varje lott är på trettio kvadratmeter och kostar sex hundra kronor per år. I priset ingår vatten och lån av redskap, men frön och jord får ni köpa själva. Ni får odla vad ni vill utom träd, eftersom de skuggar grannens lott. Den vanligaste frågan jag får är hur mycket tid det tar. Räkna med tre timmar i veckan under sommaren. De flesta som ger upp gör det inte för att de saknar kunskap, utan för att de börjar för stort. Så mitt bästa råd är: använd bara halva lotten det första året. Två gånger om året har vi gemensam städdag, en i april och en i oktober. Då ska alla vara med. Den som inte kan komma får utföra ett annat arbete, till exempel att måla staketet. Och så en sak till. Om en lott inte har skötts före den femtonde juni går den vidare till nästa person i kön. Det låter kanske strängt, men över hundra personer väntar just nu på en plats. Nu går vi ut och tittar. Nyckeln till grinden får ni av Lena vid utgången."
+          say: "Hej allihop och välkomna till Solgårdens odlingsförening! Jag heter Tomas och är ordförande. Ni har alla väntat på en odlingslott, en del av er i över två år, så jag förstår att ni är ivriga att komma i gång. Varje lott är på trettio kvadratmeter och kostar sexhundra kronor per år. I priset ingår vatten och lån av redskap, men frön och jord får ni köpa själva. Ni får odla vad ni vill utom träd, eftersom de skuggar grannens lott. Den vanligaste frågan jag får är hur mycket tid det tar. Räkna med tre timmar i veckan under sommaren. De flesta som ger upp gör det inte för att de saknar kunskap, utan för att de börjar för stort. Så mitt bästa råd är: använd bara halva lotten det första året. Två gånger om året har vi gemensam städdag, en i april och en i oktober. Då ska alla vara med. Den som inte kan komma får utföra ett annat arbete, till exempel att måla staketet. Och så en sak till. Om en lott inte har skötts före den femtonde juni går den vidare till nästa person i kön. Det låter kanske strängt, men över hundra personer väntar just nu på en plats. Nu går vi ut och tittar. Nyckeln till grinden får ni av Lena vid utgången."
           chapters: [20, 16]
           items:
-            - { id: h5-1, type: gap, text: "Vad kostar en lott per år? ___", gaps: [{ lenient: true, answers: ["{sex hundra|sexhundra|600}[{ kronor| kr}][ {per år|om året}]"] }], explain: "„Varje lott … kostar sex hundra kronor per år.”" }
+            - { id: h5-1, type: gap, text: "Vad kostar en lott per år? ___", gaps: [{ lenient: true, answers: ["{sexhundra|sex hundra|600}[{ kronor| kr}][ {per år|om året}]", "600 {kr|kronor}/år"] }], explain: "„Varje lott … kostar sexhundra kronor per år.”" }
             - { id: h5-2, type: mc, prompt: "Vad ingår i priset?", options: ["Frön och jord.", "Vatten och redskap.", "Hjälp med odlingen.", "En plats för bilen."], answer: 1, explain: "Water en het lenen van gereedschap („lån av redskap”) horen erbij; zaden en aarde koop je zelf." }
             - { id: h5-3, type: mc, prompt: "Varför slutar många att odla, enligt Tomas?", options: ["De har velat göra för mycket på en gång.", "De har för lite kunskap om hur man odlar.", "De tycker att det är för dyrt.", "De blir osams med grannarna."], answer: 0, explain: "Niet door te weinig kennis, maar omdat ze „för stort” (te groot) beginnen." }
-            - { id: h5-4, type: gap, text: "Hur många timmar i veckan tar odlingen på sommaren? ___", gaps: [{ lenient: true, answers: ["tre timmar", "[{Ungefär |Cirka |Ca |Omkring }]{tre|3}[ timmar][ i veckan]"] }], explain: "„Räkna med tre timmar i veckan under sommaren.”" }
+            - { id: h5-4, type: gap, text: "Hur många timmar i veckan tar odlingen på sommaren? ___", gaps: [{ lenient: true, answers: ["tre timmar", "[{Ungefär |Cirka |Ca |Omkring }]{tre|3}[ timmar][{ i veckan| per vecka}]"] }], explain: "„Räkna med tre timmar i veckan under sommaren.”" }
             - { id: h5-5, type: mc, prompt: "Vad gäller för den som missar en städdag?", options: ["Man får betala en avgift.", "Man förlorar sin lott till nästa person i kön.", "Man måste komma nästa månad.", "Man får göra något annat för föreningen."], answer: 3, explain: "„Den som inte kan komma får utföra ett annat arbete”, zoals het hek verven. Je lot verlies je alleen als je het niet onderhoudt." }
             - { id: h5-6, type: gap, text: "Vem delar ut nycklarna till grinden? ___", gaps: [{ lenient: true, answers: ["Lena", "{Det gör|Det är} Lena", "Lena gör det"] }], explain: "„Nyckeln till grinden får ni av Lena vid utgången.”" }
 
@@ -358,17 +358,6 @@ parts:
         Jag tror ändå inte att lösningen är att gå tillbaka till brev och frimärken. Det avgörande är inte vilket verktyg vi använder, utan hur vi använder det. Själv har jag infört en enkel vana: varje söndag ringer jag en person som jag inte har pratat med på länge, och då lägger jag undan allt annat. Efteråt är jag nästan alltid på bättre humör.
 
         Sammanfattningsvis har vi i dag fler möjligheter än någonsin att hålla kontakten, men inte automatiskt djupare relationer. Förr var det tekniken som satte gränserna. Nu måste vi sätta dem själva. Kanske borde vi låna lite av brevens långsamhet, utan att ge upp allt det praktiska som telefonen har gett oss.
-
-  tala:
-    chapters: [27, 14, 30]
-    tasks:
-      - title: "Del 1 · Berätta (ca 15 minuter)"
-        instruction: "Bereid je anderhalve minuut voor en vertel dan ongeveer drie minuten over het thema. Gebruik de vier vragen als hulp. Praat er daarna over met je partner, en wissel van rol. Ben je alleen? Geef dan ook antwoord op de vraag die een ander zou stellen."
-        theme: "Att lära sig nya saker som vuxen"
-        points: ["Vad har du själv lärt dig de senaste åren, och varför?", "Vad är svårare för vuxna än för barn, och vad är lättare?", "Lär man sig bäst på en kurs eller på egen hand?", "Vem borde betala när en vuxen vill byta yrke?"]
-      - title: "Del 2 · Diskutera (ca 10 minuter)"
-        instruction: "Praat over de stellingen. Zeg wat je vindt en waarom, en noem ook een argument van de andere kant."
-        points: ["Kollektivtrafiken borde vara gratis för alla.", "Den som flyttar till ett nytt land måste lära sig språket.", "Det är viktigare att trivas på jobbet än att tjäna bra.", "Museer borde inte kosta något."]
 
   sprak:
     - id: s1

@@ -1,4 +1,4 @@
-// The result of a part of the mock exam: score per section, what to practise, and the lists for writing and speaking.
+// The result of a part of the mock exam: score per section, what to practise, and what to look for in your own text.
 import { h } from '../../dom.js';
 import { chapterByNo, findTopic, plural, progressBar, splitTheme } from '../../shared.js';
 import { advice, sectionScores } from '../../../core/exam/exam.js';
@@ -8,10 +8,10 @@ export const NOT_OFFICIAL = 'Dit is geen officieel examen. De uitslag voorspelt 
 const dateText = (at) => new Date(at).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' });
 
 /** Line for the overview: the last result in words. */
-export function resultLine(part, result) {
+export function resultLine(result) {
   const how = `${result.timed ? 'met tijd' : 'zonder tijd'}, ${dateText(result.at)}`;
   if (result.total) return `${result.score} van ${result.total} punten (${how})`;
-  return `${part.skill === 'write' ? `${plural(result.words ?? 0, 'woord', 'woorden')}, ` : ''}${result.checks?.length ?? 0} van ${result.of} punten op je lijst afgevinkt (${how})`;
+  return `Ingeleverd: ${plural(result.words ?? 0, 'woord', 'woorden')} (${how})`;
 }
 
 /** The exercise of a chapter that trains this skill: its first reading or listening exercise. */
@@ -51,23 +51,9 @@ export function scoredResult(part, sections, result) {
   ];
 }
 
-/** List to assess your own text or speech with. onChange(ids) saves the ticks. */
-export function selfCheck(part, list, content, checked, onChange) {
-  const on = new Set(checked);
-  const count = h('p', { role: 'status', class: 'muted' });
-  const draw = () => { count.textContent = `${on.size} van ${list.length} afgevinkt.`; };
-  draw();
-  return [
-    h('fieldset', { class: 'exam-check' },
-      h('legend', {}, part.skill === 'write' ? 'Beoordeel je tekst' : 'Beoordeel jezelf'),
-      h('p', { class: 'muted' }, 'Vink aan wat klopt. Wees streng: dit is jouw oordeel, de app geeft geen cijfer.'),
-      list.map(({ id, text }) => h('label', { class: 'option' },
-        h('input', { type: 'checkbox', value: id, checked: on.has(id), onchange: (e) => {
-          if (e.target.checked) on.add(id); else on.delete(id);
-          draw();
-          onChange(list.map((c) => c.id).filter((c) => on.has(c)));
-        } }), h('span', {}, text)))),
-    count,
-    adviceBox('Wat je niet kon aanvinken, oefen je met de schrijfopdrachten en de uitleg van deze hoofdstukken:', content.chapters.map((c) => chapterLink(c)).filter(Boolean)),
-  ];
-}
+/** What to look for in your own text, beside the example text. The app gives no score, and does not ask for one. */
+export const writingTips = (tips, content) => [
+  h('h2', {}, 'Lees je tekst nog eens na'),
+  h('ul', {}, tips.map((t) => h('li', {}, t))),
+  adviceBox('Schrijfopdrachten en uitleg bij dit thema staan in deze hoofdstukken:', content.chapters.map((c) => chapterLink(c)).filter(Boolean)),
+];

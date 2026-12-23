@@ -84,11 +84,10 @@ describe.runIf(exams.length)('mock exam', () => {
         expect(el.querySelector('h2').textContent).toBe(`Uitslag: ${P.getExam(`${exam.id}/${part.id}`).total} van ${P.getExam(`${exam.id}/${part.id}`).total} punten`);
         expect(el.textContent).toContain('Alles goed');
       } else {
-        press(el, part.skill === 'speak' ? 'Klaar' : 'Inleveren');
-        const box = el.querySelector('.exam-check input');
-        box.checked = true;
-        box.dispatchEvent(new Event('change'));
-        expect(P.getExam(`${exam.id}/${part.id}`)).toMatchObject({ checks: [examFormat.checks[part.id][0].id], of: examFormat.checks[part.id].length });
+        press(el, 'Inleveren');
+        expect(el.textContent).toContain(examFormat.tips[0]);
+        expect(el.querySelector('input[type=checkbox]')).toBeNull(); // the learner does not judge their own work
+        expect(P.getExam(`${exam.id}/${part.id}`)).toMatchObject({ words: 0, timed: expect.any(Boolean) });
         expect(P.getExam(`${exam.id}/${part.id}`).score).toBeUndefined();
       }
       expect(el.textContent).not.toMatch(/undefined|\[object|null/);

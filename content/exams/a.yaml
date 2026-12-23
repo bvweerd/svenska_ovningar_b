@@ -81,7 +81,7 @@ parts:
               prompt: "Varför blev det Märta som tog över arbetet på fyren?"
               options: ["Hennes äldste bror hade inte klarat utbildningen till fyrmästare.", "Hon hade alltid drömt om att få arbeta med sjöfart.", "Hennes far skadade sig, och hennes syskon hade redan flyttat.", "Familjen hade inte råd att betala hennes studier i Stockholm."]
               answer: 2
-              explain: "Broer en zussen waren vertrokken, en vader Albert viel en kon niet meer werken zoals vroeger. Märta wilde zelf liever verpleegkundige worden."
+              explain: "De andere kinderen waren al vertrokken, en vader Albert viel en kon niet meer werken zoals vroeger. Märta wilde zelf liever verpleegkundige worden."
             - id: l2-2
               type: mc
               prompt: "Vad fick Märta för svar när hon skrev till myndigheten?"
@@ -196,12 +196,12 @@ parts:
             - id: l4-2
               type: gap
               text: "Hur lång tid får ett projekt ta som längst? ___"
-              gaps: [{ lenient: true, answers: ["arton månader", "[{Högst |Max |Maximalt |Inom |Som längst }]{arton|18} månader", "[{Högst |Max |Maximalt }]{ett och ett halvt|1,5|ett och halvt} år"] }]
+              gaps: [{ lenient: true, answers: ["arton månader", "[{Högst |Max |Maximalt |Inom |Som längst }]{arton|18} månader", "[{Högst |Max |Maximalt }]{ett och ett halvt|1,5|ett och halvt} år", "Upp till {arton|18} månader", "{arton|18} månader som längst", "{18|arton} mån"] }]
               explain: "Het project moet klaar zijn „inom arton månader”. De drie maanden erna zijn alleen voor de verantwoording („redovisning”)."
             - id: l4-3
               type: gap
               text: "Hur lång tid har föreningen på sig att komplettera en ansökan? ___"
-              gaps: [{ lenient: true, answers: ["fjorton dagar", "[{Högst |Max }]{fjorton|14} dagar[ på sig]", "[{Högst |Max }]{två|2} veckor"] }]
+              gaps: [{ lenient: true, answers: ["fjorton dagar", "[{Högst |Max }]{fjorton|14} dagar[ på sig]", "[{Högst |Max }]{två|2} veckor", "Inom {fjorton dagar|14 dagar|två veckor|2 veckor}"] }]
               explain: "„Då har ni fjorton dagar på er att komplettera den”: veertien dagen om de aanvraag aan te vullen."
             - id: l4-4
               type: gap
@@ -211,12 +211,12 @@ parts:
             - id: l4-5
               type: gap
               text: "Hur ofta betalas verksamhetsbidraget ut? ___"
-              gaps: [{ lenient: true, answers: ["en gång om året", "[{Bara |Det betalas ut }]{en|1} gång[{ {om|per} {året|år}| varje år| årligen}]", "varje år", "årligen"] }]
+              gaps: [{ lenient: true, answers: ["en gång om året", "[{Bara |Det betalas ut }]{en|1} gång[{ {om|per} {året|år}| varje år| årligen}]", "varje år", "årligen", "{en|1} gång i året", "1 gång/år"] }]
               explain: "„Det betalas ut en gång om året.”"
             - id: l4-6
               type: gap
               text: "Vad ska föreningen göra med pengar som blir över efter projektet? ___"
-              gaps: [{ lenient: true, answers: ["betala tillbaka dem", "[{Man |De |Den |Föreningen }][{ska|måste} ]{betala|lämna|ge} tillbaka[{ dem| pengarna| resten| det| de}]", "[{De |Pengarna |Resten }][{ska|måste} ]betalas tillbaka", "[{Man |De |Den |Föreningen }][{ska|måste} ]återbetala[{ dem| pengarna| resten}]", "betala dem tillbaka", "betala tillbaka dem till kommunen", "betala tillbaka {pengarna|resten} till kommunen"] }]
+              gaps: [{ lenient: true, answers: ["betala tillbaka dem", "[{Man |De |Den |Föreningen }][{ska|måste} ]{betala|lämna|ge} tillbaka[{ dem| pengarna| resten| det| de}]", "[{De |Pengarna |Resten }][{ska|måste} ]betalas tillbaka", "[{Man |De |Den |Föreningen }][{ska|måste} ]återbetala[{ dem| pengarna| resten}]", "betala dem tillbaka", "betala tillbaka dem till kommunen", "betala tillbaka {pengarna|resten} till kommunen", "[{Man |De |Föreningen }][{ska|måste} ]betala {pengarna|resten|det} tillbaka", "[{De |Pengarna |Resten }][{ska|måste} ]återbetalas"] }]
               explain: "„Har ni inte använt hela beloppet ska resten betalas tillbaka”: wat overblijft, gaat terug naar de gemeente."
 
   hora:
@@ -282,10 +282,10 @@ parts:
           items:
             - { id: h3-1, type: gap, text: "Vad heter flyttfirman som de väljer? ___", gaps: [{ lenient: true, answers: ["Lundbergs", "{Lundbergs|Lundberg}[ {flytt|flyttfirma}]"] }], explain: "Snabbflytt was goedkoper, maar kan pas in juni: „Då tar vi Lundbergs”." }
             - { id: h3-2, type: gap, text: "Vad kostar flytten? ___", gaps: [{ lenient: true, answers: ["{18 000|18000|arton tusen|artontusen|18 tusen}[{ kronor| kr}]"] }], explain: "„De tar arton tusen kronor.” Vijftienduizend was de eerdere schatting, zonder inpakken." }
-            - { id: h3-3, type: gap, text: "Vilket datum flyttar de? ___", gaps: [{ lenient: true, answers: ["[{måndag |måndagen }][den ]{16|16:e|16e|sextonde}[ maj]", "[den ]16/5", "[måndag ]16/5"] }], explain: "Donderdag 12 mei past niet; het wordt „måndagen den sextonde” (maj)." }
+            - { id: h3-3, type: gap, text: "Vilket datum flyttar de? ___", gaps: [{ lenient: true, answers: ["[{måndag |måndagen }][den ]{16|16:e|16e|sextonde}[ maj]", "[den ]16/5", "[måndag ]16/5", "[{måndag |måndagen }][den ]16/5"] }], explain: "Donderdag 12 mei past niet; het wordt „måndagen den sextonde” (maj)." }
             - { id: h3-4, type: gap, text: "Hur många skrivbord ska Anders beställa? ___", gaps: [{ lenient: true, answers: ["{sex|6}[{ stycken| st| skrivbord| nya skrivbord}]"] }], explain: "Ze zijn met acht, maar twee mensen houden hun oude bureau: zes nieuwe." }
-            - { id: h3-5, type: gap, text: "Vem ska informera kunderna? ___", gaps: [{ lenient: true, answers: ["Fatima", "{Det gör|Det är} Fatima", "Fatima {gör det|ska göra det}"] }], explain: "Op de vraag van Anders antwoordt Fatima: „Det kan jag göra.”" }
-            - { id: h3-6, type: gap, text: "Hur dags börjar nästa möte? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv tio|9.30|09.30|0930}[{ på morgonen| på förmiddagen}]", "[{tisdag |tisdagen }][den ]{3|tredje} maj [{klockan |kl }]{halv tio|9.30|09.30}"] }], explain: "„Klockan halv tio” = half tien, 9.30 uur." }
+            - { id: h3-5, type: gap, text: "Vem ska informera kunderna? ___", gaps: [{ lenient: true, answers: ["Fatima", "{Det gör|Det är} Fatima", "Fatima {gör det|ska göra det}", "Fatima ska informera {dem|kunderna}", "Det ska Fatima göra"] }], explain: "Op de vraag van Anders antwoordt Fatima: „Det kan jag göra.”" }
+            - { id: h3-6, type: gap, text: "Hur dags börjar nästa möte? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv tio|halv 10|9.30|09.30|0930}[{ på morgonen| på förmiddagen}]", "[{tisdag |tisdagen }][den ]{3|tredje} maj [{klockan |kl }]{halv tio|halv 10|9.30|09.30}"] }], explain: "„Klockan halv tio” = half tien, 9.30 uur." }
     - id: h4
       title: Del 4 · Presentation A
       instruction: "Vul in wat je hoort: één woord per gat. Hier moet de spelling kloppen."
@@ -306,7 +306,7 @@ parts:
                 - { answers: ["värmebölja"], explain: "„En värmebölja” = een hittegolf (värme + bölja)." }
                 - { answers: ["genomsnitt"], explain: "„I genomsnitt” = gemiddeld, met dubbel t aan het eind." }
                 - { answers: ["betydelse"], explain: "„Ha betydelse för” = van belang zijn voor." }
-                - { answers: ["vård"], explain: "„Söka vård” = medische hulp zoeken; je hoort „å”, niet „o”." }
+                - { answers: ["vård"], explain: "„Söka vård” = medische hulp zoeken; de lange å-klank schrijf je hier met „å”, niet met „o”." }
                 - { answers: ["sömn"], explain: "„En sömn” = slaap, met ö en mn." }
                 - { answers: ["påverkat"], explain: "„Ha påverkat”: na „ha” staat het supinum van „påverka” (beïnvloeden)." }
                 - { answers: ["dessvärre"], explain: "„Dessvärre” = helaas, met dubbel s en dubbel r." }
@@ -320,12 +320,12 @@ parts:
           say: "Hej och välkomna, allihop! Jag heter Birgitta och ansvarar för språkkaféet här på Medborgarhuset. Vad roligt att så många vill bli volontärer. Vi har funnits i sex år, och varje vecka kommer ungefär femtio deltagare hit för att öva svenska. Först det praktiska. Kaféet är öppet på onsdagar mellan klockan fem och sju. Vi vill att ni som är volontärer kommer en halvtimme tidigare, så att vi hinner ställa fram bord och koka kaffe. Vi förväntar oss inte att ni är här varje vecka, men minst två gånger i månaden. Ni behöver inte vara lärare. Det viktigaste är att ni kan lyssna. Många nya volontärer gör samma misstag: de rättar varje litet fel. Då tystnar deltagarna. Rätta bara när ni inte förstår, eller när någon själv ber om det. Vid varje bord sitter högst fem deltagare och en volontär. På bordet ligger kort med samtalsämnen, men ni får förstås prata om annat också. Innan ni börjar ska ni gå en kort introduktionskurs. Den tar tre timmar och hålls nu på lördag. Och om ni en dag inte kan komma, skicka ett sms till mig senast klockan tolv samma dag. Numret står på lappen som ni fick i dörren. Har ni några frågor så här långt?"
           chapters: [14, 28]
           items:
-            - { id: h5-1, type: gap, text: "Hur många deltagare brukar komma varje vecka? ___", gaps: [{ lenient: true, answers: ["ungefär femtio", "[{ungefär |cirka |ca |omkring |runt }]{femtio|50}[{ deltagare| personer| stycken| st}]"] }], explain: "„Varje vecka kommer ungefär femtio deltagare hit.”" }
-            - { id: h5-2, type: gap, text: "Hur dags ska volontärerna komma på onsdagar? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv fem|16.30|4.30|1630}[ på eftermiddagen]", "[en ]{halvtimme|halv timme} {tidigare|före|innan}[{ öppning| kaféet öppnar}]", "{30|trettio} minuter {tidigare|före|innan}"] }], explain: "Het café gaat om vijf uur open, en vrijwilligers komen een half uur eerder: half vijf." }
+            - { id: h5-1, type: gap, text: "Hur många deltagare brukar komma varje vecka? ___", gaps: [{ lenient: true, answers: ["ungefär femtio", "[{ungefär |cirka |ca |omkring |runt }]{femtio|50}[{ deltagare| personer| stycken| st}]", "[Ett ]femtiotal[{ deltagare| personer}]"] }], explain: "„Varje vecka kommer ungefär femtio deltagare hit.”" }
+            - { id: h5-2, type: gap, text: "Hur dags ska volontärerna komma på onsdagar? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv fem|halv 5|16.30|4.30|1630}[ på eftermiddagen]", "[en ]{halvtimme|halv timme} {tidigare|före|innan}[{ öppning| kaféet öppnar}]", "{30|trettio} minuter {tidigare|före|innan}", "{30|trettio} min {tidigare|före|innan}", "[en ]halvtimme {före|innan} klockan {fem|5}"] }], explain: "Het café gaat om vijf uur open, en vrijwilligers komen een half uur eerder: half vijf." }
             - { id: h5-3, type: mc, prompt: "Vad är viktigast för en volontär, enligt Birgitta?", options: ["Att ha arbetat som lärare tidigare.", "Att kunna flera språk.", "Att vara bra på att lyssna.", "Att vara med varje vecka."], answer: 2, explain: "„Det viktigaste är att ni kan lyssna.” Leraar zijn hoeft niet, en twee keer per maand is genoeg." }
             - { id: h5-4, type: mc, prompt: "När ska en volontär rätta en deltagare?", options: ["När man inte förstår vad deltagaren menar.", "Så fort deltagaren råkar säga något som är fel.", "Först när kaféet stänger.", "Bara när deltagaren skriver fel."], answer: 0, explain: "„Rätta bara när ni inte förstår”, of als iemand erom vraagt. Wie elke fout verbetert, maakt mensen stil." }
             - { id: h5-5, type: mc, prompt: "Vad säger Birgitta om samtalsämnena?", options: ["Man måste välja ett av ämnena på korten.", "Deltagarna får ämnet en vecka i förväg.", "Volontärerna ska skriva egna kort.", "Man får prata om annat än det som står på korten."], answer: 3, explain: "Er liggen kaartjes op tafel, „men ni får förstås prata om annat också”." }
-            - { id: h5-6, type: gap, text: "Hur ska man meddela att man inte kan komma? ___", gaps: [{ lenient: true, answers: ["skicka ett sms", "[{Man ska |Man kan }][{med|via|genom|per|skicka} ][ett ]{sms|SMS:et|textmeddelande}[ till {Birgitta|henne}]", "[Man ska ]{smsa|sms:a}[{ {Birgitta|henne}| till Birgitta}]", "genom att {skicka ett sms|smsa}[ till Birgitta]"] }], explain: "„Skicka ett sms till mig senast klockan tolv samma dag.”" }
+            - { id: h5-6, type: gap, text: "Hur ska man meddela att man inte kan komma? ___", gaps: [{ lenient: true, answers: ["skicka ett sms", "[{Man ska |Man kan }][{med|via|genom|per|skicka} ][ett ]{sms|SMS:et|textmeddelande}[ till {Birgitta|henne}]", "[Man ska ]{smsa|sms:a}[{ {Birgitta|henne}| till Birgitta}]", "genom att {skicka ett sms|smsa}[ till Birgitta]", "genom att skicka sms[ till Birgitta]", "skriva [ett ]sms[ till Birgitta]"] }], explain: "„Skicka ett sms till mig senast klockan tolv samma dag.”" }
 
   skriva:
     theme: "Nytt eller begagnat?"
@@ -358,17 +358,6 @@ parts:
         Enligt min mening är därför den viktigaste frågan inte om en sak är ny eller begagnad, utan om vi verkligen behöver den. Själv har jag börjat vänta en vecka innan jag köper något. Ofta upptäcker jag då att jag klarar mig utan. Om jag fortfarande vill ha saken letar jag först bland begagnade varor.
 
         Sammanfattningsvis har båda sätten fördelar. Att köpa nytt är bekvämt och ibland säkrare, medan begagnat är billigare och bättre för miljön. Men allra bäst är det att göra som min mormor: att köpa få saker, ta hand om dem och använda dem länge.
-
-  tala:
-    chapters: [27, 17, 24]
-    tasks:
-      - title: "Del 1 · Berätta (ca 15 minuter)"
-        instruction: "Bereid je anderhalve minuut voor en vertel dan ongeveer drie minuten over het thema. Gebruik de vier vragen als hulp. Praat er daarna over met je partner, en wissel van rol. Ben je alleen? Geef dan ook antwoord op de vraag die een ander zou stellen."
-        theme: "Tid och stress"
-        points: ["Vad stressar människor i dag, jämfört med förr?", "Hur gör du själv för att koppla av?", "Kan stress också vara bra för något?", "Vad kan arbetsgivare och skolor göra för att minska stressen?"]
-      - title: "Del 2 · Diskutera (ca 10 minuter)"
-        instruction: "Praat over de stellingen. Zeg wat je vindt en waarom, en noem ook een argument van de andere kant."
-        points: ["Alla borde ha rätt att stänga av jobbmobilen efter klockan fem.", "Barn har för många aktiviteter på fritiden.", "Den som arbetar hemma blir mindre stressad.", "Man blir lyckligare av mer fritid än av högre lön."]
 
   sprak:
     - id: s1

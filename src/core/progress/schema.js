@@ -11,7 +11,7 @@
 //   goalDays: ['YYYY-MM-DD', …]                       (days on which the daily review goal was reached)
 //   boxDays: { 'YYYY-MM-DD': [box 1, …, box 7] }     (state of the boxes per day, see history.js)
 //   tests, games: { id: { best, last, at, perTopic? } }
-//   exams: { "<exam>/<part>": { score, total, best, wrong, at, … } or, for writing and speaking, { checks, at, … } }
+//   exams: { "<exam>/<part>": { score, total, best, wrong, at, … } or, for writing, { words, at, … } }
 //                                                     (mock exam, see saveExam in extras.js)
 //   levelTest: { run?, last? }                       (level test over all chapters, see level-test.js)
 //          run:  { startedAt, at, answers: [{ k: item key, ok }], now: item key, seen: [item key] }

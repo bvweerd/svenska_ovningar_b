@@ -1,5 +1,5 @@
-# What both versions of the mock exam share: the official exams to refer to, the parts with their time, and the
-# lists for self-assessment. Sources, dates and deviations: docs/mock-exam.md. Questions: a.yaml and b.yaml.
+# What both versions of the mock exam share: the official exams to refer to, the parts with their time, and
+# tips for rereading your own text. Sources, dates and deviations: docs/mock-exam.md. Questions: a.yaml and b.yaml.
 
 # Where the app points to this page: the last chapter of each level and the final reviews.
 notice:
@@ -49,7 +49,7 @@ official:
     links:
       - { label: "Over de sfi-toetsen", url: "https://www.su.se/enheter/nationella-prov-i-sfi/om-sfi-proven" }
 
-# skill: read | listen | language | write | speak. b2 and c1: the limits of Swedex B2C1, only to compare with.
+# skill: read | listen | language | write. b2 and c1: the limits of Swedex B2C1, only to compare with.
 parts:
   - id: lasa
     skill: read
@@ -72,13 +72,7 @@ parts:
     title: Skriva
     nl: schrijven
     minutes: 90
-    intro: "Eén samenhangende tekst van 350 tot 400 woorden, zonder woordenboek. De app geeft geen cijfer: na het inleveren beoordeel je de tekst zelf met een lijst en een voorbeeldtekst."
-  - id: tala
-    skill: speak
-    title: Tala
-    nl: spreken
-    minutes: 25
-    intro: "Twee opdrachten die je hardop doet, het liefst met iemand anders. De app neemt niets op en geeft geen cijfer: daarna beoordeel je jezelf met een lijst."
+    intro: "Eén samenhangende tekst van 350 tot 400 woorden, zonder woordenboek. De app geeft geen cijfer. Na het inleveren zie je een voorbeeldtekst en waar je bij het nalezen op kunt letten."
   - id: sprak
     skill: language
     title: Språk
@@ -87,22 +81,13 @@ parts:
     extra: true
     intro: "Extra onderdeel: Swedex toetst grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
 
-# Self-assessment. Based on what Swedex says it assesses and on the B2 column of the European grid (see the docs).
-checks:
-  skriva:
-    - { id: opdracht, text: "Mijn tekst doet alles wat de opdracht vraagt: inleiding, vergelijkingen, eigen gedachten en een slot dat samenvat." }
-    - { id: lengte, text: "Mijn tekst heeft 350 tot 400 woorden." }
-    - { id: standpunt, text: "Ik geef argumenten voor én tegen, en het is duidelijk wat ik zelf vind." }
-    - { id: details, text: "Ik werk mijn punten uit met voorbeelden of details." }
-    - { id: samenhang, text: "Elke alinea heeft één onderwerp, en verbindingswoorden (dessutom, däremot, eftersom) laten het verband zien." }
-    - { id: variatie, text: "Ik herhaal niet steeds dezelfde woorden, en ik wissel korte zinnen af met zinnen met een bijzin." }
-    - { id: grammatica, text: "Ik heb nagekeken: werkwoord op plaats 2, inte in de bijzin, en/ett en de uitgangen. Wat er nog fout is, maakt de tekst niet onduidelijk." }
-    - { id: toon, text: "De toon past bij een zakelijke tekst voor lezers die ik niet ken." }
-  tala:
-    - { id: opdracht, text: "Ik heb bij elke opdracht verteld wat er gevraagd werd." }
-    - { id: mening, text: "Ik heb mijn mening gegeven en uitgelegd waarom." }
-    - { id: beidekanten, text: "Ik heb ook voordelen en nadelen of een andere mening genoemd." }
-    - { id: tempo, text: "Ik kon doorpraten zonder lange stiltes." }
-    - { id: omschrijven, text: "Als ik een woord niet wist, heb ik het omschreven." }
-    - { id: grammatica, text: "Mijn fouten maakten niet onduidelijk wat ik bedoelde." }
-    - { id: uitspraak, text: "Iemand die alleen Zweeds spreekt, zou mij kunnen volgen." }
+# What to look for when rereading your own text. The app gives no score and asks for none (docs/mock-exam.md).
+tips:
+  - "Doet je tekst alles wat de opdracht vraagt: inleiding, vergelijkingen, eigen gedachten en een slot dat samenvat?"
+  - "Heeft hij 350 tot 400 woorden?"
+  - "Staan er argumenten voor én tegen in, en is duidelijk wat je zelf vindt?"
+  - "Zijn je punten uitgewerkt met voorbeelden of details?"
+  - "Heeft elke alinea één onderwerp, en laten verbindingswoorden (dessutom, däremot, eftersom) het verband zien?"
+  - "Wissel je woorden af, en korte zinnen met zinnen met een bijzin?"
+  - "Kloppen het werkwoord op plaats 2, inte in de bijzin, en/ett en de uitgangen?"
+  - "Past de toon bij een zakelijke tekst voor lezers die je niet kent?"

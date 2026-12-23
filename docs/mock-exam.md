@@ -2,7 +2,7 @@
 
 Page `#/oefenen/proefexamen`, reached from Oefenen, from chapters 24 and 30, and from both final tests
 (`eindtoets-b1`, `eindtoets-b2`). Content: [`content/exams/`](../content/exams/): `format.yaml` (links, parts, times,
-self-assessment lists) and one file per version (`a.yaml`, `b.yaml`). Everything in it is our own; nothing is taken from
+tips for rereading your own text) and one file per version (`a.yaml`, `b.yaml`). Everything in it is our own; nothing is taken from
 an official exam.
 
 ## Official exams
@@ -32,8 +32,8 @@ and sample test, and the [FAQ](https://www.folkuniversitetet.se/in-english/swede
 |---|---|---|
 | Reading, 60 min, 35 points | 16 true/false on letters to the editor; 6 multiple choice on a long text; 7 on words in that text; 6 short answers on an informative text | the same |
 | Listening, about 30 min, 35 points | 7 dialogues; 4 radio items with 6 headings; 6 short answers on a meeting; 12 gaps in a talk, heard twice; 6 questions on a second talk | the same, read by the browser's voice |
-| Writing, 90 min | one text of about 350–400 words on a theme, with support words | the same, self-assessed |
-| Speaking, about 25 min | in pairs: a prepared talk with discussion, then statements to discuss | the same tasks, alone or with a partner, self-assessed |
+| Writing, 90 min | one text of about 350–400 words on a theme, with support words | the same, without a score: the learner sees an example text and what to look for |
+| Speaking, about 25 min | in pairs: a prepared talk with discussion, then statements to discuss | not in the app: see below |
 | Pass rule | B2 from 20 and C1 from 25 of 35 for reading and listening; each part judged separately, the lowest part counts | shown as a comparison only |
 
 Where we deviate:
@@ -46,10 +46,11 @@ Where we deviate:
 - Short answers: one wrong letter in a word of five letters or more is accepted (never in a number). A right answer in
   other words than the listed ones is counted wrong. The 12 gaps and Språk must be spelled right.
 - The questions are not calibrated, so the app never turns a score into a level.
-- Speaking: nothing is recorded.
+- **No speaking and no self-assessment**, as agreed with the owner (`CLAUDE.md`). For speaking the page points to the
+  official examples.
 
-The self-assessment lists follow what Swedex says it assesses and the B2 column of the official European
-[self-assessment grid](https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20SV.pdf) (opened 23 December 2026).
+The tips for rereading follow what Swedex says it assesses and the B2 column of the official European
+[grid](https://europass.europa.eu/system/files/2020-05/CEFR%20self-assessment%20grid%20SV.pdf) (opened 23 December 2026).
 
 ## Editing
 

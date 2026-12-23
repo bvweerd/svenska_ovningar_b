@@ -54,7 +54,7 @@ export function swedishTexts(ch) {
 
 /**
  * The mock exams (content/exams/, if this site has them) in the shape of chapters, so that they are checked too: the
- * texts, the sound, every option, and the tasks and example texts for writing and speaking.
+ * texts, the sound, every option, and the tasks and example texts for writing.
  */
 export function loadExams(repo) {
   const dir = path.join(repo, 'content', 'exams');

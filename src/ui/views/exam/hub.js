@@ -23,7 +23,7 @@ export function viewExamHub() {
       h('p', { class: 'lead' }, 'Oefen een heel examen op B2-niveau, en vind de officiële voorbeeldexamens.')),
     h('section', { class: 'block' },
       h('h2', {}, 'Onze proefexamens'),
-      h('p', {}, 'Zelf geschreven, in de opzet van het examen Swedex B2C1 (dat eind 2026 stopt): lezen, luisteren, schrijven en spreken, met een extra onderdeel grammatica. Je maakt elk onderdeel apart, met of zonder tijd.'),
+      h('p', {}, 'Zelf geschreven, in de opzet van het examen Swedex B2C1 (dat eind 2026 stopt): lezen, luisteren en schrijven, met een extra onderdeel grammatica. Spreken zit er niet in: gebruik daarvoor de officiële voorbeelden hieronder. Je maakt elk onderdeel apart, met of zonder tijd.'),
       h('p', { class: 'muted' }, NOT_OFFICIAL),
       h('div', { class: 'tools' }, exams.map((exam) => {
         const n = doneParts(exam);
@@ -54,7 +54,7 @@ function partStatus(exam, part) {
       run.timed ? `nog ${plural(Math.ceil(timeLeft(run.used, part.minutes) / 60000), 'minuut', 'minuten')}` : 'zonder tijd'].filter(Boolean);
     return { text: `Bezig: ${parts.join(', ')}.`, action: 'Verder' };
   }
-  if (result) return { text: `${resultLine(part, result)}.`, action: run ? 'Bekijk' : 'Open' };
+  if (result) return { text: `${resultLine(result)}.`, action: run ? 'Bekijk' : 'Open' };
   return { text: 'Nog niet gemaakt.', action: 'Begin' };
 }
 

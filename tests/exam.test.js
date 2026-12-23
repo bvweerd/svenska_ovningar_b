@@ -82,10 +82,10 @@ describe('results in the progress', () => {
     expect(hasProgress(s)).toBe(true);
     const back = parseProgress(JSON.stringify(s));
     expect(back.exams).toEqual(s.exams);
-    const other = saveExam(saveExam(empty(), 'a/lasa', { score: 35, total: 35, wrong: [] }, 500), 'a/skriva', { checks: ['x'], of: 8, words: 360 }, 600);
+    const other = saveExam(saveExam(empty(), 'a/lasa', { score: 35, total: 35, wrong: [] }, 500), 'a/skriva', { words: 360, timed: true }, 600);
     for (const m of [mergeStates(back, other), mergeStates(other, back)]) {
       expect(m.exams['a/lasa']).toMatchObject({ score: 7, best: 1 });
-      expect(m.exams['a/skriva']).toMatchObject({ checks: ['x'], words: 360 });
+      expect(m.exams['a/skriva']).toMatchObject({ words: 360 });
     }
   });
 

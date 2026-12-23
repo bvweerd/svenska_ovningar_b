@@ -22,7 +22,7 @@ export const getGame = (state, id) => state.games?.[id] ?? null;
 
 /**
  * Save the result of a part of a mock exam. key: "<exam>/<part>". result: { score, total, wrong, timed, … } for a part
- * that the app scores, { checks, of, words?, timed } for writing and speaking (the learner's own ticks, no score).
+ * that the app scores, { words, timed } for writing (no score).
  */
 export function saveExam(state, key, result, now = Date.now()) {
   const best = result.total ? { best: Math.max(state.exams?.[key]?.best ?? 0, result.score / result.total) } : {};

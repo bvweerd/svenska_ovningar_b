@@ -13,7 +13,7 @@ import { getExam, saveExam, setLast } from '../../../app/progress.js';
 import { savedText } from '../../../app/texts.js';
 import { addTime, announceAt, clockText, isAnswered, itemsOf, scorePart, timeLeft, wordCount } from '../../../core/exam/exam.js';
 import { examSections } from './sections.js';
-import { NOT_OFFICIAL, resultLine, scoredResult, selfCheck } from './result.js';
+import { NOT_OFFICIAL, resultLine, scoredResult, writingTips } from './result.js';
 import { HUB, trail } from './hub.js';
 
 const SAVE_EVERY = 5; // seconds
@@ -36,11 +36,6 @@ function writing(exam, content, { done, onInput }) {
     r.el, count,
     done ? h('details', { class: 'model', open: true }, h('summary', {}, 'Voorbeeldtekst'), h('div', { lang: 'sv', html: markdown(model) })) : null);
 }
-
-const speaking = (content) => content.tasks.map((t) => h('section', { class: 'exam-section' },
-  h('h2', { lang: 'sv' }, t.title),
-  h('p', { class: 'instruction' }, t.instruction),
-  h('div', { class: 'passage', lang: 'sv' }, t.theme ? h('h3', {}, t.theme) : null, h('ul', {}, t.points.map((p) => h('li', {}, p))))));
 
 export function viewExamPart(exam, part, { signal }) {
   const key = `${exam.id}/${part.id}`;
@@ -88,7 +83,7 @@ export function viewExamPart(exam, part, { signal }) {
     };
     return [
       head(h('p', { class: 'lead' }, part.intro)),
-      before ? h('div', { class: 'summary' }, h('h2', {}, 'Je laatste uitslag'), h('p', {}, `${resultLine(part, before)}.`),
+      before ? h('div', { class: 'summary' }, h('h2', {}, 'Je laatste uitslag'), h('p', {}, `${resultLine(before)}.`),
         before.total ? scoredResult(part, content, before) : null) : null,
       h('div', { class: 'actions' },
         h('button', { type: 'button', class: 'btn primary', onclick: () => start(true) }, `Start met tijd (${part.minutes} minuten)`),
@@ -131,8 +126,7 @@ export function viewExamPart(exam, part, { signal }) {
       if (open && !confirm(`Je hebt ${plural(open, 'vraag', 'vragen')} nog niet (helemaal) beantwoord. Toch inleveren?`)) return;
       handIn(false);
     };
-    const handInLabel = part.skill === 'speak' ? 'Klaar' : 'Inleveren';
-    const button = (cls) => h('button', { type: 'button', class: `btn primary ${cls}`, onclick: ask }, handInLabel);
+    const button = (cls) => h('button', { type: 'button', class: `btn primary ${cls}`, onclick: ask }, 'Inleveren');
     drawBar();
     const body = scored
       ? examSections(part, content, run, {
@@ -141,7 +135,7 @@ export function viewExamPart(exam, part, { signal }) {
           onPlayed: (k, n) => { run.plays[k] = n; save(); },
           onRead: () => { run.read = true; save(); },
         })
-      : part.skill === 'write' ? writing(exam, content, {}) : speaking(content);
+      : writing(exam, content, {});
     return [
       head(h('p', { class: 'instruction' }, part.intro)),
       part.skill === 'listen' ? h('div', { class: 'passage-controls' }, speedSelect(), voiceNote()) : null,
@@ -152,13 +146,10 @@ export function viewExamPart(exam, part, { signal }) {
   }
 
   const textNow = () => savedText(`prov-${exam.id}/${content.item?.id}`)?.text ?? '';
-  const saveChecks = () => saveExam(key, {
-    checks: run.checks, of: examFormat.checks[part.id].length, timed: run.timed, ...(part.skill === 'write' ? { words: run.words } : {}),
-  });
 
   function handIn(expired) {
     // The words before the page changes: without storage the text is only in the field.
-    if (part.skill === 'write') run.words = wordCount(root.querySelector('textarea')?.value ?? textNow());
+    if (!scored) run.words = wordCount(root.querySelector('textarea')?.value ?? textNow());
     stop();
     run = { ...run, doneAt: Date.now(), expired };
     if (scored) {
@@ -166,8 +157,7 @@ export function viewExamPart(exam, part, { signal }) {
       saveExam(key, { score, total, wrong, timed: run.timed, ...(run.read ? { read: true } : {}) });
       trackEvent(`proefexamen/${key}/klaar/${scoreBucket(score / total)}`, `${exam.title} · ${part.title}`);
     } else {
-      run.checks = [];
-      saveChecks();
+      saveExam(key, { words: run.words, timed: run.timed });
       trackEvent(`proefexamen/${key}/klaar`, `${exam.title} · ${part.title}`);
     }
     save();
@@ -198,9 +188,9 @@ export function viewExamPart(exam, part, { signal }) {
     }
     return [
       head(late),
-      part.skill === 'write' ? writing(exam, content, { done: true }) : speaking(content),
+      writing(exam, content, { done: true }),
       h('div', { class: 'summary' },
-        selfCheck(part, examFormat.checks[part.id], content, run.checks ?? [], (checks) => { run.checks = checks; save(); saveChecks(); }),
+        writingTips(examFormat.tips, content),
         h('p', { class: 'muted' }, NOT_OFFICIAL), actions),
     ];
   }

@@ -1,7 +1,7 @@
 // The mock exam: scoring a part, advice after it, and the clock. Pure. Content: content/exams/ (see checkExams in
 // validate.js for its shape), storage: app/exam.js.
 //
-//   exam.parts[<part id>] = [section]  (reading, listening, language)  or a task (writing, speaking)
+//   exam.parts[<part id>] = [section]  (reading, listening, language)  or a task (writing)
 //   section = { id, title, instruction, plays?, blocks: [{ title?, text? | say? | lines?, textFrom?, chapters?, items }] }
 //
 // A point is one choice or one gap. Its key is the item id, with .1, .2 … behind it for an item with several gaps.
