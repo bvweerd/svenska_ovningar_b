@@ -13,6 +13,9 @@
 //   tests, games: { id: { best, last, at, perTopic? } }
 //   exams: { "<exam>/<part>": { score, total, best, wrong, at, … } or, for writing and speaking, { checks, at, … } }
 //                                                     (mock exam, see saveExam in extras.js)
+//   levelTest: { run?, last? }                       (level test over all chapters, see level-test.js)
+//          run:  { startedAt, at, answers: [{ k: item key, ok }], now: item key, seen: [item key] }
+//          last: { startedAt, at, chapters: { "<number>": { s, good, total } }, start, seen }
 //   prefs: { … }                                      (settings and messages that were already shown)
 //   cards: { "<chapter>/<sv|nl>/<Swedish word>": 'known'|'unknown' }   (flashcards, per direction)
 //   dictee: { "<spoken text>": 'good'|'wrong' }
@@ -35,7 +38,7 @@ import { answerPart, isGradable } from '../items/index.js';
 
 export const VERSION = 2;
 
-export const empty = () => ({ v: VERSION, items: {}, ex: {}, last: null, srs: {}, days: [], goalDays: [], boxDays: {}, tests: {}, games: {}, exams: {}, prefs: {}, cards: {}, dictee: {}, t: {}, badges: {} });
+export const empty = () => ({ v: VERSION, items: {}, ex: {}, last: null, srs: {}, days: [], goalDays: [], boxDays: {}, tests: {}, games: {}, exams: {}, levelTest: {}, prefs: {}, cards: {}, dictee: {}, t: {}, badges: {} });
 
 /** Fills in missing parts (older or partial progress). */
 export const normalize = (s) => ({ ...empty(), ...s });
@@ -112,6 +115,17 @@ export function migrateToIds(state, chapters) {
   return { state: { ...state, items, srs, ids: true }, moved };
 }
 
+/** Only the well-formed parts of the level test: a broken one must not block the rest of an import. */
+function levelTestOf(x) {
+  const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+  const keys = (v) => Array.isArray(v) && v.every((k) => typeof k === 'string');
+  const out = {};
+  if (!isObj(x)) return out;
+  if (isObj(x.last) && isObj(x.last.chapters) && Object.values(x.last.chapters).every(isObj) && Number.isFinite(x.last.at) && keys(x.last.seen)) out.last = x.last;
+  if (isObj(x.run) && Array.isArray(x.run.answers) && keys(x.run.answers.map((a) => a?.k)) && keys(x.run.seen)) out.run = x.run;
+  return out;
+}
+
 /** Checks an export (text or object) and returns the progress. Throws an error for an invalid file. */
 export function parseProgress(input) {
   let data = input;
@@ -133,5 +147,5 @@ export function parseProgress(input) {
   }
   // The page to continue on becomes a link on the start page: accept only pages of this site.
   const last = typeof data.last?.href === 'string' && data.last.href.startsWith('#/') ? data.last : null;
-  return normalize({ ...data, last });
+  return normalize({ ...data, last, levelTest: levelTestOf(data.levelTest) });
 }

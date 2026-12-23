@@ -19,6 +19,14 @@ function mergeMap(a, b, pick) {
 const atOf = (r) => r?.at ?? 0;
 const exTime = (r) => r?.at ?? Math.max(r?.completedAt ?? 0, r?.runStart ?? 0);
 
+/** Level test: the newest result, and the newest test in progress unless that was started before the result. */
+function mergeLevelTest(a, b) {
+  const pick = (x, y) => (x && y ? newest(x, y, atOf) : x ?? y);
+  const last = pick(a?.last, b?.last);
+  const run = pick(a?.run, b?.run);
+  return { ...(last ? { last } : {}), ...(run && !(run.startedAt <= last?.startedAt) ? { run } : {}) };
+}
+
 /**
  * Merges two sets of progress without losing anything. a is this device, b the other side.
  * - Per item the latest attempt counts; the Leitner box belongs to that attempt (a word card: the newest).
@@ -59,6 +67,7 @@ export function mergeStates(a, b, now = Date.now()) {
     tests: mergeMap(a.tests, b.tests, (x, y) => best(x, y, atOf)),
     games: mergeMap(a.games, b.games, (x, y) => best(x, y, atOf)),
     exams: mergeMap(a.exams, b.exams, (x, y) => best(x, y, atOf)),
+    levelTest: mergeLevelTest(a.levelTest, b.levelTest),
     // A time far in the future (a device clock that is ahead) would always win: then it does not count.
     last: a.last && b.last ? newest(a.last, b.last, (r) => (atOf(r) > now + 3600000 ? 0 : atOf(r))) : a.last ?? b.last ?? null,
     days: [...new Set([...(a.days ?? []), ...(b.days ?? [])])].sort().slice(-400),

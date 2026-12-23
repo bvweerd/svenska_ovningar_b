@@ -13,7 +13,8 @@ import * as extras from '../core/progress/extras.js';
 import * as history from '../core/progress/history.js';
 import { mergeStates } from '../core/progress/merge.js';
 import * as placement from '../core/progress/placement.js';
-import { course, practiceEntries } from './content.js';
+import * as level from '../core/progress/level-test.js';
+import { course, openChapters, practiceEntries } from './content.js';
 import { clearTexts } from './texts.js';
 import { clearRuns } from './exam-runs.js';
 
@@ -116,6 +117,23 @@ export function applyPlacement(ch, results) {
   const out = placement.applyPlacement(load(), ch, results);
   progressStore.set(history.withBoxDay(out.state, practiceEntries()));
   return { passed: out.passed, skipped: out.skipped };
+}
+
+// ---------- Level test over all chapters ----------
+/** { run?, last? } (see core/progress/schema.js) */
+export const levelTest = () => load().levelTest ?? {};
+export const startLevelTest = () => void update((s) => level.startTest(s, openChapters()));
+export const answerLevelTest = (key, ok) => void update((s) => level.answerTest(s, openChapters(), key, ok));
+/** The question to answer now, or null if no test is in progress. → { key, question, number, step, steps }
+ * (step of steps: chapters done) */
+export function levelQuestion() {
+  const before = load();
+  const state = level.resumeTest(before, openChapters());
+  if (state !== before) progressStore.set(state);
+  const question = level.currentQuestion(state, openChapters());
+  if (!question) return null;
+  const { run } = state.levelTest;
+  return { key: run.now, question, number: run.answers.length + 1, step: level.walk(openChapters(), run.answers).verdicts.size, steps: level.testable(openChapters()).length };
 }
 
 // ---------- Reset, convert, export, merge ----------
