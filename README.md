@@ -16,7 +16,8 @@ This repo shares its code with svenska_ovningar. The documents for both sites ar
 - [ARCHITECTURE](https://github.com/bvweerd/svenska_ovningar/blob/main/ARCHITECTURE.md): code, progress, statistics
 - [PLAN](https://github.com/bvweerd/svenska_ovningar/blob/main/PLAN.md): rules, didactic line, open points
 
-Only here: [worker/](worker/README.md), the Cloudflare Worker for error reports and synchronisation of both sites.
+Only here: [worker/](worker/README.md), the Cloudflare Worker for error reports and synchronisation of both sites, and
+[docs/mock-exam.md](docs/mock-exam.md), the mock exams (`content/exams/`) and the links to official practice exams.
 
 ```bash
 npm ci
