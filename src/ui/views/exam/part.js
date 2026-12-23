@@ -7,7 +7,6 @@ import { voiceNote, speedSelect } from '../../components/speak.js';
 import { toast } from '../../components/toast.js';
 import { stop } from '../../../platform/speech.js';
 import { trackEvent, scoreBucket } from '../../../platform/analytics.js';
-import { examFormat } from '../../../app/exam.js';
 import { getRun, setRun } from '../../../app/exam-runs.js';
 import { getExam, saveExam, setLast } from '../../../app/progress.js';
 import { savedText } from '../../../app/texts.js';
@@ -167,7 +166,7 @@ export function viewExamPart(exam, part, { signal }) {
 
   function result() {
     const outcome = scored ? scorePart(content, run.answers) : null;
-    const next = examFormat.parts[examFormat.parts.indexOf(part) + 1];
+    const next = exam.format.parts[exam.format.parts.indexOf(part) + 1];
     const again = () => {
       run = null;
       setRun(key, null);
@@ -190,7 +189,7 @@ export function viewExamPart(exam, part, { signal }) {
       head(late),
       writing(exam, content, { done: true }),
       h('div', { class: 'summary' },
-        writingTips(examFormat.tips, content),
+        writingTips(exam.format.tips, content),
         h('p', { class: 'muted' }, NOT_OFFICIAL), actions),
     ];
   }

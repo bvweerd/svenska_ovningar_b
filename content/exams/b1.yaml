@@ -1,0 +1,314 @@
+# Mock exam B1: chapters 13–24. All texts, people and places are our own and made up. Format: docs/mock-exam.md.
+id: b1
+level: b1
+title: Proefexamen B1
+parts:
+  lasa:
+    - id: l1
+      title: Del 1 · Brev och information
+      instruction: "Lees de twee teksten. Klopt de zin (rätt) of niet (fel)?"
+      blocks:
+        - title: "Brev från en gammal kollega"
+          chapters: [13, 18]
+          text: |
+            Hej Katarina!
+
+            Vad roligt att få höra av dig efter så lång tid! Du undrade hur det går med mitt nya jobb. Som du vet blev jag uppsagd från banken i våras, och först var jag riktigt orolig. Jag är ju över femtio, och jag trodde inte att någon skulle vilja anställa mig. Men så såg jag en annons om en utbildning till bussförare, och nu har jag kört buss i Västerås sedan i september.
+
+            Lönen är lägre än på banken, det kan jag inte förneka. Å andra sidan har jag aldrig sovit så bra som nu. När bussen är parkerad är arbetsdagen slut, och jag behöver inte tänka på jobbet förrän nästa morgon. Det enda jag skulle vilja ändra på är arbetstiderna. Var tredje helg måste jag arbeta, och då missar jag min sons matcher.
+
+            Om du har vägarna förbi får du gärna hälsa på. Du kan till och med få åka gratis med mig, om du inte säger något till chefen!
+
+            Hälsningar, Staffan
+          items:
+            - { id: l1-1, type: truefalse, statement: "Staffan slutade på banken för att han ville göra något nytt.", answer: false, explain: "Hij werd ontslagen: „jag blev uppsagd”. Het was dus niet zijn eigen keuze." }
+            - { id: l1-2, type: truefalse, statement: "Staffan trodde att det skulle bli svårt att hitta ett nytt arbete.", answer: true, explain: "„Jag trodde inte att någon skulle vilja anställa mig”, omdat hij boven de vijftig is." }
+            - { id: l1-3, type: truefalse, statement: "Staffan tjänar mindre nu än tidigare.", answer: true, explain: "„Lönen är lägre än på banken.”" }
+            - { id: l1-4, type: truefalse, statement: "Staffan har svårt att sluta tänka på jobbet när han är hemma.", answer: false, explain: "Als de bus geparkeerd staat, hoeft hij tot de volgende ochtend niet aan het werk te denken." }
+            - { id: l1-5, type: truefalse, statement: "Staffan är ledig två helger av tre.", answer: true, explain: "„Var tredje helg måste jag arbeta” = één op de drie weekenden; de andere twee is hij vrij." }
+        - title: "Låna verktyg på biblioteket"
+          chapters: [15, 16]
+          text: |
+            Behöver du en borrmaskin en enda gång? Då är det onödigt att köpa en. Sedan i januari kan du låna verktyg på stadsbiblioteket, precis som du lånar böcker. Allt du behöver är ett lånekort och en giltig legitimation.
+
+            Du får ha verktygen i sju dagar, och du kan låna högst tre saker åt gången. Det kostar ingenting, men om du lämnar tillbaka något för sent får du betala 20 kronor per dag. Verktygen går inte att reservera på nätet, så ring gärna innan du kommer.
+
+            Går något sönder ska du berätta det för personalen när du lämnar tillbaka det. Du behöver inte betala för det som har blivit slitet av vanlig användning, men om du har varit oförsiktig kan du bli tvungen att ersätta verktyget. Av säkerhetsskäl lånas motorsågar inte ut, och den som lånar måste ha fyllt arton år.
+          items:
+            - { id: l1-6, type: truefalse, statement: "Man behöver ett annat kort än lånekortet för att låna verktyg.", answer: false, explain: "Een gewone bibliotheekpas („lånekort”) en een geldig identiteitsbewijs zijn genoeg." }
+            - { id: l1-7, type: truefalse, statement: "Man kan inte boka verktygen via internet.", answer: true, explain: "„Verktygen går inte att reservera på nätet.” Daarom kun je beter eerst bellen." }
+            - { id: l1-8, type: truefalse, statement: "Den som är sen med att lämna tillbaka ett verktyg måste betala.", answer: true, explain: "Lenen is gratis, maar te laat terugbrengen kost 20 kronen per dag." }
+            - { id: l1-9, type: truefalse, statement: "Man måste alltid ersätta ett verktyg som har gått sönder.", answer: false, explain: "Alleen als je onvoorzichtig („oförsiktig”) bent geweest. Gewone slijtage hoef je niet te betalen." }
+            - { id: l1-10, type: truefalse, statement: "Vuxna får låna alla slags verktyg.", answer: false, explain: "Kettingzagen („motorsågar”) worden om veiligheidsredenen aan niemand uitgeleend." }
+    - id: l2
+      title: Del 2 · Annonser
+      instruction: "Zes mensen zoeken vrijwilligerswerk. Welke advertentie past het best? Je kiest elke advertentie hoogstens één keer; twee blijven over."
+      blocks:
+        - title: "Bli volontär!"
+          chapters: [24, 14]
+          text: |
+            **A. Läxhjälp.** Vi söker dig som är bra på matematik och kan hjälpa högstadieelever en eftermiddag i veckan. Du måste kunna vara med hela terminen.
+
+            **B. Djurhemmet.** Hundarna behöver långa promenader i alla väder. Kom när du kan, även med kort varsel. Du bör inte vara allergisk.
+
+            **C. Besöksvän.** Många äldre är ensamma. Drick kaffe, läs tidningen högt eller bara prata med någon som längtar efter sällskap.
+
+            **D. Naturvårdarna.** Under två veckor i juli lagar vi stigar och broar i nationalparken. Tungt arbete, men mat och boende ingår.
+
+            **E. Secondhandbutiken.** Vi behöver någon som skriver korta texter om kläder och möbler och lägger ut dem på vår webbplats. Arbetet kan göras hemifrån.
+
+            **F. Fotbollsklubben.** Kan du leda ett lag med sjuåringar? Du behöver ingen erfarenhet, vi ger dig en kort utbildning. Träning på lördagsmorgnar.
+
+            **G. Stadsfestivalen.** Den 12–14 augusti behöver vi folk som säljer biljetter och visar besökarna vägen. Som tack får du gå gratis på alla konserter.
+
+            **H. Matbanken.** Kör vår skåpbil och hämta mat från butikerna på vardagsmorgnar. Körkort krävs.
+          items:
+            - { id: l2-1, type: mc, prompt: "Yasmin älskar musik men har ont om pengar. Hon är upptagen hela året utom i augusti.", options: &annonser ["Annons A", "Annons B", "Annons C", "Annons D", "Annons E", "Annons F", "Annons G", "Annons H"], answer: 6, explain: "Het stadsfestival is in augustus, en vrijwilligers mogen gratis naar alle concerten." }
+            - { id: l2-2, type: mc, prompt: "Rolf har brutit benet och kan inte lämna lägenheten på några veckor. Han är duktig på datorer.", options: *annonser, answer: 4, explain: "Dit werk kan vanuit huis („hemifrån”): teksten schrijven en op de website zetten." }
+            - { id: l2-3, type: mc, prompt: "Lovisa vet aldrig i förväg när hon är ledig. Hon behöver mer motion och frisk luft.", options: *annonser, answer: 1, explain: "Honden uitlaten kan ook als je pas laat weet dat je tijd hebt („med kort varsel”)." }
+            - { id: l2-4, type: mc, prompt: "Henrik har alltid velat bli tränare, men han har aldrig provat. Han arbetar måndag till fredag.", options: *annonser, answer: 5, explain: "De voetbalclub vraagt geen ervaring, geeft een korte opleiding, en de training is op zaterdag." }
+            - { id: l2-5, type: mc, prompt: "Berit har gått i pension och saknar någon att prata med på dagarna. Hon har ingen bil.", options: *annonser, answer: 2, explain: "Als „besöksvän” praat ze met ouderen die gezelschap zoeken. Bij de voedselbank haal je eten op, en daar heb je een rijbewijs voor nodig." }
+            - { id: l2-6, type: mc, prompt: "Milan vill göra något praktiskt utomhus på semestern och samtidigt bo billigt.", options: *annonser, answer: 3, explain: "Twee weken in juli paden en bruggen herstellen; eten en slaapplaats zijn inbegrepen („ingår”)." }
+    - id: l3
+      title: Del 3 · Insändare
+      instruction: "Drie lezers schrijven aan de krant. Kies het goede antwoord."
+      blocks:
+        - title: "Låt barnen vara uttråkade"
+          chapters: [24, 19]
+          text: |
+            Mina barn har simskola på måndagar, piano på tisdagar och fotboll tre gånger i veckan. Förra veckan frågade min åttaåriga dotter om hon kunde få en ledig dag ”som du har, mamma”. Då förstod jag att något var fel. Vi föräldrar vill ge barnen alla möjligheter, men vi har glömt att de också behöver tid när ingenting händer. Det var när jag själv hade tråkigt som jag byggde kojor och hittade på historier. Jag säger inte att man ska sluta med allt. Men en aktivitet per barn räcker gott.
+
+            *Malin, 39 år*
+          items:
+            - { id: l3-1, type: mc, prompt: "Vad fick Malin att börja tänka på problemet?", options: ["En fråga från hennes dotter.", "Ett samtal med en annan förälder.", "En artikel i tidningen.", "Kostnaden för barnens aktiviteter."], answer: 0, explain: "Haar dochter vroeg om een vrije dag, en toen begreep ze dat er iets mis was." }
+            - { id: l3-2, type: mc, prompt: "Vad föreslår Malin?", options: ["Att barnen själva ska välja sina aktiviteter.", "Att barnen ska sluta med alla aktiviteter.", "Att föräldrarna ska leka mer med barnen.", "Att varje barn bara ska ha en aktivitet."], answer: 3, explain: "„En aktivitet per barn räcker gott”: één activiteit per kind is ruim genoeg. Alles opzeggen hoeft niet." }
+        - title: "Kontanter behövs fortfarande"
+          chapters: [16, 23]
+          text: |
+            I lördags ville jag köpa en kopp kaffe på marknaden, men försäljaren tog inte emot kontanter. ”Vi har inte haft kontanter på flera år”, sa han, som om det vore jag som var konstig. Jag har både kort och telefon och klarar mig bra. Men min bror, som har svårt att förstå digitala tjänster, kan ofta inte handla på egen hand. Och vad gör vi alla den dag då elen försvinner? Det borde finnas en lag som säger att man alltid har rätt att betala med kontanter, var man än handlar.
+
+            *Bengt, 66 år*
+          items:
+            - { id: l3-3, type: mc, prompt: "Varför skriver Bengt om sin bror?", options: ["Brodern arbetar på marknaden och ser problemet varje dag.", "Brodern har förlorat sitt kort.", "Brodern är ett exempel på någon som drabbas.", "Brodern tycker inte som Bengt."], answer: 2, explain: "Zelf redt Bengt zich wel. Zijn broer is het voorbeeld van iemand die vaak niet zelf kan winkelen." }
+            - { id: l3-4, type: mc, prompt: "Vad vill Bengt?", options: ["Att alla ska sluta använda kort.", "Att det ska bli en rättighet att betala kontant.", "Att marknaden ska få fler försäljare.", "Att digitala tjänster ska bli enklare."], answer: 1, explain: "Hij wil een wet: altijd het recht om contant te betalen, waar je ook winkelt." }
+        - title: "Tack, okända kvinna!"
+          chapters: [22, 18]
+          text: |
+            Man hör ofta att folk i den här staden inte bryr sig om varandra. Jag har också trott det. Men i torsdags ramlade jag på isen utanför stationen och slog i huvudet. Innan jag hann resa mig satt en kvinna på knä bredvid mig. Hon ringde efter hjälp, lade sin egen jacka över mig och stannade tills ambulansen kom, fast hon måste ha missat sitt tåg. Jag var så förvirrad att jag aldrig frågade vad hon hette. Om du läser det här: hör av dig till tidningen! Jag har fortfarande din gröna halsduk.
+
+            *Sigrid, 72 år*
+          items:
+            - { id: l3-5, type: mc, prompt: "Hur har Sigrid ändrat sig?", options: ["Hon tänker inte gå ut när det är halt.", "Hon litar mindre på sjukvården.", "Hon tycker nu att människor är hjälpsammare än hon hade trott.", "Hon vill inte längre bo i staden."], answer: 2, explain: "Eerst dacht ze dat mensen niet om elkaar geven („inte bryr sig om varandra”). Nu heeft ze het tegendeel meegemaakt." }
+            - { id: l3-6, type: mc, prompt: "Varför vill Sigrid att kvinnan hör av sig?", options: ["Sigrid vill lämna tillbaka något.", "Sigrid behöver ett vittne till olyckan.", "Sigrid vill köpa hennes jacka.", "Sigrid ska betala för tåget."], answer: 0, explain: "Ze heeft de groene sjaal („halsduk”) van de vrouw nog. En ze kent haar naam niet." }
+    - id: l4
+      title: Del 4 · Hitta meningen
+      instruction: "De zinnen in de tekst zijn genummerd. Welke zin betekent ongeveer hetzelfde als de zin in de vraag? Schrijf het nummer. Staat het niet in de tekst? Schrijf dan 0 (dat is twee keer zo)."
+      blocks:
+        - title: "Älgen, skogens kung"
+          chapters: [20, 22]
+          text: |
+            **(1)** Älgen är Sveriges största landdjur, och en vuxen tjur kan väga över femhundra kilo. **(2)** Trots sin storlek rör den sig nästan ljudlöst genom skogen. **(3)** De flesta svenskar har därför sett fler älgar på vägskyltar än i verkligheten.
+
+            **(4)** På sommaren äter älgen mest blad och växter som växer i vatten. **(5)** När snön kommer får den nöja sig med kvistar och bark, framför allt från unga tallar. **(6)** Det gör den mindre populär bland skogsägare, som varje år förlorar stora summor.
+
+            **(7)** Bara tjuren har horn, och de faller av varje vinter. **(8)** På våren börjar nya växa ut, och de blir ofta större för varje år. **(9)** Kalvarna föds i maj eller juni och följer sin mamma i ungefär ett år. **(10)** Sedan jagar hon bort dem, eftersom hon väntar nya ungar.
+
+            **(11)** Varje höst jagas älgen av omkring en kvarts miljon människor. **(12)** På många orter är jakten en tradition som betyder lika mycket för gemenskapen som för köttet. **(13)** Flest olyckor med älg på vägarna inträffar när det är mörkt eller halvmörkt, framför allt på kvällen. **(14)** Ser du en älg ska du bromsa och försöka köra bakom den, för den springer sällan tillbaka.
+          items:
+            - { id: l4-1, type: gap, text: "Älgen hörs knappt när den går. Mening nummer ___", gaps: [{ answers: ["2"] }], explain: "Zin 2: „nästan ljudlöst” = bijna geluidloos." }
+            - { id: l4-2, type: gap, text: "Älgens mat är en annan på vintern. Mening nummer ___", gaps: [{ answers: ["5"] }], explain: "Zin 5: als er sneeuw ligt, moet hij het doen met takjes en schors („nöja sig med kvistar och bark”)." }
+            - { id: l4-3, type: gap, text: "Älgar är bra på att simma långt. Mening nummer ___", gaps: [{ answers: ["0"] }], explain: "Dit staat er niet: 0. Zin 4 gaat over waterplanten die hij eet, niet over zwemmen." }
+            - { id: l4-4, type: gap, text: "Älgen orsakar ekonomiska problem. Mening nummer ___", gaps: [{ answers: ["6"] }], explain: "Zin 6: boseigenaren verliezen elk jaar grote bedragen („stora summor”)." }
+            - { id: l4-5, type: gap, text: "Älgkon har inga horn. Mening nummer ___", gaps: [{ answers: ["7"] }], explain: "Zin 7: „Bara tjuren har horn”, alleen de stier dus." }
+            - { id: l4-6, type: gap, text: "Ungarna måste klara sig själva när mamman ska få nya. Mening nummer ___", gaps: [{ answers: ["10"] }], explain: "Zin 10: „Sedan jagar hon bort dem”: ze jaagt de oude kalveren weg." }
+            - { id: l4-7, type: gap, text: "Det är dyrt att få tillstånd att jaga. Mening nummer ___", gaps: [{ answers: ["0"] }], explain: "Dit staat er niet: 0. Zin 11 en 12 gaan over de jacht, maar niet over een vergunning of kosten." }
+            - { id: l4-8, type: gap, text: "Att jaga är också ett sätt att träffa andra. Mening nummer ___", gaps: [{ answers: ["12"] }], explain: "Zin 12: de jacht is even belangrijk voor de saamhorigheid („gemenskapen”) als voor het vlees." }
+
+  hora:
+    - id: h1
+      title: Del 1 · Telefonmeddelanden
+      instruction: "Je hoort zes berichten. Lees eerst de vraag en start dan het geluid."
+      plays: 2
+      blocks:
+        - say: "Hej, mitt namn är Louise Berg, och jag ringer från Norrlands Bygg. Tack för din ansökan. Vi blev intresserade och skulle vilja träffa dig på en intervju nästa vecka. Vi har redan ditt cv, men vi saknar namn på någon som vi kan ringa och fråga om dig. Kan du mejla det till mig före fredag?"
+          chapters: [13]
+          items:
+            - { id: h1-1, type: mc, prompt: "Vad ska den som sökte jobbet göra före fredag?", options: ["Komma på en intervju.", "Skicka sitt cv.", "Mejla namnet på en referens.", "Ringa till sin gamla chef."], answer: 2, explain: "Ze missen de naam van iemand die ze kunnen bellen: een „referens”. Het gesprek is volgende week." }
+        - say: "Hej, det här är Tomas på tredje våningen. Jag ville bara säga att det droppar vatten från ert badrum ner i vårt. Det är inte så farligt än, och jag har ställt en hink under. Jag har försökt få tag på hyresvärden, men ingen svarar. Kan ni stänga av vattnet när ni kommer hem?"
+          chapters: [15]
+          items:
+            - { id: h1-2, type: mc, prompt: "Vad ber Tomas grannarna om?", options: ["Att ringa hyresvärden.", "Att stänga av vattnet.", "Att låna ut en hink.", "Att betala för skadan."], answer: 1, explain: "„Kan ni stänga av vattnet när ni kommer hem?” De emmer heeft hij zelf al neergezet, en de verhuurder heeft hij geprobeerd te bellen." }
+        - say: "Hej Agnes, det är Viktor. Du, det blir ingen fjällvandring för mig i helgen. Nej, jag är inte sjuk, och vädret skrämmer mig inte. Men min chef har bett mig ta över en kollegas arbetspass, och jag kunde inte säga nej. Hoppas att ni får det fint ändå!"
+          chapters: [22, 13]
+          items:
+            - { id: h1-3, type: mc, prompt: "Varför följer Viktor inte med?", options: ["Han måste arbeta.", "Han är sjuk.", "Det blir dåligt väder.", "Han har redan andra planer med vänner."], answer: 0, explain: "Hij neemt de dienst („arbetspass”) van een collega over." }
+        - say: "Hej, du har kommit till Tandvårdscentrum. Du kan inte längre boka eller ändra tid genom att lämna ett meddelande här. Gör det i stället på vår webbplats. Har du ont eller har du slagit ut en tand, tryck ett, så kopplas du till en tandsköterska."
+          chapters: [17]
+          items:
+            - { id: h1-4, type: mc, prompt: "När ska man trycka ett?", options: ["När man vill boka tid.", "När man vill ändra en tid.", "När man vill lämna ett meddelande.", "När man behöver hjälp snabbt."], answer: 3, explain: "Alleen bij pijn of een tand die eruit is geslagen. Afspraken maak je op de website." }
+        - say: "Hej Oskar, det är farmor. Tack för de vackra blommorna! Men jag är rädd att du har blandat ihop datumen. Det är inte förrän den tjugonde som jag fyller år. Nåja, de står fint på köksbordet, och du kommer väl på kalaset ändå?"
+          chapters: [18, 21]
+          items:
+            - { id: h1-5, type: mc, prompt: "Vad har hänt?", options: ["Oskar har glömt farmors födelsedag.", "Farmor tycker inte om blommorna.", "Blommorna kom för tidigt.", "Farmor har ställt in kalaset."], answer: 2, explain: "Oskar heeft de data door elkaar gehaald („blandat ihop datumen”): oma is pas de twintigste jarig." }
+        - say: "Hej, det är från Lindströms Möbler. Din soffa har kommit till lagret, men tyvärr i fel färg. Du beställde en grå, och den här är blå. Vill du ha den blå får du den femton procent billigare. Annars får du vänta sex veckor på en ny. Ring och berätta hur du vill göra."
+          chapters: [23]
+          items:
+            - { id: h1-6, type: mc, prompt: "Vad måste kunden bestämma?", options: ["Vilken dag soffan ska levereras.", "Om kunden vill ta en soffa i en annan färg.", "Hur kunden vill betala för soffan.", "Om kunden också vill köpa en blå fåtölj."], answer: 1, explain: "De blauwe bank met vijftien procent korting, of zes weken wachten op de grijze." }
+    - id: h2
+      title: Del 2 · Kort information
+      instruction: "Je hoort drie berichten en drie stukjes radio. Antwoord met 1 tot 5 woorden."
+      plays: 2
+      blocks:
+        - say: "Hej, det är Marie på biblioteket. Boken som du har reserverat har kommit. Du kan hämta den i lånedisken senast på lördag. Efter det går den vidare till nästa person i kön."
+          chapters: [16]
+          items:
+            - { id: h2-1, type: gap, text: "När måste boken senast hämtas? ___", gaps: [{ lenient: true, answers: ["på lördag", "[{Senast |Till }][på ]{lördag|lördagen}[ senast]"] }], explain: "„Senast på lördag” = uiterlijk zaterdag." }
+        - say: "Hej Magnus, det är Eva. Jag står i affären och ska köpa en present till Lasse. Vi sa ju en bok, men jag har hittat ett par jättefina handskar i stället. De kostar lite mer. Är det okej för dig?"
+          chapters: [23]
+          items:
+            - { id: h2-2, type: gap, text: "Vad vill Eva köpa till Lasse? ___", gaps: [{ lenient: true, answers: ["ett par handskar", "[Hon vill köpa ][ett par ][{fina |jättefina |nya }]{handskar|handskarna}"] }], explain: "Ze hadden een boek afgesproken, maar nu heeft ze handschoenen („handskar”) gevonden." }
+        - say: "Välkommen till Naturmuseet. Vi har öppet alla dagar utom måndagar. Inträdet är gratis för alla under nitton år, och vuxna betalar hundratjugo kronor. Vår nya utställning om vargar pågår till den sista april."
+          chapters: [20, 21]
+          items:
+            - { id: h2-3, type: gap, text: "Vilken dag är museet stängt? ___", gaps: [{ lenient: true, answers: ["på måndagar", "[{På |Alla |Varje }]{måndagar|måndag|måndagarna|måndagen}", "{Museet|Det} är stängt på måndagar"] }], explain: "„Alla dagar utom måndagar” = elke dag behalve maandag." }
+        - say: "Och så till trafiken. På E4 söder om Gävle har en lastbil vält, och vägen är avstängd i riktning mot Stockholm. Ingen människa har skadats, men lastbilen var full med tomater, och det tar tid att få bort dem. Räkna med köer fram till klockan tre."
+          chapters: [22]
+          items:
+            - { id: h2-4, type: gap, text: "Vad hade lastbilen med sig? ___", gaps: [{ lenient: true, answers: ["tomater", "[{Den hade |Den var }][{full med |full av |fullt med |massor av |en massa |många |mycket |bara }]{tomater|tomaterna}"] }], explain: "„Lastbilen var full med tomater”, en die moeten eerst van de weg." }
+        - say: "Nu till vädret. I dag fortsätter det soliga vädret i hela landet, men i morgon drar ett regnområde in över södra Sverige. I norr blir det fortsatt torrt, med upp till tjugotvå grader. Mot helgen blir det varmare även i söder."
+          chapters: [20]
+          items:
+            - { id: h2-5, type: gap, text: "Var regnar det i morgon? ___", gaps: [{ lenient: true, answers: ["i södra Sverige", "[Det regnar ][{i |över }][hela ]{södra Sverige|söder|Sydsverige|syd}", "[Det regnar ][{i |över }][den ]södra delen av {landet|Sverige}"] }], explain: "Het regengebied komt morgen „över södra Sverige”. In het noorden blijft het droog." }
+        - say: "I kväll sänder vi programmet Min första lön. Skådespelaren Eskil Norman berättar om sommaren då han sålde glass från en båt. Lyssna klockan sju, eller när du vill i vår app."
+          chapters: [19, 21]
+          items:
+            - { id: h2-6, type: gap, text: "Vad sålde Eskil Norman en sommar? ___", gaps: [{ answers: ["glass", "[{Han sålde |Han har sålt }]{glass|glassar}[ från en båt]"] }], explain: "Hij verkocht ijs („glass”) vanaf een boot. „Glas” met één s is glas." }
+    - id: h3
+      title: Del 3 · Ett samtal
+      instruction: "Ylva belt met een taalschool. Antwoord met 1 tot 5 woorden."
+      plays: 2
+      blocks:
+        - title: "Kurs i teckenspråk"
+          lines: ["Hassan: Kursgården Linden, Hassan heter jag. Vad kan jag hjälpa till med?", "Ylva: Hej, jag heter Ylva Sund. Jag såg att ni har en kurs i teckenspråk. Finns det några platser kvar?", "Hassan: Ett ögonblick … Kursen på tisdagar är fullbokad, tyvärr, men på torsdagar finns det tre platser.", "Ylva: Torsdagar passar bra. Hur dags börjar den?", "Hassan: Klockan kvart över sex, och den slutar klockan åtta. Det är tio gånger, med start den elfte februari.", "Ylva: Och vad kostar det?", "Hassan: Två tusen fyra hundra kronor. Studerande betalar halva priset.", "Ylva: Jag är inte student, så det blir väl fullt pris. Ingår boken?", "Hassan: Nej, den köper du själv. Men du behöver den inte förrän andra gången. Får jag fråga varför du vill lära dig teckenspråk?", "Ylva: Jag jobbar på en förskola, och till hösten börjar det en pojke hos oss som inte hör.", "Hassan: Vad fint! Då ska du be din chef att betala. Många arbetsgivare gör det.", "Ylva: Det har jag inte tänkt på! Jag frågar henne i morgon. Kan du hålla en plats åt mig så länge?", "Hassan: Javisst, till på fredag. Ring eller mejla innan dess."]
+          chapters: [14, 16]
+          items:
+            - { id: h3-1, type: gap, text: "Vilken dag går kursen som Ylva väljer? ___", gaps: [{ lenient: true, answers: ["på torsdagar", "[{På |Varje }]{torsdagar|torsdag|torsdagen|torsdagarna}"] }], explain: "Dinsdag is vol („fullbokad”); op donderdag zijn er nog drie plaatsen." }
+            - { id: h3-2, type: gap, text: "Hur dags börjar kursen? ___", gaps: [{ lenient: true, answers: ["kvart över sex", "[{klockan |kl |kl. }]{kvart över sex|kvart över 6|18.15|18:15|6.15|1815}[ på kvällen]", "{Den|Kursen} börjar [{klockan |kl }]{kvart över sex|18.15}"] }], explain: "„Klockan kvart över sex” = kwart over zes, 18.15 uur." }
+            - { id: h3-3, type: gap, text: "Vad kostar kursen för Ylva? ___", gaps: [{ lenient: true, answers: ["2 400 kronor", "{2 400|2400|2.400|tjugofyrahundra}[{ kronor| kr}]", "{2400kr|2400:-|2 400:-}", "{två tusen|tvåtusen} {fyra hundra|fyrahundra}[ kronor]", "tvåtusenfyrahundra[ kronor]", "fullt pris", "{hela|det fulla} priset"] }], explain: "Ze is geen student, dus ze betaalt de volle prijs: 2 400 kronen." }
+            - { id: h3-4, type: gap, text: "Vad måste Ylva köpa själv? ___", gaps: [{ lenient: true, answers: ["boken", "[Hon måste köpa ]{boken|en bok|bok|kursboken|kursbok|en kursbok}"] }], explain: "Het boek is niet inbegrepen: „den köper du själv”." }
+            - { id: h3-5, type: gap, text: "Var arbetar Ylva? ___", gaps: [{ lenient: true, answers: ["på en förskola", "[{Hon arbetar |Hon jobbar }][{på |i }][en ]{förskola|förskolan|dagis}", "[på ]ett dagis"] }], explain: "Ze werkt op een „förskola” (kinderopvang voor kinderen van 1 tot 5 jaar), waar in het najaar een jongen komt die niet hoort." }
+            - { id: h3-6, type: gap, text: "Vem ska Ylva prata med i morgon? ___", gaps: [{ lenient: true, answers: ["sin chef", "[{Med |Hon ska prata med }][{sin |hennes |Ylvas }]{chef|chefen}", "[med ]sin arbetsgivare"] }], explain: "Ze gaat haar chef vragen of het werk de cursus betaalt: „Jag frågar henne i morgon.”" }
+    - id: h4
+      title: Del 4 · Radionyheter
+      instruction: "Je hoort vier nieuwsberichten. Kies bij elk bericht de kop die past. Twee koppen blijven over."
+      plays: 2
+      blocks:
+        - say: "En åttaårig flicka från Skövde hittade i går en guldring som är över tusen år gammal. Hon grävde efter mask i trädgården när hon såg något som glänste. Ringen har lämnats till länsmuseet, och familjen kommer att få en belöning."
+          chapters: [19, 21]
+          items:
+            - { id: h4-1, type: mc, prompt: "Nyhet 1", options: &rubriker ["Museum stängs efter stöld", "Barn gjorde ovanligt fynd", "Fler väljer att bo på landet", "Färja ersätts av bro", "Hundar får hjälpa elever", "Skola byggs om till bostäder"], answer: 1, explain: "Een meisje vond een gouden ring van meer dan duizend jaar oud: een „fynd” (vondst)." }
+        - say: "Efter tjugo års diskussioner är det nu bestämt. Invånarna på Storön ska kunna köra till fastlandet utan att vänta på färjan. Bygget börjar nästa år och beräknas ta fyra år. Alla är dock inte glada. En del öbor är rädda för att lugnet ska försvinna."
+          chapters: [22, 24]
+          items:
+            - { id: h4-2, type: mc, prompt: "Nyhet 2", options: *rubriker, answer: 3, explain: "De bewoners kunnen straks naar het vasteland rijden zonder op de veerboot („färjan”) te wachten: er komt een brug." }
+        - say: "På Lindskolan har läsningen blivit roligare. En gång i veckan får elever som har svårt att läsa sitta i ett lugnt rum och läsa högt för labradoren Bosse. Han lyssnar tålmodigt och rättar aldrig någon. Läraren berättar att eleverna läser mer än förut, och nu vill flera skolor göra samma sak."
+          chapters: [14, 19]
+          items:
+            - { id: h4-3, type: mc, prompt: "Nyhet 3", options: *rubriker, answer: 4, explain: "Leerlingen lezen voor aan een hond, die nooit iemand verbetert." }
+        - say: "Under många år flyttade de flesta unga familjer in till de större städerna, men nu har trenden vänt. Förra året ökade antalet invånare i sju av länets tio minsta byar. Billigare hus och möjligheten att arbeta hemifrån är de vanligaste skälen, enligt en ny rapport."
+          chapters: [15, 24]
+          items:
+            - { id: h4-4, type: mc, prompt: "Nyhet 4", options: *rubriker, answer: 2, explain: "De kleine dorpen groeien: huizen zijn er goedkoper en je kunt thuis werken." }
+    - id: h5
+      title: Del 5 · Intervjuer
+      instruction: "Vier mensen vertellen over eten en boodschappen. Klopt de zin (rätt) of niet (fel)?"
+      plays: 2
+      blocks:
+        - say: "Jag heter Johanna och har fyra barn. Förr handlade jag nästan varje dag, och då köpte jag alltid för mycket. Nu planerar jag veckans mat på söndagar och beställer allt på nätet. Det kostar lite att få varorna hemkörda, men jag sparar ändå pengar, eftersom vi inte slänger lika mycket längre."
+          chapters: [23]
+          items:
+            - { id: h5-1, type: truefalse, statement: "Johanna handlar mat i butiken varje dag.", answer: false, explain: "Dat deed ze vroeger („förr”). Nu bestelt ze eens per week op internet." }
+            - { id: h5-2, type: truefalse, statement: "Johanna lägger mindre pengar på mat nu än förut.", answer: true, explain: "De bezorging kost iets, „men jag sparar ändå pengar”: ze gooien minder weg." }
+        - say: "Mitt namn är Pontus. För två år sedan slutade jag äta kött, mest för miljöns skull. Det var lättare än jag hade trott, åtminstone hemma. När jag är bortbjuden säger jag inget i förväg, utan äter det som serveras. Jag tycker att det vore oartigt att begära något särskilt."
+          chapters: [20, 23]
+          items:
+            - { id: h5-3, type: truefalse, statement: "Pontus slutade äta kött främst för att det är hälsosamt.", answer: false, explain: "„Mest för miljöns skull”: vooral voor het milieu." }
+            - { id: h5-4, type: truefalse, statement: "Pontus kan äta kött när han är gäst hos någon.", answer: true, explain: "Als hij te gast is, eet hij „det som serveras”, dus wat er op tafel komt." }
+        - say: "Jag heter Gun-Britt. Jag har odlat mina egna grönsaker sedan jag gick i pension. Det blir inte billigare, om man räknar med allt som jag köper till trädgården. Men smaken går inte att jämföra! I år fick jag så mycket squash att jag ställde en låda vid vägen, så att vem som helst kunde ta."
+          chapters: [20, 23]
+          items:
+            - { id: h5-5, type: truefalse, statement: "Gun-Britt odlar grönsaker för att spara pengar.", answer: false, explain: "„Det blir inte billigare.” Ze doet het voor de smaak." }
+            - { id: h5-6, type: truefalse, statement: "Gun-Britt gav bort en del av sina grönsaker.", answer: true, explain: "Ze zette een kist langs de weg, „så att vem som helst kunde ta” (zodat iedereen iets kon pakken)." }
+        - say: "Hej, jag heter Samir och är kock. Folk tror att jag lagar fantastisk mat hemma också, men efter tio timmar i ett restaurangkök orkar jag inte. Då blir det oftast smörgåsar. Min sambo, däremot, bakar allt bröd själv, så smörgåsarna är det inget fel på!"
+          chapters: [13, 23]
+          items:
+            - { id: h5-7, type: truefalse, statement: "Samir är för trött för att laga mat efter jobbet.", answer: true, explain: "„Efter tio timmar i ett restaurangkök orkar jag inte”: dan heeft hij er de energie niet meer voor." }
+            - { id: h5-8, type: truefalse, statement: "Samir bakar brödet till sina smörgåsar.", answer: false, explain: "Zijn partner („min sambo”) bakt al het brood zelf." }
+
+  skriva:
+    theme: "Du har fått jobbet!"
+    task: |
+      Din vän Linnea bor i Malmö. Hon har just skrivit till dig:
+
+      *”Grattis till det nya jobbet! Berätta, vad ska du göra där? Hur gick intervjun? Och hinner du fortfarande komma till Malmö i vår, som vi har pratat om?”*
+
+      Svara Linnea. I mejlet ska du:
+
+      - svara på hennes tre frågor
+      - berätta vad du har gjort den senaste veckan för att förbereda dig
+      - berätta vad du ska göra den första arbetsdagen
+      - ge ett förslag om resan.
+
+      Skriv 120–150 ord. Orden är till hjälp. Du behöver inte använda dem.
+    words: ["ansvara för", "kolleger", "nervös", "trots att", "se fram emot", "ta ledigt", "i stället", "kommer att"]
+    chapters: [13, 17, 18]
+    item:
+      id: skriva-b1
+      type: free
+      prompt: "Du har fått jobbet!"
+      model: |
+        Hej Linnea!
+
+        Tack för ditt mejl! Jag är så glad över det nya jobbet. Jag ska arbeta på ett litet hotell, där jag kommer att ansvara för bokningarna och ta emot gäster.
+
+        Intervjun gick bättre än jag hade trott. Trots att jag var nervös kunde jag svara på nästan allt, och chefen verkade nöjd. Två dagar senare ringde hon och erbjöd mig jobbet.
+
+        Den senaste veckan har jag läst om hotellet och övat på svenska uttryck som man behöver i receptionen. Jag har också köpt nya skor, eftersom jag kommer att stå mycket! Första dagen ska jag träffa mina kolleger och lära mig bokningssystemet.
+
+        Tyvärr kan jag inte ta ledigt i april. Men om du har tid skulle jag kunna komma den andra helgen i maj i stället. Vad säger du om det?
+
+        Jag ser fram emot att träffa dig!
+
+        Kram, Bram
+
+  sprak:
+    - id: s1
+      title: Del 1 · Välj rätt
+      instruction: "Kies het woord dat in de zin past."
+      blocks:
+        - items:
+            - { id: s1-1, type: mc, topic: passiv-s, prompt: "Alla rum på hotellet ___ varje dag.", options: ["städar", "städat", "städas", "städa"], answer: 2, explain: "Lijdende vorm met -s: de kamers worden schoongemaakt, „städas”." }
+            - { id: s1-2, type: mc, topic: relativ-som, prompt: "Mannen ___ vi pratade med är min granne.", options: ["som", "vem", "vilken", "att"], answer: 0, explain: "„Som” = die/dat, voor mensen en dingen." }
+            - { id: s1-3, type: mc, topic: prep-verb, prompt: "Vi väntar fortfarande ___ svar från hyresvärden.", options: ["för", "efter", "till", "på"], answer: 3, explain: "Vast voorzetsel: „vänta på” = wachten op." }
+            - { id: s1-4, type: mc, topic: villkor, prompt: "Om jag hade mer tid ___ jag lära mig spela piano.", options: ["ska", "skulle", "vill", "kommer"], answer: 1, explain: "Een voorwaarde die nu niet waar is: „om … hade”, „skulle” + infinitief." }
+            - { id: s1-5, type: mc, topic: dar-dit-vars, prompt: "Staden ___ jag växte upp ligger vid havet.", options: ["som", "dit", "där", "vars"], answer: 2, explain: "Een plaats waar iets gebeurt: „där” = waar. „Dit” = waarheen." }
+            - { id: s1-6, type: mc, topic: partikelverb, prompt: "Hissen är trasig. Kan du ta reda ___ när den blir lagad?", options: ["på", "ut", "om", "upp"], answer: 0, explain: "„Ta reda på” = uitzoeken." }
+            - { id: s1-7, type: mc, topic: nagon-ingen, prompt: "Jag har inte hört ___ från myndigheten än.", options: ["ingenting", "inget", "inga", "något"], answer: 3, explain: "Na „inte” staat „något” (iets). „Inte … ingenting” of „inte … inget” zou dubbel ontkennen." }
+            - { id: s1-8, type: mc, topic: indirekt-tal-b1, prompt: "Hon sa att hon ___ brevet dagen innan.", options: ["har skickat", "hade skickat", "skickar", "ska skicka"], answer: 1, explain: "Eerder dan „sa”: voltooid verleden tijd, „hade skickat”." }
+            - { id: s1-9, type: mc, topic: subjunktioner-b1, prompt: "Vi kan laga maten ___ barnen leker ute.", options: ["trots", "därför", "medan", "under"], answer: 2, explain: "„Medan” + zin = terwijl. „Under” staat voor een naamwoord: „under måltiden”." }
+            - { id: s1-10, type: mc, topic: sambandsord, prompt: "Bussen gick inte. ___ fick vi ta en taxi.", options: ["Därför", "Eftersom", "Därför att", "Trots att"], answer: 0, explain: "Een gevolg in een nieuwe hoofdzin: „därför” met omkering. „Eftersom” en „därför att” beginnen een bijzin." }
+            - { id: s1-11, type: mc, topic: bestamd-utan-artikel, prompt: "Hela ___ var på plats när priset delades ut.", options: ["en familj", "familjen", "familj", "den familj"], answer: 1, explain: "Na „hela” staat de bepaalde vorm zonder „den” ervoor: „hela familjen”." }
+            - { id: s1-12, type: mc, topic: particip, prompt: "Butiken är ___ på söndagar.", options: ["stänga", "stänger", "stängd", "stängt"], answer: 2, explain: "Voltooid deelwoord als bijvoeglijk naamwoord: „butiken” is een en-woord, dus „stängd”." }
+    - id: s2
+      title: Del 2 · Rätt form
+      instruction: "Vul één woord in. Staat er een woord tussen haakjes? Zet dat in de goede vorm."
+      blocks:
+        - items:
+            - { id: s2-1, type: gap, topic: passiv-bli, text: "Han blev ___ (bjuda) på middag av sin chef.", gaps: [{ answers: ["bjuden"] }], explain: "„Bli” + voltooid deelwoord: „bjuda – bjöd – bjudit – bjuden”." }
+            - { id: s2-2, type: gap, topic: framtid, text: "Titta på molnen! Det ___ att regna hela kvällen.", gaps: [{ answers: ["kommer"] }], explain: "Een voorspelling: „kommer att” + infinitief." }
+            - { id: s2-3, type: gap, topic: deponens, text: "Jag ___ (minnas) inte vad filmen hette.", gaps: [{ answers: ["{minns|mindes}"] }], explain: "„Minnas” heeft altijd -s: tegenwoordige tijd „minns”. De verleden tijd „mindes” kan hier ook." }
+            - { id: s2-4, type: gap, topic: jamforelse, text: "Den nya tvättmaskinen är lika bra ___ den gamla.", gaps: [{ answers: ["som"] }], explain: "„Lika … som” = even … als. „Än” hoort bij de vergrotende trap." }
+            - { id: s2-5, type: gap, topic: partikelverb-2, text: "Vi kom sent till flygplatsen, men vi hann precis checka ___ våra väskor.", gaps: [{ answers: ["in"] }], explain: "„Checka in” = inchecken." }
+            - { id: s2-6, type: gap, topic: ordbildning, text: "Tack för din ___ (hjälpsam)!", gaps: [{ answers: ["hjälpsamhet"] }], explain: "Bijvoeglijk naamwoord + -het = zelfstandig naamwoord: „hjälpsamhet” = behulpzaamheid." }
+            - { id: s2-7, type: gap, topic: indirekt-fraga, text: "Vet du vem ___ har tagit min cykel?", gaps: [{ answers: ["som"] }], explain: "In een indirecte vraag waarin „vem” het onderwerp is, komt „som” erbij." }
+            - { id: s2-8, type: gap, topic: asikt, text: "Enligt min ___ (mena) borde bussen vara gratis.", gaps: [{ answers: ["mening"] }], explain: "„Enligt min mening” = naar mijn mening." }

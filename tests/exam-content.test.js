@@ -1,4 +1,4 @@
-// The content of the mock exams (content/exams/). Skipped on a site without them.
+// The content of the mock exams (content/exams/).
 import { describe, it, expect } from 'vitest';
 import { exams, examFormat } from '../src/app/exam.js';
 import { course } from '../src/app/content.js';
@@ -11,26 +11,29 @@ const known = {
 };
 const copy = (x) => JSON.parse(JSON.stringify(x));
 
-describe.runIf(exams.length)('content of the mock exams', () => {
-  const scored = () => exams.flatMap((e) => examFormat.parts.filter((p) => Array.isArray(e.parts[p.id])).map((p) => ({ exam: e, part: p, sections: e.parts[p.id] })));
+describe('content of the mock exams', () => {
+  const scored = () => exams.flatMap((e) => e.format.parts.filter((p) => Array.isArray(e.parts[p.id])).map((p) => ({ exam: e, part: p, sections: e.parts[p.id] })));
 
   it('is complete: ids, right answers, explanations, chapters, topics and an even spread', () => {
     expect(checkExams(examFormat, exams, known)).toEqual([]);
   });
 
   it('the check finds mistakes', () => {
+    const mc = (sections) => itemsOf(sections).map(({ item }) => item).filter((i) => i.type === 'mc');
     const broken = (change) => {
       const e = copy(exams[0]);
-      change(e.parts);
+      change(e.parts, e);
       return checkExams(examFormat, [e], known).join('\n');
     };
-    expect(broken((p) => { p.lasa[1].blocks[0].items[0].answer = 9; })).toContain('answer wijst niet');
-    expect(broken((p) => { p.lasa[1].blocks[0].items[0].explain = ' '; })).toContain('uitleg');
-    expect(broken((p) => { p.lasa[1].blocks[0].items[1].id = 'l2-1'; })).toContain('dubbel');
-    expect(broken((p) => { p.lasa[0].blocks.forEach((b) => b.items.forEach((i) => { i.answer = true; })); })).toContain('stellingen');
-    expect(broken((p) => { p.sprak[0].blocks[0].items.forEach((i) => { i.answer = 0; }); })).toContain('keer goed');
+    expect(broken((p) => { mc(p.lasa)[0].answer = 9; })).toContain('answer wijst niet');
+    expect(broken((p) => { mc(p.lasa)[0].explain = ' '; })).toContain('uitleg');
+    expect(broken((p) => { mc(p.lasa)[1].id = mc(p.lasa)[0].id; })).toContain('dubbel');
+    expect(broken((p) => { itemsOf(p.lasa).forEach(({ item }) => { if (item.type === 'truefalse') item.answer = true; }); })).toContain('stellingen');
+    expect(broken((p) => { mc(p.sprak).forEach((i) => { i.answer = 0; }); })).toContain('keer goed');
     expect(broken((p) => { p.sprak[0].blocks[0].items[0].topic = 'x'; })).toContain('onbekend topic');
-    expect(broken((p) => { p.hora[0].blocks[0].lines[0] = 'geen naam'; })).toContain('regel zonder naam');
+    expect(broken((p) => { p.sprak[0].blocks[0].items.pop(); })).toContain('punten in plaats van');
+    expect(broken((p) => { p.hora.flatMap((x) => x.blocks).find((b) => b.lines).lines[0] = 'geen naam'; })).toContain('regel zonder naam');
+    expect(broken((p, e) => { e.level = 'x'; })).toContain('onbekend niveau');
   });
 
   it('the right option is not recognisable as the longest one', () => {
@@ -67,8 +70,9 @@ describe.runIf(exams.length)('content of the mock exams', () => {
   it('the example texts have the length that the task asks for', () => {
     for (const e of exams) {
       const n = wordCount(e.parts.skriva.item.model);
-      expect(n, e.id).toBeGreaterThanOrEqual(350);
-      expect(n, e.id).toBeLessThanOrEqual(400);
+      const [min, max] = e.format.parts.find((p) => p.skill === 'write').words;
+      expect(n, e.id).toBeGreaterThanOrEqual(min);
+      expect(n, e.id).toBeLessThanOrEqual(max);
     }
   });
 

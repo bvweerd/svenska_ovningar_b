@@ -1,6 +1,7 @@
 # Mock exam B. All texts, people and places are our own and made up. Format: docs/mock-exam.md.
 id: b
-title: Proefexamen B
+level: b2
+title: Proefexamen B2, versie B
 parts:
   lasa:
     - id: l1

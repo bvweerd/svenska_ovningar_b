@@ -34,8 +34,8 @@ const chapters = fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()
 /** The first real chapter of this site (1 or 13). */
 export const chapter = chapters.find((c) => c.chapter >= 1).chapter;
 
-/** Does this site have mock exams? */
-export const hasExams = fs.existsSync(path.join(root, 'content', 'exams'));
+/** The mock exam to test with: the first file of this site. */
+export const examId = fs.readdirSync(path.join(root, 'content', 'exams')).sort()[0].replace('.yaml', '');
 
 const plain = (s) => String(s).replace(/\*\*|\*|_/g, '').replace(/\s+/g, ' ').trim();
 const usable = (it) => it.type === 'mc' && typeof it.answer === 'number' && it.options.length >= 2;
