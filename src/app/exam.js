@@ -13,8 +13,8 @@ function prepare(item) {
 const prepareParts = (parts) => Object.fromEntries(Object.entries(parts).map(([id, content]) => [id,
   Array.isArray(content) ? content.map((s) => ({ ...s, blocks: s.blocks.map((b) => ({ ...b, items: b.items.map(prepare) })) })) : content]));
 
+export const prepareExam = (exam) => ({ ...exam, parts: prepareParts(exam.parts) });
 export const examFormat = format;
-export const exams = !format ? [] : Object.values(files).filter((f) => f !== format)
-  .map((exam) => ({ ...exam, parts: prepareParts(exam.parts) })).sort((a, b) => a.id.localeCompare(b.id));
+export const exams = !format ? [] : Object.values(files).filter((f) => f !== format).map(prepareExam).sort((a, b) => a.id.localeCompare(b.id));
 export const examById = (id) => exams.find((e) => e.id === id) ?? null;
 export const partById = (id) => format?.parts.find((p) => p.id === id) ?? null;

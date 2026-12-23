@@ -22,11 +22,18 @@ function nearly(input, want) {
     || (b[i].length >= 5 && !/\d/.test(w + b[i]) && levenshtein(fold(w), fold(b[i])) <= 1));
 }
 
+const patterns = new WeakMap();
+/** All accepted answers, written out once per question: with many optional words that takes a while. */
+function variantsOf(spec) {
+  if (!patterns.has(spec)) patterns.set(spec, variants(spec.answers));
+  return patterns.get(spec);
+}
+
 /** Is this written answer right? spec.lenient: a small spelling mistake does not count (as in the real exam). */
 export function gapRight(input, spec) {
   const n = normalize(input);
   if (!n) return false;
-  const all = variants(spec.answers);
+  const all = variantsOf(spec);
   return all.includes(n) || (!!spec.lenient && all.some((want) => nearly(n, want)));
 }
 

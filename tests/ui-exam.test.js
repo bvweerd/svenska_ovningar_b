@@ -13,6 +13,15 @@ Object.defineProperty(window, 'speechSynthesis', {
   },
 });
 
+// The site's own exams, or a small one on a site without exams: the pages are shared code and are tested in both repos.
+vi.mock('../src/app/exam.js', async (original) => {
+  const real = await original();
+  if (real.exams.length) return real;
+  const { format, exam } = await import('./helpers/sample-exam.js');
+  const exams = [real.prepareExam(exam)];
+  return { ...real, examFormat: format, exams, examById: (id) => exams.find((e) => e.id === id) ?? null, partById: (id) => format.parts.find((p) => p.id === id) ?? null };
+});
+
 const { exams, examFormat } = await import('../src/app/exam.js');
 const P = await import('../src/app/progress.js');
 const { getRun } = await import('../src/app/exam-runs.js');
@@ -32,11 +41,7 @@ const open = (exam, id) => {
 };
 const press = (el, name) => [...el.querySelectorAll('button')].find((b) => b.textContent.includes(name)).click();
 
-it('a site without exams has no exam pages', () => {
-  expect(viewExamHub() === null).toBe(exams.length === 0);
-});
-
-describe.runIf(exams.length)('mock exam', () => {
+describe('mock exam', () => {
   beforeAll(() => { window.scrollTo = () => {}; });
   beforeEach(() => {
     P.resetProgress();
