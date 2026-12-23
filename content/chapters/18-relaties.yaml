@@ -472,7 +472,7 @@ sections:
           - { id: kkfy, type: gap, topic: deponens, text: "De ___ (träffas) på en fest för tio år sedan.", gaps: [{ answers: ["träffades"] }] }
           - { id: ejhj, type: gap, topic: prep-verb, text: "Hon är kär ___ sin granne.", gaps: [{ answers: ["i"], feedback: [{ match: "på", tip: "Verliefd op = kär i." }] }] }
           - { id: b8ak, type: gap, topic: framtid, text: "Ni ___ att bli så lyckliga tillsammans!", gaps: [{ answers: ["kommer"], options: ["kommer", "ska", "tänker"], shuffle: false }] }
-          - { id: 5j42, type: transform, topic: relativ-som, prompt: "Jag har en kompis. Hon har just gift sig.", answers: ["Jag har en kompis som {just|precis|nyss} har gift sig."] }
+          - { id: 5j42, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Jag har en kompis. Hon har just gift sig.", answers: ["Jag har en kompis som {just|precis|nyss} har gift sig."] }
           - { id: 5trs, type: gap, topic: villkor, text: "Om jag ___ (vara) du, skulle jag ringa henne.", gaps: [{ answers: ["var", "vore"] }] }
           - { id: 898e, type: gap, topic: villkor, text: "Om jag ___ (ha) mer tid, skulle jag träffa mina vänner oftare.", gaps: [{ answers: ["hade"] }] }
           - { id: 3v2z, type: gap, topic: rad-onskan, text: "Du ___ prata med henne innan det är för sent.", gaps: [{ answers: ["borde"], options: ["borde", "kommer", "tänker"], shuffle: false }] }

@@ -110,6 +110,15 @@ for (const ch of course) {
 
     it('has a valid structure', () => expect(validateChapter(ch, allTopics)).toEqual([]));
 
+    it('a rewrite between other questions says what to do', () => {
+      // "Gemengde vragen" does not tell you; in an exercise of one type the instruction does.
+      const bad = ch.exercises.flatMap((ex) => {
+        const mixed = new Set((ex.items ?? []).map((i) => i.type)).size > 1 && /^Gemengde vragen/.test(ex.instruction ?? '');
+        return mixed ? ex.items.filter((i) => i.type === 'transform' && !i.task).map((i) => `${ex.id}/${i.id}`) : [];
+      });
+      expect(bad).toEqual([]);
+    });
+
     it('accepts all its own answers', () => {
       for (const ex of ch.exercises) for (const item of allItems(ex)) for (const spec of textSpecs(item)) {
         for (const a of spec.answers) for (const v of expand(a)) {

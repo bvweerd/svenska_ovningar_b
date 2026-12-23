@@ -2,6 +2,7 @@
 // Every question of the course in the real renderer: draw it, have the right answer filled in (reveal), and
 // checking must give "right". Then the same question in the question card: a wrong answer gives a tip.
 import { describe, it, expect, beforeEach } from 'vitest';
+import { STORAGE_PREFIX } from '../src/config.js';
 import { course } from '../src/app/content.js';
 import { RENDERERS } from '../src/ui/items/index.js';
 import { itemCard } from '../src/ui/items/item-card.js';
@@ -297,5 +298,32 @@ describe('question card: checking, tips, hint and showing the answer', () => {
     const radios = [...c.el.querySelectorAll('input[type="radio"]')];
     radios[0].dispatchEvent(new KeyboardEvent('keydown', { key: String(radios.findIndex((r) => r.value === String(mc.answer)) + 1), bubbles: true }));
     expect(c.done.length).toBe(1);
+  });
+});
+
+describe('free writing keeps the text', () => {
+  const chapter = course.find((c) => c.exercises?.some((e) => e.items?.at(-1)?.type === 'free'));
+  const item = chapter.exercises.find((e) => e.items?.at(-1)?.type === 'free').items.at(-1);
+  const open = () => RENDERERS.free(item, ctx(chapter)).el;
+
+  it('after leaving the page, until it is emptied or the progress is cleared', async () => {
+    const { resetProgress } = await import('../src/app/progress.js');
+    expect(open().querySelector('textarea').value).toBe('');
+    type(open().querySelector('textarea'), 'Hej, jag heter Bram.');
+    const again = open();
+    expect(again.querySelector('textarea').value).toBe('Hej, jag heter Bram.');
+    expect(again.textContent).toContain('bewaard op dit apparaat');
+    type(again.querySelector('textarea'), ' ');
+    expect(open().querySelector('textarea').value).toBe('');
+    type(open().querySelector('textarea'), 'Hej!');
+    resetProgress();
+    expect(open().querySelector('textarea').value).toBe('');
+  });
+
+  it('damaged storage does not stop the page', () => {
+    localStorage.setItem(`${STORAGE_PREFIX}:texts:v1`, '[1');
+    expect(open().querySelector('textarea').value).toBe('');
+    localStorage.setItem(`${STORAGE_PREFIX}:texts:v1`, JSON.stringify({ [`${chapter.chapter}/${item.id}`]: 5 }));
+    expect(open().querySelector('textarea').value).toBe('');
   });
 });

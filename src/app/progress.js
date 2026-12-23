@@ -14,6 +14,7 @@ import * as history from '../core/progress/history.js';
 import { mergeStates } from '../core/progress/merge.js';
 import * as placement from '../core/progress/placement.js';
 import { course, practiceEntries } from './content.js';
+import { clearTexts } from './texts.js';
 
 export const KEY = `${STORAGE_PREFIX}:progress:v2`;
 export const progressStore = createStore({ storage, key: KEY, oldKey: `${STORAGE_PREFIX}:progress:v1` });
@@ -115,7 +116,10 @@ export function applyPlacement(ch, results) {
 }
 
 // ---------- Reset, convert, export, merge ----------
-export const resetProgress = () => void progressStore.set({ ...schema.empty(), ids: true }, 'reset');
+export function resetProgress() {
+  progressStore.set({ ...schema.empty(), ids: true }, 'reset');
+  clearTexts();
+}
 
 /** Convert old progress (by position) to item ids, once. → number converted, or null. */
 export function migrateToIds(chapters) {

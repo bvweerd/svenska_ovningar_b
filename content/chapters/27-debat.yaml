@@ -484,7 +484,7 @@ sections:
           - { id: dzwm, type: gap, topic: nominalisering, text: "förbjuda → ___", gaps: [{ answers: ["ett förbud"] }] }
           - { id: 3cnd, type: gap, topic: particip-konstruktion, text: "den av regeringen ___ (föreslå) lagen", gaps: [{ answers: ["föreslagna"] }] }
           - { id: pchr, type: gap, topic: asikt, text: "Jag håller inte med ___ det.", gaps: [{ answers: ["om"], options: ["om", "på", "för"], shuffle: false }] }
-          - { id: wru8, type: transform, topic: utbrytning, prompt: "**Föräldrarna** bestämmer.", answers: ["Det är föräldrarna som bestämmer."] }
+          - { id: wru8, type: transform, topic: utbrytning, task: "Leg nadruk op het **vetgedrukte** deel met *det är/var … som*.", prompt: "**Föräldrarna** bestämmer.", answers: ["Det är föräldrarna som bestämmer."] }
           - { id: ps3m, type: gap, topic: utbrytning, text: "Det är skolan ___ måste ta ansvar för problemet.", gaps: [{ answers: ["som"] }] }
           - { id: z3dv, type: gap, topic: argumentation, text: "För det ___ stör mobilerna undervisningen.", gaps: [{ answers: ["första"] }] }
           - { id: vv7z, type: gap, topic: particip-konstruktion, text: "Den av eleverna ___ (skriva) debattartikeln publicerades i lokaltidningen.", gaps: [{ answers: ["skrivna"] }] }

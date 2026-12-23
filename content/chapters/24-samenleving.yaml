@@ -491,8 +491,8 @@ sections:
         instruction: Gemengde vragen uit hoofdstuk 13 tot en met 24.
         items:
           - { id: 2vuq, type: gap, topic: passiv-s, text: "Huset ___ (bygga) 1912.", gaps: [{ answers: ["byggdes"] }] }
-          - { id: xw9e, type: transform, topic: passiv-s, prompt: "Man måste betala hyran före den sista.", answers: ["Hyran måste betalas före den sista."] }
-          - { id: 3x7h, type: transform, topic: relativ-som, prompt: "Jag har en kollega. Hon talar fem språk.", answers: ["Jag har en kollega som talar fem språk."] }
+          - { id: xw9e, type: transform, topic: passiv-s, task: "Maak er een lijdende zin van met -s.", prompt: "Man måste betala hyran före den sista.", answers: ["Hyran måste betalas före den sista."] }
+          - { id: 3x7h, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Jag har en kollega. Hon talar fem språk.", answers: ["Jag har en kollega som talar fem språk."] }
           - { id: 26be, type: gap, topic: passiv-bli, text: "Böckerna blev ___ (stjäla).", gaps: [{ answers: ["stulna"] }] }
           - { id: kzvg, type: gap, topic: particip, text: "Den ___ (måla) väggen är grön.", gaps: [{ answers: ["målade"] }] }
           - { id: vyve, type: translate, topic: partikelverb, prompt: "Zet hem uit!", answers: ["{Stäng|Slå} av {den|det}!"] }
@@ -509,7 +509,7 @@ sections:
           - { id: 3hyf, type: gap, topic: sammansattning, text: "tidning + artikel → ___", gaps: [{ answers: ["tidningsartikel"] }] }
           - { id: yahq, type: order, topic: sambandsord, start: "Därför", tokens: ["missade", "vi", "tåget"], answers: ["Därför missade vi tåget."] }
           - { id: bhb8, type: gap, topic: jamforelse, text: "Ju mer man läser, ___ mer lär man sig.", gaps: [{ answers: ["desto"], options: ["desto", "än", "så"], shuffle: false, tip: "ju … desto (informeel ook ju … ju)." }] }
-          - { id: h7zq, type: transform, topic: subjunktioner-b1, prompt: "Det var kallt. Vi badade ändå. (trots att)", answers: ["Trots att det var kallt[,] badade vi[ ändå]."] }
+          - { id: h7zq, type: transform, topic: subjunktioner-b1, task: "Maak er één zin van en begin met het voegwoord.", prompt: "Det var kallt. Vi badade ändå. (trots att)", answers: ["Trots att det var kallt[,] badade vi[ ändå]."] }
 
       - id: herhaling-woorden
         title: Woorden van eerder
