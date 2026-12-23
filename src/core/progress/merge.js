@@ -22,7 +22,7 @@ const exTime = (r) => r?.at ?? Math.max(r?.completedAt ?? 0, r?.runStart ?? 0);
 /**
  * Merges two sets of progress without losing anything. a is this device, b the other side.
  * - Per item the latest attempt counts; the Leitner box belongs to that attempt (a word card: the newest).
- * - Per exercise, test and game: the newest round, with the highest best score of the two.
+ * - Per exercise, test, game and part of a mock exam: the newest round, with the highest best score of the two.
  * - Flashcards and dictation: the latest verdict. Practice days and days with the daily goal: both.
  * - Settings (voice, input etc.) belong to the device: those of a stay, b only fills in what is missing.
  * - Badges: both, with the earliest time.
@@ -58,6 +58,7 @@ export function mergeStates(a, b, now = Date.now()) {
     ex: mergeMap(a.ex, b.ex, (x, y) => best(x, y, exTime)),
     tests: mergeMap(a.tests, b.tests, (x, y) => best(x, y, atOf)),
     games: mergeMap(a.games, b.games, (x, y) => best(x, y, atOf)),
+    exams: mergeMap(a.exams, b.exams, (x, y) => best(x, y, atOf)),
     // A time far in the future (a device clock that is ahead) would always win: then it does not count.
     last: a.last && b.last ? newest(a.last, b.last, (r) => (atOf(r) > now + 3600000 ? 0 : atOf(r))) : a.last ?? b.last ?? null,
     days: [...new Set([...(a.days ?? []), ...(b.days ?? [])])].sort().slice(-400),

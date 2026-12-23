@@ -220,5 +220,6 @@ export const chapterDone = (state, c) => c.available && c.exercises?.length > 0 
 
 /** Has this user done anything yet (an item, flashcard or dictation)? */
 export function hasProgress(state) {
-  return Object.keys(state.items ?? {}).length > 0 || Object.keys(state.cards ?? {}).length > 0 || Object.keys(state.dictee ?? {}).length > 0;
+  return Object.keys(state.items ?? {}).length > 0 || Object.keys(state.cards ?? {}).length > 0 || Object.keys(state.dictee ?? {}).length > 0
+    || Object.keys(state.exams ?? {}).length > 0;
 }

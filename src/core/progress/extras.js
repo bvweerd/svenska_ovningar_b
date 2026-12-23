@@ -20,6 +20,16 @@ export function saveGame(state, id, score, now = Date.now()) {
 
 export const getGame = (state, id) => state.games?.[id] ?? null;
 
+/**
+ * Save the result of a part of a mock exam. key: "<exam>/<part>". result: { score, total, wrong, timed, … } for a part
+ * that the app scores, { checks, of, words?, timed } for writing and speaking (the learner's own ticks, no score).
+ */
+export function saveExam(state, key, result, now = Date.now()) {
+  const best = result.total ? { best: Math.max(state.exams?.[key]?.best ?? 0, result.score / result.total) } : {};
+  return { ...state, exams: { ...(state.exams ?? {}), [key]: { ...result, ...best, at: now } }, days: withDay(state.days, now) };
+}
+export const getExam = (state, key) => state.exams?.[key] ?? null;
+
 export const getPref = (state, key, fallback) => state.prefs?.[key] ?? fallback;
 export const setPref = (state, key, value) => ({ ...state, prefs: { ...(state.prefs ?? {}), [key]: value } });
 
