@@ -39,6 +39,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id) {
+          if (/content\/exams\/[^/]*\.yaml$/.test(id)) return 'exams';
           const m = id.match(/content\/chapters\/(\d+)-[^/]*\.yaml$/);
           return m ? `chapter-${m[1]}` : undefined;
         },

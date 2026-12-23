@@ -1,0 +1,403 @@
+# Mock exam A. All texts, people and places are our own and made up. Format: docs/mock-exam.md.
+id: a
+title: Proefexamen A
+parts:
+  lasa:
+    - id: l1
+      title: Del 1 · Insändare
+      instruction: "Vier lezers schrijven aan de krant over elektrische steps in de stad. Klopt de zin (rätt) of niet (fel)?"
+      blocks:
+        - title: "Trottoaren är till för gående"
+          chapters: [22, 15]
+          text: |
+            Häromdagen höll jag på att bli påkörd av två ungdomar på en elsparkcykel, mitt på trottoaren utanför apoteket. Det var inte första gången. Jag går långsamt sedan min höftoperation och hinner helt enkelt inte hoppa åt sidan. Ändå är det inte farten som stör mig mest, utan alla sparkcyklar som lämnas huller om buller framför portar och övergångsställen. Min granne, som är blind, har snubblat över dem flera gånger. Jag vill inte förbjuda dem, för jag förstår att de är praktiska för många. Men uthyrningsföretagen borde få betala en avgift för varje sparkcykel som står fel. Då skulle de säkert snabbt hitta en lösning.
+
+            *Gunilla, 71 år*
+          items:
+            - { id: l1-1, type: truefalse, statement: "Gunilla har blivit påkörd av en elsparkcykel utanför apoteket.", answer: false, explain: "„Höll på att bli påkörd” betekent: het scheelde weinig. Ze is dus niet echt aangereden." }
+            - { id: l1-2, type: truefalse, statement: "Det som stör Gunilla mest är att sparkcyklarna körs för fort.", answer: false, explain: "„Ändå är det inte farten som stör mig mest”: de steps die overal worden achtergelaten, storen haar meer dan de snelheid." }
+            - { id: l1-3, type: truefalse, statement: "Gunilla vill att uthyrningsföretagen ska betala för sparkcyklar som är felparkerade.", answer: true, explain: "Ze stelt een „avgift för varje sparkcykel som står fel” voor: een boete voor elke step die verkeerd staat." }
+            - { id: l1-4, type: truefalse, statement: "Gunillas granne har haft problem med sparkcyklar som står i vägen.", answer: true, explain: "Haar blinde buur „har snubblat över dem flera gånger”: is er meerdere keren over gestruikeld." }
+        - title: "Inget nöje för mig"
+          chapters: [22, 13]
+          text: |
+            Jag arbetar på sjukhuset och börjar ofta klockan halv sex på morgonen. Då har den första bussen ännu inte gått, och bil har jag varken råd med eller lust att skaffa. För mig är elsparkcykeln alltså inget nöje utan ett sätt att ta mig till arbetet. Därför blir jag trött på att alla som kör framställs som slarviga tonåringar. Själv använder jag alltid hjälm, trots att det inte är något krav för vuxna, och jag parkerar där man ska. Visst behövs det regler, men de måste gälla alla. Dagligen ser jag bilar som står parkerade på cykelbanan, och om dem skriver ingen någon insändare.
+
+            *Amir, 26 år*
+          items:
+            - { id: l1-5, type: truefalse, statement: "Amir åker elsparkcykel eftersom det inte går någon buss när han ska till jobbet.", answer: true, explain: "Hij begint om half zes; „då har den första bussen ännu inte gått”." }
+            - { id: l1-6, type: truefalse, statement: "Amir använder hjälm eftersom vuxna måste göra det.", answer: false, explain: "„Trots att det inte är något krav för vuxna”: het is niet verplicht, hij doet het uit zichzelf." }
+            - { id: l1-7, type: truefalse, statement: "Amir planerar att köpa bil när han får råd med det.", answer: false, explain: "„Varken råd med eller lust att skaffa”: hij heeft er geen geld voor, en hij wil het ook niet." }
+            - { id: l1-8, type: truefalse, statement: "Amir anser att även bilister bryter mot reglerna.", answer: true, explain: "Hij ziet elke dag auto’s die op het fietspad geparkeerd staan („på cykelbanan”)." }
+        - title: "Jag hade fel"
+          chapters: [22, 23]
+          text: |
+            När kommunen i våras målade upp särskilda parkeringsrutor för elsparkcyklar utanför min butik var jag skeptisk. Jag hade hellre behållit de två bilplatser som försvann. Nu måste jag erkänna att jag hade fel. Det ser prydligare ut på gatan, och fler unga tittar in, även om de sällan handlar för några större summor. Det enda jag saknar är skyltar: många turister vet inte att man bara får avsluta hyran inom rutorna. Om kommunen satte upp tydlig information på flera språk, och inte bara på svenska, tror jag att de sista problemen skulle försvinna.
+
+            *Petra, 44 år, butiksägare*
+          items:
+            - { id: l1-9, type: truefalse, statement: "Petra var positiv till parkeringsrutorna redan från början.", answer: false, explain: "Ze was „skeptisk” en geeft nu toe dat ze ongelijk had („att jag hade fel”)." }
+            - { id: l1-10, type: truefalse, statement: "Två parkeringsplatser för bilar togs bort utanför Petras butik.", answer: true, explain: "„De två bilplatser som försvann”: twee parkeerplaatsen maakten plaats voor de vakken." }
+            - { id: l1-11, type: truefalse, statement: "De unga kunderna brukar handla för stora belopp.", answer: false, explain: "„De sällan handlar för några större summor”: jongeren komen wel binnen, maar geven zelden veel uit." }
+            - { id: l1-12, type: truefalse, statement: "Petra tycker att informationen till turister behöver bli bättre.", answer: true, explain: "Ze mist borden, want veel toeristen kennen de regel niet, en ze wil informatie in meer talen." }
+        - title: "Vi löser fel problem"
+          chapters: [24, 27]
+          text: |
+            Debatten om elsparkcyklar är egentligen en debatt om plats. I decennier har staden byggts för bilar, och nu ska gående, cyklister och sparkcyklar trängas på det utrymme som blev över. Då är det väl inte konstigt att det uppstår konflikter. Att sänka hastigheten för sparkcyklarna, som några politiker föreslår, hjälper kanske lite på kort sikt, men det ändrar inget i grunden. Gör i stället om Storgatan så att ett av körfälten blir en bred cykelbana! Det kostar pengar, det vet jag, men olyckor är inte heller gratis. Jag kör för övrigt inte elsparkcykel själv. Jag har provat en gång och tyckte att det var rätt obehagligt.
+
+            *Jonas, 38 år*
+          items:
+            - { id: l1-13, type: truefalse, statement: "Jonas menar att konflikterna beror på att bilarna har fått för mycket plats.", answer: true, explain: "De stad is voor auto’s gebouwd; de anderen moeten zich verdringen op de ruimte „som blev över” (die overbleef)." }
+            - { id: l1-14, type: truefalse, statement: "Jonas tror att lägre hastighet är den bästa lösningen.", answer: false, explain: "Het helpt misschien even, maar „det ändrar inget i grunden”: het lost het echte probleem niet op." }
+            - { id: l1-15, type: truefalse, statement: "Jonas vill att en del av Storgatan ska användas till cykelbana i stället för biltrafik.", answer: true, explain: "Hij wil dat „ett av körfälten” (één rijstrook) een breed fietspad wordt." }
+            - { id: l1-16, type: truefalse, statement: "Jonas åker ofta elsparkcykel.", answer: false, explain: "Hij rijdt zelf niet: hij heeft het één keer geprobeerd en vond het eng („obehagligt”)." }
+    - id: l2
+      title: Del 2 · Berättande text
+      instruction: "Lees de tekst en kies het antwoord dat het beste past."
+      blocks:
+        - title: "Fyren som inte fick slockna"
+          chapters: [29, 27]
+          text: |
+            Längst ut i skärgården, där havet öppnar sig mot öster, ligger Gråskär. Ön är så liten att man går runt den på en kvart, och här växer knappt några träd. I nästan hundra år var det ändå en av kustens viktigaste platser. På öns högsta punkt står nämligen en fyr, och i dess skugga levde tre generationer av samma familj. Den sista av dem hette Märta Engström, och det är till stor del hennes förtjänst att fyren fortfarande lyser.
+
+            Märta föddes 1921 som det yngsta av fyra syskon. Fadern, Albert, var fyrmästare, och arbetet styrde hela familjens liv. Lampan skulle tändas vid solnedgången, klockverket som fick linsen att snurra måste dras upp var fjärde timme, och vid dimma skulle man dessutom sköta signalhornet. Alla hjälptes åt. Märta brukade säga att hon lärde sig läsa väder innan hon lärde sig läsa böcker. Någon skola fanns förstås inte på ön. I stället kom en lärarinna ut med båt två veckor i taget, och när isen hindrade båten fick barnen klara sig med läxor som skickades med posten så fort det gick.
+
+            Tanken var att den äldste sonen, Karl, skulle ta över efter fadern. Men Karl blev sjösjuk bara han såg en båt, och så snart han hade fyllt arton flyttade han till fastlandet och utbildade sig till snickare. De båda mellersta syskonen gifte sig och lämnade också ön. Kvar blev Märta, som egentligen drömde om att bli sjuksköterska. Hon hade till och med blivit antagen till en utbildning i Stockholm hösten 1941 när Albert föll i fyrtrappan och skadade ryggen så svårt att han aldrig mer kunde arbeta som förut. Märta tackade nej till sin plats. ”Jag stannar en vinter”, sa hon. Det blev fyrtiotre.
+
+            På papperet var det Albert som skötte fyren även i fortsättningen. Fyrvaktare var ett yrke för män, och när Märta skrev till myndigheten och berättade att det i själva verket var hon som gjorde jobbet fick hon ett vänligt men bestämt svar: en tillfällig lösning kunde man acceptera, men en anställning var det inte tal om. Lönen fortsatte därför att betalas ut till fadern. Först 1953, samma år som Albert dog, fick hon titeln fyrvaktare och en egen lön. Vad som fick myndigheten att ändra sig är inte helt klart. Själv trodde Märta att det var fiskarna i trakten som hade skrivit under ett brev till hennes stöd. Andra menar att man helt enkelt inte hittade någon annan som ville bo på Gråskär.
+
+            Den händelse som gjorde henne känd inträffade natten till den 4 november 1959. En häftig storm hade slagit ut elektriciteten, och reservlampan fungerade inte som den skulle. Samtidigt var ett lastfartyg med elva man ombord på väg rakt mot grunden söder om ön. Märta hämtade då fotogenlampan från köket, ställde den bakom linsen och vred runt hela apparaten för hand, minut efter minut, i nästan sju timmar. Fartyget hann ändra kurs. När kaptenen några dagar senare kom ut till ön för att tacka fann han henne sovande vid köksbordet. Tidningarna ville förstås göra henne till hjältinna, men det gillade hon inte alls. Hon hade gjort det hon fick betalt för, förklarade hon, och dessutom hade reservlampan varit hennes ansvar.
+
+            Under sextiotalet automatiserades den ena fyren efter den andra. Gråskär klarade sig länge, men 1984 var det slut. En dator på fastlandet tog över, och Märta, som då var sextiotre, fick flytta till en lägenhet med balkong och centralvärme. Hon trivdes inte. Enligt en brorsdotter ställde hon sängen så att hon kunde se havet, men hon klagade på att nätterna var för tysta och för mörka.
+
+            Tio år senare kom nästa besked. Sjöfarten hade fått modernare hjälpmedel, och därför skulle fyren släckas helt. Byggnaden skulle säljas, och om ingen köpare fanns skulle den rivas. Då gjorde Märta något som ingen hade väntat sig av en kvinna som knappt ville vara med på bild. Hon ringde själv upp lokalradion och berättade sin historia i direktsändning. Därefter reste hon runt till skolor, föreningar och företag längs kusten. På mindre än ett år samlade hon och en växande grupp vänner in tillräckligt med pengar för att köpa fyren. Föreningen Gråskärs fyr bildades våren 1995, och den 1 maj tändes lampan igen, nu inte längre för sjöfartens skull utan som ett minne över dem som hade arbetat där.
+
+            Märta dog 2009, åttioåtta år gammal. Då hade fyren redan fått ett litet museum och tre enkla gästrum i det gamla boningshuset. Det är ingen plats för den som söker bekvämlighet. Vattnet måste bäras från brunnen, och mobilen saknar oftast täckning. Ändå är rummen fullbokade från juni till september, ofta ett år i förväg. Föreningen har flera gånger fått erbjudanden från företag som vill bygga ett modernt hotell på ön, men medlemmarna har hittills sagt nej. De är rädda för att det som lockar besökarna, tystnaden och mörkret runt den enda lampan, skulle gå förlorat.
+
+            Varje år, natten till den 4 november, samlas några av medlemmarna på Gråskär. De stänger av strömmen, ställer en fotogenlampa bakom linsen och vrider runt den för hand. Man turas om, en halvtimme var. ”Det är tungt”, säger föreningens ordförande, Elin Engström, som är barnbarn till Karl. ”Efter tjugo minuter värker armarna, och man börjar titta på klockan. Då tänker jag på att hon gjorde det ensam i sju timmar, och så fortsätter jag lite till.”
+          items:
+            - id: l2-1
+              type: mc
+              prompt: "Varför blev det Märta som tog över arbetet på fyren?"
+              options: ["Hennes äldste bror hade inte klarat utbildningen till fyrmästare.", "Hon hade alltid drömt om att få arbeta med sjöfart.", "Hennes far skadade sig, och hennes syskon hade redan flyttat.", "Familjen hade inte råd att betala hennes studier i Stockholm."]
+              answer: 2
+              explain: "Broer en zussen waren vertrokken, en vader Albert viel en kon niet meer werken zoals vroeger. Märta wilde zelf liever verpleegkundige worden."
+            - id: l2-2
+              type: mc
+              prompt: "Vad fick Märta för svar när hon skrev till myndigheten?"
+              options: ["Att hon skulle få lön så snart hennes far slutade.", "Att hon kunde fortsätta tills vidare, men inte bli anställd.", "Att kvinnor inte fick vistas i fyren på natten.", "Att en utbildad man från fastlandet snart skulle ersätta henne."]
+              answer: 1
+              explain: "Een tijdelijke oplossing („en tillfällig lösning”) mocht, maar van een aanstelling was geen sprake."
+            - id: l2-3
+              type: mc
+              prompt: "Vad säger texten om varför Märta till slut fick en anställning?"
+              options: ["Det finns olika förklaringar till det.", "Fiskarna hotade med att sluta fiska.", "Hennes far krävde det innan han dog.", "Myndigheten hade infört nya regler för kvinnor."]
+              answer: 0
+              explain: "„Vad som fick myndigheten att ändra sig är inte helt klart”: Märta dacht aan de brief van de vissers, anderen denken dat niemand anders wilde."
+            - id: l2-4
+              type: mc
+              prompt: "Hur reagerade Märta på uppmärksamheten efter stormen 1959?"
+              options: ["Hon blev stolt men tyckte att kaptenen överdrev.", "Hon blev arg eftersom tidningarna hade skrivit fel.", "Hon var besviken över att hon inte fick någon belöning.", "Hon menade att hon bara hade skött sitt arbete."]
+              answer: 3
+              explain: "„Hon hade gjort det hon fick betalt för”: volgens haar was het gewoon haar werk."
+            - id: l2-5
+              type: mc
+              prompt: "Vad ville Märta uppnå när hon kontaktade lokalradion?"
+              options: ["Att fyren skulle få en ny fyrvaktare.", "Att fyren skulle finnas kvar.", "Att sjöfarten skulle få bättre hjälpmedel.", "Att hon själv skulle få flytta tillbaka till ön."]
+              answer: 1
+              explain: "De vuurtoren zou uitgaan en verkocht of gesloopt worden („rivas”). Zij zamelde geld in om hem te kopen."
+            - id: l2-6
+              type: mc
+              prompt: "Varför har föreningen sagt nej till ett hotell på ön?"
+              options: ["Man vill bevara det som gör ön speciell.", "Man har inte tillstånd att bygga på ön.", "Det kommer för få gäster till ön under sommaren.", "Det finns inte tillräckligt med vatten."]
+              answer: 0
+              explain: "De leden zijn bang dat de stilte en het donker, waarvoor bezoekers juist komen, verloren gaan („gå förlorat”)."
+    - id: l3
+      title: Del 3 · Ord i texten
+      instruction: "De vragen gaan over dezelfde tekst als deel 2. Wat betekenen de vette woorden in de tekst?"
+      blocks:
+        - textFrom: l2
+          chapters: [29, 28]
+          items:
+            - id: l3-1
+              type: mc
+              prompt: "”… det är till stor del **hennes förtjänst** att fyren fortfarande lyser.”"
+              options: ["hennes egna pengar", "tack vare henne", "mot hennes vilja", "hennes största intresse"]
+              answer: 1
+              explain: "„Det är hennes förtjänst” = het is aan haar te danken. „Förtjänst” kan ook winst betekenen, maar daar gaat het hier niet over."
+            - id: l3-2
+              type: mc
+              prompt: "”… fick barnen **klara sig med** läxor som skickades med posten …”"
+              options: ["bli färdiga med", "tycka om", "nöja sig med", "slippa"]
+              answer: 2
+              explain: "„Klara sig med” = het moeten doen met: iets beters was er niet."
+            - id: l3-3
+              type: mc
+              prompt: "”… men en anställning **var det inte tal om**.”"
+              options: ["hade ingen frågat efter", "kunde hon få senare", "var svår att förklara", "var helt uteslutet"]
+              answer: 3
+              explain: "„Det är inte tal om” = er is geen sprake van. Het gaat dus om een duidelijk nee, niet om praten."
+            - id: l3-4
+              type: mc
+              prompt: "”En häftig storm hade **slagit ut** elektriciteten …”"
+              options: ["gjort att den slutade fungera", "gjort den mycket dyrare", "gjort den starkare än vanligt", "gjort att den behövdes mer"]
+              answer: 0
+              explain: "„Slå ut” = uitschakelen: door de storm was er geen stroom."
+            - id: l3-5
+              type: mc
+              prompt: "”… på väg rakt mot **grunden** söder om ön.”"
+              options: ["hamnarna på fastlandet", "ställena med lågt vatten", "de öppna delarna av havet", "de andra fyrarna"]
+              answer: 1
+              explain: "„Ett grund” (hier: „grunden”, meervoud bepaald) is een ondiepte, gevaarlijk voor schepen. „En grund” is een fundament of reden."
+            - id: l3-6
+              type: mc
+              prompt: "”… berättade sin historia **i direktsändning**.”"
+              options: ["utan att få betalt", "för en enda lyssnare", "medan programmet sändes", "i en kort inspelning"]
+              answer: 2
+              explain: "„I direktsändning” = live, tijdens de uitzending; een „inspelning” (opname) is juist het tegendeel."
+            - id: l3-7
+              type: mc
+              prompt: "”… och mobilen saknar oftast **täckning**.”"
+              options: ["ett laddat batteri", "ett bra skydd", "en stark högtalare", "kontakt med nätet"]
+              answer: 3
+              explain: "„Täckning” = bereik. Het hoort bij „täcka” (bedekken), maar bij een telefoon gaat het om het netwerk."
+    - id: l4
+      title: Del 4 · Information
+      instruction: "Lees de informatie en antwoord kort, met 1 tot 5 woorden."
+      blocks:
+        - title: "Bidrag till föreningar i Norrby kommun"
+          chapters: [16, 14]
+          text: |
+            Föreningar som ordnar verksamhet för invånarna i Norrby kommun kan söka ekonomiskt stöd. På den här sidan förklarar vi vem som kan få bidrag, hur man ansöker och vad som gäller efter beslutet.
+
+            ### Vem kan söka?
+            Er förening ska ha funnits i minst ett år och ha en styrelse som är vald av medlemmarna. Föreningen ska ha minst tjugo medlemmar, och mer än hälften av dem ska bo i kommunen. Företag, privatpersoner och politiska partier kan inte få bidrag.
+
+            ### Vad kan ni få pengar till?
+            Det finns två sorters bidrag. **Verksamhetsbidraget** är till för den löpande verksamheten, till exempel hyra för lokaler och utbildning av ledare. Det betalas ut en gång om året. **Projektbidraget** kan ni söka för en tidsbegränsad satsning som är ny för föreningen. Ni kan få högst 40 000 kronor per projekt, och projektet måste vara avslutat inom arton månader. Vi ger inte bidrag till resor utomlands, mat eller alkohol.
+
+            ### Så ansöker ni
+            Ansökan görs i kommunens e-tjänst. Den som skickar in ansökan ska ha rätt att skriva under för föreningens räkning. Till ansökan ska ni bifoga protokollet från det senaste årsmötet, en budget och, om det gäller ett projekt, en kort beskrivning på högst två sidor. Verksamhetsbidrag söker ni senast den 31 mars. Projektbidrag kan ni söka när som helst under året, dock senast sex veckor innan projektet börjar. Saknas något i ansökan hör vi av oss, och då har ni fjorton dagar på er att komplettera den. Gör ni inte det avslår vi ansökan.
+
+            ### Beslut
+            Kultur- och fritidsnämnden fattar beslut inom två månader från det att ansökan är komplett. Beslutet skickas med e-post till föreningens kontaktperson. Anser ni att beslutet bygger på felaktiga uppgifter kan ni be nämnden att pröva ärendet på nytt. Det ska ni göra skriftligt inom tre veckor.
+
+            ### Efter projektet
+            Senast tre månader efter att projektet är slut ska ni lämna in en redovisning som visar hur pengarna har använts. Har ni inte använt hela beloppet ska resten betalas tillbaka. Föreningar som inte lämnar någon redovisning kan inte få nya bidrag under de följande två åren.
+
+            ### Behöver ni hjälp?
+            Vår föreningsrådgivare svarar på frågor måndag till torsdag klockan 9–11.
+          items:
+            - id: l4-1
+              type: gap
+              text: "Hur många medlemmar måste en förening ha för att kunna få bidrag? ___"
+              gaps: [{ lenient: true, answers: ["minst tjugo", "[{Minst |Åtminstone }]{tjugo|20}[{ medlemmar| stycken| st| personer}]", "{20|tjugo} eller {fler|mer}"] }]
+              explain: "„Föreningen ska ha minst tjugo medlemmar.”"
+            - id: l4-2
+              type: gap
+              text: "Hur lång tid får ett projekt ta som längst? ___"
+              gaps: [{ lenient: true, answers: ["arton månader", "[{Högst |Max |Maximalt |Inom |Som längst }]{arton|18} månader", "[{Högst |Max |Maximalt }]{ett och ett halvt|1,5|ett och halvt} år"] }]
+              explain: "Het project moet klaar zijn „inom arton månader”. De drie maanden erna zijn alleen voor de verantwoording („redovisning”)."
+            - id: l4-3
+              type: gap
+              text: "Hur lång tid har föreningen på sig att komplettera en ansökan? ___"
+              gaps: [{ lenient: true, answers: ["fjorton dagar", "[{Högst |Max }]{fjorton|14} dagar[ på sig]", "[{Högst |Max }]{två|2} veckor"] }]
+              explain: "„Då har ni fjorton dagar på er att komplettera den”: veertien dagen om de aanvraag aan te vullen."
+            - id: l4-4
+              type: gap
+              text: "Vem fattar beslut om bidragen? ___"
+              gaps: [{ lenient: true, answers: ["Kultur- och fritidsnämnden", "[Det {är|gör} ]{Kultur- och fritidsnämnden|Kultur och fritidsnämnden|nämnden}", "{Kultur- och fritidsnämnden|Kultur och fritidsnämnden|nämnden} {gör det|fattar beslut}"] }]
+              explain: "„Kultur- och fritidsnämnden fattar beslut”: een „nämnd” is een commissie van de gemeente."
+            - id: l4-5
+              type: gap
+              text: "Hur ofta betalas verksamhetsbidraget ut? ___"
+              gaps: [{ lenient: true, answers: ["en gång om året", "[{Bara |Det betalas ut }]{en|1} gång[{ {om|per} {året|år}| varje år| årligen}]", "varje år", "årligen"] }]
+              explain: "„Det betalas ut en gång om året.”"
+            - id: l4-6
+              type: gap
+              text: "Vad ska föreningen göra med pengar som blir över efter projektet? ___"
+              gaps: [{ lenient: true, answers: ["betala tillbaka dem", "[{Man |De |Den |Föreningen }][{ska|måste} ]{betala|lämna|ge} tillbaka[{ dem| pengarna| resten| det| de}]", "[{De |Pengarna |Resten }][{ska|måste} ]betalas tillbaka", "[{Man |De |Den |Föreningen }][{ska|måste} ]återbetala[{ dem| pengarna| resten}]", "betala dem tillbaka", "betala tillbaka dem till kommunen", "betala tillbaka {pengarna|resten} till kommunen"] }]
+              explain: "„Har ni inte använt hela beloppet ska resten betalas tillbaka”: wat overblijft, gaat terug naar de gemeente."
+
+  hora:
+    - id: h1
+      title: Del 1 · Dialoger
+      instruction: "Je hoort zeven korte gesprekken. Lees eerst de vraag en start dan het geluid."
+      blocks:
+        - lines: ["Sara: Hej Johan! Har du sett att konserten är inställd i kväll?", "Johan: Ja, sångaren är tydligen sjuk. Ska vi gå på bio i stället?", "Sara: Jag såg just att allt är slutsålt. Men Lena frågade om vi ville komma över och spela kort.", "Johan: Kort? Och jag som hade tänkt klä upp mig! Nåja, varför inte? Jag tar med något att äta."]
+          chapters: [18]
+          items:
+            - { id: h1-1, type: mc, prompt: "Vad ska de göra i kväll?", options: ["Gå på en konsert.", "Se en film på bio.", "Hälsa på en vän.", "Äta på restaurang."], answer: 2, explain: "Het concert gaat niet door („inställd”) en de film is uitverkocht. Ze gaan kaarten bij Lena." }
+        - lines: ["Expediten: Hej, kan jag hjälpa till?", "Kunden: Ja, jag köpte den här jackan i förra veckan och skulle vilja lämna tillbaka den.", "Expediten: Jaha, är den för liten?", "Kunden: Nej, storleken är perfekt, och färgen älskar jag. Men när det regnade i lördags blev jag alldeles blöt, och på lappen står det att den tål regn.", "Expediten: Då gäller garantin. Har du kvittot kvar?"]
+          chapters: [23]
+          items:
+            - { id: h1-2, type: mc, prompt: "Varför vill kunden lämna tillbaka jackan?", options: ["Den har fel färg.", "Den håller inte tätt.", "Den är för liten.", "Den har en trasig ficka."], answer: 1, explain: "De klant werd in de regen „alldeles blöt” (kletsnat). „Hålla tätt” = waterdicht zijn. Maat en kleur zijn juist goed." }
+        - lines: ["Nora: Nå, Emil, hur gick anställningsintervjun?", "Emil: Tja, jag hade förberett mig i flera dagar, och de första frågorna gick hur bra som helst.", "Nora: Men det låter ju toppen!", "Emil: Fast sedan bad de mig berätta om mina svagheter, och då blev det helt tomt i huvudet. Jag satt bara där och stirrade. Nej, det jobbet går nog till någon annan."]
+          chapters: [13]
+          items:
+            - { id: h1-3, type: mc, prompt: "Vad säger Emil om jobbet?", options: ["Han tror inte att han får det.", "Han har redan tackat ja till det.", "Han vill inte längre ha det.", "Han tycker att lönen är för låg."], answer: 0, explain: "„Det jobbet går nog till någon annan”: hij denkt dat iemand anders de baan krijgt. Of hij de baan nog wil, zegt hij niet." }
+        - lines: ["Mikael: Barnen tjatar om en hund igen, Ida. Jag börjar nästan tycka att det vore trevligt.", "Ida: Trevligt, ja. Men vem ska gå ut med den klockan sex på morgonen i november?", "Mikael: Vi kan väl turas om?", "Ida: Det sa du om disken också. Men okej, vi kan ju börja med att passa Evas hund i två veckor, så får vi se hur det går.", "Mikael: Det låter klokt. Jag ringer henne i kväll."]
+          chapters: [18]
+          items:
+            - { id: h1-4, type: mc, prompt: "Vad bestämmer de sig för?", options: ["Att köpa en hund åt barnen.", "Att vänta med hund tills barnen har blivit äldre.", "Att säga nej till barnen.", "Att ta hand om någon annans hund ett tag."], answer: 3, explain: "Ze passen eerst twee weken op de hond van Eva („passa Evas hund”) en kijken dan verder." }
+        - lines: ["Resenären: Ursäkta, går tåget till Malmö härifrån, från spår fyra?", "Konduktören: Nej, det har flyttats till spår sju. Men du har gott om tid, det är tjugo minuter försenat.", "Resenären: Hinner jag då med bytet i Hässleholm?", "Konduktören: Det är inte säkert. Men oroa dig inte. Om du missar anslutningen gäller biljetten på nästa tåg."]
+          chapters: [22]
+          items:
+            - { id: h1-5, type: mc, prompt: "Vad får resenären veta?", options: ["Att tåget går från spår fyra.", "Att tåget avgår senare än planerat.", "Att biljetten måste bytas mot en ny.", "Att tåget inte stannar i Hässleholm."], answer: 1, explain: "De trein is twintig minuten vertraagd („försenat”). Hij vertrekt van spoor zeven, en het kaartje blijft geldig." }
+        - lines: ["Karin: Hej Olle, stör jag?", "Olle: Nej då, jag är snart klar med rapporten. Behöver du den redan i dag?", "Karin: Nej, den kan vänta till fredag. Det är en helt annan sak. Jag måste hämta min dotter tidigare i dag, och det kommer en kund klockan tre. Skulle du kunna ta emot honom?", "Olle: Självklart. Är det Berglund? Honom känner jag sedan tidigare."]
+          chapters: [13, 25]
+          items:
+            - { id: h1-6, type: mc, prompt: "Vad ber Karin Olle om?", options: ["Att bli klar med rapporten i dag.", "Att hämta hennes dotter.", "Att träffa en kund.", "Att boka ett nytt möte."], answer: 2, explain: "„Skulle du kunna ta emot honom?”: Olle moet om drie uur de klant ontvangen. Haar dochter haalt ze zelf op." }
+        - lines: ["Per: Har du bestämt dig om lägenheten på Kungsgatan, Lisa?", "Lisa: Nja. Den är ljus och fin, och läget kunde inte vara bättre. Priset är faktiskt också rimligt.", "Per: Men vad väntar du på då?", "Lisa: Jag var där en gång till i går kväll, och då hörde man varje ord från grannarna. Och jag som sover så lätt!"]
+          chapters: [15]
+          items:
+            - { id: h1-7, type: mc, prompt: "Varför tvekar Lisa?", options: ["Man hör grannarna.", "Lägenheten är för mörk.", "Priset är för högt.", "Läget är dåligt."], answer: 0, explain: "Licht, ligging en prijs zijn goed, maar ze hoorde „varje ord från grannarna” en ze wordt snel wakker." }
+    - id: h2
+      title: Del 2 · Radio
+      instruction: "Je hoort vier radioberichten. Kies bij elk bericht de kop die past. Twee koppen blijven over."
+      blocks:
+        - say: "När den enda mataffären i Hedby skulle läggas ner för tre år sedan såg framtiden mörk ut. Men i stället för att köra fyra mil för att handla bildade invånarna en förening och köpte butiken tillsammans. I dag har affären två anställda, och på kvällarna öppnar medlemmarna dörren med en app. Förra året gick butiken för första gången med vinst."
+          chapters: [24, 19]
+          items:
+            - { id: h2-1, type: mc, prompt: "Program 1", options: &rubriker ["Dyrare att köra bil i centrum", "Byborna tog över butiken", "Färre unga tar körkort", "Skolans mat kommer från trakten", "Byn förlorar sin sista affär", "Lägre fart gav lugnare nätter"], answer: 1, explain: "De winkel zou sluiten, maar de inwoners kochten hem samen („köpte butiken tillsammans”). Hij is dus niet verdwenen." }
+        - say: "För trettio år sedan var det självklart att ta körkort när man fyllde arton. Så är det inte längre. Enligt en ny undersökning har bara fyra av tio nittonåringar i länet körkort i dag. Kostnaden är en förklaring, men många svarar också att de klarar sig bra med buss och cykel. Trafikskolorna märker av utvecklingen, och två av dem har redan stängt."
+          chapters: [19, 25]
+          items:
+            - { id: h2-2, type: mc, prompt: "Program 2", options: *rubriker, answer: 2, explain: "Nog maar vier op de tien negentienjarigen hebben een rijbewijs („körkort”). Over duurder autorijden in het centrum gaat het niet." }
+        - say: "I ett år har de boende längs Ringvägen fått sova bättre. Sedan kommunen sänkte hastighetsgränsen från sextio till fyrtio kilometer i timmen har bullret minskat tydligt, visar nya mätningar. Förslaget var omstritt, och många bilister var rädda för långa köer. Men restiden har bara blivit en halv minut längre, och nu vill grannkommunen göra samma sak."
+          chapters: [22, 19]
+          items:
+            - { id: h2-3, type: mc, prompt: "Program 3", options: *rubriker, answer: 5, explain: "Door de lagere snelheidslimiet („hastighetsgränsen”) is er minder lawaai en slapen de bewoners beter." }
+        - say: "Potatis, morötter och mjölk som har rest mindre än två mil. Det är vad eleverna på Björkskolan får på tallriken sedan kommunen började köpa in varor från bönderna i närheten. Det har inte blivit dyrare, berättar kökschefen, eftersom man samtidigt slänger mindre. Och eleverna? De har fått besöka gårdarna och äter numera betydligt mer grönsaker."
+          chapters: [20, 23]
+          items:
+            - { id: h2-4, type: mc, prompt: "Program 4", options: *rubriker, answer: 3, explain: "De gemeente koopt voor de school in bij boeren in de buurt („från bönderna i närheten”); „trakten” = de streek." }
+    - id: h3
+      title: Del 3 · Ett möte
+      instruction: "Drie collega’s overleggen. Vul het verslag aan met 1 tot 5 woorden per vraag."
+      blocks:
+        - title: "Protokoll: flytten till Hamngatan"
+          lines: ["Helena: Då börjar vi. Det gäller alltså flytten till de nya lokalerna på Hamngatan. Fatima, du har talat med flyttfirmorna?", "Fatima: Ja, jag har fått in tre förslag. Billigast var Snabbflytt, men de kan inte komma förrän i juni. Så jag föreslår Lundbergs. De tar arton tusen kronor.", "Anders: Arton tusen? Jag trodde att vi hade räknat med femton.", "Fatima: Det hade vi, men då ingick inte packningen. Nu packar de allt utom våra personliga saker.", "Helena: Det låter rimligt. Då tar vi Lundbergs. När kan de komma?", "Fatima: De har två lediga dagar: torsdagen den tolfte maj eller måndagen den sextonde.", "Anders: Torsdag är inte bra, då har vi kunder här hela dagen.", "Helena: Då blir det måndagen den sextonde. Anders, kan du beställa nya skrivbord? Vi behöver sex stycken.", "Anders: Sex? Vi är ju åtta personer.", "Helena: Jo, men två av oss vill behålla sina gamla.", "Anders: Då ordnar jag det. Vem berättar för kunderna att vi byter adress?", "Fatima: Det kan jag göra. Jag skickar ut ett mejl i slutet av april.", "Helena: Utmärkt. Själv lämnar jag tillbaka nycklarna till hyresvärden. Då ses vi igen tisdagen den tredje maj, klockan halv tio."]
+          chapters: [13, 25]
+          items:
+            - { id: h3-1, type: gap, text: "Vad heter flyttfirman som de väljer? ___", gaps: [{ lenient: true, answers: ["Lundbergs", "{Lundbergs|Lundberg}[ {flytt|flyttfirma}]"] }], explain: "Snabbflytt was goedkoper, maar kan pas in juni: „Då tar vi Lundbergs”." }
+            - { id: h3-2, type: gap, text: "Vad kostar flytten? ___", gaps: [{ lenient: true, answers: ["{18 000|18000|arton tusen|artontusen|18 tusen}[{ kronor| kr}]"] }], explain: "„De tar arton tusen kronor.” Vijftienduizend was de eerdere schatting, zonder inpakken." }
+            - { id: h3-3, type: gap, text: "Vilket datum flyttar de? ___", gaps: [{ lenient: true, answers: ["[{måndag |måndagen }][den ]{16|16:e|16e|sextonde}[ maj]", "[den ]16/5", "[måndag ]16/5"] }], explain: "Donderdag 12 mei past niet; het wordt „måndagen den sextonde” (maj)." }
+            - { id: h3-4, type: gap, text: "Hur många skrivbord ska Anders beställa? ___", gaps: [{ lenient: true, answers: ["{sex|6}[{ stycken| st| skrivbord| nya skrivbord}]"] }], explain: "Ze zijn met acht, maar twee mensen houden hun oude bureau: zes nieuwe." }
+            - { id: h3-5, type: gap, text: "Vem ska informera kunderna? ___", gaps: [{ lenient: true, answers: ["Fatima", "{Det gör|Det är} Fatima", "Fatima {gör det|ska göra det}"] }], explain: "Op de vraag van Anders antwoordt Fatima: „Det kan jag göra.”" }
+            - { id: h3-6, type: gap, text: "Hur dags börjar nästa möte? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv tio|9.30|09.30|0930}[{ på morgonen| på förmiddagen}]", "[{tisdag |tisdagen }][den ]{3|tredje} maj [{klockan |kl }]{halv tio|9.30|09.30}"] }], explain: "„Klockan halv tio” = half tien, 9.30 uur." }
+    - id: h4
+      title: Del 4 · Presentation A
+      instruction: "Vul in wat je hoort: één woord per gat. Hier moet de spelling kloppen."
+      plays: 2
+      blocks:
+        - title: "Träden som kyler staden"
+          say: "Varma sommardagar kan det vara flera grader varmare mitt i en stad än på landsbygden runt omkring. Det beror bland annat på att asfalt och betong lagrar värme under dagen och lämnar ifrån sig den under natten. En enkel lösning är att plantera fler träd. Ett träd ger inte bara skugga. Det dunstar också vatten från bladen, och därmed blir luften svalare. I en undersökning jämförde forskare två bostadsområden i samma stad. Områdena var lika stora och hade ungefär lika många invånare, men i det ena fanns det betydligt fler träd. Under en värmebölja mätte man temperaturen varje timme på tjugo olika platser. Resultatet var tydligt: i det gröna området var det i genomsnitt tre grader svalare på eftermiddagen. Skillnaden hade också betydelse för människors hälsa. I området med få träd sökte fler äldre vård, och många klagade på dålig sömn. Forskarna påpekar dock att andra faktorer kan ha påverkat resultatet, till exempel hur husen var byggda. Att plantera träd är dessvärre ingen snabb lösning. Det tar minst femton år innan ett nyplanterat träd ger ordentlig skugga. Därför är det minst lika viktigt att skydda de träd som redan finns."
+          chapters: [26, 20]
+          items:
+            - id: h4-1
+              type: gap
+              text: "Varma sommardagar kan det vara flera grader varmare mitt i en stad än på ___ runt omkring. Det beror bland annat på att asfalt och betong ___ värme under dagen och lämnar ifrån sig den under natten. En enkel lösning är att plantera fler träd. Ett träd ger inte bara skugga. Det dunstar också vatten från bladen, och därmed blir luften svalare. I en undersökning ___ forskare två bostadsområden i samma stad. Områdena var lika stora och hade ungefär lika många ___, men i det ena fanns det betydligt fler träd. Under en ___ mätte man temperaturen varje timme på tjugo olika platser. Resultatet var tydligt: i det gröna området var det i ___ tre grader svalare på eftermiddagen. Skillnaden hade också ___ för människors hälsa. I området med få träd sökte fler äldre ___, och många klagade på dålig ___. Forskarna påpekar dock att andra faktorer kan ha ___ resultatet, till exempel hur husen var byggda. Att plantera träd är ___ ingen snabb lösning. Det tar minst femton år innan ett nyplanterat träd ger ordentlig skugga. Därför är det minst lika viktigt att ___ de träd som redan finns."
+              gaps:
+                - { answers: ["landsbygden"], explain: "„På landsbygden” = op het platteland; altijd in de bepaalde vorm." }
+                - { answers: ["lagrar"], explain: "„Lagra” = opslaan; tegenwoordige tijd „lagrar”." }
+                - { answers: ["jämförde"], explain: "„Jämföra” = vergelijken; verleden tijd „jämförde”, met één r." }
+                - { answers: ["invånare"], explain: "„En invånare” = inwoner; het meervoud is gelijk aan het enkelvoud." }
+                - { answers: ["värmebölja"], explain: "„En värmebölja” = een hittegolf (värme + bölja)." }
+                - { answers: ["genomsnitt"], explain: "„I genomsnitt” = gemiddeld, met dubbel t aan het eind." }
+                - { answers: ["betydelse"], explain: "„Ha betydelse för” = van belang zijn voor." }
+                - { answers: ["vård"], explain: "„Söka vård” = medische hulp zoeken; je hoort „å”, niet „o”." }
+                - { answers: ["sömn"], explain: "„En sömn” = slaap, met ö en mn." }
+                - { answers: ["påverkat"], explain: "„Ha påverkat”: na „ha” staat het supinum van „påverka” (beïnvloeden)." }
+                - { answers: ["dessvärre"], explain: "„Dessvärre” = helaas, met dubbel s en dubbel r." }
+                - { answers: ["skydda"], explain: "„Att skydda” = beschermen; na „att” de infinitief, met sk- en dubbel d." }
+              explain: "Twaalf woorden uit de presentatie."
+    - id: h5
+      title: Del 5 · Presentation B
+      instruction: "Je hoort uitleg voor nieuwe vrijwilligers. Kies het goede antwoord, of antwoord met 1 tot 5 woorden."
+      blocks:
+        - title: "Välkommen till språkkaféet"
+          say: "Hej och välkomna, allihop! Jag heter Birgitta och ansvarar för språkkaféet här på Medborgarhuset. Vad roligt att så många vill bli volontärer. Vi har funnits i sex år, och varje vecka kommer ungefär femtio deltagare hit för att öva svenska. Först det praktiska. Kaféet är öppet på onsdagar mellan klockan fem och sju. Vi vill att ni som är volontärer kommer en halvtimme tidigare, så att vi hinner ställa fram bord och koka kaffe. Vi förväntar oss inte att ni är här varje vecka, men minst två gånger i månaden. Ni behöver inte vara lärare. Det viktigaste är att ni kan lyssna. Många nya volontärer gör samma misstag: de rättar varje litet fel. Då tystnar deltagarna. Rätta bara när ni inte förstår, eller när någon själv ber om det. Vid varje bord sitter högst fem deltagare och en volontär. På bordet ligger kort med samtalsämnen, men ni får förstås prata om annat också. Innan ni börjar ska ni gå en kort introduktionskurs. Den tar tre timmar och hålls nu på lördag. Och om ni en dag inte kan komma, skicka ett sms till mig senast klockan tolv samma dag. Numret står på lappen som ni fick i dörren. Har ni några frågor så här långt?"
+          chapters: [14, 28]
+          items:
+            - { id: h5-1, type: gap, text: "Hur många deltagare brukar komma varje vecka? ___", gaps: [{ lenient: true, answers: ["ungefär femtio", "[{ungefär |cirka |ca |omkring |runt }]{femtio|50}[{ deltagare| personer| stycken| st}]"] }], explain: "„Varje vecka kommer ungefär femtio deltagare hit.”" }
+            - { id: h5-2, type: gap, text: "Hur dags ska volontärerna komma på onsdagar? ___", gaps: [{ lenient: true, answers: ["[{klockan |kl |kl. }]{halv fem|16.30|4.30|1630}[ på eftermiddagen]", "[en ]{halvtimme|halv timme} {tidigare|före|innan}[{ öppning| kaféet öppnar}]", "{30|trettio} minuter {tidigare|före|innan}"] }], explain: "Het café gaat om vijf uur open, en vrijwilligers komen een half uur eerder: half vijf." }
+            - { id: h5-3, type: mc, prompt: "Vad är viktigast för en volontär, enligt Birgitta?", options: ["Att ha arbetat som lärare tidigare.", "Att kunna flera språk.", "Att vara bra på att lyssna.", "Att vara med varje vecka."], answer: 2, explain: "„Det viktigaste är att ni kan lyssna.” Leraar zijn hoeft niet, en twee keer per maand is genoeg." }
+            - { id: h5-4, type: mc, prompt: "När ska en volontär rätta en deltagare?", options: ["När man inte förstår vad deltagaren menar.", "Så fort deltagaren råkar säga något som är fel.", "Först när kaféet stänger.", "Bara när deltagaren skriver fel."], answer: 0, explain: "„Rätta bara när ni inte förstår”, of als iemand erom vraagt. Wie elke fout verbetert, maakt mensen stil." }
+            - { id: h5-5, type: mc, prompt: "Vad säger Birgitta om samtalsämnena?", options: ["Man måste välja ett av ämnena på korten.", "Deltagarna får ämnet en vecka i förväg.", "Volontärerna ska skriva egna kort.", "Man får prata om annat än det som står på korten."], answer: 3, explain: "Er liggen kaartjes op tafel, „men ni får förstås prata om annat också”." }
+            - { id: h5-6, type: gap, text: "Hur ska man meddela att man inte kan komma? ___", gaps: [{ lenient: true, answers: ["skicka ett sms", "[{Man ska |Man kan }][{med|via|genom|per|skicka} ][ett ]{sms|SMS:et|textmeddelande}[ till {Birgitta|henne}]", "[Man ska ]{smsa|sms:a}[{ {Birgitta|henne}| till Birgitta}]", "genom att {skicka ett sms|smsa}[ till Birgitta]"] }], explain: "„Skicka ett sms till mig senast klockan tolv samma dag.”" }
+
+  skriva:
+    theme: "Nytt eller begagnat?"
+    task: |
+      Allt fler köper begagnade kläder, möbler och telefoner, samtidigt som det aldrig har varit lättare att beställa nytt på nätet. Skriv en sammanhängande text om att köpa nytt eller begagnat.
+
+      Texten ska innehålla:
+
+      - en inledning
+      - jämförelser
+      - egna tankar
+      - en avslutning som sammanfattar
+
+      Skriv 350–400 ord. Orden och fraserna är till för inspiration. Du behöver inte använda dem.
+    words: ["kvalitet", "på nätet", "loppis", "hålla länge", "ha råd med", "klimatet", "trend", "slänga", "garanti", "jämfört med"]
+    chapters: [23, 24, 27]
+    item:
+      id: skriva-a
+      type: free
+      prompt: "Nytt eller begagnat?"
+      model: |
+        När min mormor var ung köpte man en vinterkappa och använde den i tjugo år. Om den gick sönder lagade man den. I dag kan vi beställa en ny jacka på mobilen och ha den hemma nästa dag. Samtidigt har det blivit populärt att handla begagnat. I den här texten vill jag jämföra de båda sätten att handla och förklara vad jag själv tycker.
+
+        Den största fördelen med nya varor är att de är enkla att köpa. Man hittar rätt storlek, man får garanti och man kan lämna tillbaka det som inte passar. När det gäller vissa saker, till exempel cykelhjälmar, är det dessutom säkrast att köpa nytt, eftersom man då vet att de inte har varit med om någon olycka.
+
+        Begagnade saker är däremot oftast billigare. En begagnad soffa kan kosta en tiondel av vad en ny kostar, trots att den kanske är av bättre kvalitet. Ännu viktigare är miljön. Varje plagg som används en gång till är ett plagg som inte behöver tillverkas. Å andra sidan kräver det mer tid. Medan man i en vanlig butik går raka vägen till rätt hylla måste man på en loppis ha både tur och tålamod.
+
+        Det finns också en risk som man sällan talar om. Om kläder är billiga, oavsett om de är nya eller gamla, köper vi lätt mer än vi behöver. Jag har själv kommit hem från en loppis med tre tröjor, fast jag egentligen letade efter en lampa. Två av dem har jag aldrig haft på mig. Det var alltså inget bra köp, varken för mig eller för miljön.
+
+        Enligt min mening är därför den viktigaste frågan inte om en sak är ny eller begagnad, utan om vi verkligen behöver den. Själv har jag börjat vänta en vecka innan jag köper något. Ofta upptäcker jag då att jag klarar mig utan. Om jag fortfarande vill ha saken letar jag först bland begagnade varor.
+
+        Sammanfattningsvis har båda sätten fördelar. Att köpa nytt är bekvämt och ibland säkrare, medan begagnat är billigare och bättre för miljön. Men allra bäst är det att göra som min mormor: att köpa få saker, ta hand om dem och använda dem länge.
+
+  tala:
+    chapters: [27, 17, 24]
+    tasks:
+      - title: "Del 1 · Berätta (ca 15 minuter)"
+        instruction: "Bereid je anderhalve minuut voor en vertel dan ongeveer drie minuten over het thema. Gebruik de vier vragen als hulp. Praat er daarna over met je partner, en wissel van rol. Ben je alleen? Geef dan ook antwoord op de vraag die een ander zou stellen."
+        theme: "Tid och stress"
+        points: ["Vad stressar människor i dag, jämfört med förr?", "Hur gör du själv för att koppla av?", "Kan stress också vara bra för något?", "Vad kan arbetsgivare och skolor göra för att minska stressen?"]
+      - title: "Del 2 · Diskutera (ca 10 minuter)"
+        instruction: "Praat over de stellingen. Zeg wat je vindt en waarom, en noem ook een argument van de andere kant."
+        points: ["Alla borde ha rätt att stänga av jobbmobilen efter klockan fem.", "Barn har för många aktiviteter på fritiden.", "Den som arbetar hemma blir mindre stressad.", "Man blir lyckligare av mer fritid än av högre lön."]
+
+  sprak:
+    - id: s1
+      title: Del 1 · Välj rätt
+      instruction: "Kies het woord dat in de zin past."
+      blocks:
+        - items:
+            - { id: s1-1, type: mc, topic: passiv-s, prompt: "Ansökan ska ___ in senast den 1 mars.", options: ["skickar", "skickas", "skickat", "skicka"], answer: 1, explain: "De aanvraag wordt ingestuurd: lijdende vorm. Na „ska” staat de infinitief, hier met -s." }
+            - { id: s1-2, type: mc, topic: dar-dit-vars, prompt: "Hon har en kollega ___ son studerar i Lund.", options: ["som", "vem", "vars", "vilken"], answer: 2, explain: "Bezit in een bijzin: „vars” = wiens, van wie." }
+            - { id: s1-3, type: mc, topic: partikelverb, prompt: "Alla kan inte komma i dag, så vi får skjuta ___ mötet till nästa vecka.", options: ["upp", "ut", "av", "in"], answer: 0, explain: "„Skjuta upp” = uitstellen. Met een ander partikel betekent het iets heel anders." }
+            - { id: s1-4, type: mc, topic: villkor, prompt: "Om jag hade vetat att du var sjuk ___ jag ha ringt dig.", options: ["ska", "vill", "har", "skulle"], answer: 3, explain: "Voorwaarde die niet waar was: „om … hade vetat”, „skulle … ha ringt”." }
+            - { id: s1-5, type: mc, topic: indirekt-fraga, prompt: "Polisen frågade ___ hade sett olyckan.", options: ["vem", "vem som", "som", "vem att"], answer: 1, explain: "In een indirecte vraag waarin „vem” het onderwerp is, komt er „som” bij." }
+            - { id: s1-6, type: mc, topic: nagon-ingen, prompt: "Vi ville äta på restaurangen, men det fanns ___ lediga bord.", options: ["inget", "ingen", "inga", "något"], answer: 2, explain: "„Lediga bord” is meervoud: „inga”. „Inget” hoort bij een ett-woord in het enkelvoud." }
+            - { id: s1-7, type: mc, topic: bestamd-utan-artikel, prompt: "Vi flyttade hit i början av ___.", options: ["den förra året", "förra år", "det förra år", "förra året"], answer: 3, explain: "Na „förra” staat het zelfstandig naamwoord in de bepaalde vorm, zonder lidwoord ervoor." }
+            - { id: s1-8, type: mc, topic: sambandsord, prompt: "Biljetterna var egentligen för dyra för oss. ___ köpte vi dem till slut.", options: ["Ändå", "Därför", "Eftersom", "Nämligen"], answer: 0, explain: "Een tegenstelling: te duur, en tóch gekocht. „Därför” zou een gevolg zijn." }
+            - { id: s1-9, type: mc, topic: jamforelse, prompt: "Ju längre man väntar, ___ svårare blir det.", options: ["än", "som", "desto", "så"], answer: 2, explain: "„Ju … desto …” = hoe … hoe …" }
+            - { id: s1-10, type: mc, topic: subjunktioner-b1, prompt: "___ hon var trött gick hon på mötet.", options: ["Trots", "Ändå", "Däremot", "Trots att"], answer: 3, explain: "Voor een hele bijzin staat „trots att”. „Trots” alleen staat voor een naamwoord: „trots tröttheten”." }
+            - { id: s1-11, type: mc, topic: utbrytning, prompt: "Det var inte chefen utan en kollega ___ kom med idén.", options: ["som", "vem", "att", "han"], answer: 0, explain: "Nadruk met „det var … som”. „Som” mag hier niet weg, want het is het onderwerp." }
+            - { id: s1-12, type: mc, topic: idiom, prompt: "Ta det lugnt, vi har gott om tid. Det är ingen ko på ___!", options: ["taket", "isen", "vägen", "ängen"], answer: 1, explain: "„Det är ingen ko på isen” = er is geen haast bij." }
+    - id: s2
+      title: Del 2 · Rätt form
+      instruction: "Vul één woord in. Staat er een woord tussen haakjes? Zet dat in de goede vorm."
+      blocks:
+        - items:
+            - { id: s2-1, type: gap, topic: particip, text: "Alla ___ (anställa) måste delta i utbildningen.", gaps: [{ answers: ["anställda"] }], explain: "„De anställda” = de werknemers: voltooid deelwoord in het meervoud." }
+            - { id: s2-2, type: gap, topic: nominalisering, text: "Företaget räknar med en ___ (öka) av försäljningen.", gaps: [{ answers: ["ökning"] }], explain: "Na „en” hoort een zelfstandig naamwoord: „öka” → „en ökning”." }
+            - { id: s2-3, type: gap, topic: partikelverb, text: "Förlåt, jag hörde inte vad du sa. Kan du ta ___ det en gång till?", gaps: [{ answers: ["om"] }], explain: "„Ta om” = herhalen, nog eens zeggen of doen." }
+            - { id: s2-4, type: gap, topic: framtid-b2, text: "Om fem år kommer de att ha ___ (bygga) färdigt bron.", gaps: [{ answers: ["byggt"] }], explain: "Voltooid in de toekomst: „kommer att ha” + supinum, „byggt”." }
+            - { id: s2-5, type: gap, topic: prep-verb, text: "Om vi kan bada i morgon beror helt ___ vädret.", gaps: [{ answers: ["på"] }], explain: "Vast voorzetsel: „bero på” = afhangen van." }
+            - { id: s2-6, type: gap, topic: ordbildning, text: "Vi tackar för er ___ (vänlig) och er hjälp.", gaps: [{ answers: ["vänlighet"] }], explain: "Bijvoeglijk naamwoord + -het = zelfstandig naamwoord: „vänlighet”." }
+            - { id: s2-7, type: gap, topic: jamforelse, text: "Av de tre förslagen var det sista det ___ (bra).", gaps: [{ answers: ["bästa"] }], explain: "Bij drie of meer: „bra” – „bättre” – „bäst”. Na „det” de bepaalde vorm „bästa”." }
+            - { id: s2-8, type: gap, topic: deponens, text: "Min syster och jag bor långt från varandra, så numera ___ (träffa) vi bara ett par gånger om året.", gaps: [{ answers: ["träffas"] }], explain: "„Träffas” = elkaar ontmoeten. Zonder -s mist er een lijdend voorwerp: „träffar vi någon”." }

@@ -1,0 +1,108 @@
+# What both versions of the mock exam share: the official exams to refer to, the parts with their time, and the
+# lists for self-assessment. Sources, dates and deviations: docs/mock-exam.md. Questions: a.yaml and b.yaml.
+
+# Where the app points to this page: the last chapter of each level and the final reviews.
+notice:
+  chapters: [24, 30]
+  exercises: [eindtoets-b1, eindtoets-b2]
+
+# Every link was opened on this date. Only pages of the publisher itself.
+checked: "2026-12-23"
+official:
+  - id: swedex-b2c1
+    name: Swedex B2C1
+    level: B2 en C1
+    text: "Algemeen examen lezen, luisteren, schrijven en spreken, voor wie een andere moedertaal heeft en een bewijs van taalvaardigheid zoekt. Onze proefexamens volgen deze opzet."
+    note: "Swedex stopt: na 31 december 2026 kun je dit examen niet meer doen, en een opvolger is nog niet bekend. Behaalde certificaten blijven geldig."
+    links:
+      - { label: "Officieel proefexamen van Swedex", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/mock-exams/" }
+      - { label: "Bericht dat Swedex stopt", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/important-information/" }
+  - id: swedex-a2b1
+    name: Swedex A2B1
+    level: A2 en B1
+    text: "Hetzelfde examen een niveau lager, voor wie de B1-hoofdstukken (13–24) heeft gedaan."
+    note: "Ook dit examen stopt na 31 december 2026. Het proefexamen staat op dezelfde pagina."
+    links:
+      - { label: "Officieel proefexamen van Swedex", url: "https://www.folkuniversitetet.se/in-english/swedex-swedish-examinations/mock-exams/" }
+  - id: tisus
+    name: Tisus
+    level: Svenska som andraspråk 3
+    text: "Toelatingstoets lezen, schrijven en spreken, voor wie met een buitenlands diploma in het Zweeds wil studeren aan een universiteit of hogeschool."
+    note: "Moeilijker dan deze site. Tisus is niet aan een ERK-niveau gekoppeld; Folkuniversitetet schat het op ongeveer C1."
+    links:
+      - { label: "Voorbeeldtoets lezen", url: "https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/lasforstaelse" }
+      - { label: "Voorbeeldtoets schrijven", url: "https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/skriftlig-fardighet" }
+      - { label: "Voorbeeldtoets spreken", url: "https://www.su.se/enheter/tisus---test-i-svenska-for-universitets--och-hogskolestudier/om-tisus/muntlig-fardighet-sverige" }
+  - id: sva
+    name: "Nationella prov, svenska som andraspråk"
+    level: gymnasium, niveau 1 en kurs 3
+    text: "Landelijke toetsen lezen, schrijven en spreken, voor leerlingen van het gymnasium en volwassenen in het voortgezet onderwijs (komvux) in Zweden."
+    note: "Voorbeeldopgaven, geen hele toetsen."
+    links:
+      - { label: "Voorbeeldopgaven niveau 1", url: "https://www.uu.se/nationella-prov/svenska-och-svenska-som-andrasprak/gymnasiet/gy1/exempel-pa-provmaterial-i-niva-1" }
+      - { label: "Voorbeeldopgaven kurs 3", url: "https://www.uu.se/nationella-prov/svenska-och-svenska-som-andrasprak/gymnasiet/gy3/exempel-pa-provmaterial-i-kurs-3" }
+  - id: sfi
+    name: "Nationella prov, sfi kurs D"
+    level: ongeveer B1
+    text: "Verplichte toets lezen, luisteren, schrijven en spreken aan het eind van sfi, voor volwassen immigranten die in Zweden Zweeds leren."
+    note: "De toetsen zijn geheim; een openbare voorbeeldtoets hebben we niet gevonden. De pagina legt uit hoe de toets werkt."
+    links:
+      - { label: "Over de sfi-toetsen", url: "https://www.su.se/enheter/nationella-prov-i-sfi/om-sfi-proven" }
+
+# skill: read | listen | language | write | speak. b2 and c1: the limits of Swedex B2C1, only to compare with.
+parts:
+  - id: lasa
+    skill: read
+    title: Läsa
+    nl: lezen
+    minutes: 60
+    b2: 20
+    c1: 25
+    intro: "Vier delen. Bij een meerkeuzevraag is één antwoord goed. Bij een open vraag schrijf je een kort antwoord; een kleine spelfout telt niet mee."
+  - id: hora
+    skill: listen
+    title: Höra
+    nl: luisteren
+    minutes: 30
+    b2: 20
+    c1: 25
+    intro: "Vijf delen. Lees eerst de vragen en start dan zelf het geluid. Met tijd hoor je alles één keer, behalve deel 4: dat hoor je twee keer."
+  - id: skriva
+    skill: write
+    title: Skriva
+    nl: schrijven
+    minutes: 90
+    intro: "Eén samenhangende tekst van 350 tot 400 woorden, zonder woordenboek. De app geeft geen cijfer: na het inleveren beoordeel je de tekst zelf met een lijst en een voorbeeldtekst."
+  - id: tala
+    skill: speak
+    title: Tala
+    nl: spreken
+    minutes: 25
+    intro: "Twee opdrachten die je hardop doet, het liefst met iemand anders. De app neemt niets op en geeft geen cijfer: daarna beoordeel je jezelf met een lijst."
+  - id: sprak
+    skill: language
+    title: Språk
+    nl: grammatica en woorden
+    minutes: 20
+    extra: true
+    intro: "Extra onderdeel: Swedex toetst grammatica niet apart. Twintig vragen die laten zien welke uitleg je nog eens moet lezen."
+
+# Self-assessment. Based on what Swedex says it assesses and on the B2 column of the European grid (see the docs).
+checks:
+  skriva:
+    - { id: opdracht, text: "Mijn tekst doet alles wat de opdracht vraagt: inleiding, vergelijkingen, eigen gedachten en een slot dat samenvat." }
+    - { id: lengte, text: "Mijn tekst heeft 350 tot 400 woorden." }
+    - { id: standpunt, text: "Ik geef argumenten voor én tegen, en het is duidelijk wat ik zelf vind." }
+    - { id: details, text: "Ik werk mijn punten uit met voorbeelden of details." }
+    - { id: samenhang, text: "Elke alinea heeft één onderwerp, en verbindingswoorden (dessutom, däremot, eftersom) laten het verband zien." }
+    - { id: variatie, text: "Ik herhaal niet steeds dezelfde woorden, en ik wissel korte zinnen af met zinnen met een bijzin." }
+    - { id: grammatica, text: "Ik heb nagekeken: werkwoord op plaats 2, inte in de bijzin, en/ett en de uitgangen. Wat er nog fout is, maakt de tekst niet onduidelijk." }
+    - { id: toon, text: "De toon past bij een zakelijke tekst voor lezers die ik niet ken." }
+  tala:
+    - { id: opdracht, text: "Ik heb bij elke opdracht verteld wat er gevraagd werd." }
+    - { id: mening, text: "Ik heb mijn mening gegeven en uitgelegd waarom." }
+    - { id: beidekanten, text: "Ik heb ook voordelen en nadelen of een andere mening genoemd." }
+    - { id: tempo, text: "Ik kon doorpraten zonder lange stiltes." }
+    - { id: omschrijven, text: "Als ik een woord niet wist, heb ik het omschreven." }
+    - { id: grammatica, text: "Mijn fouten maakten niet onduidelijk wat ik bedoelde." }
+    - { id: uitspraak, text: "Iemand die alleen Zweeds spreekt, zou mij kunnen volgen." }
