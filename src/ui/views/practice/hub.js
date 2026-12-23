@@ -5,6 +5,7 @@ import { crumbs } from '../../shared.js';
 import { srsStats, getTest } from '../../../app/progress.js';
 import { available, plural, chapterChips, streakText, dueCount } from './common.js';
 import { exams } from '../../../app/exam.js';
+import { levelTestState } from './level-test.js';
 import { openMistakes } from '../../../app/course-progress.js';
 
 export function viewPracticeHub() {
@@ -39,6 +40,7 @@ export function viewPracticeHub() {
       chapterChips(available().filter((c) => c.vocab?.length), (c) => `#/k/${c.chapter}/kaarten`)),
     h('section', { class: 'block' },
       h('h2', {}, 'Toetsen'),
+      h('div', { class: 'tools' }, tool('#/niveautoets', 'Niveautoets', levelTestState().title)),
       h('p', { class: 'muted' }, 'Twintig vragen per hoofdstuk, zonder tips, met een rapport per onderwerp.'),
       chapterChips(available(), (c) => `#/k/${c.chapter}/toets`, (c) => {
         const t = getTest(c.chapter);

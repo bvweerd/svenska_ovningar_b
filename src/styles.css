@@ -925,3 +925,12 @@ details.vw-ch summary { cursor: pointer; font-weight: 600; }
 @media (min-width: 1000px) {
   .exam .reading-layout .passage { top: 124px; max-height: calc(100vh - 140px); }
 }
+/* Level test: one question at a time, and the result per chapter. */
+.small-title { font-size: 1.2rem; margin: 8px 0 0; }
+.level-test .score .progress { margin-top: 4px; }
+.level-test .item:focus { outline: none; }
+.level-test .item { margin-top: 6px; scroll-margin-top: 120px; }
+.level-advice { padding-right: 18px; }
+.level-advice h2 { font-size: 1.3rem; }
+.level-list .badge:not(.good, .mid) { background: var(--surface-2); color: var(--muted); }
+.block .tools + .muted { margin-top: 16px; }

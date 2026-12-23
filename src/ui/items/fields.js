@@ -79,7 +79,7 @@ export function lockInputs(root) {
 
 /** Sentence field (typing or word tiles) with checking; shared by translating, transforming, listening etc. */
 export function sentenceField(spec, ctx, { label, source, prefill, topic, placeholder, also = false } = {}) {
-  const field = sentenceInput(spec, { label, source, prefill, placeholder, textInput, onComplete: () => ctx.ready?.() });
+  const field = sentenceInput(spec, { label, source, prefill, placeholder, typed: ctx.typed, textInput, onComplete: () => ctx.ready?.() });
   let said = null;
   return {
     field,

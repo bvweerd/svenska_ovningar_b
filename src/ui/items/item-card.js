@@ -10,7 +10,8 @@ const GENERIC_WRONG = 'Nog niet goed.';
 
 /**
  * @param item    the question
- * @param ctx     { topic, findTopic(topic) → {card, href}, ref?: { ch, ex, idx } (for error reports) }
+ * @param ctx     { testMode (one attempt, no help), dontKnow (with a button "Weet ik niet"), typed (see tiles.js), topic,
+ *                  findTopic(topic) → {card, href}, ref?: { ch, ex, idx } (for error reports) }
  * @param onDone  callback({ firstTry, revealed, neutral, typed, share, fields, answered })
  */
 export function itemCard(item, ctx, number, onDone, label) {
@@ -44,9 +45,10 @@ export function itemCard(item, ctx, number, onDone, label) {
     ? h('button', { type: 'button', class: 'btn ghost small skip-btn', title: 'Deze vraag komt aan het eind van de ronde terug' },
         item.type === 'listen' ? 'Nu niet luisteren' : 'Later')
     : null;
+  const dontKnowBtn = ctx.dontKnow ? h('button', { type: 'button', class: 'btn ghost small' }, 'Weet ik niet') : null;
   // Questions with the Controleer button keep a button row of the same height, also when the button
   // disappears afterwards: then the rest of the page does not shift.
-  const actions = h('div', { class: selfChecking(item) ? 'actions' : 'actions keep' }, checkBtn, hintBtn, revealBtn, skipBtn);
+  const actions = h('div', { class: selfChecking(item) ? 'actions' : 'actions keep' }, checkBtn, hintBtn, revealBtn, skipBtn, dontKnowBtn);
   // Tapping a button does not take the cursor out of the text field: on a phone the keyboard then stays open and
   // the screen does not shift.
   for (const b of [checkBtn, hintBtn]) {
@@ -86,6 +88,7 @@ export function itemCard(item, ctx, number, onDone, label) {
     revealBtn.hidden = true;
     if (hintBtn) hintBtn.hidden = true;
     if (skipBtn) skipBtn.hidden = true;
+    if (dontKnowBtn) dontKnowBtn.hidden = true;
     card.classList.add(revealed ? 'is-revealed' : 'is-done');
     // Afterwards: listen to the correct sentence (if the browser can read aloud). Answered correctly with another
     // sentence than the example: the learner's sentence (issue #99).
@@ -178,6 +181,12 @@ export function itemCard(item, ctx, number, onDone, label) {
 
   checkBtn.addEventListener('click', check);
   skipBtn?.addEventListener('click', () => ctx.onSkip(card));
+  dontKnowBtn?.addEventListener('click', () => {
+    if (finished) return;
+    r.reveal();
+    show('info', h('p', {}, 'Geen probleem. Dit is het goede antwoord.'));
+    finish(true);
+  });
   hintBtn?.addEventListener('click', () => {
     hadError = true;
     r.noteHelp?.();

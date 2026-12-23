@@ -4,7 +4,7 @@ import { test, expect, chapter, hasExams } from './fixtures.js';
 
 const PAGES = {
   start: '/', chapter: `/k/${chapter}`, mix: `/k/${chapter}/mix`, test: `/k/${chapter}/toets`, placement: `/k/${chapter}/instap`,
-  flashcards: `/k/${chapter}/kaarten`, print: `/k/${chapter}/print`, grammar: '/grammatica', practice: '/oefenen',
+  flashcards: `/k/${chapter}/kaarten`, print: `/k/${chapter}/print`, grammar: '/grammatica', practice: '/oefenen', 'level test': '/niveautoets',
   'daily review': '/oefenen/herhaling', verbs: '/oefenen/werkwoorden', dictation: '/oefenen/luisteren', games: '/oefenen/spel',
   progress: '/voortgang', statistics: '/statistieken', badges: '/prestaties', settings: '/instellingen', listening: '/luisteren',
   about: '/over', method: '/verantwoording', 'unknown page': '/bestaat-niet',

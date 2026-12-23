@@ -90,6 +90,31 @@ describe('pages with buttons', () => {
     }
   });
 
+  it('level test: from the start to the result, without a trace in the progress', async () => {
+    const { progressSnapshot } = await import('../src/app/progress.js');
+    const without = () => { const { levelTest, ...rest } = progressSnapshot(); return rest; };
+    const before = without();
+    const el = await go('/niveautoets');
+    const press = (text) => [...el.querySelectorAll('button')].find((b) => b.textContent === text && !b.hidden).click();
+    press('Begin de toets');
+    for (let i = 0; i < 4; i++) {
+      press('Weet ik niet');
+      expect(el.querySelector('article.item').classList.contains('is-revealed')).toBe(true);
+      press(i < 3 ? 'Volgende vraag' : 'Naar de uitslag');
+    }
+    expect(el.querySelector('h1').textContent).toBe('Uitslag van de niveautoets');
+    expect(el.textContent).toContain('geen officieel taalniveau');
+    expect(without()).toEqual(before);
+    expect((await go('/')).textContent).toContain('Uitslag van');
+    // Start again halfway: the question "are you sure" gets "no" here, so the test stays where it was.
+    await go('/niveautoets');
+    press('Toets opnieuw doen');
+    press('Weet ik niet');
+    press('Volgende vraag');
+    press('Opnieuw beginnen');
+    expect(el.textContent).toContain('Vraag 2');
+  });
+
   it('daily review, mix, mistakes, verbs and dictation', async () => {
     for (const p of ['/oefenen/herhaling', `/k/${first().chapter}/mix`, `/k/${first().chapter}/fouten`, '/herhalen', '/oefenen/werkwoorden', '/oefenen/luisteren']) {
       const el = await go(p);

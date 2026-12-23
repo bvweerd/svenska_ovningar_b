@@ -23,6 +23,7 @@ import { viewPlacement } from './views/practice/placement.js';
 import { viewExamHub, viewExam } from './views/exam/hub.js';
 import { viewExamPart } from './views/exam/part.js';
 import { examById, partById } from '../app/exam.js';
+import { viewLevelTest } from './views/practice/level-test.js';
 import { viewGames, viewGame, GAMES } from './views/practice/games.js';
 
 /** Route within a chapter: only if the chapter exists and is open. */
@@ -45,6 +46,7 @@ export const routes = [
   { path: '/herhalen', view: () => viewWeakAll() },
   { path: '/prestaties', view: () => viewBadges(), refresh: true },
   { path: '/statistieken', view: () => viewStats(), refresh: true },
+  { path: '/niveautoets', view: ({ signal }) => viewLevelTest({ signal }) },
   { path: '/oefenen', view: () => viewPracticeHub(), refresh: true },
   { path: '/oefenen/herhaling', view: ({ query }) => viewDaily({ query }) },
   { path: '/oefenen/werkwoorden', view: () => viewVerbTrainer() },

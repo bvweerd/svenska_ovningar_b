@@ -9,12 +9,15 @@ import { chapterProgress, canDoStatus } from '../../app/progress.js';
 import { continueTarget } from '../../app/course-progress.js';
 import { chapterHue } from '../components/chapter.js';
 import { badgeSummary } from './badges.js';
+import { levelTestState } from './practice/level-test.js';
 
 export function viewHome() {
   document.title = 'Svenska övningar';
   const last = continueTarget();
   const open = course.filter((c) => c.available);
-  const first = open[0];
+  const level = levelTestState();
+  // Begin where the level test says, if that was done.
+  const first = level.start ?? open[0];
   // Progress over all chapters, only if something has been done.
   // As a sentence, not as a bar: after a few exercises a bar over all material is still at 0%.
   // Calculate once per chapter: for the total and for the card of the chapter.
@@ -30,7 +33,8 @@ export function viewHome() {
       // First visit: a clear button to start right away, even before the explanation.
       !last && first
         ? h('div', { class: 'actions hero-actions' },
-            h('a', { class: 'btn primary', href: `#/k/${first.chapter}` }, `Begin met ${first.title.toLowerCase()}: ${splitTheme(first.theme).name}`))
+            h('a', { class: 'btn primary', href: `#/k/${first.chapter}` }, `Begin met ${first.title.toLowerCase()}: ${splitTheme(first.theme).name}`),
+            level.status === 'new' ? h('a', { class: 'btn ghost', href: '#/niveautoets' }, 'Ken je al wat Zweeds? Doe de niveautoets') : null)
         : null,
       totals.done
         ? h('p', { class: 'overall' }, totals.completed
@@ -47,6 +51,7 @@ export function viewHome() {
       : null,
     homeNotices(),
     h('div', { class: 'today' },
+      level.status === 'busy' ? levelCard(level) : null,
       (() => {
         const due = dueCount();
         return h('a', { class: 'continue alt', href: due ? '#/oefenen/herhaling' : '#/oefenen' },
@@ -64,6 +69,7 @@ export function viewHome() {
               h('span', { class: 'streak-line' }, 'Wat je beheerst, doelen, toetsen en oefendagen.'));
           })()
         : null,
+      level.status === 'done' || (level.status === 'new' && last) ? levelCard(level) : null,
     ),
     (levels.length ? levels : [{ id: null }]).map((lv) => [
       lv.id ? h('div', { class: 'level-head' }, h('h2', {}, lv.title), lv.intro ? h('p', { class: 'muted' }, lv.intro) : null) : null,
@@ -88,6 +94,10 @@ export function viewHome() {
     )]),
   );
 }
+
+/** The level test: continue it, see the last result, or do it. */
+const levelCard = ({ title, text }) => h('a', { class: 'continue alt', href: '#/niveautoets' },
+  h('span', { class: 'eyebrow' }, 'Niveautoets'), h('strong', {}, title), h('span', { class: 'streak-line' }, text));
 
 /** " · 1 van 3 doelen" (1 of 3 goals) if a goal has been achieved. */
 function goalsLine(ch) {

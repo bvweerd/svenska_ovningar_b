@@ -42,7 +42,7 @@ afterEach(() => {
 });
 
 const STATIC = ['/', '/over', '/verantwoording', '/voortgang', '/instellingen', '/koppel', '/koppel/abcd', '/luisteren', '/grammatica', '/herhalen',
-  '/prestaties', '/statistieken', '/oefenen', '/oefenen/herhaling', '/oefenen/werkwoorden', '/oefenen/luisteren', '/oefenen/spel', '/bestaat-niet'];
+  '/prestaties', '/statistieken', '/oefenen', '/oefenen/herhaling', '/oefenen/werkwoorden', '/oefenen/luisteren', '/oefenen/spel', '/niveautoets', '/bestaat-niet'];
 
 describe('every page is drawn', () => {
   for (const path of STATIC) {

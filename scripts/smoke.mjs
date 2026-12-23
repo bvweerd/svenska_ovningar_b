@@ -48,7 +48,7 @@ async function session(scheme, visit) {
 }
 
 const PAGES = ['/', '/over', '/verantwoording', '/luisteren', '/grammatica', '/herhalen', '/prestaties', '/statistieken', '/oefenen', '/oefenen/herhaling', '/oefenen/werkwoorden',
-  '/oefenen/luisteren', '/oefenen/spel', '/koppel/abcd', '/bestaat-niet'];
+  '/oefenen/luisteren', '/oefenen/spel', '/niveautoets', '/koppel/abcd', '/bestaat-niet'];
 
 for (const scheme of ['light', 'dark']) {
   await session(scheme, async (page, go) => {
