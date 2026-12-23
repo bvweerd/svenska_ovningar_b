@@ -1,6 +1,6 @@
 // @vitest-environment happy-dom
 // Regression tests for faults found in the review of December 2026.
-import { describe, it, expect, beforeAll, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, beforeEach, vi } from 'vitest';
 import './helpers/external-scripts.js';
 import { pageBody } from './helpers/page-body.js';
 
@@ -16,6 +16,9 @@ async function go(hash) {
   await new Promise((r) => setTimeout(r, 0));
   return app();
 }
+
+// The letter bar hides 150 ms after a field loses the focus: let that timer run while the page still exists.
+afterAll(() => new Promise((r) => setTimeout(r, 200)));
 
 beforeAll(async () => {
   document.body.innerHTML = body;
