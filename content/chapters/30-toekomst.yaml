@@ -445,7 +445,7 @@ sections:
           - { id: 6z2m, type: gap, topic: nagon-ingen, text: "Jag har inte hört ___.", gaps: [{ answers: ["något", "någonting"] }] }
           - { id: bx8u, type: gap, topic: jamforelse, text: "Ju äldre man blir, ___ klokare blir man.", gaps: [{ answers: ["desto", "ju"] }] }
           - { id: 5z5k, type: gap, topic: nominalisering, text: "utveckla → ___", gaps: [{ answers: ["en utveckling"] }] }
-          - { id: n2e8, type: transform, topic: utbrytning, prompt: "**Klimatet** är den största frågan.", answers: ["Det är klimatet som är den största frågan."] }
+          - { id: n2e8, type: transform, topic: utbrytning, task: "Leg nadruk op het **vetgedrukte** deel met *det är/var … som*.", prompt: "**Klimatet** är den största frågan.", answers: ["Det är klimatet som är den största frågan."] }
           - { id: 2hp8, type: mc, topic: framtid-b2, prompt: "Wat betekent *Priserna väntas stiga nästa år*?", options: ["Men verwacht dat de prijzen volgend jaar stijgen.", "De prijzen wachten tot volgend jaar.", "De prijzen zijn vorig jaar gestegen."], answer: 0, tip: "väntas = wordt verwacht (lijdende vorm, vgl. man väntar sig att …): men verwacht dat de prijzen stijgen." }
 
   - id: eindtoets
@@ -463,18 +463,18 @@ sections:
           - { id: 8rha, type: transform, topic: particip-konstruktion, prompt: "metoden som forskarna utvecklade", task: "Begin met: den av forskarna …", answers: ["den av forskarna utvecklade metoden"] }
           - { id: dm4q, type: gap, topic: particip-konstruktion, text: "ett snabbt ___ (växa) problem", gaps: [{ answers: ["växande"] }] }
           - { id: q35e, type: mc, topic: nominalfras, prompt: "Welke formulering is voorzichtig?", options: ["Resultaten tyder på att …", "Studien bevisar att …", "Det är helt klart att …", "Alla vet att …"], answer: 0 }
-          - { id: 9v37, type: transform, topic: utbrytning, prompt: "**Min syster** hittade vraket.", answers: ["Det var min syster som hittade vraket."] }
+          - { id: 9v37, type: transform, topic: utbrytning, task: "Leg nadruk op het **vetgedrukte** deel met *det är/var … som*.", prompt: "**Min syster** hittade vraket.", answers: ["Det var min syster som hittade vraket."] }
           - { id: 9dh6, type: gap, topic: argumentation, text: "Det är inte ett straff, ___ en möjlighet.", gaps: [{ answers: ["utan"], options: ["utan", "men", "eller"], shuffle: false }] }
           - { id: saha, type: gap, topic: argumentation, text: "___ kan det låta dyrt, men det lönar sig.", gaps: [{ answers: ["Visserligen"], options: ["Visserligen", "Därför", "Slutligen"], shuffle: false }] }
           - { id: ye37, type: gap, topic: register, text: "Jag såg ___ på stationen.", gaps: [{ answers: ["dem"], options: ["de", "dem"], shuffle: false }] }
           - { id: xdfb, type: mc, topic: idiom, prompt: "*Det är ingen ko på isen* betekent:", options: ["Er is geen haast.", "Het is glad buiten.", "Er is een probleem.", "Het is te koud."], answer: 0 }
           - { id: wjfk, type: gap, topic: register, text: "Vi har ___ din ansökan. (formeel)", gaps: [{ answers: ["erhållit"], options: ["erhållit", "fått tag på", "kollat"], shuffle: false }] }
           - { id: bgrg, type: transform, topic: bisats-adverb, prompt: "Han kom inte heller.", task: "Hon sa att …", answers: ["Hon sa att han inte heller kom."] }
-          - { id: zbuf, type: transform, topic: fundament, prompt: "Många turister finns på museet.", answers: ["Det finns många turister på museet."] }
+          - { id: zbuf, type: transform, topic: fundament, task: "Begin met: det …", prompt: "Många turister finns på museet.", answers: ["Det finns många turister på museet."] }
           - { id: yrse, type: gap, topic: bisats-adverb, text: "Vasa ___ (segla) bara 1 300 meter när det sjönk.", gaps: [{ answers: ["hade seglat"] }] }
-          - { id: n2s3, type: transform, topic: framtid-b2, prompt: "Man väntar sig att priserna stiger.", answers: ["Priserna {väntas|förväntas} stiga."] }
+          - { id: n2s3, type: transform, topic: framtid-b2, task: "Begin met: priserna …", prompt: "Man väntar sig att priserna stiger.", answers: ["Priserna {väntas|förväntas} stiga."] }
           - { id: abx5, type: gap, topic: framtid-b2, text: "Om tio år kommer jag ___ flyttat.", gaps: [{ answers: ["att ha"] }] }
-          - { id: 65mx, type: transform, topic: subjunktioner-b1, prompt: "Det regnade. Vi gick ut ändå. (trots att)", answers: ["Trots att det regnade[,] gick vi ut.", "Vi gick ut[,] trots att det regnade."] }
+          - { id: 65mx, type: transform, topic: subjunktioner-b1, task: "Maak er één zin van met het voegwoord.", prompt: "Det regnade. Vi gick ut ändå. (trots att)", answers: ["Trots att det regnade[,] gick vi ut.", "Vi gick ut[,] trots att det regnade."] }
           - { id: 6yth, type: gap, topic: bestamd-utan-artikel, text: "Vi ses nästa ___.", gaps: [{ answers: ["vecka"], options: ["vecka", "veckan"], shuffle: false }] }
 
 vocab:

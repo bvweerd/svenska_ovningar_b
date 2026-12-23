@@ -497,7 +497,7 @@ sections:
           - { id: n9m6, type: gap, topic: deponens, text: "Det ___ (finnas) ingen återvinningsstation i närheten.", gaps: [{ answers: ["finns"] }] }
           - { id: kxk2, type: gap, topic: villkor, text: "Om alla ___ (sortera) sina sopor, skulle vi spara mycket energi.", gaps: [{ answers: ["sorterade"] }] }
           - { id: rmky, type: gap, topic: indirekt-fraga, text: "Vet du ___ hämtar soporna?", gaps: [{ answers: ["vem som"], options: ["vem som", "vem", "vad som"], shuffle: false }] }
-          - { id: qrk9, type: transform, topic: nagon-ingen, prompt: "Jag har köpt något.", answers: ["Jag har inte köpt {något|någonting}."] }
+          - { id: qrk9, type: transform, topic: nagon-ingen, task: "Maak de zin ontkennend.", prompt: "Jag har köpt något.", answers: ["Jag har inte köpt {något|någonting}."] }
           - { id: sgmj, type: gap, topic: man-en-ens, text: "___ måste sortera plasten och pappret i olika kärl.", gaps: [{ answers: ["Man"], options: ["Man", "En", "Ens"], shuffle: false }] }
           - { id: 9yyj, type: gap, topic: nagon-ingen, text: "Vi har inte ___ kompost i trädgården.", gaps: [{ answers: ["någon"], options: ["någon", "ingen", "några"], shuffle: false }] }
           - { id: q6yn, type: transform, topic: villkor, task: "Maak de voorwaarde denkbeeldig, met skulle.", prompt: "Om vi cyklar mer, minskar utsläppen.", answers: ["Om vi cyklade mer[,] skulle utsläppen minska.", "Om vi skulle cykla mer[,] skulle utsläppen minska."] }

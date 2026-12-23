@@ -495,7 +495,7 @@ sections:
           - { id: zjd4, type: gap, topic: dar-dit-vars, text: "Det är kontoret ___ jag ska gå i morgon.", gaps: [{ answers: ["dit"], options: ["där", "dit", "vars"], shuffle: false, tip: "gå = beweging naartoe: dit." }] }
           - { id: xsma, type: translate, topic: partikelverb, prompt: "Ik herkende de ambtenaar niet.", answers: ["Jag kände inte igen {handläggaren|tjänstemannen|tjänstepersonen}."] }
           - { id: xgpc, type: gap, topic: deponens, text: "Vi ___ (träffas) på en kurs för tre år sedan.", gaps: [{ answers: ["träffades"] }] }
-          - { id: mdv9, type: transform, topic: relativ-som, prompt: "Jag fick ett brev. Jag förstod inte brevet.", answers: ["Jag fick ett brev [som ]jag inte förstod."], feedback: [{ contains: "förstod inte", tip: "In de bijzin staat inte vóór het werkwoord: som jag inte förstod." }] }
+          - { id: mdv9, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Jag fick ett brev. Jag förstod inte brevet.", answers: ["Jag fick ett brev [som ]jag inte förstod."], feedback: [{ contains: "förstod inte", tip: "In de bijzin staat inte vóór het werkwoord: som jag inte förstod." }] }
           - { id: 9u8g, type: gap, topic: deponens, text: "Vi ___ (trivas) mycket bra i det nya bostadsområdet.", gaps: [{ answers: ["trivs"] }] }
           - { id: dw4u, type: gap, topic: myndighetssprak, text: "___ kontakta oss om du har frågor om ditt beslut.", gaps: [{ answers: ["Vänligen"], options: ["Vänligen", "Typ", "Tja"], shuffle: false }] }
           - { id: wjve, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Jag har fått ett brev. Det kom från Migrationsverket.", answers: ["Jag har fått ett brev som kom från Migrationsverket."] }

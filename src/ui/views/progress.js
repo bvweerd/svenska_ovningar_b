@@ -68,7 +68,7 @@ function progressTools() {
       h('button', { type: 'button', class: 'btn ghost', onclick: () => file.click() }, 'Importeren'),
       h('button', { type: 'button', class: 'btn ghost', onclick: () => {
         const linked = getCode();
-        if (!confirm(linked ? 'Alle voortgang op dit apparaat wissen? Dit apparaat wordt dan ook ontkoppeld; op je andere apparaten blijft de voortgang staan.' : 'Alle voortgang wissen? Dit kun je niet ongedaan maken. Wil je de voortgang bewaren, kies dan eerst Exporteren.')) return;
+        if (!confirm(linked ? 'Alle voortgang op dit apparaat wissen, ook je eigen teksten? Dit apparaat wordt dan ook ontkoppeld; op je andere apparaten blijft de voortgang staan.' : 'Alle voortgang en je eigen teksten wissen? Dit kun je niet ongedaan maken. Wil je de voortgang bewaren, kies dan eerst Exporteren.')) return;
         if (linked) forgetCode();
         resetProgress();
         toast('Voortgang gewist.');

@@ -3,6 +3,7 @@ import { h } from '../dom.js';
 import { inline } from '../md.js';
 import { shuffle } from '../../core/content/build.js';
 import { checkFree, freeHelp } from '../../core/check/grade.js';
+import { savedText, saveText } from '../../app/texts.js';
 import { prompt, fieldChars, textInput, lockInputs, sentenceField, fieldsItem, sentenceLock } from './fields.js';
 
 // ---------- Gaps ----------
@@ -85,8 +86,19 @@ export function table(item, ctx) {
 // The last, optional step of a writing task (after the checked steps before it). The app does not judge the text:
 // no ticks, no verdict. "Hulp" (help) lists what it could contain (minWords, require); after "Klaar" (done) or
 // "Toon voorbeeld" (show example) the example answer follows.
-export function free(item) {
+export function free(item, ctx) {
   const area = h('textarea', { class: 'answer-input free', rows: 6, lang: 'sv', spellcheck: false, 'aria-label': 'Jouw tekst' });
+  const key = item.id && ctx?.ref ? `${ctx.ref.ch}/${item.id}` : null;
+  const kept = h('p', { class: 'muted small', role: 'status' });
+  const before = key && savedText(key);
+  if (before) {
+    area.value = before.text;
+    kept.textContent = `Je tekst van ${new Date(before.at).toLocaleDateString('nl-NL', { day: 'numeric', month: 'long' })}, bewaard op dit apparaat.`;
+  }
+  if (key) area.addEventListener('input', () => {
+    const text = saveText(key, area.value) ? 'Je tekst wordt bewaard op dit apparaat.' : 'Je browser kan je tekst niet bewaren: kopieer hem voordat je weggaat.';
+    if (kept.textContent !== text) kept.textContent = text;
+  });
   const tips = freeHelp(item);
   const help = tips.length ? h('details', { class: 'help' }, h('summary', {}, 'Hulp'), h('ul', {}, tips.map((t) => h('li', {}, t)))) : null;
   const model = item.model ? h('details', { class: 'model' }, h('summary', {}, 'Voorbeeldantwoord'), h('p', { lang: 'sv' }, item.model)) : null;
@@ -96,7 +108,7 @@ export function free(item) {
   };
   const el = h('div', {},
     h('p', { class: 'muted optional' }, 'Vrij schrijven, mag je overslaan. De app kijkt dit niet na: vergelijk je tekst met het voorbeeld.'),
-    prompt(item.prompt), help, area, model);
+    prompt(item.prompt), help, area, kept, model);
   return {
     el,
     check() {

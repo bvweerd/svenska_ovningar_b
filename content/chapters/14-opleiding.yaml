@@ -560,8 +560,8 @@ sections:
         items:
           - { id: 6xpf, type: gap, topic: passiv-s, text: "Ansökan måste ___ (skicka) före fredag.", gaps: [{ answers: ["skickas"] }] }
           - { id: he35, type: gap, topic: passiv-s, text: "Skolan ___ (bygga) på 1960-talet.", gaps: [{ answers: ["byggdes"] }] }
-          - { id: yhf4, type: transform, topic: relativ-som, prompt: "Jag har en lärare. Hon kommer från Iran.", answers: ["Jag har en lärare som kommer från Iran."] }
-          - { id: wb8t, type: transform, topic: relativ-som, prompt: "Det är en kurs. Den kräver inte förkunskaper.", answers: ["Det är en kurs som inte kräver förkunskaper."], feedback: [{ contains: "som kräver inte", tip: "In een bijzin staat inte vóór het werkwoord." }] }
+          - { id: yhf4, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Jag har en lärare. Hon kommer från Iran.", answers: ["Jag har en lärare som kommer från Iran."] }
+          - { id: wb8t, type: transform, topic: relativ-som, task: "Maak er één zin van met som.", prompt: "Det är en kurs. Den kräver inte förkunskaper.", answers: ["Det är en kurs som inte kräver förkunskaper."], feedback: [{ contains: "som kräver inte", tip: "In een bijzin staat inte vóór het werkwoord." }] }
           - { id: 6nay, type: gap, topic: passiv-bli, text: "Biljetterna blev ___ (sälja) på en timme.", gaps: [{ answers: ["sålda"] }] }
           - { id: p3vh, type: mc, topic: particip, prompt: "Det var en ___ bok.", options: ["spännande", "spänd", "spännad"], answer: 0 }
           - { id: 2jwh, type: gap, topic: relativ-som, text: "Kursen ___ jag går på börjar klockan åtta varje morgon.", gaps: [{ answers: ["som"], options: ["som", "vars", "där"], shuffle: false }] }
