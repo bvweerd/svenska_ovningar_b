@@ -14,11 +14,12 @@ const MAX_DISTRACTORS = 3;
 export const getInputMode = () => getPref('input', 'auto');
 export const setInputMode = (m) => setPref('input', m);
 
-function useTiles() {
+/** typed: this question is about writing the words yourself; tiles only if the learner chose them. */
+function useTiles({ typed } = {}) {
   const mode = getInputMode();
   if (mode === 'tiles') return true;
   if (mode === 'type') return false;
-  return isTouch();
+  return !typed && isTouch();
 }
 
 // The first word gets a small letter, so that the capital does not give away which word comes first. Except names:
@@ -92,14 +93,14 @@ const live = new Set();
 
 /**
  * Input field for a sentence. spec: { answers, feedback? }.
- * opts: { label, source (source sentence for distractors), prefill, onComplete, textInput(spec, opts) }
+ * opts: { label, source (source sentence for distractors), prefill, typed (see useTiles), onComplete, textInput(spec, opts) }
  */
 export function sentenceInput(spec, opts) {
   const wrap = h('div', { class: 'sentence-input' });
   let impl;
   let locked = false;
   const build = () => {
-    impl = useTiles() && isSentence(spec.answers) ? tileImpl(spec, opts) : typedImpl(spec, opts);
+    impl = useTiles(opts) && isSentence(spec.answers) ? tileImpl(spec, opts) : typedImpl(spec, opts);
     const switchLink = isSentence(spec.answers)
       ? h('button', {
           type: 'button',
@@ -120,7 +121,7 @@ export function sentenceInput(spec, opts) {
   const self = {
     follow() {
       if (!wrap.isConnected) return void live.delete(self);
-      if (locked || impl.kind === (useTiles() ? 'tiles' : 'type')) return;
+      if (locked || impl.kind === (useTiles(opts) ? 'tiles' : 'type')) return;
       if ((impl.value() ?? '').trim() !== (opts.prefill ?? '').trim()) return; // already filled in: leave it
       build();
     },

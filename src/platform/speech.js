@@ -164,7 +164,7 @@ export const isSpeaking = (id) => current?.id === id;
 
 /**
  * Reads Swedish text aloud. Returns a Promise that resolves when everything has been read (or stopped).
- * opts: { rate, id, onEnd, onSentence(i) }
+ * opts: { rate, pitch, voice, id, onEnd, onSentence(i) }
  */
 export function speak(text, opts = {}) {
   if (!speechSupported()) return Promise.resolve(false);
@@ -172,7 +172,7 @@ export function speak(text, opts = {}) {
   const s = synth();
   const my = ++token;
   const sentences = splitSentences(text);
-  const voice = chosenVoice();
+  const voice = opts.voice ?? chosenVoice();
   const rate = opts.rate ?? getRate();
   current = { id: opts.id ?? text, onEnd: opts.onEnd };
   return new Promise((resolve) => {

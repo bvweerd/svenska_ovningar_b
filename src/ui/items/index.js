@@ -1,5 +1,5 @@
 // Register of renderers per item type. Each renderer returns:
-//   { el, check() → result, reveal(), lock() }
+//   { el, check() → result, reveal(), lock() }     (mc, truefalse and gap also: answer() and restore(value), for the exam)
 // A result with { correct: true, advance: true } means: next phase of the same question.
 // The pure side of each type (checking, answer hash, checking help) is in core/items/.
 import { h, isTouch, scrollBehavior } from '../dom.js';

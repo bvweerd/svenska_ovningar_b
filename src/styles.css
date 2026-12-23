@@ -889,3 +889,45 @@ details.vw-ch summary { cursor: pointer; font-weight: 600; }
 .bh-lines .l5 { stroke: var(--l5); } .bh-line-key.l5, .bh-ends .t5 { background: none; border-color: var(--l5); } .bh-line-key.l5 { background: var(--l5); }
 .bh-lines .l6 { stroke: var(--l6); } .bh-line-key.l6, .bh-ends .t6 { background: none; border-color: var(--l6); } .bh-line-key.l6 { background: var(--l6); }
 .bh-lines .l7 { stroke: var(--l7); } .bh-line-key.l7, .bh-ends .t7 { background: none; border-color: var(--l7); } .bh-line-key.l7 { background: var(--l7); }
+
+/* ---------- Mock exam ---------- */
+.exam h1:focus { outline: none; }
+.exam-notice { padding-right: 18px; margin-top: 24px; }
+.exam-official, .exam-parts { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.exam-official h3, .exam-official p { margin: 0 0 6px; }
+.exam-official h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.exam-official ul { margin: 0; padding-left: 1.2em; }
+.exam-official li a { display: inline-block; padding: 4px 0; }
+.exam-parts .item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; }
+.exam-parts .item > div { flex: 1 1 220px; }
+.exam-parts h2 { margin: 0; font-size: 1.15rem; }
+.exam-parts h2 .muted { font-weight: 400; }
+.exam-parts p { margin: 2px 0; }
+.exam-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; border-bottom: 1px solid var(--line); margin-bottom: 16px; }
+.exam-bar .btn { margin-left: auto; }
+.exam-clock { font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.exam-section { margin: 32px 0; }
+.exam-block { margin: 20px 0 28px; }
+.exam .item-no { width: auto; padding: 0 8px; border-radius: 13px; }
+.exam .passage h3 { margin-top: 0; }
+.exam-line { margin: 4px 0; }
+.exam-audio { margin: 0 0 14px; }
+.exam-audio .speak-btn:disabled { opacity: 0.5; cursor: default; }
+.exam-speaker { font-weight: 600; }
+.exam .passage-toggle { margin: 0 0 14px; }
+.exam .passage-toggle summary { cursor: pointer; color: var(--accent); font-weight: 600; padding: 6px 0; }
+.exam-words { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 12px 0 0; }
+.exam-words li { padding: 2px 10px; border-radius: 999px; background: var(--surface-2); font-size: 0.92rem; }
+.exam-writing textarea { width: 100%; min-height: 50vh; }
+@media (min-width: 1000px) {
+  .exam .reading-layout .passage { top: 124px; max-height: calc(100vh - 140px); }
+}
+/* Level test: one question at a time, and the result per chapter. */
+.small-title { font-size: 1.2rem; margin: 8px 0 0; }
+.level-test .score .progress { margin-top: 4px; }
+.level-test .item:focus { outline: none; }
+.level-test .item { margin-top: 6px; scroll-margin-top: 120px; }
+.level-advice { padding-right: 18px; }
+.level-advice h2 { font-size: 1.3rem; }
+.level-list .badge:not(.good, .mid) { background: var(--surface-2); color: var(--muted); }
+.block .tools + .muted { margin-top: 16px; }

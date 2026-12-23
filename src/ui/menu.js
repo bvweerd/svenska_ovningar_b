@@ -6,7 +6,7 @@ import { splitTheme } from './shared.js';
 import { levels } from '../app/content.js';
 
 // Pages that belong under another menu item.
-const MENU_OF = { herhalen: 'oefenen', statistieken: 'voortgang', prestaties: 'voortgang', koppel: 'voortgang', luisteren: 'instellingen', verantwoording: 'over' };
+const MENU_OF = { herhalen: 'oefenen', niveautoets: 'oefenen', statistieken: 'voortgang', prestaties: 'voortgang', koppel: 'voortgang', luisteren: 'instellingen', verantwoording: 'over' };
 
 export function createMenu(course) {
   const nav = document.getElementById('menu');

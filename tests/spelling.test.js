@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 import { loadChapters } from '../scripts/content-report.mjs';
 import { root } from '../scripts/sibling.mjs';
-import { swedishTexts, unknownWords, loadAllowed, misspelled, hasHunspell } from '../scripts/spelling.mjs';
+import { swedishTexts, unknownWords, loadExams, loadAllowed, misspelled, hasHunspell } from '../scripts/spelling.mjs';
 
 // In CI hunspell is always there (test.yml installs it); there the test fails when it is missing.
 describe.runIf(hasHunspell() || process.env.CI)('spelling of the Swedish (hunspell sv_SE + content/stavning.txt)', () => {
-  const chapters = loadChapters(root);
+  const chapters = [...loadChapters(root), ...loadExams(root)];
 
   it('every word is in the dictionary or in the list of approved words', () => {
     const bad = unknownWords(chapters, loadAllowed());

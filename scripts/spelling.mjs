@@ -4,7 +4,7 @@
 // Usage: npm run spelling                  (unknown words with the place where they were found)
 //        npm run spelling -- --write       (puts all unknown words in content/stavning.txt)
 //
-// Checked: word list (sv, forms, example sentence), texts and all right answers (every variant of
+// Checked: the mock exams (loadExams), word list (sv, forms, example sentence), texts and all right answers (every variant of
 // {a|b} and [..]), sentences of gap/listen/dictation, word tiles and the Swedish task of transform. Not checked:
 // the wrong sentence of find the mistake (it contains the mistake on purpose), error rules and Dutch instructions.
 // That is why these are left out too: text in brackets (outside the word list: it holds the Dutch meaning or a
@@ -18,6 +18,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { spawnSync } from 'node:child_process';
+import * as yaml from 'js-yaml';
 
 import { root } from './sibling.mjs';
 import { loadChapters } from './content-report.mjs';
@@ -49,6 +50,28 @@ export function swedishTexts(ch) {
     for (const it of ex.items ?? []) item(it, `H${ch.chapter} ${ex.id}${it.id ? ` ${it.id}` : ''}`);
   }
   return out;
+}
+
+/**
+ * The mock exams (content/exams/, if this site has them) in the shape of chapters, so that they are checked too: the
+ * texts, the sound, every option, and the tasks and example texts for writing.
+ */
+export function loadExams(repo) {
+  const dir = path.join(repo, 'content', 'exams');
+  if (!fs.existsSync(dir)) return [];
+  const read = (f) => yaml.load(fs.readFileSync(path.join(dir, f), 'utf8'));
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.yaml') && f !== 'format.yaml').sort().map(read).map((exam) => {
+    const texts = (id, list) => ({ id, items: list.filter(Boolean).map((say) => ({ say })) });
+    const exercises = Object.entries(exam.parts).flatMap(([id, part]) => {
+      if (!Array.isArray(part)) return [texts(id, [part.theme, part.task, ...list(part.words), part.item?.model, ...list(part.tasks).flatMap((t) => [t.theme, ...t.points])])];
+      return part.flatMap((s) => s.blocks.map((b) => {
+        const own = b.items.flatMap((it) => [it.prompt, ...list(it.options)]);
+        const ex = texts(`${id} ${s.id}`, [b.title, b.say, ...list(b.lines), ...(id === 'sprak' ? b.items.map((it) => it.prompt) : own)]);
+        return { ...ex, text: b.text, items: [...ex.items, ...b.items.map(({ prompt: _, options: _o, ...it }) => it)] };
+      }));
+    });
+    return { chapter: ` exam ${exam.id}`, sections: [{ exercises }] };
+  });
 }
 
 /** Is hunspell with the Swedish dictionary available? */
@@ -138,7 +161,7 @@ export function unknownWords(chapters, allowed = new Set(), check = misspelled) 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const file = path.join(root, 'content', 'stavning.txt');
   const allowed = loadAllowed(file);
-  const bad = unknownWords(loadChapters(root), allowed);
+  const bad = unknownWords([...loadChapters(root), ...loadExams(root)], allowed);
   if (process.argv.includes('--write')) {
     const words = [...new Set([...allowed, ...[...bad.keys()].map((w) => w.toLowerCase())])].sort((a, b) => a.localeCompare(b, 'sv'));
     const head = '# Swedish words that the dictionary (hunspell sv_SE) does not know, but that have been checked and are right.\n'

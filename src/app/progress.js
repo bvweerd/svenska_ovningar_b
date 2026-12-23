@@ -13,8 +13,10 @@ import * as extras from '../core/progress/extras.js';
 import * as history from '../core/progress/history.js';
 import { mergeStates } from '../core/progress/merge.js';
 import * as placement from '../core/progress/placement.js';
-import { course, practiceEntries } from './content.js';
+import * as level from '../core/progress/level-test.js';
+import { course, openChapters, practiceEntries } from './content.js';
 import { clearTexts } from './texts.js';
+import { clearRuns } from './exam-runs.js';
 
 export const KEY = `${STORAGE_PREFIX}:progress:v2`;
 export const progressStore = createStore({ storage, key: KEY, oldKey: `${STORAGE_PREFIX}:progress:v1` });
@@ -93,6 +95,8 @@ export function saveGame(id, score) {
   return out.record;
 }
 export const getGame = (id) => extras.getGame(load(), id);
+export const saveExam = (key, result) => void update((s) => extras.saveExam(s, key, result));
+export const getExam = (key) => extras.getExam(load(), key);
 export const getPref = (key, fallback) => extras.getPref(load(), key, fallback);
 export const setPref = (key, value) => void update((s) => extras.setPref(s, key, value));
 export const setLast = (href, title) => void update((s) => extras.setLast(s, href, title));
@@ -115,10 +119,28 @@ export function applyPlacement(ch, results) {
   return { passed: out.passed, skipped: out.skipped };
 }
 
+// ---------- Level test over all chapters ----------
+/** { run?, last? } (see core/progress/schema.js) */
+export const levelTest = () => load().levelTest ?? {};
+export const startLevelTest = () => void update((s) => level.startTest(s, openChapters()));
+export const answerLevelTest = (key, ok) => void update((s) => level.answerTest(s, openChapters(), key, ok));
+/** The question to answer now, or null if no test is in progress. → { key, question, number, step, steps }
+ * (step of steps: chapters done) */
+export function levelQuestion() {
+  const before = load();
+  const state = level.resumeTest(before, openChapters());
+  if (state !== before) progressStore.set(state);
+  const question = level.currentQuestion(state, openChapters());
+  if (!question) return null;
+  const { run } = state.levelTest;
+  return { key: run.now, question, number: run.answers.length + 1, step: level.walk(openChapters(), run.answers).verdicts.size, steps: level.testable(openChapters()).length };
+}
+
 // ---------- Reset, convert, export, merge ----------
 export function resetProgress() {
   progressStore.set({ ...schema.empty(), ids: true }, 'reset');
   clearTexts();
+  clearRuns();
 }
 
 /** Convert old progress (by position) to item ids, once. → number converted, or null. */

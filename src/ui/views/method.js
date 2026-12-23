@@ -57,7 +57,7 @@ function content(d) {
       principle('De app kijkt na', 'Je hoeft jezelf nergens te beoordelen. Wat de app niet kan nakijken, is oefenen zonder oordeel.', null),
       principle('Van vorm naar gebruik', 'Per onderwerp eerst herkennen en maken, dan kiezen en mengen, en tot slot gebruiken in een tekst, situatie of schrijfopdracht.', '#strands'),
       principle('Kan-doen-doelen beloven wat de app meet', 'Een doel wordt pas afgevinkt als de vragen erover grotendeels stevig in de herhaling zitten.', '#grammatica'),
-      principle('Instap op niveau', 'Met de instaptoets per hoofdstuk zet je wat je al kunt meteen hoger in de herhaling.', null),
+      principle('Instap op niveau', 'De niveautoets over alle hoofdstukken wijst aan waar je kunt beginnen. Met de instaptoets per hoofdstuk zet je wat je al kunt meteen hoger in de herhaling.', null),
       principle('Uitspraak horen', 'Alles kan worden voorgelezen door de stem van je apparaat. Spreken wordt niet nagekeken.', null),
       principle('Frequente woorden per thema', 'Elk hoofdstuk heeft een thema, met de woorden die je het vaakst nodig hebt, en die woorden komen in de oefeningen en later terug.', '#woorden'),
       principle('Eigen werk', 'Alle zinnen, teksten en uitleg zijn zelf geschreven en door een taalreview gegaan. Er is niets overgenomen uit een lesmethode.', null),

@@ -30,7 +30,7 @@ export function gap(item, ctx) {
           (g.shuffle === false ? g.options : shuffle(g.options)).map((o) => h('option', { value: o }, o)),
         );
       } else {
-        f = textInput(g, { label: `Gat ${i + 1}` });
+        f = textInput(g, { label: g.label ?? `Gat ${i + 1}` });
         // As wide as the longest correct answer (like the size attribute), in ch: then the sentence stays together
         // and does not break over lines as with a wide field.
         f.style.width = `calc(${Math.min(fieldChars(g), 30)}ch + 18px)`;
@@ -107,7 +107,7 @@ export function free(item, ctx) {
     if (model) { model.hidden = false; model.open = true; }
   };
   const el = h('div', {},
-    h('p', { class: 'muted optional' }, 'Vrij schrijven, mag je overslaan. De app kijkt dit niet na: vergelijk je tekst met het voorbeeld.'),
+    ctx?.exam ? null : h('p', { class: 'muted optional' }, 'Vrij schrijven, mag je overslaan. De app kijkt dit niet na: vergelijk je tekst met het voorbeeld.'),
     prompt(item.prompt), help, area, kept, model);
   return {
     el,

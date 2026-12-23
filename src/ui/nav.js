@@ -22,6 +22,7 @@ export function parentOf(href) {
   if (!p.length) return null;
   if (p[0] === 'k' && p.length > 2) return `/k/${p[1]}`;
   if (p[0] === 'oefenen' && p[1] === 'spel' && p[2]) return '/oefenen/spel';
+  if (p[0] === 'oefenen' && p[1] === 'proefexamen' && p[2]) return p[3] ? `/oefenen/proefexamen/${p[2]}` : '/oefenen/proefexamen';
   if (p[0] === 'oefenen' && p[1]) return '/oefenen';
   if (PARENT[p[0]]) return PARENT[p[0]];
   return '/';
