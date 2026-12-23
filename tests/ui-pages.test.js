@@ -2,7 +2,7 @@
 // Pages with many buttons (cards, test, placement test, dictation, progress, statistics): the real app, and
 // then click every button on the page a few times. Confirmation questions get "no", so nothing is
 // erased. Also: the Å Ä Ö bar, the back button in the installed app and the install button.
-import { describe, it, expect, beforeAll, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import './helpers/external-scripts.js';
 import { pageBody } from './helpers/page-body.js';
 
@@ -30,6 +30,9 @@ async function clickAll(root, rounds = 3) {
     }
   }
 }
+
+// The letter bar hides 150 ms after a field loses the focus: let that timer run while the page still exists.
+afterAll(() => new Promise((r) => setTimeout(r, 200)));
 
 beforeAll(async () => {
   document.body.innerHTML = body;

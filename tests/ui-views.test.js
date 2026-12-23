@@ -1,7 +1,7 @@
 // @vitest-environment happy-dom
 // Every page of the site, drawn by the real app (main.js with router, menu and components), like
 // the smoke test does in the browser: no error, a filled page, and a few interactions per page.
-import { describe, it, expect, beforeAll, afterEach, vi } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import './helpers/external-scripts.js';
 import { pageBody } from './helpers/page-body.js';
@@ -22,6 +22,9 @@ async function go(path) {
   await new Promise((r) => setTimeout(r, 0));
   return app();
 }
+
+// The letter bar hides 150 ms after a field loses the focus: let that timer run while the page still exists.
+afterAll(() => new Promise((r) => setTimeout(r, 200)));
 
 beforeAll(async () => {
   document.body.innerHTML = body;
