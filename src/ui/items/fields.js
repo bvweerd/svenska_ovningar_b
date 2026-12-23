@@ -16,7 +16,7 @@ export function displayOrder(item, n) {
 
 /**
  * Question with several text boxes (gaps, table): check per box and fill in the correct answer.
- * Returns { check, reveal, lock } for a renderer.
+ * Returns { check, reveal, lock, answer, restore, mark } for a renderer.
  */
 export function fieldsItem(el, inputs, specs, ctx) {
   return {
@@ -32,6 +32,9 @@ export function fieldsItem(el, inputs, specs, ctx) {
       });
     },
     lock: () => lockInputs(el),
+    answer: () => inputs.map((f) => f.value),
+    restore: (values) => inputs.forEach((f, i) => { f.value = values?.[i] ?? ''; }),
+    mark: (fields) => markFields(inputs, fields),
   };
 }
 

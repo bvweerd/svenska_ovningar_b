@@ -34,6 +34,8 @@ export function mc(item, ctx) {
       radios.forEach((r) => r.parentElement.classList.toggle('ok', Number(r.value) === item.answer));
     },
     lock: () => lockInputs(el),
+    answer: selected,
+    restore: (v) => radios.forEach((r) => { r.checked = Number(r.value) === v; }),
   };
 }
 
@@ -162,5 +164,7 @@ export function truefalse(item, ctx) {
       }
     },
     lock: () => { fix?.field.lock(); lockInputs(el); },
+    answer: value,
+    restore: (v) => { yes.r.checked = v === true; no.r.checked = v === false; },
   };
 }

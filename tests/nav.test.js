@@ -12,6 +12,9 @@ describe('back button in the app: parent page', () => {
     expect(parentOf('#/k/13/toets')).toBe('/k/13');
     expect(parentOf('#/oefenen/herhaling')).toBe('/oefenen');
     expect(parentOf('#/oefenen/spel/snel')).toBe('/oefenen/spel');
+    expect(parentOf('#/oefenen/proefexamen')).toBe('/oefenen');
+    expect(parentOf('#/oefenen/proefexamen/a')).toBe('/oefenen/proefexamen');
+    expect(parentOf('#/oefenen/proefexamen/a/lasa')).toBe('/oefenen/proefexamen/a');
     expect(parentOf('#/over')).toBe('/');
     expect(parentOf('#/prestaties')).toBe('/voortgang');
     expect(parentOf('#/statistieken')).toBe('/voortgang');

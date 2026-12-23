@@ -1,6 +1,6 @@
 // Every kind of page: opens without errors, fits the screen, has no missing texts and passes axe.
 import AxeBuilder from '@axe-core/playwright';
-import { test, expect, chapter } from './fixtures.js';
+import { test, expect, chapter, hasExams } from './fixtures.js';
 
 const PAGES = {
   start: '/', chapter: `/k/${chapter}`, mix: `/k/${chapter}/mix`, test: `/k/${chapter}/toets`, placement: `/k/${chapter}/instap`,
@@ -8,6 +8,7 @@ const PAGES = {
   'daily review': '/oefenen/herhaling', verbs: '/oefenen/werkwoorden', dictation: '/oefenen/luisteren', games: '/oefenen/spel',
   progress: '/voortgang', statistics: '/statistieken', badges: '/prestaties', settings: '/instellingen', listening: '/luisteren',
   about: '/over', method: '/verantwoording', 'unknown page': '/bestaat-niet',
+  ...(hasExams ? { 'mock exams': '/oefenen/proefexamen', 'mock exam': '/oefenen/proefexamen/a', 'mock exam part': '/oefenen/proefexamen/a/lasa' } : {}),
 };
 
 for (const scheme of ['light', 'dark']) {

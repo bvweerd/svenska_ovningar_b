@@ -8,6 +8,7 @@ import { findTopic, crumbs, progressBar, exerciseRunner, scoreMessage, missedLis
 import { shuffle } from '../../core/content/build.js';
 import { completeRun, setLast, roundProgress, prepareRun, getResult } from '../../app/progress.js';
 import { claimCanDo, onwardFrom } from '../../app/course-progress.js';
+import { examNotice } from '../components/exam-notice.js';
 import { supportAsk } from '../components/support.js';
 
 /** Explanation above a round of a long exercise. */
@@ -138,6 +139,7 @@ export function viewExercise(ch, ex, query) {
     ex.text && !ex.listen
       ? h('div', { class: 'reading-layout' }, passage(ex), h('div', { class: 'reading-questions' }, score, list, summary), textButton(ex))
       : [ex.text ? passage(ex) : null, score, list, summary],
+    examNotice({ exercise: ex.id }),
     // Always a way back, also halfway through.
     h('p', { class: 'exercise-foot' }, h('a', { class: 'btn ghost', href: `#/k/${ch.chapter}` }, `← Terug naar ${ch.title.toLowerCase()}`)),
   );

@@ -5,6 +5,7 @@ import { typeName } from '../../core/items/index.js';
 import { crumbs, progressBar, splitTheme, plural } from '../shared.js';
 import { getResult, chapterProgress, runState, weakItems, openItems, isRoundBased } from '../../app/progress.js';
 import { exerciseDone } from '../../app/course-progress.js';
+import { examNotice } from '../components/exam-notice.js';
 import { chapterHue, canDoList, foldSection, exerciseBadge } from '../components/chapter.js';
 
 export function viewChapter(ch) {
@@ -76,5 +77,6 @@ export function viewChapter(ch) {
             ));
         })));
     }),
+    examNotice({ chapter: ch.chapter }),
   );
 }

@@ -54,6 +54,14 @@ for (const scheme of ['light', 'dark']) {
   await session(scheme, async (page, go) => {
     for (const p of PAGES) await go(p);
     for (const g of await page.goto(`${base}#/oefenen/spel`).then(() => page.$$eval('a[href*="/spel/"]', (as) => as.map((a) => a.getAttribute('href').slice(1))))) await go(g);
+    // The mock exams, if this site has them: the overview, and every part before the start.
+    if (fs.existsSync(path.join(root, 'content', 'exams'))) {
+      await go('/oefenen/proefexamen');
+      for (const exam of await page.$$eval('a[href*="/proefexamen/"]', (as) => as.map((a) => a.getAttribute('href').slice(1)))) {
+        await go(exam);
+        for (const part of await page.$$eval('.exam-parts a', (as) => as.map((a) => a.getAttribute('href').slice(1)))) await go(part);
+      }
+    }
     await go('/');
     const chapters = await page.$$eval('a[href^="#/k/"]', (as) => [...new Set(as.map((a) => a.getAttribute('href').slice(1)))]);
     for (const ch of quick ? chapters.slice(0, 1) : chapters) {

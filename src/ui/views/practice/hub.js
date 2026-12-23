@@ -4,6 +4,7 @@ import { practiceEntries } from '../../../app/content.js';
 import { crumbs } from '../../shared.js';
 import { srsStats, getTest } from '../../../app/progress.js';
 import { available, plural, chapterChips, streakText, dueCount } from './common.js';
+import { exams } from '../../../app/exam.js';
 import { openMistakes } from '../../../app/course-progress.js';
 
 export function viewPracticeHub() {
@@ -30,6 +31,7 @@ export function viewPracticeHub() {
       tool('#/oefenen/werkwoorden', 'Werkwoordtrainer', 'Oefen werkwoordsvormen zo lang je wilt, met de tijden die jij kiest.'),
       tool('#/oefenen/spel', 'Snelle rondes', '60 seconden: en of ett, betekenis of verleden tijd. Haal je record?'),
       tool('#/oefenen/luisteren', 'Dictee', 'Luister naar een zin of woord en schrijf op wat je hoort.'),
+      exams.length ? tool('#/oefenen/proefexamen', 'Proefexamens', 'Een heel examen op B2-niveau, en links naar de officiële voorbeeldexamens.') : null,
     ),
     h('section', { class: 'block' },
       h('h2', {}, 'Flitskaarten'),
