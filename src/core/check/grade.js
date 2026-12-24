@@ -1,7 +1,7 @@
 // Pure grading functions per item type. They always return { correct, tip?, kind? }.
 import { normalize, variants, expand } from './normalize.js';
 import { movedAdverbialOrders } from './adverbial.js';
-import { diagnose } from './diagnose.js';
+import { diagnose, diacriticSlip, fold } from './diagnose.js';
 import { clockAnswers, clockFeedback } from './clock.js';
 
 const asList = (x) => (x === undefined ? [] : [].concat(x));
@@ -78,6 +78,14 @@ export function gradeText(input, spec, ctx = {}) {
   }
   // For a dropdown list a fixed tip is more useful than a spelling diagnosis.
   if (spec.options && spec.tip) return { correct: false, kind: 'feedback', tip: spec.tip };
+  // An error rule for the whole answer that only misses on å/ä/ö: name both points (issue #112). Not if the answer
+  // is correct apart from å/ä/ö: then the diagnosis below says exactly that.
+  if (!expected.some((e) => fold(e) === fold(n))) {
+    for (const f of rules) {
+      const slip = variants(asList(f.match), opts).map((m) => diacriticSlip(n, m)).find(Boolean);
+      if (slip) return { correct: false, kind: 'feedback', tip: `${f.tip} ${slip}` };
+    }
+  }
   const d = diagnose(n, expected, ctx);
   return { correct: false, kind: d?.kind ?? 'unknown', tip: d?.tip ?? spec.tip };
 }
