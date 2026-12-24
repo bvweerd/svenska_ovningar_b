@@ -79,6 +79,15 @@ describe('gradeText', () => {
     const spec = { answers: ['Jag vet att han aldrig kommer för sent.'], feedback: [{ contains: 'försent', retry: true, tip: 'twee woorden' }, { contains: 'kommer aldrig', tip: 'bijzin' }] };
     expect(gradeText('Jag vet att han kommer aldrig försent.', spec).tip).toBe('bijzin');
   });
+  it('an error rule also applies when only å/ä/ö is wrong, and then names both points', () => {
+    const spec = { answers: ['Fleur läser {inte någon|ingen} bok.'], feedback: [{ match: 'Fleur läser inte en bok', retry: true, tip: 'Gewoner is ingen bok.' }] };
+    const r = gradeText('Fleur laser inte en bok', spec);
+    expect(r).toMatchObject({ correct: false, kind: 'feedback' });
+    expect(r.retry).toBeUndefined();
+    expect(r.tip).toBe('Gewoner is ingen bok. Let op de puntjes en het rondje: in „laser” hoort een „ä”, geen „a”.');
+    expect(gradeText('Fleur läser inte en bok', spec)).toMatchObject({ retry: true, tip: 'Gewoner is ingen bok.' });
+    expect(gradeText('Fleur laser ingen bok', spec).kind).toBe('diacritic');
+  });
   it('accepts variants', () => {
     expect(gradeText('nej vi pratar inte finska', { answers: ['[Nej, ]vi {talar|pratar} inte finska.'] }).correct).toBe(true);
   });

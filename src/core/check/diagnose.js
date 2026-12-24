@@ -19,6 +19,21 @@ export function levenshtein(a, b) {
 const FOLD = { å: 'a', ä: 'a', ö: 'o' };
 export const fold = (s) => s.replace(/[åäö]/g, (c) => FOLD[c]);
 
+/** "in „laser” hoort een „ä”, geen „a”": for two words that differ only in å/ä/ö. */
+function diacriticHint(got, want) {
+  const i = [...got].findIndex((c, k) => c !== want[k]);
+  return `Let op de puntjes en het rondje: in „${got}” hoort een „${want[i]}”, geen „${got[i]}”.`;
+}
+
+/** The hint for the first word of a (normalized) sentence that differs from the other only in å/ä/ö, or null. */
+export function diacriticSlip(input, want) {
+  if (input === want || fold(input) !== fold(want)) return null;
+  const ti = tokens(input);
+  const tw = tokens(want);
+  const k = ti.findIndex((w, i) => w !== tw[i]);
+  return diacriticHint(ti[k], tw[k]);
+}
+
 const sorted = (arr) => [...arr].sort().join(' ');
 
 const ORDER_TIPS = {
@@ -46,11 +61,7 @@ function wordDiagnosis(got, want) {
     };
   }
   if (fold(got) === fold(want)) {
-    const i = [...got].findIndex((c, k) => c !== want[k]);
-    return {
-      kind: 'diacritic',
-      tip: `Bijna goed! Let op de puntjes en het rondje: in „${got}” hoort een „${want[i]}”, geen „${got[i]}”.`,
-    };
+    return { kind: 'diacritic', tip: `Bijna goed! ${diacriticHint(got, want)}` };
   }
   // One letter too many or too few in the middle of the word: a typo, not an ending.
   const suffix = commonPrefix([...got].reverse().join(''), [...want].reverse().join(''));
