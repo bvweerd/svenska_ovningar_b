@@ -66,7 +66,7 @@ export function exampleGap(ex) {
  *   mass  true if the word is mostly used without an article (ha feber, fira jul);
  *         then the word without en/ett is also correct, with an explanation of the gender,
  *   ex   Swedish example sentence with the word in **bold**, exNl  its Dutch translation,
- *   note  extra explanation after the translation item (for example a meaning not to confuse it with).
+ *   note  extra explanation after the translation item and the gap sentence (for example a meaning not to confuse it with).
  * @param nounTopic    topic for the en/ett exercise: "substantiv" if the course has an explanation
  *                     card for it (A1–A2), otherwise "woordenschat". The same goes for pluralTopic.
  */
@@ -218,7 +218,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
           ...(v.tips ?? []),
           ...(same ? [] : [{ match: base, tip: `Goed woord! Maar in deze zin hoort een andere vorm van „${base}”.` }]),
         ];
-        const forms = formsNote(v, verbs);
+        const explain = [formsNote(v, verbs), v.note].filter(Boolean).join(' ');
         return {
           id: v.sv,
           type: 'gap',
@@ -228,7 +228,7 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
           // base word would be the whole answer: then only the first letters.
           help: same || variants([gap.answer]).some((a) => words(base).includes(a)) ? lettersHelp(gap.answer) : `Het woord is „${base}” (${firstSense(v.nl)}). Welke vorm hoort in deze zin?`,
           gaps: [{ answers: [gap.answer], ...(feedback.length ? { feedback } : {}) }],
-          ...(forms ? { explain: forms } : {}),
+          ...(explain ? { explain } : {}),
         };
       }),
     });

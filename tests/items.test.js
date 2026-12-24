@@ -77,6 +77,16 @@ describe('words in a sentence: forms', () => {
     expect(formsNote({ sv: 'en kvart', def: 'kvarten', pl: 'kvartar' })).toBe('Vormen: en kvart · kvarten · kvartar.');
     expect(formsNote({ sv: 'duktig' })).toBe(null);
   });
+  it('explains the word with its note after the gap sentence (issue #114)', async () => {
+    const { vocabExercises } = await import('../src/core/content/build.js');
+    const vocab = [
+      { sv: 'en kvart', nl: 'een kwartier', def: 'kvarten', pl: 'kvartar', note: 'Uitleg.', ex: 'Vänta en **kvart**.', exNl: 'Wacht een kwartier.' },
+      { sv: 'duktig', nl: 'knap', note: 'Uitleg.', ex: 'Hon är **duktig**.', exNl: 'Zij is knap.' },
+      { sv: 'glad', nl: 'blij', ex: 'Hon är **glad**.', exNl: 'Zij is blij.' },
+    ];
+    const { items } = vocabExercises(vocab, 1).find((e) => e.id === 'woorden-in-zin');
+    expect(items.map((it) => it.explain)).toEqual(['Vormen: en kvart · kvarten · kvartar. Uitleg.', 'Uitleg.', undefined]);
+  });
   it('gives a tip for a regularised form, only outside the -ar group', async () => {
     const { formTips } = await import('../src/core/content/build.js');
     expect(formTips({ sv: 'att göra' }, 'gjort', verbs)).toEqual([{ match: ['görat', 'gört', 'görit'], tip: '„göra” is onregelmatig: het supinum (na har) is „gjort”.' }]);
