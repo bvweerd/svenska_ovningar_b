@@ -36,4 +36,6 @@ in the delivery how it fits), and `CONTENT.md` (writing exercises) and `ARCHITEC
 3. Content changed: `npm run difficulty-report` and `npm run content-report` (goal: 0 points of attention).
 4. Work on your own branch, with the same name and commit message in both repos. **Check with
    `git branch --show-current` before every commit.**
-5. `main` publishes to GitHub Pages: only push or merge when the owner asks (`dev` on request).
+5. `main` publishes to GitHub Pages: only push or merge when the owner asks (`dev` on request). Standing permission: a
+   small correction for a report ("Fout gezien?", label `melding`) goes to `main` once all checks pass. In doubt, or
+   when it is more than a small correction: ask first.
