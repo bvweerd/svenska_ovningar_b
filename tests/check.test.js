@@ -344,6 +344,14 @@ describe('word list: plural and example sentence', async () => {
     const step = ex.find((e) => e.id === 'woorden-en-ett').items[1].steps[1];
     expect(gradeText('brorn', step.gaps[0]).correct).toBe(true);
   });
+  it('from chapter 7 the review skips the definite form of regular words, not of exceptions', () => {
+    const v = [['en bil', 'bilen'], ['en flicka', 'flickan'], ['ett hus', 'huset'], ['ett äpple', 'äpplet'], ['ett knä', ['knät', 'knäet']],
+      ['en nyckel', 'nyckeln'], ['ett fönster', 'fönstret'], ['ett rum', 'rummet'], ['ett museum', 'museet'], ['en examen', 'examen']]
+      .map(([sv, def]) => ({ sv, nl: `een ${sv}`, def }));
+    const skipped = (ch) => vocabExercises(v, ch).find((e) => e.id === 'woorden-en-ett').items.filter((i) => i.lastResort).map((i) => i.id);
+    expect(skipped(6)).toEqual([]);
+    expect(skipped(7)).toEqual(['en bil', 'en flicka', 'ett hus', 'ett äpple', 'ett knä']);
+  });
   it('def may be a list (knät or knäet)', () => {
     const knä = { sv: 'ett knä', nl: 'een knie', def: ['knät', 'knäet'], pl: 'knän' };
     const byKnä = Object.fromEntries(vocabExercises([knä], 1).map((e) => [e.id, e]));

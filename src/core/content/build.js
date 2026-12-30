@@ -34,6 +34,16 @@ export const VOCAB_ROUND = 10;
 
 export const list = (x) => [].concat(x ?? []);
 
+/** From this chapter the review skips the definite form of words that follow the rule (see followsRule). */
+export const DEF_RULE_FROM = 7;
+
+/** Definite form by the plain rule: bil → bilen, flicka → flickan, hus → huset, äpple → äpplet (not nyckel → nyckeln). */
+function followsRule(v) {
+  const vowel = /[aeiouyåäö]$/.test(v.sv);
+  const ending = article(v.sv) === 'en' ? 'n' : 't';
+  return list(v.def).includes(`${bare(v.sv)}${vowel ? '' : 'e'}${ending}`);
+}
+
 const words = (t) => normalize(t).split(/\s+/);
 const lettersHelp = (answer) => `Het woord ${firstLetters([answer])}.`;
 
@@ -145,6 +155,8 @@ export function vocabExercises(vocab, chapterNo, { nounTopic = 'woordenschat', p
       items: nouns.map((v) => ({
         id: v.sv,
         type: 'steps',
+        // Whoever knows en/ett knows this form: the review picks another question about the word (srs.dueItems).
+        ...(chapterNo >= DEF_RULE_FROM && followsRule(v) ? { lastResort: true } : {}),
         steps: [
           {
             type: 'mc',

@@ -61,19 +61,21 @@ export function withDay(days, now = Date.now()) {
 /**
  * Review cards that are due today (or earlier): one item per card. For a word that is the item about that
  * word that you have not done for the longest time, so that the form varies; an item in which you only
- * recognise the word (ex.receptive, almost always correct) only if there is nothing else.
+ * recognise the word (ex.receptive, almost always correct) or apply a rule you know by now (item.lastResort,
+ * a regular definite form) only if there is nothing else.
  * Order: lowest box first (you forget those fastest), then the oldest.
  * @param entries [{ chapter, ex, idx, item }]
  */
 export function dueItems(state, entries, date = today()) {
   const cards = new Map();
+  const last = (e) => !!(e.ex.receptive || e.item.lastResort);
   const lastAt = (e) => itemRecord(state, e.chapter.chapter, e.ex, e.idx)?.at ?? 0;
   for (const e of entries) {
     const rec = srsRecord(state, e.chapter.chapter, e.ex, e.idx);
     if (!rec || rec.due > date) continue;
     const key = srsKey(e.chapter.chapter, e.ex, e.idx);
     const prev = cards.get(key);
-    const better = !prev || (!!prev.ex.receptive !== !!e.ex.receptive ? prev.ex.receptive : lastAt(e) < lastAt(prev));
+    const better = !prev || (last(prev) !== last(e) ? last(prev) : lastAt(e) < lastAt(prev));
     if (better) cards.set(key, { ...e, rec });
   }
   return [...cards.values()].sort((a, b) => a.rec.box - b.rec.box || (a.rec.due < b.rec.due ? -1 : a.rec.due > b.rec.due ? 1 : 0));

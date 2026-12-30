@@ -592,6 +592,20 @@ describe('review cards: one per word, converting and spreading', async () => {
     expect(S.dueItems(s, all.filter((e) => e.ex === svnl)).map((e) => e.ex.id)).toEqual(['woorden-sv-nl']);
   });
 
+  it('review: a regular definite form (lastResort) only when there is nothing else', () => {
+    const enett = { id: 'woorden-en-ett', generated: true, items: [{ ...w('hus'), lastResort: true }, w('bil')] };
+    const ch = { chapter: 7, available: true, exercises: [enett, nlsv] };
+    const all = ch.exercises.flatMap((ex) => ex.items.map((item, idx) => ({ chapter: ch, ex, idx, item })));
+    const now = Date.now();
+    let s = empty();
+    for (const i of [0, 1]) s = R.recordItem(s, 7, nlsv, i, 'wrong', { now: now - 2 * DAY }); // en/ett was never done
+    const due = Object.fromEntries(S.dueItems(s, all).map((e) => [e.item.id, e.ex.id]));
+    expect(due).toEqual({ hus: 'woorden-nl-sv', bil: 'woorden-en-ett' });
+    expect(S.dueItems(s, all.filter((e) => e.ex === enett))).toHaveLength(2);
+    // The mark is no part of the answer: progress stays.
+    expect(answerHash({ ...w('hus'), lastResort: true })).toBe(answerHash(w('hus')));
+  });
+
   it('lowest box first', () => {
     const s = { ...empty(), srs: {
       '3/gram/a': { box: 4, due: '2020-01-01', at: 1, h: answerHash(gram.items[0]) },
