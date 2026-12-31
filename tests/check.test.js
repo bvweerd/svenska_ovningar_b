@@ -352,6 +352,14 @@ describe('word list: plural and example sentence', async () => {
     expect(skipped(6)).toEqual([]);
     expect(skipped(7)).toEqual(['en bil', 'en flicka', 'ett hus', 'ett äpple', 'ett knä']);
   });
+  it('from chapter 7 the review skips the plural of -a, -ing and -are, not of other words', () => {
+    const v = [['en flicka', 'flickor'], ['en tidning', 'tidningar'], ['en lärare', 'lärare'], ['en sten', 'stenar'], ['en grad', 'grader'],
+      ['ett hus', 'hus'], ['ett äpple', 'äpplen'], ['ett schema', 'scheman'], ['en kollega', 'kolleger']]
+      .map(([sv, pl]) => ({ sv, nl: `een ${sv}`, pl }));
+    const skipped = (ch) => vocabExercises(v, ch).find((e) => e.id === 'woorden-meervoud').items.filter((i) => i.lastResort).map((i) => i.id);
+    expect(skipped(6)).toEqual([]);
+    expect(skipped(7)).toEqual(['en flicka', 'en tidning', 'en lärare']);
+  });
   it('def may be a list (knät or knäet)', () => {
     const knä = { sv: 'ett knä', nl: 'een knie', def: ['knät', 'knäet'], pl: 'knän' };
     const byKnä = Object.fromEntries(vocabExercises([knä], 1).map((e) => [e.id, e]));

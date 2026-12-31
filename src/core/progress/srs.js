@@ -62,7 +62,7 @@ export function withDay(days, now = Date.now()) {
  * Review cards that are due today (or earlier): one item per card. For a word that is the item about that
  * word that you have not done for the longest time, so that the form varies; an item in which you only
  * recognise the word (ex.receptive, almost always correct) or apply a rule you know by now (item.lastResort,
- * a regular definite form) only if there is nothing else.
+ * a regular definite form or plural) only if there is nothing else.
  * Order: lowest box first (you forget those fastest), then the oldest.
  * @param entries [{ chapter, ex, idx, item }]
  */
